@@ -1068,16 +1068,16 @@
    <td data-field="failures">crash 0, divergence 0, cap 0, wrong_stationary 0</td>
    <td data-field="n">200</td>
    </tr>
-   <tr data-problem="saddle-search/pt-island" data-template="softsaddle/saddle-lanczos-sm0">
+   <tr data-problem="saddle-search/pt-island" data-template="softsaddle/saddle-lanczos-sm50">
    <td>Pt heptamer island</td>
-   <td data-field="template">softsaddle/saddle-lanczos-sm0</td>
+   <td data-field="template">softsaddle/saddle-lanczos-sm50</td>
    <td data-field="version">softsaddle 2019.04</td>
    <td data-field="commit">5a00aeede06f</td>
-   <td data-field="par2_mean">10124.2</td>
-   <td data-field="mean_calls">431.839</td>
-   <td data-field="median_calls">389</td>
-   <td data-field="failures">crash 0, divergence 4884, cap 108, wrong_stationary 6</td>
-   <td data-field="n">5000</td>
+   <td data-field="par2_mean">10126.7</td>
+   <td data-field="mean_calls">316.527</td>
+   <td data-field="median_calls">286</td>
+   <td data-field="failures">crash 0, divergence 49499, cap 384, wrong_stationary 110</td>
+   <td data-field="n">50000</td>
    </tr>
    </tbody></table></div>
    </section>
