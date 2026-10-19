@@ -1,0 +1,70 @@
+SoftSaddle Pt-island repetitions, set beside the archived website entries.
+
+Archive rows are the benchmark.dat values in oracle/entries.jsonl for
+website/saddle-search/pt-island/adaptive_HSphere-*. The oracle dates those
+files April 2019. force_calls there counts MATLAB evaluations
+(m_minimizer_func_calls + sp_func_calls). force_calls_mean_error is MATLAB
+std, the sample standard deviation. fraction_connected is the mean of
+1 - (unique_sp_sofar - n_connected_sp) / N_searches. unique_saddles is the
+mean of n_connected_sp. total_searches is the mean of N_searches.
+The reduction is softsaddle/upstream/test_run/get_data_for_web_benchmark.m.
+
+Harness rows use that reduction on the finished repetitions. force_calls is
+the sum of harness calls over the searches. The initial minimization is
+outside the sum. unique_sp_sofar counts novel index-1 saddles.
+n_connected_sp counts harness successes. Those counters are not MATLAB
+iteration counts, and the harness connection rule is the Cartesian XOR test.
+
+template                                 source        force_calls       mean_error     fraction     searches   unique_saddles
+softsaddle/saddle-davidson-sm50          archive          423491.1         179062.2          0.8       1737.5            114.9
+                                         sha256   a2ac157d2360aba65c5b6148cd3924665c7df39aef5527362d0014d55b55d08c
+softsaddle/saddle-davidson-sm50          harness         5298701.7      87.81046508            1         5000                0
+softsaddle/saddle-lanczos-sm0            archive         1003433.0         417022.4          0.9       2752.5            130.4
+                                         sha256   03c18a5e41f04613db2b0c952923abe60c6a92716fb3c9ab7929d5bd5a91f495
+softsaddle/saddle-lanczos-sm0            harness         1926653.9      259246.9884       0.9682         5000              0.5
+softsaddle/saddle-lanczos-sm50           archive          814519.3         314659.7          0.9       3072.5            142.6
+                                         sha256   f0dade76cc3029f82e2878bf9874138ef8c203f81cf5f771997b4acdb4e54dcb
+softsaddle/saddle-lanczos-sm50           harness         1582635.3      158440.5789      0.93584         5000              0.7
+
+Per repetition. unique_sp is the novel-saddle count. connected is
+n_connected_sp. matlab_fraction is 1 - (unique_sp - connected) / searches.
+The # rep fraction_connected field remains connected / searches.
+
+softsaddle/saddle-davidson-sm50
+ rep  force_calls  unique_sp  connected   searches  matlab_fraction
+   1      5298794          0          0       5000         1.000000
+   2      5298715          0          0       5000         1.000000
+   3      5298657          0          0       5000         1.000000
+   4      5298701          0          0       5000         1.000000
+   5      5298769          0          0       5000         1.000000
+   6      5298709          0          0       5000         1.000000
+   7      5298676          0          0       5000         1.000000
+   8      5298780          0          0       5000         1.000000
+   9      5298486          0          0       5000         1.000000
+  10      5298730          0          0       5000         1.000000
+
+softsaddle/saddle-lanczos-sm0
+ rep  force_calls  unique_sp  connected   searches  matlab_fraction
+   1      2159194        103          2       5000         0.979800
+   2      1789445         16          0       5000         0.996800
+   3      2586740         31          1       5000         0.994000
+   4      1799304         21          0       5000         0.995800
+   5      1783593         21          0       5000         0.995800
+   6      1855417        729          1       5000         0.854400
+   7      1799981         20          0       5000         0.996000
+   8      1784683         20          0       5000         0.996000
+   9      1916439        612          1       5000         0.877800
+  10      1791743         22          0       5000         0.995600
+
+softsaddle/saddle-lanczos-sm50
+ rep  force_calls  unique_sp  connected   searches  matlab_fraction
+   1      1523253         21          0       5000         0.995800
+   2      1524369         15          0       5000         0.997000
+   3      1519832         23          0       5000         0.995400
+   4      1910015        192          2       5000         0.962000
+   5      1520235         25          0       5000         0.995000
+   6      1601128        428          1       5000         0.914600
+   7      1823781        232          2       5000         0.954000
+   8      1450404        693          1       5000         0.861600
+   9      1529382         29          0       5000         0.994200
+  10      1423954       1557          1       5000         0.688800
