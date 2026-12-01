@@ -119,14 +119,25 @@ def _parameters(method: str, problem: dict, budget: dict | None = None) -> dict:
     }
     for key, value in (budget or {}).items():
         row[key] = value
+    build = _library_build(template)
+    if build:
+        row["library_build"] = build
     return row
+
+
+def _library_build(template: dict) -> str:
+    """Template label, or the process environment when a run uses a patched library."""
+    named = str((template.get("gpridge") or {}).get("library_build") or "")
+    if named:
+        return named
+    return str(os.environ.get("OPTBENCH_GPRIDGE_BUILD") or "")
 
 
 def _campaign_comment(template: dict, text: str) -> str:
     lines = []
     if template.get("ranked") is False:
         lines.append("ranked false")
-    build = str((template.get("gpridge") or {}).get("library_build") or "")
+    build = _library_build(template)
     if build:
         lines.append(f"library_build {build}")
     body = text if text.endswith("\n") else text + "\n"
