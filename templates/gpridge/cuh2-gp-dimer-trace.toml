@@ -1,0 +1,16 @@
+id = "gpridge/cuh2-gp-dimer-trace"
+code = "gpridge"
+code_version = "1.0.0"
+commit = "ffd7a79c73dd7891d3f6f038a539b22eb59960e3"
+engine = "gpridge-harness"
+tuning = "default"
+ranked = false
+counter = "harness"
+comparable = true
+algorithm = "GP-dimer trace"
+problem = "tsopt/cuh2"
+note = "Force stop and call cap come from the problem file. The four displacements and the hydrogen orientation come from the pinned CuH2 inputs. The seed is the start name mixed with the problem bootstrap seed. The force norm is linf on the two hydrogen atoms. Other dimer settings stay at the library defaults. This row uses the same settings on a build whose covariance trace is a local BLAS triangular solve. The patch is held with the run and is not the tagged commit."
+
+[gpridge]
+method = "gp-dimer"
+library_build = "trace"

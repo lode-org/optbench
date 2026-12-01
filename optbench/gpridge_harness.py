@@ -107,16 +107,32 @@ def _machine() -> dict:
     }
 
 
-def _parameters(method: str, problem: dict) -> dict:
+def _parameters(method: str, problem: dict, budget: dict | None = None) -> dict:
     import gpridge
 
-    return {
+    row = {
         "method": method,
         "bootstrap_seed": _bootstrap(problem),
         "seed_rule": "pair_seed of the start name and the problem bootstrap seed",
         "library_version": gpridge.__version__,
         **_machine(),
     }
+    for key, value in (budget or {}).items():
+        row[key] = value
+    return row
+
+
+def _campaign_comment(template: dict, text: str) -> str:
+    lines = []
+    if template.get("ranked") is False:
+        lines.append("ranked false")
+    build = str((template.get("gpridge") or {}).get("library_build") or "")
+    if build:
+        lines.append(f"library_build {build}")
+    body = text if text.endswith("\n") else text + "\n"
+    if not lines:
+        return body
+    return "\n".join(lines) + "\n" + body
 
 
 class BandCalc(Calculator):
@@ -184,7 +200,81 @@ def _moving_config(flat: np.ndarray):
     return cfg
 
 
-def _minimize_config(force: float, cap: int, seed: int):
+def _budget(template: dict) -> dict:
+    """Training knobs present on the template. An empty dict leaves the library defaults."""
+    block = template.get("gpridge") or {}
+    budget: dict = {}
+    for key in (
+        "gp_train_iter",
+        "max_training_points",
+        "hp_max_iter",
+        "num_iter",
+        "num_bigiter",
+        "report_level",
+    ):
+        if block.get(key) is not None:
+            budget[key] = int(block[key])
+    if block.get("actdist_fro") is not None:
+        budget["actdist_fro"] = float(block["actdist_fro"])
+    if block.get("library_build"):
+        budget["library_build"] = str(block["library_build"])
+    return budget
+
+
+def _overlay_gp(params: dict, budget: dict) -> None:
+    if "hp_max_iter" in budget:
+        params["max_iter"] = int(budget["hp_max_iter"])
+    if "num_iter" in budget:
+        params["num_iter"] = int(budget["num_iter"])
+    if "num_bigiter" in budget:
+        params["num_bigiter"] = int(budget["num_bigiter"])
+    if "report_level" in budget:
+        params["report_level"] = int(budget["report_level"])
+    if "actdist_fro" in budget:
+        params["actdist_fro"] = float(budget["actdist_fro"])
+
+
+def _patch_dimer_budget(budget: dict) -> None:
+    """Apply the template caps inside the parameter dict the dimer driver builds.
+
+    ``GPDimer.run`` copies ``default_parameters`` and ``canonical_dimer_parameters``
+    and then sets ``num_bigiter`` from ``steps``. The caller passes that step
+    count separately. Patching the two builders is what reaches ``max_iter``.
+    """
+    if not any(key in budget for key in ("hp_max_iter", "num_iter", "num_bigiter", "report_level", "actdist_fro")):
+        return
+    import gpridge._api as api
+    import gpridge._core as core
+
+    if getattr(core, "_optbench_budget", None) == budget:
+        return
+    orig_default = getattr(core, "_optbench_default_parameters", None) or api.default_parameters
+    orig_can = getattr(core, "_optbench_canonical", None) or core.canonical_dimer_parameters
+    core._optbench_default_parameters = orig_default
+    core._optbench_canonical = orig_can
+
+    def default_parameters():
+        params = orig_default()
+        _overlay_gp(params, budget)
+        return params
+
+    def canonical(level):
+        params = orig_can(level)
+        _overlay_gp(params, budget)
+        return params
+
+    api.default_parameters = default_parameters
+    core.canonical_dimer_parameters = canonical
+    core._optbench_budget = budget
+
+
+def _outer_steps(budget: dict, cap: int) -> int:
+    if "num_bigiter" in budget:
+        return int(budget["num_bigiter"])
+    return int(cap)
+
+
+def _minimize_config(force: float, cap: int, seed: int, budget: dict | None = None):
     import gpridge
 
     config = gpridge.MinimizationConfig()
@@ -193,7 +283,26 @@ def _minimize_config(force: float, cap: int, seed: int):
     config.max_oracle_calls = int(cap)
     config.verbose = False
     config.seed = int(seed)
+    budget = budget or {}
+    if "gp_train_iter" in budget:
+        config.gp_train_iter = int(budget["gp_train_iter"])
+    if "max_training_points" in budget:
+        config.max_training_points = int(budget["max_training_points"])
     return config
+
+
+def _journal(job: dict, record: dict) -> dict:
+    path = job.get("journal")
+    if not path:
+        return record
+    import fcntl
+
+    with open(path, "a", encoding="utf-8") as handle:
+        fcntl.flock(handle, fcntl.LOCK_EX)
+        handle.write(json.dumps(record) + "\n")
+        handle.flush()
+        fcntl.flock(handle, fcntl.LOCK_UN)
+    return record
 
 
 def _record(
@@ -319,6 +428,7 @@ def _band_job(job: dict) -> dict:
     client = None
     library_converged = False
     point = None
+    print(f"{job['method']} start {job['name']}", flush=True)
     try:
         session = GPNEB.from_endpoints(
             reactant,
@@ -329,12 +439,15 @@ def _band_job(job: dict) -> dict:
             seed=int(job["seed"]),
             verbose=False,
         )
+        budget = job.get("budget") or {}
         prepared = session.prepare(
             fmax=float(job["force"]),
-            steps=int(job["cap"]),
+            steps=_outer_steps(budget, int(job["cap"])),
             lbfgs_max_move=float(job["max_move"]),
             use_ocineb=job["method"] == "oci-neb",
         )
+        if budget:
+            _overlay_gp(prepared.gp_params, budget)
         if job["method"] == "ci-neb":
             prepared.gpneb_config.mode = NEBMode.Standard
         session.compute(prepared=prepared, fit_gp=False)
@@ -377,18 +490,21 @@ def _band_job(job: dict) -> dict:
         f"success={classify_failure(reasons) is None} failure={classify_failure(reasons)}",
         flush=True,
     )
-    return _record(
-        job["name"],
-        job["index"],
-        counter,
-        reasons,
-        energy,
-        force,
-        index,
-        1,
-        client=client,
-        library_converged=library_converged,
-        error=error,
+    return _journal(
+        job,
+        _record(
+            job["name"],
+            job["index"],
+            counter,
+            reasons,
+            energy,
+            force,
+            index,
+            1,
+            client=client,
+            library_converged=library_converged,
+            error=error,
+        ),
     )
 
 
@@ -422,6 +538,7 @@ def _dimer_job(job: dict) -> dict:
     library_converged = False
     point = None
     norm = ConvergenceNorm.LINF if job["norm"] == "linf" else ConvergenceNorm.L2
+    print(f"gp-dimer start {job['name']}", flush=True)
     try:
         dimer = GPDimer(
             atoms,
@@ -432,7 +549,12 @@ def _dimer_job(job: dict) -> dict:
             convergence_force_norm=norm,
             verbose=False,
         )
-        dimer.run(fmax=float(job["force"]), steps=int(job["cap"]), max_oracle_calls=int(job["cap"]))
+        _patch_dimer_budget(job.get("budget") or {})
+        dimer.run(
+            fmax=float(job["force"]),
+            steps=_outer_steps(job.get("budget") or {}, int(job["cap"])),
+            max_oracle_calls=int(job["cap"]),
+        )
         point = np.asarray(dimer.atoms.get_positions(), dtype=np.float64)
         client = int(dimer.oracle_calls)
         library_converged = bool(dimer.converged)
@@ -463,18 +585,21 @@ def _dimer_job(job: dict) -> dict:
         f"success={classify_failure(reasons) is None} failure={classify_failure(reasons)}",
         flush=True,
     )
-    return _record(
-        job["name"],
-        job["index"],
-        counter,
-        reasons,
-        energy,
-        force,
-        index,
-        1,
-        client=client,
-        library_converged=library_converged,
-        error=error,
+    return _journal(
+        job,
+        _record(
+            job["name"],
+            job["index"],
+            counter,
+            reasons,
+            energy,
+            force,
+            index,
+            1,
+            client=client,
+            library_converged=library_converged,
+            error=error,
+        ),
     )
 
 
@@ -500,6 +625,7 @@ def _cuh2_job(job: dict) -> dict:
     point = None
     reasons: list[str] = []
     checked: dict = {}
+    print(f"cuh2 start {job['name']}", flush=True)
     try:
         dimer = GPDimer(
             atoms,
@@ -510,7 +636,12 @@ def _cuh2_job(job: dict) -> dict:
             convergence_force_norm=ConvergenceNorm.LINF,
             verbose=False,
         )
-        dimer.run(fmax=float(job["force"]), steps=int(job["cap"]), max_oracle_calls=int(job["cap"]))
+        _patch_dimer_budget(job.get("budget") or {})
+        dimer.run(
+            fmax=float(job["force"]),
+            steps=_outer_steps(job.get("budget") or {}, int(job["cap"])),
+            max_oracle_calls=int(job["cap"]),
+        )
         point = np.asarray(dimer.atoms.get_positions(), dtype=np.float64)
         client = int(dimer.oracle_calls)
         library_converged = bool(dimer.converged)
@@ -539,18 +670,21 @@ def _cuh2_job(job: dict) -> dict:
         f"success={classify_failure(reasons) is None} failure={classify_failure(reasons)}",
         flush=True,
     )
-    return _record(
-        job["name"],
-        job["index"],
-        counter,
-        reasons,
-        checked.get("energy"),
-        checked.get("force_norm"),
-        checked.get("hessian_index"),
-        1,
-        client=client,
-        library_converged=library_converged,
-        error=error,
+    return _journal(
+        job,
+        _record(
+            job["name"],
+            job["index"],
+            counter,
+            reasons,
+            checked.get("energy"),
+            checked.get("force_norm"),
+            checked.get("hessian_index"),
+            1,
+            client=client,
+            library_converged=library_converged,
+            error=error,
+        ),
     )
 
 
@@ -591,12 +725,13 @@ def _min_job(job: dict) -> dict:
     client = None
     library_converged = False
     point = None
+    print(f"gp-min start {job['name']}", flush=True)
     try:
         result = gpridge.gp_minimize(
             counting_oracle(bare, counter),
             x0,
             _moving_config(x0),
-            _minimize_config(float(job["force"]), cap, int(job["seed"])),
+            _minimize_config(float(job["force"]), cap, int(job["seed"]), job.get("budget") or {}),
         )
         point = np.asarray(result.x_final, dtype=np.float64).reshape(-1)
         client = int(result.oracle_calls)
@@ -636,22 +771,25 @@ def _min_job(job: dict) -> dict:
         f"success={classify_failure(reasons) is None} failure={classify_failure(reasons)}",
         flush=True,
     )
-    return _record(
-        job["name"],
-        job["index"],
-        counter,
-        reasons,
-        energy,
-        force,
-        hessian_index,
-        0,
-        client=client,
-        library_converged=library_converged,
-        error=error,
+    return _journal(
+        job,
+        _record(
+            job["name"],
+            job["index"],
+            counter,
+            reasons,
+            energy,
+            force,
+            hessian_index,
+            0,
+            client=client,
+            library_converged=library_converged,
+            error=error,
+        ),
     )
 
 
-def _gp_minimize_free(function, x0, force: float, cap: int, seed: int, counter: HarnessCounter):
+def _gp_minimize_free(function, x0, force: float, cap: int, seed: int, counter: HarnessCounter, budget: dict | None = None):
     import gpridge
 
     holder = {"x": np.asarray(x0, dtype=np.float64).reshape(-1).copy()}
@@ -665,7 +803,7 @@ def _gp_minimize_free(function, x0, force: float, cap: int, seed: int, counter: 
             counting_oracle(bare, counter),
             holder["x"].copy(),
             _moving_config(holder["x"]),
-            _minimize_config(force, cap, seed),
+            _minimize_config(force, cap, seed, budget),
         )
         return np.asarray(result.x_final, dtype=np.float64).reshape(-1), int(result.oracle_calls), bool(result.converged), ""
     except Exception as exc:
@@ -746,10 +884,19 @@ def _ts_jobs(root: Path, problem: dict, template: dict, work: Path, cap: int, fo
     return jobs
 
 
+def _stamp_jobs(jobs: list[dict], template: dict, work: Path) -> list[dict]:
+    budget = _budget(template)
+    journal = str(Path(work) / "journal.jsonl")
+    for job in jobs:
+        job["budget"] = budget
+        job["journal"] = journal
+    return jobs
+
+
 def _publish(output, records, template, problem, cap, comment: str, images, parameters, partial: bool) -> dict:
-    header = comment
+    header = _campaign_comment(template, comment)
     if partial:
-        header = "partial true\npartial_reason incomplete\n" + comment
+        header = "partial true\npartial_reason incomplete\n" + header
     return write_campaign(
         output,
         records,
@@ -791,6 +938,7 @@ def _run_bands(root, problem, template, output, workers, work, limit, method) ->
         )
     if limit:
         jobs = jobs[: int(limit)]
+    _stamp_jobs(jobs, template, work)
     records = run_jobs(jobs, _band_job, workers)
     return _publish(
         output,
@@ -800,7 +948,7 @@ def _run_bands(root, problem, template, output, workers, work, limit, method) ->
         settings["cap"],
         f"method {method}\nbootstrap_seed {base}\n",
         settings["n_interior"],
-        _parameters(method, problem),
+        _parameters(method, problem, _budget(template)),
         partial=bool(limit) or len(records) != settings["pairs"],
     )
 
@@ -829,6 +977,7 @@ def _run_dimers(root, problem, template, output, workers, work, limit) -> dict:
             )
         if limit:
             jobs = jobs[: int(limit)]
+        _stamp_jobs(jobs, template, work)
         records = run_jobs(jobs, _cuh2_job, workers)
         return _publish(
             output,
@@ -838,12 +987,13 @@ def _run_dimers(root, problem, template, output, workers, work, limit) -> dict:
             cap,
             f"method gp-dimer\nbootstrap_seed {_bootstrap(problem)}\n",
             None,
-            _parameters("gp-dimer", problem),
+            _parameters("gp-dimer", problem, _budget(template)),
             partial=bool(limit) or len(records) != int(problem["sample"]["starts"]),
         )
     jobs = _ts_jobs(root, problem, template, work, cap, force)
     if limit:
         jobs = jobs[: int(limit)]
+    _stamp_jobs(jobs, template, work)
     records = run_jobs(jobs, _dimer_job, workers)
     return _publish(
         output,
@@ -853,7 +1003,7 @@ def _run_dimers(root, problem, template, output, workers, work, limit) -> dict:
         cap,
         f"method gp-dimer\nbootstrap_seed {_bootstrap(problem)}\n",
         None,
-        _parameters("gp-dimer", problem),
+        _parameters("gp-dimer", problem, _budget(template)),
         partial=bool(limit) or len(records) != int(problem["sample"]["starts"]),
     )
 
@@ -883,6 +1033,7 @@ def _run_minima(root, problem, template, output, workers, work, limit) -> dict:
         )
     if limit:
         jobs = jobs[: int(limit)]
+    _stamp_jobs(jobs, template, work)
     records = run_jobs(jobs, _min_job, workers)
     return _publish(
         output,
@@ -892,7 +1043,7 @@ def _run_minima(root, problem, template, output, workers, work, limit) -> dict:
         cap,
         f"method gp-min\nbootstrap_seed {base}\n",
         None,
-        _parameters("gp-min", problem),
+        _parameters("gp-min", problem, _budget(template)),
         partial=bool(limit) or len(records) != len(loaded),
     )
 
@@ -998,6 +1149,7 @@ def _run_saddle(root, problem, template, output, work, limit) -> dict:
             cap,
             pair_seed("initial-min", base),
             init_counter,
+            _budget(template),
         )
         minimize_calls = int(init_counter.calls)
         full = positions.copy()
@@ -1042,7 +1194,12 @@ def _run_saddle(root, problem, template, output, work, limit) -> dict:
                 convergence_force_norm=ConvergenceNorm.L2,
                 verbose=False,
             )
-            dimer.run(fmax=force, steps=cap, max_oracle_calls=cap)
+            _patch_dimer_budget(_budget(template))
+            dimer.run(
+                fmax=force,
+                steps=_outer_steps(_budget(template), cap),
+                max_oracle_calls=cap,
+            )
             point = np.asarray(dimer.atoms.get_positions(), dtype=np.float64)
             client = int(dimer.oracle_calls)
             library_converged = bool(dimer.converged)
@@ -1081,6 +1238,7 @@ def _run_saddle(root, problem, template, output, work, limit) -> dict:
                         cap,
                         pair_seed(f"search-{searches}-{label}", base),
                         counter,
+                        _budget(template),
                     )
                 except Exception as exc:
                     end_error = _public_error(exc)
@@ -1131,7 +1289,7 @@ def _run_saddle(root, problem, template, output, work, limit) -> dict:
             error=error,
             extra=extra,
         )
-        records.append(row)
+        records.append(_journal({"journal": str(work / "journal.jsonl")}, row))
         print(
             f"saddle {name} calls={row['force_calls']} connected={connected_count} "
             f"failure={row['failure']}",
@@ -1174,7 +1332,7 @@ def _run_saddle(root, problem, template, output, work, limit) -> dict:
         comment,
         None,
         {
-            **_parameters("gp-dimer", problem),
+            **_parameters("gp-dimer", problem, _budget(template)),
             "cap_basis": "The problem states no force-call cap. The template cap is 10000.",
             "initial_minimization_calls": minimize_calls,
             "minimum_converged": bool(min_ok),
