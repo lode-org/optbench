@@ -188,12 +188,39 @@ def parse_calls(log: str) -> tuple[int | None, int | None]:
     return (int(search[-1]) if search else None, int(total[-1]) if total else None)
 
 
-def verify_band(path: Path, pair, settings: dict) -> dict:
-    """Check the actual native output on the independent Morse surface.
+def _band_index(handle) -> int:
+    """Interior image selected by the v1.0.0 band file."""
+    if "metadata/max_energy_image" in handle:
+        raw = np.asarray(handle["metadata/max_energy_image"]).reshape(-1)[0]
+    elif "summary/max_energy_image" in handle:
+        raw = np.asarray(handle["summary/max_energy_image"]).reshape(-1)[0]
+    else:
+        raise ValueError("missing maximum-energy image index")
+    raw = float(raw)
+    if not np.isfinite(raw) or not raw.is_integer():
+        raise ValueError("invalid maximum-energy image index")
+    return int(raw)
 
-    The HDF5 coordinates contain the moving degrees of freedom; the full
-    substrate is restored from the endpoint before evaluating the surface.
-    Hessian differences displace only the free atoms.
+
+def _band_row(dataset, index: int) -> np.ndarray:
+    values = np.asarray(dataset)
+    if values.ndim == 0:
+        if index != 0:
+            raise ValueError("reported saddle is not an interior image")
+        return values
+    if index < 0 or index >= values.shape[0]:
+        raise ValueError("reported saddle is not an interior image")
+    return np.asarray(values[index])
+
+
+def verify_band(path: Path, pair, settings: dict) -> dict:
+    """Check one v1.0.0 band file on the independent Morse surface.
+
+    path/images, path/energies and path/gradients hold one row per image.
+    metadata/max_energy_image selects the row. The gradient is dE/dx.
+    A row may be the whole structure. A shorter row is the moving atoms,
+    and the substrate is restored from the reactant. Hessian differences
+    displace only the free atoms.
     """
     import h5py
 
@@ -210,14 +237,10 @@ def verify_band(path: Path, pair, settings: dict) -> dict:
         return energy, gradient
 
     with h5py.File(path, "r") as handle:
-        raw_index = float(np.asarray(handle["summary/max_energy_image"]).item())
-        if not np.isfinite(raw_index) or not raw_index.is_integer():
-            raise ValueError("invalid maximum-energy image index")
-        index = int(raw_index)
+        index = _band_index(handle)
         if not 0 < index < settings["n_interior"] + 1:
             raise ValueError("reported saddle is not an interior image")
-        image = handle[f"converged/{index}"]
-        raw = np.asarray(image["positions"]).reshape(-1, 3)
+        raw = _band_row(handle["path/images"], index).reshape(-1, 3)
         point = np.array(pair.reactant, copy=True)
         if len(raw) == len(point):
             if not np.array_equal(raw[~pair.free], point[~pair.free]):
@@ -227,10 +250,10 @@ def verify_band(path: Path, pair, settings: dict) -> dict:
             point[pair.free] = raw
         else:
             raise ValueError("native result has an unexpected coordinate dimension")
-        gradient = np.asarray(image["gradient"]).reshape(-1, 3)
+        gradient = _band_row(handle["path/gradients"], index).reshape(-1, 3)
         if len(gradient) == len(point):
             gradient = gradient[pair.free]
-        native_energy = float(np.asarray(image["energy"]).item())
+        native_energy = float(np.asarray(_band_row(handle["path/energies"], index)).reshape(-1)[0])
     if not np.all(np.isfinite(point)):
         raise ValueError("non-finite native geometry")
     if gradient.shape != (int(pair.free.sum()), 3):

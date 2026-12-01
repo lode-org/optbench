@@ -87,11 +87,21 @@ def test_missing_and_separate_search_counts():
 
 
 def write_band(path, positions, gradient=None, energy=0.):
+    pos = np.asarray(positions, dtype=float).reshape(-1)
+    grad = np.zeros(3) if gradient is None else np.asarray(gradient, dtype=float).reshape(-1)
+    index = 1
+    images = np.zeros((index + 1, pos.size))
+    grads = np.zeros((index + 1, grad.size))
+    energies = np.zeros(index + 1)
+    images[index] = pos
+    grads[index] = grad
+    energies[index] = energy
     with h5py.File(path, "w") as out:
-        out["summary/max_energy_image"] = [1.]
-        out["converged/1/positions"] = np.asarray(positions).reshape(-1)
-        out["converged/1/gradient"] = np.zeros(3) if gradient is None else gradient
-        out["converged/1/energy"] = [energy]
+        out.create_dataset("metadata/max_energy_image", data=np.int32(index))
+        out.create_dataset("path/images", data=images)
+        out.create_dataset("path/energies", data=energies)
+        out.create_dataset("path/gradients", data=grads)
+        out.create_dataset("summary/max_energy_image", data=np.array([float(index)]))
 
 
 def test_independent_check_accepts_only_an_index_one_stationary_point(tmp_path, monkeypatch):

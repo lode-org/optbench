@@ -649,6 +649,11 @@ def run(
 
         return run_gpridge(root, problem_name, template_name, output=output,
                            workers=workers, work=work, limit=limit)
+    if template["engine"] == "gpridge-harness":
+        from .gpridge_harness import run as run_gpridge_harness
+
+        return run_gpridge_harness(root, problem_name, template_name, output=output,
+                                   workers=workers, work=work, limit=limit)
     from .engines import find as find_engine
 
     plugged = find_engine(str(template["engine"]))
