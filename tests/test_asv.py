@@ -351,6 +351,7 @@ def test_pending_grid_is_every_problem_and_code():
         "sella-0.1.1",
         "geometric",
         "gpridge",
+        "anneal-15ab3c27",
     ]
     covered = pending.covered()
     grid = set()
