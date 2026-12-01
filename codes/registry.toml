@@ -449,6 +449,16 @@ commit = "ffd7a79c73dd7891d3f6f038a539b22eb59960e3"
 committed = "2026-12-01"
 note = "GPRidge 1.0.0, tag v1.0.0. Ranked rows call GPNEB, GPDimer and gp_minimize. GPNEB and GPDimer evaluate an ASE calculator wrapped by the harness counter. gp_minimize evaluates a counting callable. Endpoint evaluations are in the harness count. Stationary-point checks are verify_calls. OCI-NEB is GPNEB.run, which calls run_ocineb. The native gprn and gprd templates stay client-counted publication variants. A wheel does not ship those drivers."
 
+[[code]]
+id = "anneal-15ab3c27"
+name = "anneal"
+role = "global optimization"
+repository = "https://github.com/HaoZeke/anneal"
+ref = "develop"
+commit = "15ab3c27342e08fb532b8fc379277f26a25ed643"
+committed = "2026-12-01"
+note = "develop 15ab3c27342e08fb532b8fc379277f26a25ed643, package 0.12.0. Ranked rows use cluster_search with the stock presets communicating and recommended. Quenches go through rgmin 0.5.2, the crate this pin links. Binary Lennard-Jones adds a species swap. A wide diameter ratio takes a softened constant-energy step before the full quench, plus a separate downhill unlike-pair exchange that is kept only when its own quench is strictly lower. Rigid TIP4P uses the stock water-site presets on the harness TIP4P potential. A rigid chart with more than ten bodies keeps the acceptance factor at 4. Ten bodies or fewer do not. Preset temperature, screen length, relax length, and record gradient stay on the preset. Documentation is https://anneal.rgoswami.me."
+
 # generated ASE and Sella templates
 
 [[template]]
