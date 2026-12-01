@@ -5,15 +5,15 @@
 .. raw:: html
 
    <section class="bench" id="code-gpridge">
-   <p>GPRidge is used for Gaussian-process band and saddle search. Native GP-NEB and CI-NEB share the rgpot Morse oracle.</p>
+   <p>GPRidge is used for Gaussian-process band and saddle search. GPRidge 1.0.0, tag v1.0.0.</p>
    <h3>Versions</h3>
    <div class="bench-scroll"><table class="bench-sortable">
    <caption>Registry pins for this code.</caption>
    <thead><tr><th>Role</th><th>Ref</th><th>Commit</th><th>Source</th></tr></thead><tbody>
    <tr>
    <td data-label="Role">Gaussian-process band and saddle search</td>
-   <td data-label="Ref">develop</td>
-   <td data-label="Commit">3ddd83b774f4</td>
+   <td data-label="Ref">v1.0.0</td>
+   <td data-label="Commit">ffd7a79c73dd</td>
    <td data-label="Source"><a href="https://github.com/TheochemUI/gpridge">https://github.com/TheochemUI/gpridge</a></td>
    </tr>
    </tbody></table></div>
