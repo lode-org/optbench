@@ -1,1 +1,1 @@
-GPRidge 1.0.0 joins the ranked board. The harness counts every GPNEB and GPDimer calculator evaluation and every gp_minimize oracle evaluation, including endpoints. OCI-NEB is the GPNEB run. The band checker reads the v1.0.0 band file.
+GPRidge 1.0.0 default searches are harness-counted. The harness counts every GPNEB and GPDimer calculator evaluation and every gp_minimize oracle evaluation, including endpoints. OCI-NEB is the GPNEB run. The band checker reads the v1.0.0 band file. A ranked board row is a finished sample.
