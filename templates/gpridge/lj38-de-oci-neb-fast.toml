@@ -1,0 +1,21 @@
+id = "gpridge/lj38-de-oci-neb-fast"
+code = "gpridge"
+code_version = "1.0.0"
+commit = "ffd7a79c73dd7891d3f6f038a539b22eb59960e3"
+engine = "gpridge-harness"
+tuning = "adjusted"
+ranked = false
+counter = "harness"
+comparable = true
+algorithm = "OCI-NEB fast"
+problem = "double-ended-saddle-search/lj38"
+note = "Force stop, image count, max move and call cap come from the problem file. The seed is the start name mixed with the problem bootstrap seed. OCI-NEB is GPNEB.run, which calls run_ocineb. The min-mode dimer flag stays off, which is the constructor default. The Python session otherwise keeps its own defaults. Training budget chosen from the library fast preset before any adjusted start: hyperparameter max_iter 100, num_iter 50, num_bigiter 3, report_level 0. A minimiser sets gp_train_iter to that max_iter and max_training_points to 100, the calculator default. Geometry iterations stay at the problem cap. A dimer or a band uses num_bigiter as its outer step limit. The problem force cap is unchanged."
+
+[gpridge]
+method = "oci-neb"
+gp_train_iter = 100
+max_training_points = 100
+hp_max_iter = 100
+num_iter = 50
+num_bigiter = 3
+report_level = 0

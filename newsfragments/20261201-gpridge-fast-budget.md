@@ -1,0 +1,1 @@
+GPRidge adjusted templates use the library fast preset: hyperparameter max_iter 100, num_iter 50, and num_bigiter 3. The minimiser also caps the training set at 100 points. The problem force cap is unchanged.
