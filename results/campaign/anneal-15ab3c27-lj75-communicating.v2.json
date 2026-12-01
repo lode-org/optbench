@@ -1,0 +1,3305 @@
+{
+  "bootstrap_resamples": 2000,
+  "bootstrap_seed": 20261015,
+  "note": "The problem energy bound is the success rule. The harness counter is the call count.",
+  "par_factor": 2,
+  "problem": "globalopt/lj75",
+  "runs": [
+    {
+      "algorithm": "cluster search",
+      "cap": 1000000,
+      "code": "anneal-15ab3c27",
+      "code_version": "0.12.0 (communicating)",
+      "commit": "15ab3c27342e08fb532b8fc379277f26a25ed643",
+      "entry": "anneal-15ab3c27-lj75-communicating",
+      "metrics": {
+        "bootstrap_resamples": 2000,
+        "bootstrap_seed": 20261015,
+        "cap": 1000000,
+        "includes_failures": true,
+        "iqr": 42984.25,
+        "iqr_high": 58024.181249999965,
+        "iqr_low": 33659.19375,
+        "mean": 49395.145,
+        "median": 28549.5,
+        "median_high": 33529.8125,
+        "median_low": 23190.5,
+        "n": 200,
+        "n_cap": 0,
+        "n_crash": 0,
+        "n_divergence": 0,
+        "n_wrong_stationary": 0,
+        "nfailed": 0,
+        "par2_mean": 49395.145,
+        "par_applied": true,
+        "par_factor": 2,
+        "q25": 12802.5,
+        "q75": 55786.75,
+        "rate_high": 1.0,
+        "rate_low": 0.9811546736227335,
+        "scoring": "par2-bootstrap",
+        "success_only_mean": 49395.145,
+        "success_rate": 1.0,
+        "successes": 200
+      },
+      "parameters": {
+        "anneal_commit": "15ab3c27342e08fb532b8fc379277f26a25ed643",
+        "budget_factor": 3,
+        "cap": 1000000,
+        "centered": true,
+        "cutoff": 40.0,
+        "emit_seed": true,
+        "epsilon": 1.0,
+        "potential": "lennard-jones",
+        "preset": "communicating",
+        "reference_energy": -397.492331,
+        "rgmin_version": "0.5.2",
+        "seed_base": 20261018,
+        "sigma": 1.0,
+        "tolerance": 0.001
+      },
+      "present_source": true,
+      "problem": "globalopt/lj75",
+      "provenance": {
+        "code": "anneal-15ab3c27",
+        "code_version": "0.12.0 (communicating)",
+        "commit": "15ab3c27342e08fb532b8fc379277f26a25ed643",
+        "machine": {
+          "arch": "x86_64",
+          "compiler": "GCC 13.3.0",
+          "cpu": "Intel(R) Xeon(R) Processor",
+          "machine": "x86_64",
+          "node": "unspecified",
+          "num_cpu": "8",
+          "os": "Linux 6.12.113+",
+          "python": "3.12.3",
+          "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+          "system": "Linux"
+        },
+        "parameters": {
+          "anneal_commit": "15ab3c27342e08fb532b8fc379277f26a25ed643",
+          "budget_factor": 3,
+          "cap": 1000000,
+          "centered": true,
+          "cutoff": 40.0,
+          "emit_seed": true,
+          "epsilon": 1.0,
+          "potential": "lennard-jones",
+          "preset": "communicating",
+          "reference_energy": -397.492331,
+          "rgmin_version": "0.5.2",
+          "seed_base": 20261018,
+          "sigma": 1.0,
+          "tolerance": 0.001
+        }
+      },
+      "starts": [
+        {
+          "counter": "harness",
+          "energy": -397.4914552900708,
+          "error": "",
+          "failure": null,
+          "force_calls": 20660,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 20752,
+            "obj_calls": 20754
+          },
+          "reasons": [],
+          "seed": 20261018,
+          "start": "coords.1",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49180799480143,
+          "error": "",
+          "failure": null,
+          "force_calls": 13560,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 13659,
+            "obj_calls": 13661
+          },
+          "reasons": [],
+          "seed": 20261019,
+          "start": "coords.2",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4915853189714,
+          "error": "",
+          "failure": null,
+          "force_calls": 170939,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 171585,
+            "obj_calls": 171587
+          },
+          "reasons": [],
+          "seed": 20261020,
+          "start": "coords.3",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49180556351956,
+          "error": "",
+          "failure": null,
+          "force_calls": 12852,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 12940,
+            "obj_calls": 12942
+          },
+          "reasons": [],
+          "seed": 20261021,
+          "start": "coords.4",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49181996388876,
+          "error": "",
+          "failure": null,
+          "force_calls": 2993,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 3011,
+            "obj_calls": 3013
+          },
+          "reasons": [],
+          "seed": 20261022,
+          "start": "coords.5",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49201384782737,
+          "error": "",
+          "failure": null,
+          "force_calls": 43799,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 43940,
+            "obj_calls": 43942
+          },
+          "reasons": [],
+          "seed": 20261023,
+          "start": "coords.6",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49196800506047,
+          "error": "",
+          "failure": null,
+          "force_calls": 75944,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 76063,
+            "obj_calls": 76065
+          },
+          "reasons": [],
+          "seed": 20261024,
+          "start": "coords.7",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4913457452261,
+          "error": "",
+          "failure": null,
+          "force_calls": 141109,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 142015,
+            "obj_calls": 142017
+          },
+          "reasons": [],
+          "seed": 20261025,
+          "start": "coords.8",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4916086697807,
+          "error": "",
+          "failure": null,
+          "force_calls": 9959,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 10038,
+            "obj_calls": 10040
+          },
+          "reasons": [],
+          "seed": 20261026,
+          "start": "coords.9",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.491768194982,
+          "error": "",
+          "failure": null,
+          "force_calls": 48239,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 48245,
+            "obj_calls": 48247
+          },
+          "reasons": [],
+          "seed": 20261027,
+          "start": "coords.10",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4917979125664,
+          "error": "",
+          "failure": null,
+          "force_calls": 34413,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 34705,
+            "obj_calls": 34707
+          },
+          "reasons": [],
+          "seed": 20261028,
+          "start": "coords.11",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49172909409947,
+          "error": "",
+          "failure": null,
+          "force_calls": 133724,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 133958,
+            "obj_calls": 133960
+          },
+          "reasons": [],
+          "seed": 20261029,
+          "start": "coords.12",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4918223861954,
+          "error": "",
+          "failure": null,
+          "force_calls": 13697,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 13786,
+            "obj_calls": 13788
+          },
+          "reasons": [],
+          "seed": 20261030,
+          "start": "coords.13",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4915784236497,
+          "error": "",
+          "failure": null,
+          "force_calls": 55760,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 56151,
+            "obj_calls": 56153
+          },
+          "reasons": [],
+          "seed": 20261031,
+          "start": "coords.14",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49134910715884,
+          "error": "",
+          "failure": null,
+          "force_calls": 65448,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 65624,
+            "obj_calls": 65626
+          },
+          "reasons": [],
+          "seed": 20261032,
+          "start": "coords.15",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.491651215564,
+          "error": "",
+          "failure": null,
+          "force_calls": 39006,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 39040,
+            "obj_calls": 39042
+          },
+          "reasons": [],
+          "seed": 20261033,
+          "start": "coords.16",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.491403347633,
+          "error": "",
+          "failure": null,
+          "force_calls": 15214,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 15252,
+            "obj_calls": 15254
+          },
+          "reasons": [],
+          "seed": 20261034,
+          "start": "coords.17",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4917679712977,
+          "error": "",
+          "failure": null,
+          "force_calls": 4718,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 4748,
+            "obj_calls": 4750
+          },
+          "reasons": [],
+          "seed": 20261035,
+          "start": "coords.18",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49172214479984,
+          "error": "",
+          "failure": null,
+          "force_calls": 93036,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 93483,
+            "obj_calls": 93485
+          },
+          "reasons": [],
+          "seed": 20261036,
+          "start": "coords.19",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49173482104567,
+          "error": "",
+          "failure": null,
+          "force_calls": 11059,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 11157,
+            "obj_calls": 11159
+          },
+          "reasons": [],
+          "seed": 20261037,
+          "start": "coords.20",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4915864510393,
+          "error": "",
+          "failure": null,
+          "force_calls": 137402,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 137793,
+            "obj_calls": 137795
+          },
+          "reasons": [],
+          "seed": 20261038,
+          "start": "coords.21",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49143205632134,
+          "error": "",
+          "failure": null,
+          "force_calls": 16727,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 16749,
+            "obj_calls": 16751
+          },
+          "reasons": [],
+          "seed": 20261039,
+          "start": "coords.22",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4916585676458,
+          "error": "",
+          "failure": null,
+          "force_calls": 25906,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 25988,
+            "obj_calls": 25990
+          },
+          "reasons": [],
+          "seed": 20261040,
+          "start": "coords.23",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4917120785145,
+          "error": "",
+          "failure": null,
+          "force_calls": 17961,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 18133,
+            "obj_calls": 18135
+          },
+          "reasons": [],
+          "seed": 20261041,
+          "start": "coords.24",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4915493828846,
+          "error": "",
+          "failure": null,
+          "force_calls": 20230,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 20391,
+            "obj_calls": 20393
+          },
+          "reasons": [],
+          "seed": 20261042,
+          "start": "coords.25",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49136505172334,
+          "error": "",
+          "failure": null,
+          "force_calls": 14075,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 14198,
+            "obj_calls": 14200
+          },
+          "reasons": [],
+          "seed": 20261043,
+          "start": "coords.26",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49181936292905,
+          "error": "",
+          "failure": null,
+          "force_calls": 38588,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 38748,
+            "obj_calls": 38750
+          },
+          "reasons": [],
+          "seed": 20261044,
+          "start": "coords.27",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49181161524666,
+          "error": "",
+          "failure": null,
+          "force_calls": 237452,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 238091,
+            "obj_calls": 238093
+          },
+          "reasons": [],
+          "seed": 20261045,
+          "start": "coords.28",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4915074461146,
+          "error": "",
+          "failure": null,
+          "force_calls": 47932,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 48194,
+            "obj_calls": 48196
+          },
+          "reasons": [],
+          "seed": 20261046,
+          "start": "coords.29",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4916405748706,
+          "error": "",
+          "failure": null,
+          "force_calls": 10920,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 11000,
+            "obj_calls": 11002
+          },
+          "reasons": [],
+          "seed": 20261047,
+          "start": "coords.30",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.491687511702,
+          "error": "",
+          "failure": null,
+          "force_calls": 28313,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 28441,
+            "obj_calls": 28443
+          },
+          "reasons": [],
+          "seed": 20261048,
+          "start": "coords.31",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49178904802875,
+          "error": "",
+          "failure": null,
+          "force_calls": 12891,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 12997,
+            "obj_calls": 12999
+          },
+          "reasons": [],
+          "seed": 20261049,
+          "start": "coords.32",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49134141382405,
+          "error": "",
+          "failure": null,
+          "force_calls": 18622,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 18777,
+            "obj_calls": 18779
+          },
+          "reasons": [],
+          "seed": 20261050,
+          "start": "coords.33",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4916772087831,
+          "error": "",
+          "failure": null,
+          "force_calls": 1765,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 1774,
+            "obj_calls": 1776
+          },
+          "reasons": [],
+          "seed": 20261051,
+          "start": "coords.34",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4917081830666,
+          "error": "",
+          "failure": null,
+          "force_calls": 2460,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 2473,
+            "obj_calls": 2475
+          },
+          "reasons": [],
+          "seed": 20261052,
+          "start": "coords.35",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49178904802875,
+          "error": "",
+          "failure": null,
+          "force_calls": 41397,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 41484,
+            "obj_calls": 41486
+          },
+          "reasons": [],
+          "seed": 20261053,
+          "start": "coords.36",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4917094443108,
+          "error": "",
+          "failure": null,
+          "force_calls": 25051,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 25100,
+            "obj_calls": 25102
+          },
+          "reasons": [],
+          "seed": 20261054,
+          "start": "coords.37",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49137022054236,
+          "error": "",
+          "failure": null,
+          "force_calls": 4691,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 4722,
+            "obj_calls": 4724
+          },
+          "reasons": [],
+          "seed": 20261055,
+          "start": "coords.38",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4914179889695,
+          "error": "",
+          "failure": null,
+          "force_calls": 32306,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 32436,
+            "obj_calls": 32438
+          },
+          "reasons": [],
+          "seed": 20261056,
+          "start": "coords.39",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49172065627823,
+          "error": "",
+          "failure": null,
+          "force_calls": 13981,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 13997,
+            "obj_calls": 13999
+          },
+          "reasons": [],
+          "seed": 20261057,
+          "start": "coords.40",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49182119437774,
+          "error": "",
+          "failure": null,
+          "force_calls": 158398,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 159262,
+            "obj_calls": 159264
+          },
+          "reasons": [],
+          "seed": 20261058,
+          "start": "coords.41",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49167045409854,
+          "error": "",
+          "failure": null,
+          "force_calls": 9450,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 9515,
+            "obj_calls": 9517
+          },
+          "reasons": [],
+          "seed": 20261059,
+          "start": "coords.42",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49158231022784,
+          "error": "",
+          "failure": null,
+          "force_calls": 8133,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 8182,
+            "obj_calls": 8184
+          },
+          "reasons": [],
+          "seed": 20261060,
+          "start": "coords.43",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4918189540148,
+          "error": "",
+          "failure": null,
+          "force_calls": 106169,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 106483,
+            "obj_calls": 106485
+          },
+          "reasons": [],
+          "seed": 20261061,
+          "start": "coords.44",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49155936860467,
+          "error": "",
+          "failure": null,
+          "force_calls": 29824,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 30030,
+            "obj_calls": 30032
+          },
+          "reasons": [],
+          "seed": 20261062,
+          "start": "coords.45",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49177657856876,
+          "error": "",
+          "failure": null,
+          "force_calls": 3068,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 3084,
+            "obj_calls": 3086
+          },
+          "reasons": [],
+          "seed": 20261063,
+          "start": "coords.46",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.491620255711,
+          "error": "",
+          "failure": null,
+          "force_calls": 15223,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 15220,
+            "obj_calls": 15222
+          },
+          "reasons": [],
+          "seed": 20261064,
+          "start": "coords.47",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4916021213826,
+          "error": "",
+          "failure": null,
+          "force_calls": 13763,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 13775,
+            "obj_calls": 13777
+          },
+          "reasons": [],
+          "seed": 20261065,
+          "start": "coords.48",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49164192516906,
+          "error": "",
+          "failure": null,
+          "force_calls": 12086,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 12193,
+            "obj_calls": 12195
+          },
+          "reasons": [],
+          "seed": 20261066,
+          "start": "coords.49",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49160241612213,
+          "error": "",
+          "failure": null,
+          "force_calls": 24136,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 24225,
+            "obj_calls": 24227
+          },
+          "reasons": [],
+          "seed": 20261067,
+          "start": "coords.50",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.491657722069,
+          "error": "",
+          "failure": null,
+          "force_calls": 276365,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 277226,
+            "obj_calls": 277228
+          },
+          "reasons": [],
+          "seed": 20261068,
+          "start": "coords.51",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4917044099156,
+          "error": "",
+          "failure": null,
+          "force_calls": 206055,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 207595,
+            "obj_calls": 207597
+          },
+          "reasons": [],
+          "seed": 20261069,
+          "start": "coords.52",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4915298773328,
+          "error": "",
+          "failure": null,
+          "force_calls": 9920,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 9984,
+            "obj_calls": 9986
+          },
+          "reasons": [],
+          "seed": 20261070,
+          "start": "coords.53",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49172287863917,
+          "error": "",
+          "failure": null,
+          "force_calls": 16484,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 16504,
+            "obj_calls": 16506
+          },
+          "reasons": [],
+          "seed": 20261071,
+          "start": "coords.54",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4916828643803,
+          "error": "",
+          "failure": null,
+          "force_calls": 6259,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 6308,
+            "obj_calls": 6310
+          },
+          "reasons": [],
+          "seed": 20261072,
+          "start": "coords.55",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4916244112322,
+          "error": "",
+          "failure": null,
+          "force_calls": 2729,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 2744,
+            "obj_calls": 2746
+          },
+          "reasons": [],
+          "seed": 20261073,
+          "start": "coords.56",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49187274590116,
+          "error": "",
+          "failure": null,
+          "force_calls": 3397,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 3416,
+            "obj_calls": 3418
+          },
+          "reasons": [],
+          "seed": 20261074,
+          "start": "coords.57",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49157858835633,
+          "error": "",
+          "failure": null,
+          "force_calls": 28786,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 28894,
+            "obj_calls": 28896
+          },
+          "reasons": [],
+          "seed": 20261075,
+          "start": "coords.58",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49191699577113,
+          "error": "",
+          "failure": null,
+          "force_calls": 174549,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 175328,
+            "obj_calls": 175330
+          },
+          "reasons": [],
+          "seed": 20261076,
+          "start": "coords.59",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4918207481836,
+          "error": "",
+          "failure": null,
+          "force_calls": 114137,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 114494,
+            "obj_calls": 114496
+          },
+          "reasons": [],
+          "seed": 20261077,
+          "start": "coords.60",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4916183068342,
+          "error": "",
+          "failure": null,
+          "force_calls": 147650,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 147904,
+            "obj_calls": 147906
+          },
+          "reasons": [],
+          "seed": 20261078,
+          "start": "coords.61",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49160735632444,
+          "error": "",
+          "failure": null,
+          "force_calls": 6839,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 6884,
+            "obj_calls": 6886
+          },
+          "reasons": [],
+          "seed": 20261079,
+          "start": "coords.62",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49163772457666,
+          "error": "",
+          "failure": null,
+          "force_calls": 27155,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 27329,
+            "obj_calls": 27331
+          },
+          "reasons": [],
+          "seed": 20261080,
+          "start": "coords.63",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49164845727626,
+          "error": "",
+          "failure": null,
+          "force_calls": 105858,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 106602,
+            "obj_calls": 106604
+          },
+          "reasons": [],
+          "seed": 20261081,
+          "start": "coords.64",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4917930372965,
+          "error": "",
+          "failure": null,
+          "force_calls": 16080,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 16218,
+            "obj_calls": 16220
+          },
+          "reasons": [],
+          "seed": 20261082,
+          "start": "coords.65",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4915084518756,
+          "error": "",
+          "failure": null,
+          "force_calls": 22811,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 22971,
+            "obj_calls": 22973
+          },
+          "reasons": [],
+          "seed": 20261083,
+          "start": "coords.66",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4915956450229,
+          "error": "",
+          "failure": null,
+          "force_calls": 32671,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 32909,
+            "obj_calls": 32911
+          },
+          "reasons": [],
+          "seed": 20261084,
+          "start": "coords.67",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4915802768695,
+          "error": "",
+          "failure": null,
+          "force_calls": 29719,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 29863,
+            "obj_calls": 29865
+          },
+          "reasons": [],
+          "seed": 20261085,
+          "start": "coords.68",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4917070973911,
+          "error": "",
+          "failure": null,
+          "force_calls": 7852,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 7910,
+            "obj_calls": 7912
+          },
+          "reasons": [],
+          "seed": 20261086,
+          "start": "coords.69",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49167703373655,
+          "error": "",
+          "failure": null,
+          "force_calls": 31142,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 31347,
+            "obj_calls": 31349
+          },
+          "reasons": [],
+          "seed": 20261087,
+          "start": "coords.70",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4917944093504,
+          "error": "",
+          "failure": null,
+          "force_calls": 42707,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 42720,
+            "obj_calls": 42722
+          },
+          "reasons": [],
+          "seed": 20261088,
+          "start": "coords.71",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49158184556677,
+          "error": "",
+          "failure": null,
+          "force_calls": 26084,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 26257,
+            "obj_calls": 26259
+          },
+          "reasons": [],
+          "seed": 20261089,
+          "start": "coords.72",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4916431405177,
+          "error": "",
+          "failure": null,
+          "force_calls": 64984,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 65416,
+            "obj_calls": 65418
+          },
+          "reasons": [],
+          "seed": 20261090,
+          "start": "coords.73",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49173130669874,
+          "error": "",
+          "failure": null,
+          "force_calls": 50936,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 50978,
+            "obj_calls": 50980
+          },
+          "reasons": [],
+          "seed": 20261091,
+          "start": "coords.74",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4914633366983,
+          "error": "",
+          "failure": null,
+          "force_calls": 6030,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 6072,
+            "obj_calls": 6074
+          },
+          "reasons": [],
+          "seed": 20261092,
+          "start": "coords.75",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49182135311605,
+          "error": "",
+          "failure": null,
+          "force_calls": 63882,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 64255,
+            "obj_calls": 64257
+          },
+          "reasons": [],
+          "seed": 20261093,
+          "start": "coords.76",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4917065808231,
+          "error": "",
+          "failure": null,
+          "force_calls": 131884,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 132752,
+            "obj_calls": 132754
+          },
+          "reasons": [],
+          "seed": 20261094,
+          "start": "coords.77",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49166085269565,
+          "error": "",
+          "failure": null,
+          "force_calls": 47568,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 47832,
+            "obj_calls": 47834
+          },
+          "reasons": [],
+          "seed": 20261095,
+          "start": "coords.78",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49180367040447,
+          "error": "",
+          "failure": null,
+          "force_calls": 46016,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 46017,
+            "obj_calls": 46019
+          },
+          "reasons": [],
+          "seed": 20261096,
+          "start": "coords.79",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49169629333244,
+          "error": "",
+          "failure": null,
+          "force_calls": 33994,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 34053,
+            "obj_calls": 34055
+          },
+          "reasons": [],
+          "seed": 20261097,
+          "start": "coords.80",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4917871761069,
+          "error": "",
+          "failure": null,
+          "force_calls": 43187,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 43467,
+            "obj_calls": 43469
+          },
+          "reasons": [],
+          "seed": 20261098,
+          "start": "coords.81",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49166456043514,
+          "error": "",
+          "failure": null,
+          "force_calls": 108118,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 108702,
+            "obj_calls": 108704
+          },
+          "reasons": [],
+          "seed": 20261099,
+          "start": "coords.82",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49182197279504,
+          "error": "",
+          "failure": null,
+          "force_calls": 22740,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 22923,
+            "obj_calls": 22925
+          },
+          "reasons": [],
+          "seed": 20261100,
+          "start": "coords.83",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4919427499031,
+          "error": "",
+          "failure": null,
+          "force_calls": 29514,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 29747,
+            "obj_calls": 29749
+          },
+          "reasons": [],
+          "seed": 20261101,
+          "start": "coords.84",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4916382713452,
+          "error": "",
+          "failure": null,
+          "force_calls": 228973,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 230262,
+            "obj_calls": 230264
+          },
+          "reasons": [],
+          "seed": 20261102,
+          "start": "coords.85",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4916957458488,
+          "error": "",
+          "failure": null,
+          "force_calls": 155705,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 156582,
+            "obj_calls": 156584
+          },
+          "reasons": [],
+          "seed": 20261103,
+          "start": "coords.86",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49144732873873,
+          "error": "",
+          "failure": null,
+          "force_calls": 20881,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 20915,
+            "obj_calls": 20917
+          },
+          "reasons": [],
+          "seed": 20261104,
+          "start": "coords.87",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4915734524517,
+          "error": "",
+          "failure": null,
+          "force_calls": 35596,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 35715,
+            "obj_calls": 35717
+          },
+          "reasons": [],
+          "seed": 20261105,
+          "start": "coords.88",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49170817261427,
+          "error": "",
+          "failure": null,
+          "force_calls": 278451,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 278999,
+            "obj_calls": 279001
+          },
+          "reasons": [],
+          "seed": 20261106,
+          "start": "coords.89",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4918331320717,
+          "error": "",
+          "failure": null,
+          "force_calls": 26887,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 27018,
+            "obj_calls": 27020
+          },
+          "reasons": [],
+          "seed": 20261107,
+          "start": "coords.90",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49151112743584,
+          "error": "",
+          "failure": null,
+          "force_calls": 1218,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 1222,
+            "obj_calls": 1224
+          },
+          "reasons": [],
+          "seed": 20261108,
+          "start": "coords.91",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49182229026053,
+          "error": "",
+          "failure": null,
+          "force_calls": 2568,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 2581,
+            "obj_calls": 2583
+          },
+          "reasons": [],
+          "seed": 20261109,
+          "start": "coords.92",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49155455705625,
+          "error": "",
+          "failure": null,
+          "force_calls": 12654,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 12756,
+            "obj_calls": 12758
+          },
+          "reasons": [],
+          "seed": 20261110,
+          "start": "coords.93",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4917299407357,
+          "error": "",
+          "failure": null,
+          "force_calls": 35645,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 35655,
+            "obj_calls": 35657
+          },
+          "reasons": [],
+          "seed": 20261111,
+          "start": "coords.94",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49150203896755,
+          "error": "",
+          "failure": null,
+          "force_calls": 46321,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 46447,
+            "obj_calls": 46449
+          },
+          "reasons": [],
+          "seed": 20261112,
+          "start": "coords.95",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4918230887404,
+          "error": "",
+          "failure": null,
+          "force_calls": 32675,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 32713,
+            "obj_calls": 32715
+          },
+          "reasons": [],
+          "seed": 20261113,
+          "start": "coords.96",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4917614351928,
+          "error": "",
+          "failure": null,
+          "force_calls": 50101,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 50381,
+            "obj_calls": 50383
+          },
+          "reasons": [],
+          "seed": 20261114,
+          "start": "coords.97",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49149587095326,
+          "error": "",
+          "failure": null,
+          "force_calls": 38117,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 38248,
+            "obj_calls": 38250
+          },
+          "reasons": [],
+          "seed": 20261115,
+          "start": "coords.98",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49158463482854,
+          "error": "",
+          "failure": null,
+          "force_calls": 75504,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 75907,
+            "obj_calls": 75909
+          },
+          "reasons": [],
+          "seed": 20261116,
+          "start": "coords.99",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49176362505125,
+          "error": "",
+          "failure": null,
+          "force_calls": 11661,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 11686,
+            "obj_calls": 11688
+          },
+          "reasons": [],
+          "seed": 20261117,
+          "start": "coords.100",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.491718654143,
+          "error": "",
+          "failure": null,
+          "force_calls": 47374,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 47400,
+            "obj_calls": 47402
+          },
+          "reasons": [],
+          "seed": 20261118,
+          "start": "coords.101",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4916075192799,
+          "error": "",
+          "failure": null,
+          "force_calls": 114265,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 114543,
+            "obj_calls": 114545
+          },
+          "reasons": [],
+          "seed": 20261119,
+          "start": "coords.102",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49144876651326,
+          "error": "",
+          "failure": null,
+          "force_calls": 20337,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 20491,
+            "obj_calls": 20493
+          },
+          "reasons": [],
+          "seed": 20261120,
+          "start": "coords.103",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4918188041593,
+          "error": "",
+          "failure": null,
+          "force_calls": 23570,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 23751,
+            "obj_calls": 23753
+          },
+          "reasons": [],
+          "seed": 20261121,
+          "start": "coords.104",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4918224942103,
+          "error": "",
+          "failure": null,
+          "force_calls": 7978,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 8031,
+            "obj_calls": 8033
+          },
+          "reasons": [],
+          "seed": 20261122,
+          "start": "coords.105",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4916408172637,
+          "error": "",
+          "failure": null,
+          "force_calls": 4361,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 4394,
+            "obj_calls": 4396
+          },
+          "reasons": [],
+          "seed": 20261123,
+          "start": "coords.106",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49158077254003,
+          "error": "",
+          "failure": null,
+          "force_calls": 19572,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 19752,
+            "obj_calls": 19754
+          },
+          "reasons": [],
+          "seed": 20261124,
+          "start": "coords.107",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4916592468765,
+          "error": "",
+          "failure": null,
+          "force_calls": 14991,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 15050,
+            "obj_calls": 15052
+          },
+          "reasons": [],
+          "seed": 20261125,
+          "start": "coords.108",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49177476975876,
+          "error": "",
+          "failure": null,
+          "force_calls": 27119,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 27119,
+            "obj_calls": 27121
+          },
+          "reasons": [],
+          "seed": 20261126,
+          "start": "coords.109",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49172756465543,
+          "error": "",
+          "failure": null,
+          "force_calls": 3622,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 3646,
+            "obj_calls": 3648
+          },
+          "reasons": [],
+          "seed": 20261127,
+          "start": "coords.110",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49149822395464,
+          "error": "",
+          "failure": null,
+          "force_calls": 26170,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 26362,
+            "obj_calls": 26364
+          },
+          "reasons": [],
+          "seed": 20261128,
+          "start": "coords.111",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4913513000362,
+          "error": "",
+          "failure": null,
+          "force_calls": 53421,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 53614,
+            "obj_calls": 53616
+          },
+          "reasons": [],
+          "seed": 20261129,
+          "start": "coords.112",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4915210902359,
+          "error": "",
+          "failure": null,
+          "force_calls": 97997,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 98377,
+            "obj_calls": 98379
+          },
+          "reasons": [],
+          "seed": 20261130,
+          "start": "coords.113",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4918234840464,
+          "error": "",
+          "failure": null,
+          "force_calls": 20971,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 21023,
+            "obj_calls": 21025
+          },
+          "reasons": [],
+          "seed": 20261131,
+          "start": "coords.114",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4917201075261,
+          "error": "",
+          "failure": null,
+          "force_calls": 15794,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 15897,
+            "obj_calls": 15899
+          },
+          "reasons": [],
+          "seed": 20261132,
+          "start": "coords.115",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4916523090515,
+          "error": "",
+          "failure": null,
+          "force_calls": 246327,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 248515,
+            "obj_calls": 248517
+          },
+          "reasons": [],
+          "seed": 20261133,
+          "start": "coords.116",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49148095818055,
+          "error": "",
+          "failure": null,
+          "force_calls": 36672,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 36947,
+            "obj_calls": 36949
+          },
+          "reasons": [],
+          "seed": 20261134,
+          "start": "coords.117",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49202226567184,
+          "error": "",
+          "failure": null,
+          "force_calls": 36235,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 36506,
+            "obj_calls": 36508
+          },
+          "reasons": [],
+          "seed": 20261135,
+          "start": "coords.118",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49173004376325,
+          "error": "",
+          "failure": null,
+          "force_calls": 19208,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 19360,
+            "obj_calls": 19362
+          },
+          "reasons": [],
+          "seed": 20261136,
+          "start": "coords.119",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4917126475983,
+          "error": "",
+          "failure": null,
+          "force_calls": 5128,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 5165,
+            "obj_calls": 5167
+          },
+          "reasons": [],
+          "seed": 20261137,
+          "start": "coords.120",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4915040729377,
+          "error": "",
+          "failure": null,
+          "force_calls": 44483,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 44692,
+            "obj_calls": 44694
+          },
+          "reasons": [],
+          "seed": 20261138,
+          "start": "coords.121",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49173036361253,
+          "error": "",
+          "failure": null,
+          "force_calls": 45949,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 46071,
+            "obj_calls": 46073
+          },
+          "reasons": [],
+          "seed": 20261139,
+          "start": "coords.122",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4915116217828,
+          "error": "",
+          "failure": null,
+          "force_calls": 17552,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 17704,
+            "obj_calls": 17706
+          },
+          "reasons": [],
+          "seed": 20261140,
+          "start": "coords.123",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49161184746913,
+          "error": "",
+          "failure": null,
+          "force_calls": 48185,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 48362,
+            "obj_calls": 48364
+          },
+          "reasons": [],
+          "seed": 20261141,
+          "start": "coords.124",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.491584036601,
+          "error": "",
+          "failure": null,
+          "force_calls": 15624,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 15643,
+            "obj_calls": 15645
+          },
+          "reasons": [],
+          "seed": 20261142,
+          "start": "coords.125",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4916604832735,
+          "error": "",
+          "failure": null,
+          "force_calls": 2591,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 2611,
+            "obj_calls": 2613
+          },
+          "reasons": [],
+          "seed": 20261143,
+          "start": "coords.126",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4915059074857,
+          "error": "",
+          "failure": null,
+          "force_calls": 8820,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 8884,
+            "obj_calls": 8886
+          },
+          "reasons": [],
+          "seed": 20261144,
+          "start": "coords.127",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49169724281046,
+          "error": "",
+          "failure": null,
+          "force_calls": 2224,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 2236,
+            "obj_calls": 2238
+          },
+          "reasons": [],
+          "seed": 20261145,
+          "start": "coords.128",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49150483260627,
+          "error": "",
+          "failure": null,
+          "force_calls": 36459,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 36632,
+            "obj_calls": 36634
+          },
+          "reasons": [],
+          "seed": 20261146,
+          "start": "coords.129",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4913340570173,
+          "error": "",
+          "failure": null,
+          "force_calls": 51424,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 51543,
+            "obj_calls": 51545
+          },
+          "reasons": [],
+          "seed": 20261147,
+          "start": "coords.130",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4915938740511,
+          "error": "",
+          "failure": null,
+          "force_calls": 83212,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 83908,
+            "obj_calls": 83910
+          },
+          "reasons": [],
+          "seed": 20261148,
+          "start": "coords.131",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4917660231347,
+          "error": "",
+          "failure": null,
+          "force_calls": 27910,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 27907,
+            "obj_calls": 27909
+          },
+          "reasons": [],
+          "seed": 20261149,
+          "start": "coords.132",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4916738399169,
+          "error": "",
+          "failure": null,
+          "force_calls": 129174,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 129907,
+            "obj_calls": 129909
+          },
+          "reasons": [],
+          "seed": 20261150,
+          "start": "coords.133",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4918111431414,
+          "error": "",
+          "failure": null,
+          "force_calls": 30416,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 30596,
+            "obj_calls": 30598
+          },
+          "reasons": [],
+          "seed": 20261151,
+          "start": "coords.134",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4913364932486,
+          "error": "",
+          "failure": null,
+          "force_calls": 39640,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 39669,
+            "obj_calls": 39671
+          },
+          "reasons": [],
+          "seed": 20261152,
+          "start": "coords.135",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4916848037584,
+          "error": "",
+          "failure": null,
+          "force_calls": 3519,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 3539,
+            "obj_calls": 3541
+          },
+          "reasons": [],
+          "seed": 20261153,
+          "start": "coords.136",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4916433546158,
+          "error": "",
+          "failure": null,
+          "force_calls": 29796,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 29939,
+            "obj_calls": 29941
+          },
+          "reasons": [],
+          "seed": 20261154,
+          "start": "coords.137",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4913866203944,
+          "error": "",
+          "failure": null,
+          "force_calls": 14193,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 14202,
+            "obj_calls": 14204
+          },
+          "reasons": [],
+          "seed": 20261155,
+          "start": "coords.138",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4917127637228,
+          "error": "",
+          "failure": null,
+          "force_calls": 7744,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 7792,
+            "obj_calls": 7794
+          },
+          "reasons": [],
+          "seed": 20261156,
+          "start": "coords.139",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49160978078726,
+          "error": "",
+          "failure": null,
+          "force_calls": 79537,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 79802,
+            "obj_calls": 79804
+          },
+          "reasons": [],
+          "seed": 20261157,
+          "start": "coords.140",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49150831732675,
+          "error": "",
+          "failure": null,
+          "force_calls": 2639,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 2659,
+            "obj_calls": 2661
+          },
+          "reasons": [],
+          "seed": 20261158,
+          "start": "coords.141",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4918213220216,
+          "error": "",
+          "failure": null,
+          "force_calls": 46712,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 46743,
+            "obj_calls": 46745
+          },
+          "reasons": [],
+          "seed": 20261159,
+          "start": "coords.142",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4918179893748,
+          "error": "",
+          "failure": null,
+          "force_calls": 5763,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 5800,
+            "obj_calls": 5802
+          },
+          "reasons": [],
+          "seed": 20261160,
+          "start": "coords.143",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49168671990884,
+          "error": "",
+          "failure": null,
+          "force_calls": 77238,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 77507,
+            "obj_calls": 77509
+          },
+          "reasons": [],
+          "seed": 20261161,
+          "start": "coords.144",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.491659821677,
+          "error": "",
+          "failure": null,
+          "force_calls": 64024,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 64112,
+            "obj_calls": 64114
+          },
+          "reasons": [],
+          "seed": 20261162,
+          "start": "coords.145",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49163845403325,
+          "error": "",
+          "failure": null,
+          "force_calls": 65354,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 65470,
+            "obj_calls": 65472
+          },
+          "reasons": [],
+          "seed": 20261163,
+          "start": "coords.146",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4917779100605,
+          "error": "",
+          "failure": null,
+          "force_calls": 144783,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 145308,
+            "obj_calls": 145310
+          },
+          "reasons": [],
+          "seed": 20261164,
+          "start": "coords.147",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4916775652229,
+          "error": "",
+          "failure": null,
+          "force_calls": 4607,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 4633,
+            "obj_calls": 4635
+          },
+          "reasons": [],
+          "seed": 20261165,
+          "start": "coords.148",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4913644840399,
+          "error": "",
+          "failure": null,
+          "force_calls": 29261,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 29302,
+            "obj_calls": 29304
+          },
+          "reasons": [],
+          "seed": 20261166,
+          "start": "coords.149",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4916417110543,
+          "error": "",
+          "failure": null,
+          "force_calls": 140046,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 140207,
+            "obj_calls": 140209
+          },
+          "reasons": [],
+          "seed": 20261167,
+          "start": "coords.150",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49168725646877,
+          "error": "",
+          "failure": null,
+          "force_calls": 39586,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 39747,
+            "obj_calls": 39749
+          },
+          "reasons": [],
+          "seed": 20261168,
+          "start": "coords.151",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49182209134176,
+          "error": "",
+          "failure": null,
+          "force_calls": 1642,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 1651,
+            "obj_calls": 1653
+          },
+          "reasons": [],
+          "seed": 20261169,
+          "start": "coords.152",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49164257633703,
+          "error": "",
+          "failure": null,
+          "force_calls": 65941,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 66090,
+            "obj_calls": 66092
+          },
+          "reasons": [],
+          "seed": 20261170,
+          "start": "coords.153",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.491696890061,
+          "error": "",
+          "failure": null,
+          "force_calls": 3139,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 3163,
+            "obj_calls": 3165
+          },
+          "reasons": [],
+          "seed": 20261171,
+          "start": "coords.154",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4918669703228,
+          "error": "",
+          "failure": null,
+          "force_calls": 426291,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 428800,
+            "obj_calls": 428802
+          },
+          "reasons": [],
+          "seed": 20261172,
+          "start": "coords.155",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4916884703592,
+          "error": "",
+          "failure": null,
+          "force_calls": 90046,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 90669,
+            "obj_calls": 90671
+          },
+          "reasons": [],
+          "seed": 20261173,
+          "start": "coords.156",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4915782034431,
+          "error": "",
+          "failure": null,
+          "force_calls": 10425,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 10501,
+            "obj_calls": 10503
+          },
+          "reasons": [],
+          "seed": 20261174,
+          "start": "coords.157",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49180996522045,
+          "error": "",
+          "failure": null,
+          "force_calls": 44167,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 44364,
+            "obj_calls": 44366
+          },
+          "reasons": [],
+          "seed": 20261175,
+          "start": "coords.158",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4918556533799,
+          "error": "",
+          "failure": null,
+          "force_calls": 2063,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 2075,
+            "obj_calls": 2077
+          },
+          "reasons": [],
+          "seed": 20261176,
+          "start": "coords.159",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.491596992204,
+          "error": "",
+          "failure": null,
+          "force_calls": 10951,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 11030,
+            "obj_calls": 11032
+          },
+          "reasons": [],
+          "seed": 20261177,
+          "start": "coords.160",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4918230661427,
+          "error": "",
+          "failure": null,
+          "force_calls": 27437,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 27676,
+            "obj_calls": 27678
+          },
+          "reasons": [],
+          "seed": 20261178,
+          "start": "coords.161",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49150478189574,
+          "error": "",
+          "failure": null,
+          "force_calls": 18793,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 18824,
+            "obj_calls": 18826
+          },
+          "reasons": [],
+          "seed": 20261179,
+          "start": "coords.162",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49180166994336,
+          "error": "",
+          "failure": null,
+          "force_calls": 19009,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 19090,
+            "obj_calls": 19092
+          },
+          "reasons": [],
+          "seed": 20261180,
+          "start": "coords.163",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49180212700304,
+          "error": "",
+          "failure": null,
+          "force_calls": 2522,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 2536,
+            "obj_calls": 2538
+          },
+          "reasons": [],
+          "seed": 20261181,
+          "start": "coords.164",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4916032724079,
+          "error": "",
+          "failure": null,
+          "force_calls": 1266,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 1270,
+            "obj_calls": 1272
+          },
+          "reasons": [],
+          "seed": 20261182,
+          "start": "coords.165",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4913951478952,
+          "error": "",
+          "failure": null,
+          "force_calls": 99681,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 99967,
+            "obj_calls": 99969
+          },
+          "reasons": [],
+          "seed": 20261183,
+          "start": "coords.166",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49182215527674,
+          "error": "",
+          "failure": null,
+          "force_calls": 65512,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 65625,
+            "obj_calls": 65627
+          },
+          "reasons": [],
+          "seed": 20261184,
+          "start": "coords.167",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4915081102363,
+          "error": "",
+          "failure": null,
+          "force_calls": 26026,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 26143,
+            "obj_calls": 26145
+          },
+          "reasons": [],
+          "seed": 20261185,
+          "start": "coords.168",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49181283187175,
+          "error": "",
+          "failure": null,
+          "force_calls": 186456,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 187069,
+            "obj_calls": 187071
+          },
+          "reasons": [],
+          "seed": 20261186,
+          "start": "coords.169",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4918204814193,
+          "error": "",
+          "failure": null,
+          "force_calls": 5589,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 5626,
+            "obj_calls": 5628
+          },
+          "reasons": [],
+          "seed": 20261187,
+          "start": "coords.170",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49157842268255,
+          "error": "",
+          "failure": null,
+          "force_calls": 9475,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 9547,
+            "obj_calls": 9549
+          },
+          "reasons": [],
+          "seed": 20261188,
+          "start": "coords.171",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49165664024633,
+          "error": "",
+          "failure": null,
+          "force_calls": 29999,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 30244,
+            "obj_calls": 30246
+          },
+          "reasons": [],
+          "seed": 20261189,
+          "start": "coords.172",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49193791472567,
+          "error": "",
+          "failure": null,
+          "force_calls": 18240,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 18294,
+            "obj_calls": 18296
+          },
+          "reasons": [],
+          "seed": 20261190,
+          "start": "coords.173",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4917138115102,
+          "error": "",
+          "failure": null,
+          "force_calls": 2374,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 2387,
+            "obj_calls": 2389
+          },
+          "reasons": [],
+          "seed": 20261191,
+          "start": "coords.174",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49216296884225,
+          "error": "",
+          "failure": null,
+          "force_calls": 128839,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 129688,
+            "obj_calls": 129690
+          },
+          "reasons": [],
+          "seed": 20261192,
+          "start": "coords.175",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49138716749735,
+          "error": "",
+          "failure": null,
+          "force_calls": 79733,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 80127,
+            "obj_calls": 80129
+          },
+          "reasons": [],
+          "seed": 20261193,
+          "start": "coords.176",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4916425387222,
+          "error": "",
+          "failure": null,
+          "force_calls": 43377,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 43678,
+            "obj_calls": 43680
+          },
+          "reasons": [],
+          "seed": 20261194,
+          "start": "coords.177",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49151222012847,
+          "error": "",
+          "failure": null,
+          "force_calls": 15981,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 16119,
+            "obj_calls": 16121
+          },
+          "reasons": [],
+          "seed": 20261195,
+          "start": "coords.178",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4917775229929,
+          "error": "",
+          "failure": null,
+          "force_calls": 70736,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 71252,
+            "obj_calls": 71254
+          },
+          "reasons": [],
+          "seed": 20261196,
+          "start": "coords.179",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4918182747149,
+          "error": "",
+          "failure": null,
+          "force_calls": 55514,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 55743,
+            "obj_calls": 55745
+          },
+          "reasons": [],
+          "seed": 20261197,
+          "start": "coords.180",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49148348936706,
+          "error": "",
+          "failure": null,
+          "force_calls": 55867,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 56118,
+            "obj_calls": 56120
+          },
+          "reasons": [],
+          "seed": 20261198,
+          "start": "coords.181",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4913426067427,
+          "error": "",
+          "failure": null,
+          "force_calls": 8263,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 8325,
+            "obj_calls": 8327
+          },
+          "reasons": [],
+          "seed": 20261199,
+          "start": "coords.182",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4915108123014,
+          "error": "",
+          "failure": null,
+          "force_calls": 40310,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 40497,
+            "obj_calls": 40499
+          },
+          "reasons": [],
+          "seed": 20261200,
+          "start": "coords.183",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4917129433618,
+          "error": "",
+          "failure": null,
+          "force_calls": 36184,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 36347,
+            "obj_calls": 36349
+          },
+          "reasons": [],
+          "seed": 20261201,
+          "start": "coords.184",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49158750387153,
+          "error": "",
+          "failure": null,
+          "force_calls": 17412,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 17464,
+            "obj_calls": 17466
+          },
+          "reasons": [],
+          "seed": 20261202,
+          "start": "coords.185",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49150691507646,
+          "error": "",
+          "failure": null,
+          "force_calls": 34388,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 34528,
+            "obj_calls": 34530
+          },
+          "reasons": [],
+          "seed": 20261203,
+          "start": "coords.186",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4919424124888,
+          "error": "",
+          "failure": null,
+          "force_calls": 21124,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 21324,
+            "obj_calls": 21326
+          },
+          "reasons": [],
+          "seed": 20261204,
+          "start": "coords.187",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49194355580136,
+          "error": "",
+          "failure": null,
+          "force_calls": 7205,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 7254,
+            "obj_calls": 7256
+          },
+          "reasons": [],
+          "seed": 20261205,
+          "start": "coords.188",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4916120078375,
+          "error": "",
+          "failure": null,
+          "force_calls": 61367,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 61782,
+            "obj_calls": 61784
+          },
+          "reasons": [],
+          "seed": 20261206,
+          "start": "coords.189",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4914430727915,
+          "error": "",
+          "failure": null,
+          "force_calls": 30744,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 30899,
+            "obj_calls": 30901
+          },
+          "reasons": [],
+          "seed": 20261207,
+          "start": "coords.190",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49180661287346,
+          "error": "",
+          "failure": null,
+          "force_calls": 270921,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 271766,
+            "obj_calls": 271768
+          },
+          "reasons": [],
+          "seed": 20261208,
+          "start": "coords.191",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49185751144006,
+          "error": "",
+          "failure": null,
+          "force_calls": 104854,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 105416,
+            "obj_calls": 105418
+          },
+          "reasons": [],
+          "seed": 20261209,
+          "start": "coords.192",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49161779221623,
+          "error": "",
+          "failure": null,
+          "force_calls": 6419,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 6461,
+            "obj_calls": 6463
+          },
+          "reasons": [],
+          "seed": 20261210,
+          "start": "coords.193",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4915923105,
+          "error": "",
+          "failure": null,
+          "force_calls": 6879,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 6934,
+            "obj_calls": 6936
+          },
+          "reasons": [],
+          "seed": 20261211,
+          "start": "coords.194",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49183979616816,
+          "error": "",
+          "failure": null,
+          "force_calls": 63179,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 63416,
+            "obj_calls": 63418
+          },
+          "reasons": [],
+          "seed": 20261212,
+          "start": "coords.195",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49161871415777,
+          "error": "",
+          "failure": null,
+          "force_calls": 18748,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 18877,
+            "obj_calls": 18879
+          },
+          "reasons": [],
+          "seed": 20261213,
+          "start": "coords.196",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.49182257143764,
+          "error": "",
+          "failure": null,
+          "force_calls": 136795,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 137446,
+            "obj_calls": 137448
+          },
+          "reasons": [],
+          "seed": 20261214,
+          "start": "coords.197",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.491802497034,
+          "error": "",
+          "failure": null,
+          "force_calls": 17909,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 18073,
+            "obj_calls": 18075
+          },
+          "reasons": [],
+          "seed": 20261215,
+          "start": "coords.198",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4915027370944,
+          "error": "",
+          "failure": null,
+          "force_calls": 18088,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 18221,
+            "obj_calls": 18223
+          },
+          "reasons": [],
+          "seed": 20261216,
+          "start": "coords.199",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -397.4917633678857,
+          "error": "",
+          "failure": null,
+          "force_calls": 9464,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 9538,
+            "obj_calls": 9540
+          },
+          "reasons": [],
+          "seed": 20261217,
+          "start": "coords.200",
+          "success": true
+        }
+      ],
+      "template": "anneal/lj75-communicating",
+      "tuning": "default"
+    }
+  ],
+  "schema": "optbench.result/v2",
+  "scoring": "par2-bootstrap",
+  "status": "measured"
+}
