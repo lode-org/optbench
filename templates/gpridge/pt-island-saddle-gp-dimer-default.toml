@@ -1,0 +1,27 @@
+id = "gpridge/pt-island-saddle-gp-dimer-default"
+code = "gpridge"
+code_version = "1.0.0"
+commit = "ffd7a79c73dd7891d3f6f038a539b22eb59960e3"
+engine = "gpridge-harness"
+tuning = "default"
+ranked = true
+counter = "harness"
+comparable = true
+algorithm = "GP-dimer"
+problem = "saddle-search/pt-island"
+note = "The problem states no force-call cap. The template cap is 10000, the cap on the ranked Sella row for this problem, so PAR-2 has a denominator. It was chosen before any start ran. Displacement atoms, magnitude and radius match the ranked displacement template. The endpoint offset is 0.2. The displacement generator uses the catalog seed plus the repetition. The initial minimization is outside the search count."
+
+[gpridge]
+method = "gp-dimer"
+
+[search]
+repetitions = 1
+displace_atoms = "0,1,2,3,4,5,6"
+displace_magnitude = 0.1
+displace_radius = 3.3
+max_searches = 20000
+endpoint_offset = 0.2
+
+[stop]
+force_norm = 0.001
+max_force_calls = 10000

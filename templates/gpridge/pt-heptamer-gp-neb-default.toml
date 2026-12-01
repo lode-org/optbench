@@ -1,0 +1,15 @@
+id = "gpridge/pt-heptamer-gp-neb-default"
+code = "gpridge"
+code_version = "1.0.0"
+commit = "ffd7a79c73dd7891d3f6f038a539b22eb59960e3"
+engine = "gpridge-harness"
+tuning = "default"
+ranked = true
+counter = "harness"
+comparable = true
+algorithm = "GP-NEB"
+problem = "neb/Pt-heptamer"
+note = "Force stop, image count, max move and call cap come from the problem file. The seed is the start name mixed with the problem bootstrap seed. GP-NEB keeps NEBMode.GP_OIE and leaves use_ocineb off, so the outer loop is gp_neb. The Python session otherwise keeps its own defaults."
+
+[gpridge]
+method = "gp-neb"
