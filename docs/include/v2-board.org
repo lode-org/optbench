@@ -114,6 +114,12 @@
    <thead><tr><th>Row</th><th>Family</th><th>Family rank</th><th>Unit</th><th>PAR-2</th><th>Published</th><th>Median calls</th><th>Mean calls</th><th>Hessians</th><th>FD calls</th><th>Failures</th><th>Runs</th></tr></thead><tbody>
    <tr><td data-label="Row" data-field="label">rgsaddle (0.2.2) · Lanczos</td><td data-label="Family" data-field="family">Minimum mode</td><td data-label="Family rank" data-field="family_rank">1</td><td data-label="Unit" data-field="unit">force calls</td><td data-label="PAR-2" data-field="par2_mean">17.585</td><td data-label="Published" data-field="published"></td><td data-label="Median calls" data-field="median_calls">17</td><td data-label="Mean calls" data-field="mean_calls">17.585</td><td data-label="Hessians" data-field="hessian_calls">0</td><td data-label="FD calls" data-field="fd_calls">0</td><td data-label="Failures" data-field="failures">crash 0, divergence 0, cap 0, wrong_stationary 0</td><td data-label="Runs" data-field="n">200</td></tr>
    </tbody></table></div>
+   <h2>H2 dissociation on a fixed Cu substrate</h2>
+   <div class="bench-scroll">
+   <table data-board-table="headline" data-problem="tsopt/cuh2">
+   <thead><tr><th>Row</th><th>Family</th><th>Family rank</th><th>Unit</th><th>PAR-2</th><th>Published</th><th>Median calls</th><th>Mean calls</th><th>Hessians</th><th>FD calls</th><th>Failures</th><th>Runs</th></tr></thead><tbody>
+   <tr><td colspan="12">No ranked row.</td></tr>
+   </tbody></table></div>
    <h2>Lennard-Jones 38</h2>
    <div class="winner"><p class="winner-name">rgsaddle (0.2.2) · P-RFO</p><p class="winner-score"><small>PAR-2</small>68.47</p></div>
    <div class="bench-scroll">
