@@ -1,0 +1,36 @@
+id = "gpridge/cuh2-gp-dimer-published"
+code = "gpridge"
+code_version = "1.0.0"
+commit = "ffd7a79c73dd7891d3f6f038a539b22eb59960e3"
+engine = "gpridge-harness"
+tuning = "adjusted"
+ranked = false
+counter = "harness"
+comparable = true
+algorithm = "GP-dimer"
+problem = "tsopt/cuh2"
+note = "HaoZeke/gpridge_repro optbench/profiles/elja-cuh2-frozen.toml:21 names template gpridge/cuh2-gp-dimer-auto. The flags are templates/gpridge/cuh2-gp-dimer-auto.toml:16-24: arithmetic library, gprd_zbl, rgmin:lbfgs, hssvd false, active posterior, prior mean max, frozen activation distance 5.0. The dimer file is inputs/gpridge/cuh2/params.toml: actdistFro 5.0 at line 10, maxOuterIterations 500 at line 32, maxInnerIterations 200 at line 33, gpSigma2 1e-5 at line 45, jitterSigma2 0 at line 46, noiseSigma2 1e-7 at line 47, prior nu 28 at line 51, maxIter 0 at line 57, tolFunc and tolSol 0.01 at lines 58 and 59. The problem force and linf norm replace the file, as optbench/gpridge_dimer.py:129-131 does. fps_history 10 is gpr/ParameterDefaults.h:19. fmax is written to T_dimer at python/gpridge/dimer/_driver.py:291. steps is maxOuterIterations. max_oracle_calls is the problem max_force_calls. The wheel has no gprd, so this row is the Python dimer with those fields."
+
+[gpridge]
+method = "gp-dimer"
+model_profile = "gprd_zbl"
+hyperparameter_mode = "rgmin:lbfgs"
+hssvd = false
+active_posterior = true
+prior_mean_statistic = "max"
+seed_full_chain = true
+arithmetic = "library"
+actdist_fro = 5.0
+num_bigiter = 500
+num_iter = 200
+max_iter = 0
+fps_history = 10
+gp_sigma2 = 1.0e-5
+jitter_sigma2 = 0.0
+sigma2 = 1.0e-7
+prior_mu = 0.0
+prior_nu = 28.0
+prior_s2 = 1.0
+tolerance_func = 0.01
+tolerance_sol = 0.01
+report_level = 2
