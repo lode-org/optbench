@@ -219,6 +219,9 @@ _BUDGET_INT = (
     "num_bigiter",
     "report_level",
     "fps_history",
+    "max_training_points",
+    "timeout",
+    "wall_seconds",
 )
 _BUDGET_FLOAT = (
     "actdist_fro",
@@ -245,6 +248,7 @@ _BUDGET_BOOL = (
     "seed_full_chain",
     "use_sidpp",
     "use_idpp",
+    "climbing_image_converged_only",
 )
 _PARAM_KEYS = (
     "max_iter",
@@ -470,14 +474,26 @@ def _apply_neb(prepared, budget: dict) -> None:
         cfg.use_idpp = bool(budget["use_idpp"])
     if "spring_constant" in budget:
         cfg.spring_constant = float(budget["spring_constant"])
+        cfg.spring_constant_min = float(budget.get("spring_constant_min", budget["spring_constant"]))
+    # The native band command always passes climbing on and
+    # climbing-image-converged-only false. The Python config defaults the
+    # second flag to true.
+    cfg.climbing_image = True
+    if "climbing_image_converged_only" in budget:
+        cfg.climbing_image_converged_only = bool(budget["climbing_image_converged_only"])
+    else:
+        cfg.climbing_image_converged_only = False
 
 
-class _RecentRows:
-    """Keep the newest training geometries.
+class _AnchoredSizeCap:
+    """The dimer's copy of ``RecentAnchoredSizeCapPolicy``.
 
-    ``GPRCalculator`` drops the oldest stored geometry once the history is
-    longer than ``max_training_points``. Dimer and band searches expose the
-    same decision as ``retain_training_rows``.
+    The C++ class is file-local to the minimiser. ``retain_training_rows``
+    keeps the newest geometry, keeps a second geometry when the cap allows
+    it, then fills the rest by farthest-point sampling and returns the
+    indices in order. The binding does not pass the minimiser's anchor, so
+    this copy has none. The minimiser itself uses the C++ class, which
+    anchors the best observed point, through ``max_training_points``.
     """
 
     def __init__(self, max_size: int):
@@ -485,10 +501,32 @@ class _RecentRows:
 
     def retain_training_rows(self, rows):
         count = len(rows)
-        if count <= self.max_size:
+        if self.max_size <= 0 or count <= self.max_size:
             return list(range(count))
-        start = count - self.max_size
-        return list(range(start, count))
+        selected: list[int] = []
+        chosen = np.zeros(count, dtype=bool)
+
+        def pick(index: int) -> None:
+            if index < 0 or index >= count or chosen[index] or len(selected) >= self.max_size:
+                return
+            chosen[index] = True
+            selected.append(index)
+
+        pick(count - 1)
+        if self.max_size >= 2 and len(selected) < 2:
+            pick(count - 2)
+        stack = np.stack([np.asarray(row, dtype=np.float64).reshape(-1) for row in rows])
+        while len(selected) < self.max_size:
+            held = np.asarray(selected, dtype=int)
+            delta = stack[:, None, :] - stack[None, held, :]
+            nearest = np.min(np.sum(delta * delta, axis=2), axis=1)
+            nearest[chosen] = -1.0
+            nxt = int(np.argmax(nearest))
+            if nearest[nxt] < 0.0:
+                break
+            pick(nxt)
+        selected.sort()
+        return selected
 
 
 def _arm_training_cap(budget: dict | None) -> None:
@@ -508,7 +546,7 @@ def _arm_training_cap(budget: dict | None) -> None:
         size = int(getattr(core, "_optbench_training_cap", 0) or 0)
         if size <= 0:
             return None
-        return _RecentRows(size)
+        return _AnchoredSizeCap(size)
 
     orig_execute = core.AtomicDimer.execute
 
@@ -552,6 +590,8 @@ def _minimize_config(force: float, cap: int, seed: int, budget: dict | None = No
         config.jitter_sigma2 = float(budget["jitter_sigma2"])
     if "hssvd" in budget:
         config.use_hssvd_solver = bool(budget["hssvd"])
+    if int(budget.get("max_training_points") or 0) > 0:
+        config.max_training_points = int(budget["max_training_points"])
     return config
 
 
@@ -675,6 +715,7 @@ def _judge(counter, function, point, free, force_norm, cap, expected, *, norm: s
 
 def _band_job(job: dict) -> dict:
     _serial()
+    _arm_training_cap(job.get("budget"))
     from gpridge import GPNEB
     from gpridge._core import ConvergenceNorm, NEBMode
 
@@ -698,7 +739,12 @@ def _band_job(job: dict) -> dict:
     client = None
     library_converged = False
     point = None
-    print(f"{job['method']} start {job['name']}", flush=True)
+    budget = job.get("budget") or {}
+    print(
+        f"{job['method']} start {job['name']} "
+        f"training={budget.get('max_training_points')} wall={budget.get('wall_seconds')}",
+        flush=True,
+    )
     try:
         session = GPNEB.from_endpoints(
             reactant,
@@ -783,6 +829,7 @@ def _band_job(job: dict) -> dict:
 
 def _dimer_job(job: dict) -> dict:
     _serial()
+    _arm_training_cap(job.get("budget"))
     from gpridge import GPDimer
     from gpridge._core import ConvergenceNorm
 
@@ -811,7 +858,12 @@ def _dimer_job(job: dict) -> dict:
     library_converged = False
     point = None
     norm = ConvergenceNorm.LINF if job["norm"] == "linf" else ConvergenceNorm.L2
-    print(f"gp-dimer start {job['name']}", flush=True)
+    budget = job.get("budget") or {}
+    print(
+        f"gp-dimer start {job['name']} "
+        f"training={budget.get('max_training_points')} wall={budget.get('wall_seconds')}",
+        flush=True,
+    )
     try:
         dimer = GPDimer(
             atoms,
@@ -880,6 +932,7 @@ def _dimer_job(job: dict) -> dict:
 
 def _cuh2_job(job: dict) -> dict:
     _serial()
+    _arm_training_cap(job.get("budget"))
     from gpridge import GPDimer
     from gpridge._core import ConvergenceNorm
 
@@ -982,6 +1035,7 @@ def _index_minimum(kind: str, point: np.ndarray, box, force: float) -> int:
 
 def _min_job(job: dict) -> dict:
     _serial()
+    _arm_training_cap(job.get("budget"))
     import gpridge
 
     from .potentials import lennard_jones, morse_bulk
@@ -1002,7 +1056,12 @@ def _min_job(job: dict) -> dict:
     client = None
     library_converged = False
     point = None
-    print(f"gp-min start {job['name']}", flush=True)
+    budget = job.get("budget") or {}
+    print(
+        f"gp-min start {job['name']} "
+        f"training={budget.get('max_training_points')} wall={budget.get('wall_seconds')}",
+        flush=True,
+    )
     try:
         result = gpridge.gp_minimize(
             counting_oracle(bare, counter),
@@ -1161,13 +1220,130 @@ def _ts_jobs(root: Path, problem: dict, template: dict, work: Path, cap: int, fo
     return jobs
 
 
+def _atom_count(job: dict) -> int | None:
+    for key in ("reactant", "positions", "coords"):
+        raw = job.get(key)
+        if raw:
+            return len(raw) // 3
+    return None
+
+
+def _geometry_cap(n_atoms: int) -> int:
+    """Geometries whose dense covariance stays under about 1 GB.
+
+    Twelve geometries on a 218-atom cell is width ``1 + 3 * 218 = 655``
+    and about half a gigabyte. The same row count, scaled by width, is
+    the cap. The Pt band templates set no ceiling of their own.
+    """
+    width = 1 + 3 * int(n_atoms)
+    return max(2, (12 * 655) // width)
+
+
 def _stamp_jobs(jobs: list[dict], template: dict, work: Path) -> list[dict]:
-    budget = _budget(template)
+    base = _budget(template)
     journal = str(Path(work) / "journal.jsonl")
     for job in jobs:
+        budget = dict(base)
+        if "max_training_points" not in budget:
+            atoms = _atom_count(job)
+            if atoms:
+                budget["max_training_points"] = _geometry_cap(atoms)
+        if "wall_seconds" not in budget:
+            if "timeout" in budget:
+                budget["wall_seconds"] = int(budget["timeout"])
+            elif job.get("reactant") is not None:
+                budget["wall_seconds"] = 3600
+            else:
+                budget["wall_seconds"] = 900
         job["budget"] = budget
         job["journal"] = journal
+        if job.get("reactant") is not None:
+            job["runner"] = "band"
+        elif job.get("coords") is not None:
+            job["runner"] = "min"
+        elif "displacement" in job:
+            job["runner"] = "cuh2"
+        else:
+            job["runner"] = "dimer"
+        job["expected_index"] = 0 if job["runner"] == "min" else 1
     return jobs
+
+
+def _runners():
+    return {
+        "band": _band_job,
+        "dimer": _dimer_job,
+        "cuh2": _cuh2_job,
+        "min": _min_job,
+    }
+
+
+def _wall_record(job: dict, reasons: list[str], error: str) -> dict:
+    """A start the wall or the child ended, charged at the problem call cap."""
+
+    class _Spent:
+        calls = int(job["cap"])
+        verify_calls = 0
+
+    return _journal(
+        job,
+        _record(
+            job["name"],
+            job["index"],
+            _Spent(),
+            reasons,
+            None,
+            None,
+            None,
+            int(job.get("expected_index", 1)),
+            client=None,
+            library_converged=False,
+            error=error,
+        ),
+    )
+
+
+def _child_entry(runner: str, job: dict, queue) -> None:
+    try:
+        queue.put(("ok", _runners()[runner](job)))
+    except Exception as exc:
+        queue.put(("err", f"{type(exc).__name__}: {exc}"))
+
+
+def _execute_job(job: dict) -> dict:
+    """Run one start, and stop it when its wall elapses.
+
+    A signal does not interrupt a C++ search that has released the GIL.
+    The start runs in a child. When the wall elapses the child is killed
+    and the start is a failure at the problem call cap, so the penalised
+    mean still counts it.
+    """
+    import multiprocessing
+
+    seconds = float((job.get("budget") or {}).get("wall_seconds") or 0)
+    runner = str(job.get("runner") or "")
+    if seconds <= 0:
+        return _runners()[runner](job)
+    ctx = multiprocessing.get_context("spawn")
+    queue = ctx.Queue()
+    proc = ctx.Process(target=_child_entry, args=(runner, job, queue))
+    proc.start()
+    proc.join(seconds)
+    if proc.is_alive():
+        proc.terminate()
+        proc.join(20)
+        if proc.is_alive():
+            proc.kill()
+            proc.join(10)
+        return _wall_record(job, ["cap"], f"wall {int(seconds)}")
+    try:
+        kind, payload = queue.get(timeout=30)
+    except Exception:
+        code = proc.exitcode
+        return _wall_record(job, ["crash"], f"exit {code}")
+    if kind == "err":
+        return _wall_record(job, ["crash"], str(payload))
+    return payload
 
 
 def _publish(output, records, template, problem, cap, comment: str, images, parameters, partial: bool) -> dict:
@@ -1217,7 +1393,7 @@ def _run_bands(root, problem, template, output, workers, work, limit, method) ->
     if limit:
         jobs = jobs[: int(limit)]
     _stamp_jobs(jobs, template, work)
-    records = run_jobs(jobs, _band_job, workers)
+    records = run_jobs(jobs, _execute_job, workers)
     return _publish(
         output,
         records,
@@ -1226,7 +1402,7 @@ def _run_bands(root, problem, template, output, workers, work, limit, method) ->
         settings["cap"],
         f"method {method}\nbootstrap_seed {base}\n",
         settings["n_interior"],
-        _parameters(method, problem, _budget(template)),
+        _parameters(method, problem, jobs[0]["budget"] if jobs else _budget(template)),
         partial=bool(limit) or len(records) != settings["pairs"],
     )
 
@@ -1256,7 +1432,7 @@ def _run_dimers(root, problem, template, output, workers, work, limit) -> dict:
         if limit:
             jobs = jobs[: int(limit)]
         _stamp_jobs(jobs, template, work)
-        records = run_jobs(jobs, _cuh2_job, workers)
+        records = run_jobs(jobs, _execute_job, workers)
         return _publish(
             output,
             records,
@@ -1265,14 +1441,14 @@ def _run_dimers(root, problem, template, output, workers, work, limit) -> dict:
             cap,
             f"method gp-dimer\nbootstrap_seed {_bootstrap(problem)}\n",
             None,
-            _parameters("gp-dimer", problem, _budget(template)),
+            _parameters("gp-dimer", problem, jobs[0]["budget"] if jobs else _budget(template)),
             partial=bool(limit) or len(records) != int(problem["sample"]["starts"]),
         )
     jobs = _ts_jobs(root, problem, template, work, cap, force)
     if limit:
         jobs = jobs[: int(limit)]
     _stamp_jobs(jobs, template, work)
-    records = run_jobs(jobs, _dimer_job, workers)
+    records = run_jobs(jobs, _execute_job, workers)
     return _publish(
         output,
         records,
@@ -1281,7 +1457,7 @@ def _run_dimers(root, problem, template, output, workers, work, limit) -> dict:
         cap,
         f"method gp-dimer\nbootstrap_seed {_bootstrap(problem)}\n",
         None,
-        _parameters("gp-dimer", problem, _budget(template)),
+        _parameters("gp-dimer", problem, jobs[0]["budget"] if jobs else _budget(template)),
         partial=bool(limit) or len(records) != int(problem["sample"]["starts"]),
     )
 
@@ -1312,7 +1488,7 @@ def _run_minima(root, problem, template, output, workers, work, limit) -> dict:
     if limit:
         jobs = jobs[: int(limit)]
     _stamp_jobs(jobs, template, work)
-    records = run_jobs(jobs, _min_job, workers)
+    records = run_jobs(jobs, _execute_job, workers)
     return _publish(
         output,
         records,
@@ -1321,7 +1497,7 @@ def _run_minima(root, problem, template, output, workers, work, limit) -> dict:
         cap,
         f"method gp-min\nbootstrap_seed {base}\n",
         None,
-        _parameters("gp-min", problem, _budget(template)),
+        _parameters("gp-min", problem, jobs[0]["budget"] if jobs else _budget(template)),
         partial=bool(limit) or len(records) != len(loaded),
     )
 
