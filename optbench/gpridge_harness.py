@@ -37,20 +37,38 @@ _EIGEN_TOL = 1e-6
 _CATALOG_SEED = 20261015
 
 
-def counting_oracle(evaluate, counter: HarnessCounter):
+def counting_oracle(evaluate, counter: HarnessCounter, snapshot=None, timing_log=None):
     """One harness charge for each ``gp_minimize`` oracle entry.
 
     The refused call at the cap is not counted. The returned gradient is
-    ``dE/dx``.
+    ``dE/dx``. When a snapshot path is set, the true-call count is written
+    by the same helper the calculator jobs use.
     """
+    import time
+
+    previous = time.perf_counter() if (snapshot or timing_log) else 0.0
 
     def oracle(x):
+        nonlocal previous
         flat = np.ascontiguousarray(np.asarray(x, dtype=np.float64).reshape(-1))
         try:
             counter.charge((float(counter.calls + counter.verify_calls),))
         except ForceCallCap as exc:
             raise RuntimeError("force-call cap") from exc
+        if snapshot or timing_log:
+            started = time.perf_counter()
+            since_prev = started - previous
         energy, gradient = evaluate(flat)
+        if snapshot or timing_log:
+            finished = time.perf_counter()
+            previous = finished
+            _record_true_calls(
+                counter,
+                snapshot,
+                timing_log,
+                since_prev=since_prev,
+                pes_s=finished - started,
+            )
         grad = np.ascontiguousarray(np.asarray(gradient, dtype=np.float64).reshape(-1))
         if grad.size != flat.size:
             raise ValueError("oracle gradient length does not match the coordinates")
@@ -234,6 +252,7 @@ _BUDGET_FLOAT = (
     "tolerance_func",
     "tolerance_sol",
     "spring_constant",
+    "spring_constant_min",
 )
 _BUDGET_TEXT = (
     "library_build",
@@ -241,6 +260,7 @@ _BUDGET_TEXT = (
     "hyperparameter_mode",
     "prior_mean_statistic",
     "arithmetic",
+    "mode",
 )
 _BUDGET_BOOL = (
     "hssvd",
@@ -249,6 +269,7 @@ _BUDGET_BOOL = (
     "use_sidpp",
     "use_idpp",
     "climbing_image_converged_only",
+    "verbose",
 )
 _PARAM_KEYS = (
     "max_iter",
@@ -475,6 +496,21 @@ def _apply_neb(prepared, budget: dict) -> None:
     if "spring_constant" in budget:
         cfg.spring_constant = float(budget["spring_constant"])
         cfg.spring_constant_min = float(budget.get("spring_constant_min", budget["spring_constant"]))
+    mode = str(budget.get("mode") or "").strip().lower()
+    if mode:
+        from gpridge._core import NEBMode
+
+        modes = {
+            "gp_local": NEBMode.GP_LOCAL,
+            "gp_oie": NEBMode.GP_OIE,
+            "gp_aie": NEBMode.GP_AIE,
+            "oie": NEBMode.OIE,
+            "aie": NEBMode.AIE,
+            "standard": NEBMode.Standard,
+        }
+        if mode not in modes:
+            raise ValueError(f"unknown band mode {mode}")
+        cfg.mode = modes[mode]
     # The native band command always passes climbing on and
     # climbing-image-converged-only false. The Python config defaults the
     # second flag to true.
@@ -713,6 +749,78 @@ def _judge(counter, function, point, free, force_norm, cap, expected, *, norm: s
     return reasons, energy, force, hessian_index, mode
 
 
+def _local_options(budget: dict) -> dict:
+    """Paper flags that the periodic local-band record does not already set."""
+    from gpridge._core import LinalgMode
+
+    options = {
+        "climbing_image_converged_only": bool(budget.get("climbing_image_converged_only", False)),
+    }
+    if "hssvd" in budget:
+        options["use_hssvd_solver"] = bool(budget["hssvd"])
+        options["use_hssvd_objective_contractions"] = bool(budget["hssvd"])
+    if budget.get("model_profile"):
+        options["model_profile"] = _model_profile(budget["model_profile"])
+    if budget.get("hyperparameter_mode"):
+        options["hyperparameter_mode"] = _hyper_mode(budget["hyperparameter_mode"])
+        if str(budget["hyperparameter_mode"]).strip().lower() in {"rgmin:lbfgs", "rgmin_lbfgs", "rgmin"}:
+            options["rgmin_method"] = 3
+            options["rgmin_method_set"] = True
+    if "seed_full_chain" in budget:
+        options["seed_full_chain"] = bool(budget["seed_full_chain"])
+    if "active_posterior" in budget:
+        options["active_posterior_refits"] = bool(budget["active_posterior"])
+    if budget.get("prior_mean_statistic"):
+        options["prior_mean_statistic"] = _prior_statistic(budget["prior_mean_statistic"])
+    if str(budget.get("arithmetic") or "") == "library":
+        options["linalg_mode"] = LinalgMode.LIBRARY
+    return options
+
+
+def _run_local_band(reactant, product, calc, job: dict, budget: dict):
+    """Relax one periodic band with the library's local pair baseline."""
+    from gpridge import GPLocalBand
+
+    initial = "linear"
+    if budget.get("use_sidpp"):
+        initial = "sidpp"
+    elif budget.get("use_idpp"):
+        initial = "idpp"
+    band = GPLocalBand(
+        reactant,
+        product,
+        calc,
+        n_images=int(job["n_interior"]),
+        spring_constant=float(budget.get("spring_constant", 5.0)),
+        climb=True,
+        max_move=float(job["max_move"]),
+        initial=initial,
+        periodic=True,
+        seed=int(job["seed"]),
+        verbose=bool(budget.get("verbose")),
+        **_local_options(budget),
+    )
+    norm = "linf" if str(job.get("norm", "l2")) == "linf" else "l2"
+    band.run(
+        fmax=float(job["force"]),
+        steps=_outer_steps(budget, int(job["cap"])),
+        norm=norm,
+    )
+    point = None
+    image = int(band.max_energy_image or 0)
+    if band.images and 0 < image < len(band.images) - 1:
+        point = np.asarray(band.images[image].get_positions(), dtype=np.float64)
+    result = band.result
+    outer = getattr(result, "outer_iterations", None)
+    if outer is None:
+        outer = getattr(result, "n_outer", None)
+
+    class _Local:
+        outer_iterations = outer
+
+    return _Local(), int(band.oracle_calls), bool(band.converged), point
+
+
 def _band_job(job: dict) -> dict:
     _serial()
     _arm_training_cap(job.get("budget"))
@@ -739,43 +847,53 @@ def _band_job(job: dict) -> dict:
     client = None
     library_converged = False
     point = None
+    session = None
     budget = job.get("budget") or {}
     print(
-        f"{job['method']} start {job['name']} "
+        f"{job['method']} start {job['name']} mode={budget.get('mode')} "
         f"training={budget.get('max_training_points')} wall={budget.get('wall_seconds')}",
         flush=True,
     )
     try:
-        session = GPNEB.from_endpoints(
-            reactant,
-            product,
-            int(job["n_interior"]),
-            oracle=calc,
-            gp=_gaussian_process(job.get("budget")),
-            seed=int(job["seed"]),
-            verbose=False,
-        )
-        budget = job.get("budget") or {}
-        prepared = session.prepare(
-            fmax=float(job["force"]),
-            steps=_outer_steps(budget, int(job["cap"])),
-            lbfgs_max_move=float(job["max_move"]),
-            use_ocineb=job["method"] == "oci-neb",
-        )
-        if budget:
-            _overlay_gp(prepared.gp_params, budget)
-            _apply_neb(prepared, budget)
-        prepared.gpneb_config.convergence_force_norm = (
-            ConvergenceNorm.LINF if str(job.get("norm", "l2")) == "linf" else ConvergenceNorm.L2
-        )
-        if job["method"] == "ci-neb":
-            prepared.gpneb_config.mode = NEBMode.Standard
-        session.compute(prepared=prepared, fit_gp=False)
-        client = int(session.oracle_calls)
-        library_converged = bool(session.converged)
-        image = int(session.max_energy_image)
-        if 0 < image < len(session.images) - 1:
-            point = np.asarray(session.images[image].get_positions(), dtype=np.float64)
+        _snapshot_calls(calc, counter, job.get("call_snapshot"), job.get("timing_log"))
+        if str(budget.get("mode") or "").strip().lower() == "gp_local" and job["method"] != "ci-neb":
+            # The session builder's atoms configuration carries no cell, so the
+            # pair baseline treats a periodic slab as isolated. The periodic
+            # local band sets the cell and the frozen coordinates itself.
+            session, client, library_converged, point = _run_local_band(
+                reactant, product, calc, job, budget
+            )
+        else:
+            session = GPNEB.from_endpoints(
+                reactant,
+                product,
+                int(job["n_interior"]),
+                oracle=calc,
+                gp=_gaussian_process(job.get("budget")),
+                seed=int(job["seed"]),
+                verbose=bool(budget.get("verbose")),
+            )
+            budget = job.get("budget") or {}
+            prepared = session.prepare(
+                fmax=float(job["force"]),
+                steps=_outer_steps(budget, int(job["cap"])),
+                lbfgs_max_move=float(job["max_move"]),
+                use_ocineb=job["method"] == "oci-neb",
+            )
+            if budget:
+                _overlay_gp(prepared.gp_params, budget)
+                _apply_neb(prepared, budget)
+            prepared.gpneb_config.convergence_force_norm = (
+                ConvergenceNorm.LINF if str(job.get("norm", "l2")) == "linf" else ConvergenceNorm.L2
+            )
+            if job["method"] == "ci-neb":
+                prepared.gpneb_config.mode = NEBMode.Standard
+            session.compute(prepared=prepared, fit_gp=False)
+            client = int(session.oracle_calls)
+            library_converged = bool(session.converged)
+            image = int(session.max_energy_image)
+            if 0 < image < len(session.images) - 1:
+                point = np.asarray(session.images[image].get_positions(), dtype=np.float64)
     except Exception as exc:
         error = _public_error(exc)
         if not _cap_text(exc):
@@ -806,6 +924,7 @@ def _band_job(job: dict) -> dict:
         reasons = ["crash", *reasons]
     print(
         f"{job['method']} {job['name']} calls={counter.calls} client={client} "
+        f"outer={getattr(session, 'outer_iterations', None)} "
         f"success={classify_failure(reasons) is None} failure={classify_failure(reasons)}",
         flush=True,
     )
@@ -851,6 +970,7 @@ def _dimer_job(job: dict) -> dict:
 
     calc = FnCalc(surface)
     attach_ase_counter(calc, int(job["cap"]), state, counter)
+    _snapshot_calls(calc, counter, job.get("call_snapshot"), job.get("timing_log"))
     atoms = _atoms(positions, free, box if box is not None else cell, numbers, job["pbc"])
     orient = None if job["orient"] is None else np.asarray(job["orient"], dtype=np.float64)
     error = ""
@@ -947,6 +1067,13 @@ def _cuh2_job(job: dict) -> dict:
     state = {"verifying": False}
     calc = PyPotLibCalc(cpot.CuH2Pot())
     attach_ase_counter(calc, int(job["cap"]), state, counter)
+    _snapshot_calls(
+        calc,
+        counter,
+        job.get("call_snapshot"),
+        job.get("timing_log"),
+        skip_when=lambda: bool(state["verifying"]),
+    )
     error = ""
     client = None
     library_converged = False
@@ -1064,7 +1191,7 @@ def _min_job(job: dict) -> dict:
     )
     try:
         result = gpridge.gp_minimize(
-            counting_oracle(bare, counter),
+            counting_oracle(bare, counter, job.get("call_snapshot"), job.get("timing_log")),
             x0,
             _moving_config(x0),
             _minimize_config(float(job["force"]), cap, int(job["seed"]), job.get("budget") or {}),
@@ -1244,7 +1371,9 @@ def _stamp_jobs(jobs: list[dict], template: dict, work: Path) -> list[dict]:
     journal = str(Path(work) / "journal.jsonl")
     for job in jobs:
         budget = dict(base)
-        if "max_training_points" not in budget:
+        # gp_local keeps the library window (16 observations). A global
+        # geometry cap is a different model and is not in the paper command.
+        if "max_training_points" not in budget and str(budget.get("mode") or "") != "gp_local":
             atoms = _atom_count(job)
             if atoms:
                 budget["max_training_points"] = _geometry_cap(atoms)
@@ -1257,6 +1386,8 @@ def _stamp_jobs(jobs: list[dict], template: dict, work: Path) -> list[dict]:
                 budget["wall_seconds"] = 900
         job["budget"] = budget
         job["journal"] = journal
+        job["call_snapshot"] = str(Path(work) / f"{job['name']}.calls")
+        job["timing_log"] = str(Path(work) / f"{job['name']}.timing.jsonl")
         if job.get("reactant") is not None:
             job["runner"] = "band"
         elif job.get("coords") is not None:
@@ -1278,11 +1409,92 @@ def _runners():
     }
 
 
-def _wall_record(job: dict, reasons: list[str], error: str) -> dict:
-    """A start the wall or the child ended, charged at the problem call cap."""
+def _record_true_calls(counter, snapshot, timing_log, *, since_prev: float, pes_s: float) -> None:
+    """Write the measured true-call count and one timing row.
+
+    The count file is replaced in the same directory, so a kill cannot leave
+    a partial integer. Surrogate predictions never reach this helper.
+    """
+    if snapshot:
+        path = Path(snapshot)
+        temporary = path.with_name(path.name + ".tmp")
+        temporary.write_text(f"{int(counter.calls)}\n", encoding="utf-8")
+        os.replace(temporary, path)
+    if timing_log:
+        with open(timing_log, "a", encoding="utf-8") as handle:
+            handle.write(
+                json.dumps(
+                    {
+                        "calls": int(counter.calls),
+                        "since_prev_s": since_prev,
+                        "pes_s": pes_s,
+                    }
+                )
+                + "\n"
+            )
+            handle.flush()
+
+
+def _snapshot_calls(calc, counter, snapshot, timing_log, *, skip_when=None) -> None:
+    """Write the true potential count each time the oracle calculator runs.
+
+    The search child is killed when the wall elapses, so the parent cannot
+    read the counter object. Surrogate predictions do not enter this wrapper.
+    ``since_prev_s`` is the time since the previous true evaluation returned,
+    which is the surrogate step and its refit. ``skip_when`` leaves a
+    verification call out of the snapshot and the timing log.
+    """
+    import time
+
+    original = calc.calculate
+    previous = time.perf_counter()
+
+    def calculate(atoms=None, properties=("energy", "forces"), system_changes=("positions",)):
+        nonlocal previous
+        if skip_when is not None and skip_when():
+            return original(atoms, properties, system_changes)
+        started = time.perf_counter()
+        since_prev = started - previous
+        result = original(atoms, properties, system_changes)
+        finished = time.perf_counter()
+        previous = finished
+        _record_true_calls(
+            counter,
+            snapshot,
+            timing_log,
+            since_prev=since_prev,
+            pes_s=finished - started,
+        )
+        return result
+
+    calc.calculate = calculate
+
+
+def _measured_calls(job: dict):
+    path = job.get("call_snapshot")
+    if not path:
+        return None
+    try:
+        text = Path(path).read_text(encoding="utf-8").strip()
+    except OSError:
+        return None
+    if not text:
+        return None
+    try:
+        return int(text)
+    except ValueError:
+        return None
+
+
+def _wall_record(job: dict, reasons: list[str], error: str, calls=None) -> dict:
+    """A start the wall or the child ended.
+
+    ``calls`` is the true potential count written by the child. It is not
+    replaced by the problem cap.
+    """
 
     class _Spent:
-        calls = int(job["cap"])
+        calls = 0 if calls is None else int(calls)
         verify_calls = 0
 
     return _journal(
@@ -1314,12 +1526,18 @@ def _execute_job(job: dict) -> dict:
     """Run one start, and stop it when its wall elapses.
 
     A signal does not interrupt a C++ search that has released the GIL.
-    The start runs in a child. When the wall elapses the child is killed
-    and the start is a failure at the problem call cap, so the penalised
-    mean still counts it.
+    The start runs in a child. When the wall elapses the child is killed.
+    The recorded count is the true-call snapshot, or zero when that file
+    is missing. A failure still costs twice the problem cap in the penalised mean.
     """
     import multiprocessing
 
+    stale = job.get("call_snapshot")
+    if stale:
+        try:
+            Path(stale).unlink()
+        except FileNotFoundError:
+            pass
     seconds = float((job.get("budget") or {}).get("wall_seconds") or 0)
     runner = str(job.get("runner") or "")
     if seconds <= 0:
@@ -1335,14 +1553,14 @@ def _execute_job(job: dict) -> dict:
         if proc.is_alive():
             proc.kill()
             proc.join(10)
-        return _wall_record(job, ["cap"], f"wall {int(seconds)}")
+        return _wall_record(job, ["cap"], f"wall {int(seconds)}", _measured_calls(job))
     try:
         kind, payload = queue.get(timeout=30)
     except Exception:
         code = proc.exitcode
-        return _wall_record(job, ["crash"], f"exit {code}")
+        return _wall_record(job, ["crash"], f"exit {code}", _measured_calls(job))
     if kind == "err":
-        return _wall_record(job, ["crash"], str(payload))
+        return _wall_record(job, ["crash"], str(payload), _measured_calls(job))
     return payload
 
 
