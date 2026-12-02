@@ -1,0 +1,24 @@
+# force_calls_median is the median over successes; cap, force, or Hessian index other than 1 is a failure
+ranked false
+library_build flexiblas-mkl
+method ci-neb
+bootstrap_seed 20261015
+force_calls 648
+force_calls_min 426
+force_calls_max 810
+force_calls_median 618
+force_calls_per_image 81
+call_unit total
+successes 13
+nfailed 0
+n 13
+transition_states 13
+code gpridge
+code_version 1.0.0
+commit ffd7a79c73dd7891d3f6f038a539b22eb59960e3
+algorithm CI-NEB
+template gpridge/pt-heptamer-ci-neb-published
+problem neb/Pt-heptamer
+tuning adjusted
+counter harness
+images 8
