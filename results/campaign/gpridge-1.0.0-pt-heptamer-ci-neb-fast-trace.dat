@@ -1,0 +1,17 @@
+ranked false
+library_build trace
+method ci-neb
+bootstrap_seed 20261015
+successes 0
+nfailed 13
+n 13
+transition_states 0
+code gpridge
+code_version 1.0.0
+commit ffd7a79c73dd7891d3f6f038a539b22eb59960e3
+algorithm CI-NEB fast
+template gpridge/pt-heptamer-ci-neb-fast
+problem neb/Pt-heptamer
+tuning adjusted
+counter harness
+images 8
