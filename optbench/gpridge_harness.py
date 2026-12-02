@@ -211,72 +211,122 @@ def _moving_config(flat: np.ndarray):
     return cfg
 
 
+_BUDGET_INT = (
+    "gp_train_iter",
+    "max_iter",
+    "hp_max_iter",
+    "num_iter",
+    "num_bigiter",
+    "report_level",
+    "fps_history",
+)
+_BUDGET_FLOAT = (
+    "actdist_fro",
+    "gp_sigma2",
+    "jitter_sigma2",
+    "sigma2",
+    "prior_nu",
+    "prior_mu",
+    "prior_s2",
+    "tolerance_func",
+    "tolerance_sol",
+    "spring_constant",
+)
+_BUDGET_TEXT = (
+    "library_build",
+    "model_profile",
+    "hyperparameter_mode",
+    "prior_mean_statistic",
+    "arithmetic",
+)
+_BUDGET_BOOL = (
+    "hssvd",
+    "active_posterior",
+    "seed_full_chain",
+    "use_sidpp",
+    "use_idpp",
+)
+_PARAM_KEYS = (
+    "max_iter",
+    "num_iter",
+    "num_bigiter",
+    "report_level",
+    "fps_history",
+    "actdist_fro",
+    "gp_sigma2",
+    "jitter_sigma2",
+    "sigma2",
+    "prior_nu",
+    "prior_mu",
+    "prior_s2",
+    "tolerance_func",
+    "tolerance_sol",
+)
+
+
 def _budget(template: dict) -> dict:
-    """Training knobs present on the template. An empty dict leaves the library defaults."""
+    """Published settings present on the template. An empty dict leaves the library defaults."""
     block = template.get("gpridge") or {}
     budget: dict = {}
-    for key in (
-        "gp_train_iter",
-        "max_training_points",
-        "hp_max_iter",
-        "num_iter",
-        "num_bigiter",
-        "report_level",
-    ):
+    for key in _BUDGET_INT:
         if block.get(key) is not None:
             budget[key] = int(block[key])
-    if block.get("actdist_fro") is not None:
-        budget["actdist_fro"] = float(block["actdist_fro"])
-    if block.get("library_build"):
-        budget["library_build"] = str(block["library_build"])
+    for key in _BUDGET_FLOAT:
+        if block.get(key) is not None:
+            budget[key] = float(block[key])
+    for key in _BUDGET_TEXT:
+        if block.get(key):
+            budget[key] = str(block[key])
+    for key in _BUDGET_BOOL:
+        if key in block and block.get(key) is not None:
+            budget[key] = bool(block[key])
     return budget
 
 
 def _gaussian_process(budget: dict | None):
-    """A process whose trailing refit uses the same caps as the search.
+    """A process whose parameter dict carries the template's published GP settings.
 
-    The dimer driver refits this process after the search, from its own
-    parameter dict. That dict is separate from the search parameters.
+    The dimer driver refits from its own parameter dict. That dict is separate
+    and is patched in ``_patch_dimer_budget``.
     """
     from gpridge import GaussianProcess
     from gpridge._api import default_gpr_parameters
 
     params = default_gpr_parameters()
-    budget = budget or {}
-    if "hp_max_iter" in budget:
-        params["max_iter"] = int(budget["hp_max_iter"])
-    if "report_level" in budget:
-        params["report_level"] = int(budget["report_level"])
-    if "actdist_fro" in budget:
-        params["actdist_fro"] = float(budget["actdist_fro"])
+    _overlay_gp(params, budget or {})
     return GaussianProcess(gpr_params=params)
 
 
 def _overlay_gp(params: dict, budget: dict) -> None:
-    """Copy the hyperparameter refit cap onto a GP parameter dict.
+    """Copy the published GP numbers onto a parameter dict.
 
-    ``max_iter`` is that cap (``preset_parameters("fast")`` sets 100).
-    ``num_iter`` and ``num_bigiter`` belong to the geometry search and stay
-    at the values the driver writes from the problem.
+    ``max_iter`` is the hyperparameter refit cap. ``hp_max_iter`` is the same
+    field under the older template name and is used only when ``max_iter`` is
+    absent. ``num_bigiter`` is also written by the dimer driver from ``steps``.
     """
-    if "hp_max_iter" in budget:
+    if "max_iter" in budget:
+        params["max_iter"] = int(budget["max_iter"])
+    elif "hp_max_iter" in budget:
         params["max_iter"] = int(budget["hp_max_iter"])
-    if "report_level" in budget:
-        params["report_level"] = int(budget["report_level"])
-    if "actdist_fro" in budget:
-        params["actdist_fro"] = float(budget["actdist_fro"])
+    for key in _PARAM_KEYS:
+        if key == "max_iter" or key not in budget:
+            continue
+        value = budget[key]
+        params[key] = int(value) if key in {"num_iter", "num_bigiter", "report_level", "fps_history"} else value
 
 
 def _patch_dimer_budget(budget: dict) -> None:
-    """Apply the refit cap inside the parameter dict the dimer driver builds.
+    """Apply the published GP numbers inside the dict the dimer driver builds.
 
     ``GPDimer.run`` copies ``default_parameters`` and ``canonical_dimer_parameters``
     and then sets ``T_dimer`` from ``fmax`` and ``num_bigiter`` from ``steps``.
-    The caller passes the problem force and the problem call cap as those two
-    arguments. Patching the builders is what reaches the refit ``max_iter``.
+    The caller passes the problem force as ``fmax``. ``steps`` is the published
+    outer count when the template sets ``num_bigiter``, otherwise the problem
+    call cap. Patching the builders is what reaches the refit and the prior.
     """
-    if not any(key in budget for key in ("hp_max_iter", "report_level", "actdist_fro")):
+    if not budget:
         return
+    _arm_profile(budget)
     import gpridge._api as api
     import gpridge._core as core
 
@@ -303,15 +353,123 @@ def _patch_dimer_budget(budget: dict) -> None:
 
 
 def _outer_steps(budget: dict, cap: int) -> int:
-    """Outer geometry iterations. The problem call cap is the limit.
+    """Outer geometry iterations.
 
-    ``GPDimer.run`` stores ``steps`` in ``num_bigiter``. ``GPNEBSession.prepare``
-    stores ``steps`` in ``GPNEBConfig.max_outer_iter``. A fast-preset
-    ``num_bigiter`` is a geometry budget and is not read here. ``budget`` is
-    accepted so callers keep one signature.
+    A template ``num_bigiter`` is the published outer count (the dimer file's
+    ``maxOuterIterations``). A band template leaves it unset, and ``steps`` is
+    then the problem call cap, which is what the band command passes as
+    ``--max-iterations``. ``max_oracle_calls`` stays the problem cap either way.
     """
-    del budget
+    if "num_bigiter" in budget:
+        return int(budget["num_bigiter"])
     return int(cap)
+
+
+def _hyper_mode(name: str):
+    import gpridge
+
+    text = str(name).strip().lower()
+    if text in {"rgmin:lbfgs", "rgmin_lbfgs", "rgmin"}:
+        return gpridge.HyperparameterOptimizationMode.RGMIN_OPT
+    if text in {"map_lbfgs", "lbfgs", "bb"}:
+        return gpridge.HyperparameterOptimizationMode.MAP_LBFGS
+    if text == "scg":
+        return gpridge.HyperparameterOptimizationMode.SCG
+    raise ValueError(f"unknown hyperparameter mode {name}")
+
+
+def _model_profile(name: str):
+    import gpridge
+
+    text = str(name).strip().lower()
+    table = {
+        "gprd_zbl": gpridge.GPModelProfile.GPRD_ZBL,
+        "chemgp": gpridge.GPModelProfile.CHEMGP,
+        "extended": gpridge.GPModelProfile.EXTENDED,
+    }
+    if text not in table:
+        raise ValueError(f"unknown model profile {name}")
+    return table[text]
+
+
+def _prior_statistic(name: str):
+    import gpridge
+
+    text = str(name).strip().lower()
+    if text in {"max", "maximum"}:
+        return gpridge.PriorMeanStatistic.Maximum
+    if text == "mean":
+        return gpridge.PriorMeanStatistic.Mean
+    raise ValueError(f"unknown prior mean statistic {name}")
+
+
+def _arm_profile(budget: dict) -> None:
+    """Re-apply the published mode after ``set_model_profile``.
+
+    ``setModelProfile`` for a classic profile forces SCG. The dimer driver
+    calls ``set_model_profile`` after it builds the GP, so the mode, the
+    HS-SVD switch, the active posterior and the prior statistic have to be
+    set again on that call. The NEB session does the same restore in
+    ``applyConfigToGP`` from the config fields.
+    """
+    import gpridge._core as core
+
+    core._optbench_profile = dict(budget)
+    if getattr(core, "_optbench_profile_wrapped", False):
+        return
+    original = core.GaussianProcessRegression.set_model_profile
+
+    def set_model_profile(self, value):
+        original(self, value)
+        stored = getattr(core, "_optbench_profile", None) or {}
+        if stored.get("hyperparameter_mode"):
+            self.set_hyperparameter_optimization_mode(_hyper_mode(stored["hyperparameter_mode"]))
+        if "hssvd" in stored:
+            self.set_hssvd_backend(bool(stored["hssvd"]))
+        if "active_posterior" in stored:
+            self.set_active_posterior_refits(bool(stored["active_posterior"]))
+        if stored.get("prior_mean_statistic"):
+            self.set_prior_mean_statistic(_prior_statistic(stored["prior_mean_statistic"]))
+        if "fps_history" in stored:
+            self.set_optimization_subset_history(int(stored["fps_history"]))
+
+    core.GaussianProcessRegression.set_model_profile = set_model_profile
+    core._optbench_profile_wrapped = True
+
+
+def _apply_neb(prepared, budget: dict) -> None:
+    """Copy the published band flags onto the prepared session."""
+    if not budget:
+        return
+    cfg = prepared.gpneb_config
+    if "hssvd" in budget:
+        cfg.use_hssvd_solver = bool(budget["hssvd"])
+        cfg.use_hssvd_objective_contractions = bool(budget["hssvd"])
+    if budget.get("model_profile"):
+        cfg.model_profile = _model_profile(budget["model_profile"])
+    if budget.get("hyperparameter_mode"):
+        cfg.hyperparameter_mode = _hyper_mode(budget["hyperparameter_mode"])
+        if str(budget["hyperparameter_mode"]).strip().lower() in {"rgmin:lbfgs", "rgmin_lbfgs", "rgmin"}:
+            cfg.rgmin_method = 3
+            cfg.rgmin_method_set = True
+    if "seed_full_chain" in budget:
+        cfg.seed_full_chain = bool(budget["seed_full_chain"])
+    if "active_posterior" in budget:
+        cfg.active_posterior_refits = bool(budget["active_posterior"])
+    if budget.get("prior_mean_statistic"):
+        cfg.prior_mean_statistic = _prior_statistic(budget["prior_mean_statistic"])
+    if "fps_history" in budget:
+        cfg.gp_fps_history = int(budget["fps_history"])
+    if str(budget.get("arithmetic") or "") == "library":
+        import gpridge
+
+        cfg.linalg_mode = gpridge.LinalgMode.LIBRARY
+    if "use_sidpp" in budget:
+        cfg.use_sidpp = bool(budget["use_sidpp"])
+    if "use_idpp" in budget:
+        cfg.use_idpp = bool(budget["use_idpp"])
+    if "spring_constant" in budget:
+        cfg.spring_constant = float(budget["spring_constant"])
 
 
 class _RecentRows:
@@ -388,8 +546,12 @@ def _minimize_config(force: float, cap: int, seed: int, budget: dict | None = No
     budget = budget or {}
     if "gp_train_iter" in budget:
         config.gp_train_iter = int(budget["gp_train_iter"])
-    if "max_training_points" in budget:
-        config.max_training_points = int(budget["max_training_points"])
+    if "fps_history" in budget:
+        config.fps_history = int(budget["fps_history"])
+    if "jitter_sigma2" in budget:
+        config.jitter_sigma2 = float(budget["jitter_sigma2"])
+    if "hssvd" in budget:
+        config.use_hssvd_solver = bool(budget["hssvd"])
     return config
 
 
@@ -516,8 +678,6 @@ def _band_job(job: dict) -> dict:
     from gpridge import GPNEB
     from gpridge._core import ConvergenceNorm, NEBMode
 
-    _arm_training_cap(job.get("budget"))
-
     box = None if job["box"] is None else np.asarray(job["box"], dtype=np.float64)
     free = np.asarray(job["free"], dtype=bool)
     numbers = np.full(free.size, 78 if job["kind"] == "morse_pt" else 1, dtype=int)
@@ -558,6 +718,7 @@ def _band_job(job: dict) -> dict:
         )
         if budget:
             _overlay_gp(prepared.gp_params, budget)
+            _apply_neb(prepared, budget)
         prepared.gpneb_config.convergence_force_norm = (
             ConvergenceNorm.LINF if str(job.get("norm", "l2")) == "linf" else ConvergenceNorm.L2
         )
@@ -625,8 +786,6 @@ def _dimer_job(job: dict) -> dict:
     from gpridge import GPDimer
     from gpridge._core import ConvergenceNorm
 
-    _arm_training_cap(job.get("budget"))
-
     positions = np.asarray(job["positions"], dtype=np.float64).reshape(-1, 3)
     free = np.asarray(job["free"], dtype=bool)
     box = None if job["box"] is None else np.asarray(job["box"], dtype=np.float64)
@@ -664,6 +823,8 @@ def _dimer_job(job: dict) -> dict:
             verbose=False,
         )
         _patch_dimer_budget(job.get("budget") or {})
+        if (job.get("budget") or {}).get("model_profile"):
+            dimer.model_profile = job["budget"]["model_profile"]
         dimer.run(
             fmax=float(job["force"]),
             steps=_outer_steps(job.get("budget") or {}, int(job["cap"])),
@@ -722,7 +883,6 @@ def _cuh2_job(job: dict) -> dict:
     from gpridge import GPDimer
     from gpridge._core import ConvergenceNorm
 
-    _arm_training_cap(job.get("budget"))
     from pypotlib import cpot
     from pypotlib.ase_adapters import PyPotLibCalc
 
@@ -752,6 +912,8 @@ def _cuh2_job(job: dict) -> dict:
             verbose=False,
         )
         _patch_dimer_budget(job.get("budget") or {})
+        if (job.get("budget") or {}).get("model_profile"):
+            dimer.model_profile = job["budget"]["model_profile"]
         dimer.run(
             fmax=float(job["force"]),
             steps=_outer_steps(job.get("budget") or {}, int(job["cap"])),
@@ -1282,7 +1444,6 @@ def _run_saddle(root, problem, template, output, work, limit) -> dict:
     reactant[free] = minimum.reshape(-1, 3)
     near = neighbours(reactant, lengths, radius, listed)
     stop_at = int(limit) if limit else max_searches
-    _arm_training_cap(_budget(template))
     while connected_count < goal and searches < stop_at and searches < max_searches:
         searches += 1
         epicenter, shift, seed = displace(rng, free, listed, near, magnitude)
@@ -1312,6 +1473,8 @@ def _run_saddle(root, problem, template, output, work, limit) -> dict:
                 verbose=False,
             )
             _patch_dimer_budget(_budget(template))
+            if _budget(template).get("model_profile"):
+                dimer.model_profile = _budget(template)["model_profile"]
             dimer.run(
                 fmax=force,
                 steps=_outer_steps(_budget(template), cap),

@@ -1,0 +1,19 @@
+id = "gpridge/lj38-gp-min-published"
+code = "gpridge"
+code_version = "1.0.0"
+commit = "ffd7a79c73dd7891d3f6f038a539b22eb59960e3"
+engine = "gpridge-harness"
+tuning = "adjusted"
+ranked = false
+counter = "harness"
+comparable = true
+algorithm = "GP minimiser"
+problem = "minimization/lj38"
+note = "The published reproducer has no minimiser file. The closest GP block is the one the band binary installs at main_neb.cpp:3375-3392 (gp_sigma2, jitter and sigma2 1e-4, prior nu 20, max_iter 400), with hssvd false from templates/gpridge/pt-heptamer-gp-neb.toml:19, the template named by HaoZeke/gpridge_repro optbench/profiles/elja-pt-full.toml:15. fps_history 10 is gpr/ParameterDefaults.h:19. The minimiser can apply gp_train_iter, jitter_sigma2, use_hssvd_solver and fps_history (gpr/optimization/GPMinimizer.h:71 and :76-78). GPMinimizer.cpp:229-237 hardcodes gp_sigma2 1e-8, sigma2 1e-8, prior nu 20 and SCG, so the model profile and rgmin:lbfgs are not applied. conv_tol is the problem force. max_iter and max_oracle_calls are the problem call cap (gpr/optimization/GPMinimizer.h:65-70)."
+
+[gpridge]
+method = "gp-min"
+hssvd = false
+fps_history = 10
+gp_train_iter = 400
+jitter_sigma2 = 1.0e-4
