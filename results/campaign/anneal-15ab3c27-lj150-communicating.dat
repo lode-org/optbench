@@ -1,0 +1,40 @@
+# counter harness. One force call is one energy and gradient at the same coordinates.
+# cluster_search quenches through rgmin 0.5.2, the crate this anneal pin links.
+# A start succeeds inside the problem energy bound and under the problem cap.
+# Preset communicating. cluster_search uses that preset and quenches through rgmin 0.5.2, the crate anneal 0.12.0 at 15ab3c27342e08fb532b8fc379277f26a25ed643 links. The random seed is 20261018 plus the start index, the same scheme as the GMIN basin-hopping row. Coordinates are recentered. One harness call is one energy and gradient at the same coordinates. The search stops at the energy bound or at 10000000 harness calls.
+force_calls 1549920
+force_calls_min 88377
+force_calls_max 4882143
+nfailed 0
+median 1046091
+code anneal-15ab3c27
+code_version 0.12.0 (communicating)
+commit 15ab3c27342e08fb532b8fc379277f26a25ed643
+algorithm cluster search
+template anneal/lj150-communicating
+tuning default
+problem globalopt/lj150
+counter harness
+par2_mean 1549919.86667
+par2_median 1046091
+par2_median_low 525024
+par2_median_high 2220022
+rate_low 0.796116698964
+rate_high 1
+v2_nfailed 0
+v2_successes 15
+n 15
+energy_min -893.309552052
+energy_max -893.309262877
+cap 10000000
+preset communicating
+seed_base 20261018
+emit_seed true
+rgmin_version 0.5.2
+cpu Intel(R) Xeon(R) Processor
+num_cpu 8
+os Linux 6.12.113+
+compiler GCC 13.3.0
+rustc rustc 1.100.1 (20ddd0171 2026-11-25)
+partial true
+partial_reason scored 15 of 100 starts
