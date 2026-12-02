@@ -366,26 +366,26 @@ def _outer_steps(budget: dict, cap: int) -> int:
 
 
 def _hyper_mode(name: str):
-    import gpridge
+    from gpridge._core import HyperparameterOptimizationMode
 
     text = str(name).strip().lower()
     if text in {"rgmin:lbfgs", "rgmin_lbfgs", "rgmin"}:
-        return gpridge.HyperparameterOptimizationMode.RGMIN_OPT
+        return HyperparameterOptimizationMode.RGMIN_OPT
     if text in {"map_lbfgs", "lbfgs", "bb"}:
-        return gpridge.HyperparameterOptimizationMode.MAP_LBFGS
+        return HyperparameterOptimizationMode.MAP_LBFGS
     if text == "scg":
-        return gpridge.HyperparameterOptimizationMode.SCG
+        return HyperparameterOptimizationMode.SCG
     raise ValueError(f"unknown hyperparameter mode {name}")
 
 
 def _model_profile(name: str):
-    import gpridge
+    from gpridge._core import GPModelProfile
 
     text = str(name).strip().lower()
     table = {
-        "gprd_zbl": gpridge.GPModelProfile.GPRD_ZBL,
-        "chemgp": gpridge.GPModelProfile.CHEMGP,
-        "extended": gpridge.GPModelProfile.EXTENDED,
+        "gprd_zbl": GPModelProfile.GPRD_ZBL,
+        "chemgp": GPModelProfile.CHEMGP,
+        "extended": GPModelProfile.EXTENDED,
     }
     if text not in table:
         raise ValueError(f"unknown model profile {name}")
@@ -393,13 +393,13 @@ def _model_profile(name: str):
 
 
 def _prior_statistic(name: str):
-    import gpridge
+    from gpridge._core import PriorMeanStatistic
 
     text = str(name).strip().lower()
     if text in {"max", "maximum"}:
-        return gpridge.PriorMeanStatistic.Maximum
+        return PriorMeanStatistic.Maximum
     if text == "mean":
-        return gpridge.PriorMeanStatistic.Mean
+        return PriorMeanStatistic.Mean
     raise ValueError(f"unknown prior mean statistic {name}")
 
 
@@ -461,9 +461,9 @@ def _apply_neb(prepared, budget: dict) -> None:
     if "fps_history" in budget:
         cfg.gp_fps_history = int(budget["fps_history"])
     if str(budget.get("arithmetic") or "") == "library":
-        import gpridge
+        from gpridge._core import LinalgMode
 
-        cfg.linalg_mode = gpridge.LinalgMode.LIBRARY
+        cfg.linalg_mode = LinalgMode.LIBRARY
     if "use_sidpp" in budget:
         cfg.use_sidpp = bool(budget["use_sidpp"])
     if "use_idpp" in budget:
