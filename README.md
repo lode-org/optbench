@@ -1,5 +1,7 @@
 # OptBench
 
+[![kitline](https://img.shields.io/badge/kitline-project-blue)](https://github.com/leidarljos/kitline)
+
 OptBench compares geometry optimizers, saddle searches, and global optimization on a fixed set of problems. Chill, Stevenson, Ruehle, Shang, Xiao, Farrell, Wales, and Henkelman set the suite out in J. Chem. Theory Comput. 2014, 10, 5476-5482 (doi:10.1021/ct5008718). The 2014 tables are at <https://theory.cm.utexas.edu/benchmarks/>. This repository is a replay of that suite. The public board is <https://lode-org.github.io/optbench/>.
 
 A problem file under `problems/` is TOML. It states the potential, the stopping rule, and the keys a result must carry. The JSON schemas are under `contract/`, and `contract/README.md` lists them. A result is one `benchmark.dat`: the first whitespace on a line splits the key from the value. The geometries are already in this clone, under `inputs/`. A campaign reads them from `inputs/manifest.jsonl`. Nothing else has to be downloaded to run a problem that ships here.
@@ -360,3 +362,53 @@ A score taken from the board also names its code, its version, and its template 
 ## Contributing
 
 [CONTRIBUTING.md](CONTRIBUTING.md) lists the checks that a pull request runs and where a newsfragment goes.
+
+## Contributing with kitline
+
+A kit is an mbox of the commits plus a bundle of those same commits.
+
+Stamp the message file, then commit the text the stamp prints.
+
+```bash
+kitline stamp -F msg > stamped
+git commit -F stamped
+```
+
+`kitline stamp -F msg` reads `msg` and prints that message with one `Kitline-Change` trailer.
+One commit carries one trailer.
+
+Each review round grades the heads against `main` and reads the trailer.
+
+```bash
+kitline triage . --trunk main --out plan.org
+kitline track
+```
+
+`kitline triage . --trunk main --out plan.org` writes `plan.org` from the checkout.
+DROP is already upstream.
+STACKS groups the heads that remain.
+ORDER lists a parent before its child.
+`kitline track` prints the `Kitline-Change` id on `HEAD`.
+A revision argument names the commit to read.
+
+A new optimizer row starts from a pin in `codes/registry.toml` and a template under `templates/`.
+`optbench/campaign.py` loads `templates/<id>.toml`.
+The template needs `id` and `engine`.
+`run` follows `engine` to a runner in that module, or to `optbench.engines.find` for a module in `optbench/engines`.
+The problem file under `problems/` states the stop and the geometries.
+The template states the client.
+A module in `optbench/engines` exposes `ENGINE`, `available`, and `run`.
+`optbench/engines/__init__.py` imports those modules and registers them in `_MODULES` and `ENGINES`.
+The pin is a separate entry in `codes/registry.toml`.
+The template is a separate file under `templates/`.
+`uv run optbench run PROBLEM TEMPLATE` writes `./benchmark.dat` on every start in the problem.
+`uv run optbench run PROBLEM TEMPLATE --output results/campaign/NAME.dat` writes that file under `results/campaign/`.
+`optbench/board.py` reads the files in `results/campaign` and the tracks in `results/asv`.
+`uv run python -m optbench.site` writes the rank tables under `docs/include/` and `docs/orgmode/generated/`.
+`uv run optbench check` compares those tables with the board.
+It fails when the template `code` and `commit` name no pin in `codes/registry.toml`.
+`docs/asv.md` lists the steps that add an asv track for the pin.
+`uv run optbench board` writes the ranked table.
+A ranked row is one code, one version, and one stock method or preset.
+A row with fewer starts than the problem's full set stays off the ranked table.
+`docs/design/par2.md` defines `tuning` as `default` or `adjusted`.
