@@ -1,0 +1,31 @@
+id = "gpridge/pt-heptamer-gp-local-published"
+code = "gpridge"
+code_version = "1.0.0"
+commit = "ffd7a79c73dd7891d3f6f038a539b22eb59960e3"
+engine = "gpridge-harness"
+tuning = "adjusted"
+ranked = false
+counter = "harness"
+comparable = true
+algorithm = "GP-NEB"
+problem = "neb/Pt-heptamer"
+note = "The converging Pt-heptamer GP-NEB command is HaoZeke/gpridge_repro analysis/periodic/3ddd83b77/campaign/heptamer-gp-local/starts/min01/command.json: nebmode gp_local, nimages 8, converged force 0.01, l2, max-iterations 10000, neb-lbfgs-max-move 0.2, climbing true, climbing-image-converged-only false, spring 5 and spring-min 5, idpp false, sidpp false, linalg library, gprd_zbl, rgmin:lbfgs, hssvd false, active posterior false, prior-mean statistic max, seed full chain true. templates/gpridge/pt-heptamer-gp-local.toml:13 names that mode. The command omits the gp-local knobs, so they stay at gpr/neb/GPNEB.h:883-955 (window 16, refit iterations 0, noise 1e-3, pair cutoff 9.5). optbench/gpridge_band.py:144-146 is where spring-min 5, idpp false and sidpp false are passed. The session atoms configuration does not copy the cell (python/gpridge/_adapters.py:75), so a pair baseline on that path is non-periodic. This row runs the periodic local band (python/gpridge/neb/_local.py), which sets the cell and the frozen slab. A global geometry cap is not in the command."
+
+[gpridge]
+method = "gp-neb"
+mode = "gp_local"
+threads = 1
+timeout = 1800
+arithmetic = "library"
+model_profile = "gprd_zbl"
+hyperparameter_mode = "rgmin:lbfgs"
+hssvd = false
+active_posterior = false
+prior_mean_statistic = "max"
+seed_full_chain = true
+use_idpp = false
+use_sidpp = false
+spring_constant = 5.0
+spring_constant_min = 5.0
+climbing_image_converged_only = false
+verbose = true
