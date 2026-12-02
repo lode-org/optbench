@@ -253,12 +253,14 @@ def _gaussian_process(budget: dict | None):
 
 
 def _overlay_gp(params: dict, budget: dict) -> None:
+    """Copy the hyperparameter refit cap onto a GP parameter dict.
+
+    ``max_iter`` is that cap (``preset_parameters("fast")`` sets 100).
+    ``num_iter`` and ``num_bigiter`` belong to the geometry search and stay
+    at the values the driver writes from the problem.
+    """
     if "hp_max_iter" in budget:
         params["max_iter"] = int(budget["hp_max_iter"])
-    if "num_iter" in budget:
-        params["num_iter"] = int(budget["num_iter"])
-    if "num_bigiter" in budget:
-        params["num_bigiter"] = int(budget["num_bigiter"])
     if "report_level" in budget:
         params["report_level"] = int(budget["report_level"])
     if "actdist_fro" in budget:
@@ -266,13 +268,14 @@ def _overlay_gp(params: dict, budget: dict) -> None:
 
 
 def _patch_dimer_budget(budget: dict) -> None:
-    """Apply the template caps inside the parameter dict the dimer driver builds.
+    """Apply the refit cap inside the parameter dict the dimer driver builds.
 
     ``GPDimer.run`` copies ``default_parameters`` and ``canonical_dimer_parameters``
-    and then sets ``num_bigiter`` from ``steps``. The caller passes that step
-    count separately. Patching the two builders is what reaches ``max_iter``.
+    and then sets ``T_dimer`` from ``fmax`` and ``num_bigiter`` from ``steps``.
+    The caller passes the problem force and the problem call cap as those two
+    arguments. Patching the builders is what reaches the refit ``max_iter``.
     """
-    if not any(key in budget for key in ("hp_max_iter", "num_iter", "num_bigiter", "report_level", "actdist_fro")):
+    if not any(key in budget for key in ("hp_max_iter", "report_level", "actdist_fro")):
         return
     import gpridge._api as api
     import gpridge._core as core
@@ -300,9 +303,77 @@ def _patch_dimer_budget(budget: dict) -> None:
 
 
 def _outer_steps(budget: dict, cap: int) -> int:
-    if "num_bigiter" in budget:
-        return int(budget["num_bigiter"])
+    """Outer geometry iterations. The problem call cap is the limit.
+
+    ``GPDimer.run`` stores ``steps`` in ``num_bigiter``. ``GPNEBSession.prepare``
+    stores ``steps`` in ``GPNEBConfig.max_outer_iter``. A fast-preset
+    ``num_bigiter`` is a geometry budget and is not read here. ``budget`` is
+    accepted so callers keep one signature.
+    """
+    del budget
     return int(cap)
+
+
+class _RecentRows:
+    """Keep the newest training geometries.
+
+    ``GPRCalculator`` drops the oldest stored geometry once the history is
+    longer than ``max_training_points``. Dimer and band searches expose the
+    same decision as ``retain_training_rows``.
+    """
+
+    def __init__(self, max_size: int):
+        self.max_size = int(max_size)
+
+    def retain_training_rows(self, rows):
+        count = len(rows)
+        if count <= self.max_size:
+            return list(range(count))
+        start = count - self.max_size
+        return list(range(start, count))
+
+
+def _arm_training_cap(budget: dict | None) -> None:
+    """Install a newest-row cap when the template sets ``max_training_points``.
+
+    The minimiser reads the same integer from ``MinimizationConfig``. Dimer
+    ``execute`` and the band drivers receive it as a training policy.
+    """
+    import gpridge._core as core
+
+    cap = int((budget or {}).get("max_training_points") or 0)
+    core._optbench_training_cap = cap
+    if getattr(core, "_optbench_training_wrapped", False):
+        return
+
+    def _policy():
+        size = int(getattr(core, "_optbench_training_cap", 0) or 0)
+        if size <= 0:
+            return None
+        return _RecentRows(size)
+
+    orig_execute = core.AtomicDimer.execute
+
+    def execute(self, *args, **kwargs):
+        policy = _policy()
+        if policy is not None:
+            self.set_training_policy(policy)
+        return orig_execute(self, *args, **kwargs)
+
+    def _with_policy(orig):
+        def wrapped(*args, **kwargs):
+            if kwargs.get("policy") is None:
+                policy = _policy()
+                if policy is not None:
+                    kwargs["policy"] = policy
+            return orig(*args, **kwargs)
+
+        return wrapped
+
+    core.AtomicDimer.execute = execute
+    core.run_ocineb = _with_policy(core.run_ocineb)
+    core.gp_neb = _with_policy(core.gp_neb)
+    core._optbench_training_wrapped = True
 
 
 def _minimize_config(force: float, cap: int, seed: int, budget: dict | None = None):
@@ -443,7 +514,9 @@ def _judge(counter, function, point, free, force_norm, cap, expected, *, norm: s
 def _band_job(job: dict) -> dict:
     _serial()
     from gpridge import GPNEB
-    from gpridge._core import NEBMode
+    from gpridge._core import ConvergenceNorm, NEBMode
+
+    _arm_training_cap(job.get("budget"))
 
     box = None if job["box"] is None else np.asarray(job["box"], dtype=np.float64)
     free = np.asarray(job["free"], dtype=bool)
@@ -485,6 +558,9 @@ def _band_job(job: dict) -> dict:
         )
         if budget:
             _overlay_gp(prepared.gp_params, budget)
+        prepared.gpneb_config.convergence_force_norm = (
+            ConvergenceNorm.LINF if str(job.get("norm", "l2")) == "linf" else ConvergenceNorm.L2
+        )
         if job["method"] == "ci-neb":
             prepared.gpneb_config.mode = NEBMode.Standard
         session.compute(prepared=prepared, fit_gp=False)
@@ -548,6 +624,8 @@ def _dimer_job(job: dict) -> dict:
     _serial()
     from gpridge import GPDimer
     from gpridge._core import ConvergenceNorm
+
+    _arm_training_cap(job.get("budget"))
 
     positions = np.asarray(job["positions"], dtype=np.float64).reshape(-1, 3)
     free = np.asarray(job["free"], dtype=bool)
@@ -641,9 +719,10 @@ def _dimer_job(job: dict) -> dict:
 
 def _cuh2_job(job: dict) -> dict:
     _serial()
-    from ase import Atoms
     from gpridge import GPDimer
     from gpridge._core import ConvergenceNorm
+
+    _arm_training_cap(job.get("budget"))
     from pypotlib import cpot
     from pypotlib.ase_adapters import PyPotLibCalc
 
@@ -968,6 +1047,7 @@ def _run_bands(root, problem, template, output, workers, work, limit, method) ->
                 "max_move": settings["max_move"],
                 "force": settings["force_norm"],
                 "cap": settings["cap"],
+                "norm": str((problem.get("convergence") or {}).get("norm", "l2")),
                 "seed": pair_seed(pair.name, base),
                 "method": method,
             }
@@ -1202,6 +1282,7 @@ def _run_saddle(root, problem, template, output, work, limit) -> dict:
     reactant[free] = minimum.reshape(-1, 3)
     near = neighbours(reactant, lengths, radius, listed)
     stop_at = int(limit) if limit else max_searches
+    _arm_training_cap(_budget(template))
     while connected_count < goal and searches < stop_at and searches < max_searches:
         searches += 1
         epicenter, shift, seed = displace(rng, free, listed, near, magnitude)
@@ -1224,7 +1305,7 @@ def _run_saddle(root, problem, template, output, work, limit) -> dict:
             dimer = GPDimer(
                 atoms,
                 oracle=calc,
-                gp=_gaussian_process(job.get("budget")),
+                gp=_gaussian_process(_budget(template)),
                 seed=pair_seed(f"search-{searches}", base),
                 orient=np.asarray(seed, dtype=np.float64),
                 convergence_force_norm=ConvergenceNorm.L2,
