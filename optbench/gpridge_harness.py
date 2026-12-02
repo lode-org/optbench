@@ -453,8 +453,14 @@ def _band_job(job: dict) -> dict:
     state = {"verifying": False}
     calc = BandCalc(job["kind"], box)
     attach_ase_counter(calc, int(job["cap"]), state, counter)
-    reactant = _atoms(job["reactant"], free, box, numbers, pbc)
-    product = _atoms(job["product"], free, box, numbers, pbc)
+    reactant_xyz = np.asarray(job["reactant"], dtype=np.float64).reshape(-1, 3)
+    product_xyz = np.asarray(job["product"], dtype=np.float64).reshape(-1, 3).copy()
+    # The library requires frozen coordinates to agree. This problem's frozen
+    # atoms differ by a fraction of a picometre, and the library rejects that residue.
+    if np.any(~free):
+        product_xyz[~free] = reactant_xyz[~free]
+    reactant = _atoms(reactant_xyz, free, box, numbers, pbc)
+    product = _atoms(product_xyz, free, box, numbers, pbc)
     error = ""
     client = None
     library_converged = False
