@@ -1,0 +1,18 @@
+partial true
+partial_reason incomplete
+ranked false
+library_build trace
+method gp-dimer
+bootstrap_seed 20261015
+successes 0
+nfailed 18
+n 18
+transition_states 0
+code gpridge
+code_version 1.0.0
+commit ffd7a79c73dd7891d3f6f038a539b22eb59960e3
+algorithm GP-dimer fast
+template gpridge/pt-island-gp-dimer-fast
+problem tsopt/pt-island
+tuning adjusted
+counter harness
