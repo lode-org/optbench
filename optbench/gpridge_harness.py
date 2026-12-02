@@ -232,6 +232,26 @@ def _budget(template: dict) -> dict:
     return budget
 
 
+def _gaussian_process(budget: dict | None):
+    """A process whose trailing refit uses the same caps as the search.
+
+    The dimer driver refits this process after the search, from its own
+    parameter dict. That dict is separate from the search parameters.
+    """
+    from gpridge import GaussianProcess
+    from gpridge._api import default_gpr_parameters
+
+    params = default_gpr_parameters()
+    budget = budget or {}
+    if "hp_max_iter" in budget:
+        params["max_iter"] = int(budget["hp_max_iter"])
+    if "report_level" in budget:
+        params["report_level"] = int(budget["report_level"])
+    if "actdist_fro" in budget:
+        params["actdist_fro"] = float(budget["actdist_fro"])
+    return GaussianProcess(gpr_params=params)
+
+
 def _overlay_gp(params: dict, budget: dict) -> None:
     if "hp_max_iter" in budget:
         params["max_iter"] = int(budget["hp_max_iter"])
@@ -422,7 +442,7 @@ def _judge(counter, function, point, free, force_norm, cap, expected, *, norm: s
 
 def _band_job(job: dict) -> dict:
     _serial()
-    from gpridge import GPNEB, GaussianProcess
+    from gpridge import GPNEB
     from gpridge._core import NEBMode
 
     box = None if job["box"] is None else np.asarray(job["box"], dtype=np.float64)
@@ -446,7 +466,7 @@ def _band_job(job: dict) -> dict:
             product,
             int(job["n_interior"]),
             oracle=calc,
-            gp=GaussianProcess(),
+            gp=_gaussian_process(job.get("budget")),
             seed=int(job["seed"]),
             verbose=False,
         )
@@ -520,7 +540,7 @@ def _band_job(job: dict) -> dict:
 
 def _dimer_job(job: dict) -> dict:
     _serial()
-    from gpridge import GPDimer, GaussianProcess
+    from gpridge import GPDimer
     from gpridge._core import ConvergenceNorm
 
     positions = np.asarray(job["positions"], dtype=np.float64).reshape(-1, 3)
@@ -553,7 +573,7 @@ def _dimer_job(job: dict) -> dict:
         dimer = GPDimer(
             atoms,
             oracle=calc,
-            gp=GaussianProcess(),
+            gp=_gaussian_process(job.get("budget")),
             seed=int(job["seed"]),
             orient=orient,
             convergence_force_norm=norm,
@@ -616,7 +636,7 @@ def _dimer_job(job: dict) -> dict:
 def _cuh2_job(job: dict) -> dict:
     _serial()
     from ase import Atoms
-    from gpridge import GPDimer, GaussianProcess
+    from gpridge import GPDimer
     from gpridge._core import ConvergenceNorm
     from pypotlib import cpot
     from pypotlib.ase_adapters import PyPotLibCalc
@@ -640,7 +660,7 @@ def _cuh2_job(job: dict) -> dict:
         dimer = GPDimer(
             atoms,
             oracle=calc,
-            gp=GaussianProcess(),
+            gp=_gaussian_process(job.get("budget")),
             seed=int(job["seed"]),
             orient=orientation,
             convergence_force_norm=ConvergenceNorm.LINF,
@@ -1192,13 +1212,13 @@ def _run_saddle(root, problem, template, output, work, limit) -> dict:
         library_converged = False
         point = None
         try:
-            from gpridge import GPDimer, GaussianProcess
+            from gpridge import GPDimer
             from gpridge._core import ConvergenceNorm
 
             dimer = GPDimer(
                 atoms,
                 oracle=calc,
-                gp=GaussianProcess(),
+                gp=_gaussian_process(job.get("budget")),
                 seed=pair_seed(f"search-{searches}", base),
                 orient=np.asarray(seed, dtype=np.float64),
                 convergence_force_norm=ConvergenceNorm.L2,
