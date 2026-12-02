@@ -5,8 +5,8 @@ library_build trace
 method gp-dimer
 bootstrap_seed 20261015
 successes 0
-nfailed 18
-n 18
+nfailed 19
+n 19
 transition_states 0
 code gpridge
 code_version 1.0.0
