@@ -119,8 +119,8 @@ def _parameters(method: str, problem: dict, budget: dict | None = None) -> dict:
     }
     for key, value in (budget or {}).items():
         row[key] = value
-    build = _library_build(template)
-    if build:
+    build = str(os.environ.get("OPTBENCH_GPRIDGE_BUILD") or "")
+    if build and "library_build" not in row:
         row["library_build"] = build
     return row
 
@@ -462,10 +462,9 @@ def _band_job(job: dict) -> dict:
         if job["method"] == "ci-neb":
             prepared.gpneb_config.mode = NEBMode.Standard
         session.compute(prepared=prepared, fit_gp=False)
-        result = session.result
-        client = int(result.oracle_calls)
-        library_converged = bool(result.converged)
-        image = int(result.max_energy_image)
+        client = int(session.oracle_calls)
+        library_converged = bool(session.converged)
+        image = int(session.max_energy_image)
         if 0 < image < len(session.images) - 1:
             point = np.asarray(session.images[image].get_positions(), dtype=np.float64)
     except Exception as exc:

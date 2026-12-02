@@ -1,0 +1,16 @@
+ranked false
+library_build trace
+method gp-dimer
+bootstrap_seed 20261015
+successes 0
+nfailed 200
+n 200
+transition_states 0
+code gpridge
+code_version 1.0.0
+commit ffd7a79c73dd7891d3f6f038a539b22eb59960e3
+algorithm GP-dimer fast
+template gpridge/lj38-gp-dimer-fast
+problem tsopt/LJ38
+tuning adjusted
+counter harness
