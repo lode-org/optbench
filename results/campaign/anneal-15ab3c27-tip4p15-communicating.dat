@@ -12,7 +12,7 @@ code_version 0.12.0 (communicating)
 commit 15ab3c27342e08fb532b8fc379277f26a25ed643
 algorithm cluster search
 template anneal/tip4p15-communicating
-tuning default
+tuning adjusted
 problem globalopt/tip4p15
 counter harness
 par2_mean 335774.6

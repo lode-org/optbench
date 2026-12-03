@@ -336,7 +336,7 @@
         }
       ],
       "template": "anneal/lj150-communicating",
-      "tuning": "default"
+      "tuning": "adjusted"
     }
   ],
   "schema": "optbench.result/v2",

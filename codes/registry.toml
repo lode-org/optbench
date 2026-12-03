@@ -457,7 +457,7 @@ repository = "https://github.com/HaoZeke/anneal"
 ref = "develop"
 commit = "15ab3c27342e08fb532b8fc379277f26a25ed643"
 committed = "2026-12-01"
-note = "develop 15ab3c27342e08fb532b8fc379277f26a25ed643, package 0.12.0. Ranked rows use cluster_search with the stock presets communicating and recommended. Quenches go through rgmin 0.5.2, the crate this pin links. Binary Lennard-Jones adds a species swap. A wide diameter ratio takes a softened constant-energy step before the full quench, plus a separate downhill unlike-pair exchange that is kept only when its own quench is strictly lower. Rigid TIP4P uses the stock water-site presets on the harness TIP4P potential. A rigid chart with more than ten bodies keeps the acceptance factor at 4. Ten bodies or fewer do not. Preset temperature, screen length, relax length, and record gradient stay on the preset. Documentation is https://anneal.rgoswami.me."
+note = "develop 15ab3c27342e08fb532b8fc379277f26a25ed643, package 0.12.0. cluster_search ships with recommended=True, so a recommended row is default. A communicating row sets communicating=True and is adjusted. Quenches go through rgmin 0.5.2, the crate this pin links. Binary Lennard-Jones adds a species swap. A wide diameter ratio takes a softened constant-energy step before the full quench, plus a separate downhill unlike-pair exchange that is kept only when its own quench is strictly lower. Rigid TIP4P uses the stock water-site presets on the harness TIP4P potential. A rigid chart with more than ten bodies keeps the acceptance factor at 4. Ten bodies or fewer do not. Preset temperature, screen length, relax length, and record gradient stay on the preset. Documentation is https://anneal.rgoswami.me."
 
 # generated ASE and Sella templates
 
