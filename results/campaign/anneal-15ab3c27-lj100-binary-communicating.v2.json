@@ -1434,7 +1434,7 @@
         }
       ],
       "template": "anneal/lj100-binary-communicating",
-      "tuning": "default"
+      "tuning": "adjusted"
     }
   ],
   "schema": "optbench.result/v2",

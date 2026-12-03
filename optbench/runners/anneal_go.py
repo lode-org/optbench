@@ -1,7 +1,8 @@
 """Anneal cluster search on the harness global-optimisation potentials.
 
-``cluster_search`` is the point-set driver. The two ranked presets are the
-stock constructors ``Config.communicating`` and ``Config.recommended``.
+``cluster_search`` is the point-set driver. It ships with
+``recommended=True``, so ``Config.recommended`` is the default class.
+``Config.communicating`` sets ``communicating=True`` and is adjusted.
 Binary Lennard-Jones passes a species label and a diameter per atom.
 Rigid TIP4P uses the stock water-site presets. The archived angle-axis
 file is centres followed by rotations, and that block is the start.
@@ -61,8 +62,10 @@ class SearchStop(KeyboardInterrupt):
 def preset_flags(name: str) -> dict[str, bool]:
     """Flags for one stock preset.
 
+    ``recommended`` matches the shipped default of ``cluster_search``.
+    ``communicating`` sets ``communicating=True`` and is adjusted.
     ``recommended=False`` selects ``Config.for_cluster``. ``derived=True``
-    selects ``Config.derived``. Neither is a ranked row.
+    selects ``Config.derived``. Neither of those two is a ranked row.
     """
     if name == "recommended":
         return {"recommended": True, "derived": False, "communicating": False, "ras": False}

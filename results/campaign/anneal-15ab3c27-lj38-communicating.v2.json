@@ -1696,7 +1696,7 @@
         }
       ],
       "template": "anneal/lj38-communicating",
-      "tuning": "default"
+      "tuning": "adjusted"
     }
   ],
   "schema": "optbench.result/v2",

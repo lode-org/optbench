@@ -352,7 +352,7 @@
         }
       ],
       "template": "anneal/lj98-communicating",
-      "tuning": "default"
+      "tuning": "adjusted"
     }
   ],
   "schema": "optbench.result/v2",
