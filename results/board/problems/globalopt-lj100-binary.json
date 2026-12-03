@@ -261,7 +261,7 @@
       "source": "campaign",
       "success_rate": 0.0,
       "template": "anneal/lj100-binary-communicating",
-      "tuning": "default",
+      "tuning": "adjusted",
       "unit": "force calls"
     },
     {
