@@ -1,0 +1,185 @@
+{
+  "bootstrap_resamples": 2000,
+  "bootstrap_seed": 20261015,
+  "note": "The problem energy bound is the success rule. The harness counter is the call count.",
+  "par_factor": 2,
+  "problem": "globalopt/tip4p15",
+  "runs": [
+    {
+      "algorithm": "cluster search",
+      "cap": 10000000,
+      "code": "anneal-15ab3c27",
+      "code_version": "0.12.0 (communicating)",
+      "commit": "15ab3c27342e08fb532b8fc379277f26a25ed643",
+      "entry": "anneal-15ab3c27-tip4p15-communicating",
+      "metrics": {
+        "bootstrap_resamples": 2000,
+        "bootstrap_seed": 20261015,
+        "cap": 10000000,
+        "includes_failures": true,
+        "iqr": 345309.0,
+        "iqr_high": 649291.0,
+        "iqr_low": 0.0,
+        "mean": 335774.6,
+        "median": 348411.0,
+        "median_high": 689337.0,
+        "median_low": 40046.0,
+        "n": 5,
+        "n_cap": 0,
+        "n_crash": 0,
+        "n_divergence": 0,
+        "n_wrong_stationary": 0,
+        "nfailed": 0,
+        "par2_mean": 335774.6,
+        "par_applied": true,
+        "par_factor": 2,
+        "q25": 127885.0,
+        "q75": 473194.0,
+        "rate_high": 1.0,
+        "rate_low": 0.5655175352168251,
+        "scoring": "par2-bootstrap",
+        "success_only_mean": 335774.6,
+        "success_rate": 1.0,
+        "successes": 5
+      },
+      "parameters": {
+        "anneal_commit": "15ab3c27342e08fb532b8fc379277f26a25ed643",
+        "bodies": "water_sites",
+        "budget_factor": 3,
+        "cap": 10000000,
+        "centered": false,
+        "emit_seed": true,
+        "layout": "block",
+        "potential": "tip4p",
+        "preset": "communicating",
+        "reference_energy": -628.3722525077,
+        "rgmin_version": "0.5.2",
+        "rigid": true,
+        "seed_base": 20261018,
+        "tolerance": 0.001
+      },
+      "present_source": true,
+      "problem": "globalopt/tip4p15",
+      "provenance": {
+        "code": "anneal-15ab3c27",
+        "code_version": "0.12.0 (communicating)",
+        "commit": "15ab3c27342e08fb532b8fc379277f26a25ed643",
+        "machine": {
+          "arch": "x86_64",
+          "compiler": "GCC 13.3.0",
+          "cpu": "Intel(R) Xeon(R) Processor",
+          "machine": "x86_64",
+          "node": "unspecified",
+          "num_cpu": "8",
+          "os": "Linux 6.12.113+",
+          "python": "3.12.3",
+          "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+          "system": "Linux"
+        },
+        "parameters": {
+          "anneal_commit": "15ab3c27342e08fb532b8fc379277f26a25ed643",
+          "bodies": "water_sites",
+          "budget_factor": 3,
+          "cap": 10000000,
+          "centered": false,
+          "emit_seed": true,
+          "layout": "block",
+          "potential": "tip4p",
+          "preset": "communicating",
+          "reference_energy": -628.3722525077,
+          "rgmin_version": "0.5.2",
+          "rigid": true,
+          "seed_base": 20261018,
+          "tolerance": 0.001
+        }
+      },
+      "starts": [
+        {
+          "counter": "harness",
+          "energy": -628.3719171466757,
+          "error": "",
+          "failure": null,
+          "force_calls": 127885,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 127882,
+            "obj_calls": 127884
+          },
+          "reasons": [],
+          "seed": 20261018,
+          "start": "0",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -628.3713271598663,
+          "error": "",
+          "failure": null,
+          "force_calls": 40046,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 40043,
+            "obj_calls": 40045
+          },
+          "reasons": [],
+          "seed": 20261023,
+          "start": "5",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -628.3716738052128,
+          "error": "",
+          "failure": null,
+          "force_calls": 689337,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 689334,
+            "obj_calls": 689336
+          },
+          "reasons": [],
+          "seed": 20261025,
+          "start": "7",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -628.3714662507272,
+          "error": "",
+          "failure": null,
+          "force_calls": 473194,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 473191,
+            "obj_calls": 473193
+          },
+          "reasons": [],
+          "seed": 20261026,
+          "start": "8",
+          "success": true
+        },
+        {
+          "counter": "harness",
+          "energy": -628.3720889993832,
+          "error": "",
+          "failure": null,
+          "force_calls": 348411,
+          "preset": "communicating",
+          "profile": {
+            "grad_calls": 348408,
+            "obj_calls": 348410
+          },
+          "reasons": [],
+          "seed": 20261028,
+          "start": "10",
+          "success": true
+        }
+      ],
+      "template": "anneal/tip4p15-communicating",
+      "tuning": "default"
+    }
+  ],
+  "schema": "optbench.result/v2",
+  "scoring": "par2-bootstrap",
+  "status": "partial"
+}
