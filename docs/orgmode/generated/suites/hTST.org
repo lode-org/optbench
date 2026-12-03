@@ -24,11 +24,12 @@
    <div class="bench-scroll">
    <table class="bench-sortable leader" data-bench="codes">
    <caption>A shorter bar is a lower cost on the log scale for that problem. Select a column heading to sort.</caption>
-   <thead><tr><th>Rank</th><th>Problem</th><th>Code</th><th title="Lowest cost for this code. A shorter bar is a lower cost on the shared log scale.">Best</th><th title="Median of this code&#x27;s costs on that problem.">Median</th><th title="Share of runs that finished.">Success</th><th title="Mean cost of the runs. A failure counts as twice the cap.">PAR-2</th></tr></thead><tbody>
+   <thead><tr><th>Rank</th><th>Problem</th><th>Code</th><th title="Settings recorded for the best row of this code.">Tuning</th><th title="Lowest cost for this code. A shorter bar is a lower cost on the shared log scale.">Best</th><th title="Median of this code&#x27;s costs on that problem.">Median</th><th title="Share of runs that finished.">Success</th><th title="Mean cost of the runs. A failure counts as twice the cap.">PAR-2</th></tr></thead><tbody>
    <tr class="is-best group-start">
    <td class="rank-cell" data-label="Rank"><span class="rank r1">1</span></td>
    <td class="problem" data-label="Problem"><a href="hTST/Al.html">EAM aluminum</a></td>
    <td class="code" data-label="Code"><a href="../codes/eon-svn.html">Eon svn</a></td>
+   <td data-label="Tuning">—</td>
    <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:32.3665%"><i></i></span><span class="bar-num">21070</span></td>
    <td class="num" data-label="Median">24970</td>
    <td class="num" data-label="Success">—<sup>1</sup></td>
@@ -38,6 +39,7 @@
    <td class="rank-cell" data-label="Rank"><span class="rank r1">1</span></td>
    <td class="problem" data-label="Problem"><a href="hTST/Pt.html">Pt heptamer island</a></td>
    <td class="code" data-label="Code"><a href="../codes/tsase.html">TSASE</a></td>
+   <td data-label="Tuning">—</td>
    <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:46.7164%"><i></i></span><span class="bar-num">293200</span></td>
    <td class="num" data-label="Median">2.47555e+06</td>
    <td class="num" data-label="Success">—<sup>1</sup></td>
@@ -47,6 +49,7 @@
    <td class="rank-cell" data-label="Rank"><span class="rank r2">2</span></td>
    <td class="problem" data-label="Problem"><a href="hTST/Pt.html">Pt heptamer island</a></td>
    <td class="code" data-label="Code"><a href="../codes/eon-svn.html">Eon svn</a></td>
+   <td data-label="Tuning">—</td>
    <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:69.5482%"><i></i></span><span class="bar-num">496000</span></td>
    <td class="num" data-label="Median">752950</td>
    <td class="num" data-label="Success">—<sup>1</sup></td>
@@ -56,6 +59,7 @@
    <td class="rank-cell" data-label="Rank"><span class="rank r3">3</span></td>
    <td class="problem" data-label="Problem"><a href="hTST/Pt.html">Pt heptamer island</a></td>
    <td class="code" data-label="Code"><a href="../codes/eon.html">eOn</a></td>
+   <td data-label="Tuning">—</td>
    <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:78.3469%"><i></i></span><span class="bar-num">607393</span></td>
    <td class="num" data-label="Median">639460</td>
    <td class="num" data-label="Success">100.0%</td>

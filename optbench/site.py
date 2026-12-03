@@ -654,7 +654,7 @@ def _write_code_pages(root: Path, document: dict) -> None:
         "",
         "Each code has its own page.",
         "The name is the registry page name.",
-        "A ranked row is one version and one stock method.",
+        "A ranked row is one version and one method. Adjusted settings rank, and the tuning column names them.",
         "Archived rows that spell the same code are on that page.",
         "",
         '#+INCLUDE: "../include/codes.org"',

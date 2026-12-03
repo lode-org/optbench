@@ -889,90 +889,98 @@
   "over_budget": [],
   "profile": {
     "area_log10": {
-      "ASE (3.29.0) \u00b7 NEB-FIRE": 1.0072926777987063,
-      "COMPASS (1.0.0) \u00b7 COMPASS": 1.0072926777987063,
-      "Eon svn (r2549) \u00b7 FIRE": 0.7988872961851808,
-      "Eon svn (r2549) \u00b7 LBFGS": 1.076761138336548,
-      "Eon svn (r2549) \u00b7 QuickMin": 0.5441696075464275,
-      "LAMMPS (30 Sep 2026) \u00b7 CI-NEB-fire": 0.5210134540338136,
-      "LAMMPS (30 Sep 2026) \u00b7 CI-NEB-quickmin": 0.21998345836983246,
-      "TSASE (1.0) \u00b7 CI-NEB": 0.4747011470085858,
+      "ASE (3.29.0) \u00b7 NEB-FIRE": 0.011578076756306972,
+      "COMPASS (1.0.0) \u00b7 COMPASS": 0.011578076756306972,
+      "Eon svn (r2549) \u00b7 FIRE": 0.011578076756306972,
+      "Eon svn (r2549) \u00b7 LBFGS": 0.17367115134460454,
+      "Eon svn (r2549) \u00b7 QuickMin": 0.0,
+      "GPRidge (1.0.0) \u00b7 gp-neb": 1.2041199826559248,
+      "LAMMPS (30 Sep 2026) \u00b7 CI-NEB-fire": 0.0,
+      "LAMMPS (30 Sep 2026) \u00b7 CI-NEB-quickmin": 0.0,
+      "TSASE (1.0) \u00b7 CI-NEB": 0.0,
       "TSASE (1.0) \u00b7 NEB": 0.0,
-      "eOn ((develop 500350d9) \u00b7 CG) \u00b7 CG": 0.6831065286221112,
-      "eOn ((develop 500350d9) \u00b7 FIRE) \u00b7 FIRE": 0.7988872961851808,
-      "eOn ((develop 500350d9) \u00b7 LBFGS) \u00b7 LBFGS": 1.1346515221180828,
-      "eOn ((develop 500350d9) \u00b7 QuickMin) \u00b7 QuickMin": 0.5441696075464275,
-      "eOn (3.6.0) \u00b7 LBFGS": 0.3357642259329021,
-      "eOn (SVN r2549) \u00b7 CG": 0.752574989159953,
-      "eOn (develop f6817b53) (3.6.0) \u00b7 CG": 0.8220434496977949,
-      "eOn (eOn (develop 500350d9)) \u00b7 CG": 0.6831065286221112,
-      "eOn (eOn (develop 500350d9)) \u00b7 LBFGS": 1.1346515221180828,
-      "geodesic (1.0.0) \u00b7 CI-NEB geodesic": 0.7988872961851808,
-      "geodesic (1.0.0) \u00b7 CI-NEB-LBFGS geodesic": 1.169385752387004,
-      "geodesic (1.0.0) \u00b7 NEB-FIRE geodesic": 1.0536049848239342,
-      "rgsaddle (0.2.2) \u00b7 CI-NEB": 0.7988872961851808,
-      "rgsaddle (0.2.2) \u00b7 CI-NEB energy-weighted": 0.752574989159953,
-      "rgsaddle (0.2.2) \u00b7 IDPP CI-NEB": 0.752574989159953,
+      "eOn ((develop 500350d9) \u00b7 CG) \u00b7 CG": 0.0,
+      "eOn ((develop 500350d9) \u00b7 FIRE) \u00b7 FIRE": 0.011578076756306972,
+      "eOn ((develop 500350d9) \u00b7 LBFGS) \u00b7 LBFGS": 0.17367115134460454,
+      "eOn ((develop 500350d9) \u00b7 QuickMin) \u00b7 QuickMin": 0.0,
+      "eOn (3.6.0) \u00b7 LBFGS": 0.023156153512613943,
+      "eOn (SVN r2549) \u00b7 CG": 0.0,
+      "eOn (develop f6817b53) (3.6.0) \u00b7 CG": 0.011578076756306972,
+      "eOn (eOn (develop 500350d9)) \u00b7 CG": 0.0,
+      "eOn (eOn (develop 500350d9)) \u00b7 LBFGS": 0.17367115134460454,
+      "geodesic (1.0.0) \u00b7 CI-NEB geodesic": 0.0,
+      "geodesic (1.0.0) \u00b7 CI-NEB-LBFGS geodesic": 0.17367115134460454,
+      "geodesic (1.0.0) \u00b7 NEB-FIRE geodesic": 0.011578076756306972,
+      "rgsaddle (0.2.2) \u00b7 CI-NEB": 0.0,
+      "rgsaddle (0.2.2) \u00b7 CI-NEB energy-weighted": 0.011578076756306972,
+      "rgsaddle (0.2.2) \u00b7 IDPP CI-NEB": 0.0,
       "rgsaddle (0.2.2) \u00b7 NEB": 0.0,
-      "rgsaddle (0.2.2) \u00b7 OCI-NEB": 0.7988872961851808,
-      "rgsaddle (0.2.2) \u00b7 S-IDPP CI-NEB": 0.752574989159953
+      "rgsaddle (0.2.2) \u00b7 OCI-NEB": 0.0,
+      "rgsaddle (0.2.2) \u00b7 S-IDPP CI-NEB": 0.011578076756306972
     },
     "rho": {
       "ASE (3.29.0) \u00b7 NEB-FIRE": [
         0.0,
-        0.8461538461538461,
-        1.0,
-        1.0,
-        1.0
+        0.0,
+        0.0,
+        0.0,
+        0.07692307692307693
       ],
       "COMPASS (1.0.0) \u00b7 COMPASS": [
         0.0,
-        0.8461538461538461,
-        1.0,
-        1.0,
-        1.0
+        0.0,
+        0.0,
+        0.0,
+        0.07692307692307693
       ],
       "Eon svn (r2549) \u00b7 FIRE": [
         0.0,
-        0.15384615384615385,
-        1.0,
-        1.0,
-        1.0
+        0.0,
+        0.0,
+        0.0,
+        0.07692307692307693
       ],
       "Eon svn (r2549) \u00b7 LBFGS": [
-        0.15384615384615385,
-        1.0,
-        1.0,
-        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.07692307692307693,
         1.0
       ],
       "Eon svn (r2549) \u00b7 QuickMin": [
         0.0,
         0.0,
-        0.3076923076923077,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "GPRidge (1.0.0) \u00b7 gp-neb": [
+        1.0,
+        1.0,
+        1.0,
         1.0,
         1.0
       ],
       "LAMMPS (30 Sep 2026) \u00b7 CI-NEB-fire": [
         0.0,
         0.0,
-        0.23076923076923078,
-        1.0,
-        1.0
+        0.0,
+        0.0,
+        0.0
       ],
       "LAMMPS (30 Sep 2026) \u00b7 CI-NEB-quickmin": [
         0.0,
         0.0,
         0.0,
-        0.23076923076923078,
-        1.0
+        0.0,
+        0.0
       ],
       "TSASE (1.0) \u00b7 CI-NEB": [
         0.0,
         0.0,
-        0.07692307692307693,
-        1.0,
-        1.0
+        0.0,
+        0.0,
+        0.0
       ],
       "TSASE (1.0) \u00b7 NEB": [
         0.0,
@@ -983,108 +991,108 @@
       ],
       "eOn ((develop 500350d9) \u00b7 CG) \u00b7 CG": [
         0.0,
-        0.07692307692307693,
-        0.6923076923076923,
-        1.0,
-        1.0
+        0.0,
+        0.0,
+        0.0,
+        0.0
       ],
       "eOn ((develop 500350d9) \u00b7 FIRE) \u00b7 FIRE": [
         0.0,
-        0.15384615384615385,
-        1.0,
-        1.0,
-        1.0
+        0.0,
+        0.0,
+        0.0,
+        0.07692307692307693
       ],
       "eOn ((develop 500350d9) \u00b7 LBFGS) \u00b7 LBFGS": [
-        0.5384615384615384,
-        1.0,
-        1.0,
-        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.07692307692307693,
         1.0
       ],
       "eOn ((develop 500350d9) \u00b7 QuickMin) \u00b7 QuickMin": [
         0.0,
         0.0,
-        0.3076923076923077,
-        1.0,
-        1.0
+        0.0,
+        0.0,
+        0.0
       ],
       "eOn (3.6.0) \u00b7 LBFGS": [
         0.0,
-        0.15384615384615385,
-        0.15384615384615385,
-        0.3076923076923077,
-        1.0
+        0.0,
+        0.0,
+        0.0,
+        0.15384615384615385
       ],
       "eOn (SVN r2549) \u00b7 CG": [
         0.0,
-        0.07692307692307693,
-        0.9230769230769231,
-        1.0,
-        1.0
+        0.0,
+        0.0,
+        0.0,
+        0.0
       ],
       "eOn (develop f6817b53) (3.6.0) \u00b7 CG": [
         0.0,
-        0.23076923076923078,
-        1.0,
-        1.0,
-        1.0
+        0.0,
+        0.0,
+        0.0,
+        0.07692307692307693
       ],
       "eOn (eOn (develop 500350d9)) \u00b7 CG": [
         0.0,
-        0.07692307692307693,
-        0.6923076923076923,
-        1.0,
-        1.0
+        0.0,
+        0.0,
+        0.0,
+        0.0
       ],
       "eOn (eOn (develop 500350d9)) \u00b7 LBFGS": [
-        0.5384615384615384,
-        1.0,
-        1.0,
-        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.07692307692307693,
         1.0
       ],
       "geodesic (1.0.0) \u00b7 CI-NEB geodesic": [
         0.0,
-        0.15384615384615385,
-        1.0,
-        1.0,
-        1.0
+        0.0,
+        0.0,
+        0.0,
+        0.0
       ],
       "geodesic (1.0.0) \u00b7 CI-NEB-LBFGS geodesic": [
-        0.7692307692307693,
-        1.0,
-        1.0,
-        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.07692307692307693,
         1.0
       ],
       "geodesic (1.0.0) \u00b7 NEB-FIRE geodesic": [
         0.0,
-        1.0,
-        1.0,
-        1.0,
-        1.0
+        0.0,
+        0.0,
+        0.0,
+        0.07692307692307693
       ],
       "rgsaddle (0.2.2) \u00b7 CI-NEB": [
         0.0,
-        0.15384615384615385,
-        1.0,
-        1.0,
-        1.0
+        0.0,
+        0.0,
+        0.0,
+        0.0
       ],
       "rgsaddle (0.2.2) \u00b7 CI-NEB energy-weighted": [
         0.0,
         0.0,
-        1.0,
-        1.0,
-        1.0
+        0.0,
+        0.0,
+        0.07692307692307693
       ],
       "rgsaddle (0.2.2) \u00b7 IDPP CI-NEB": [
         0.0,
         0.0,
-        1.0,
-        1.0,
-        1.0
+        0.0,
+        0.0,
+        0.0
       ],
       "rgsaddle (0.2.2) \u00b7 NEB": [
         0.0,
@@ -1095,17 +1103,17 @@
       ],
       "rgsaddle (0.2.2) \u00b7 OCI-NEB": [
         0.0,
-        0.15384615384615385,
-        1.0,
-        1.0,
-        1.0
+        0.0,
+        0.0,
+        0.0,
+        0.0
       ],
       "rgsaddle (0.2.2) \u00b7 S-IDPP CI-NEB": [
         0.0,
         0.0,
-        1.0,
-        1.0,
-        1.0
+        0.0,
+        0.0,
+        0.07692307692307693
       ]
     },
     "solved": {
@@ -1114,6 +1122,7 @@
       "Eon svn (r2549) \u00b7 FIRE": 1.0,
       "Eon svn (r2549) \u00b7 LBFGS": 1.0,
       "Eon svn (r2549) \u00b7 QuickMin": 1.0,
+      "GPRidge (1.0.0) \u00b7 gp-neb": 1.0,
       "LAMMPS (30 Sep 2026) \u00b7 CI-NEB-fire": 1.0,
       "LAMMPS (30 Sep 2026) \u00b7 CI-NEB-quickmin": 1.0,
       "TSASE (1.0) \u00b7 CI-NEB": 1.0,
@@ -1147,6 +1156,58 @@
   },
   "ranked": [
     {
+      "asv_commit": "",
+      "call_unit": "total",
+      "cap": 10000,
+      "code": "gpridge",
+      "code_version": "1.0.0",
+      "commit": "ffd7a79c73dd7891d3f6f038a539b22eb59960e3",
+      "counter": "harness",
+      "entry": "gpridge-1.0.0-pt-heptamer-gp-local-published",
+      "failure_note": "",
+      "failures": {
+        "cap": 0,
+        "crash": 0,
+        "divergence": 0,
+        "wrong_stationary": 0
+      },
+      "family": "band",
+      "family_rank": 1,
+      "fd_calls": 0.0,
+      "full_n": 13,
+      "hessian_calls": 0.0,
+      "kind": "",
+      "label": "GPRidge (1.0.0) \u00b7 gp-neb",
+      "max_calls": 60.0,
+      "mean_calls": 29.076923076923077,
+      "mean_per_image": 3.6346153846153846,
+      "median": 26.0,
+      "median_calls": 26.0,
+      "median_high": 30.0,
+      "median_low": 25.0,
+      "median_per_image": 3.25,
+      "method": "gp-neb",
+      "min_calls": 19.0,
+      "n": 13,
+      "nfailed": 0,
+      "note": "starts.jsonl",
+      "origin": "harness",
+      "par2_mean": 29.076923076923077,
+      "path": "results/campaign/gpridge-1.0.0-pt-heptamer-gp-local-published.dat",
+      "problem": "neb/Pt-heptamer",
+      "published": null,
+      "rank_cost": 29.076923076923077,
+      "registry_match": true,
+      "scored": true,
+      "short": false,
+      "short_reason": "",
+      "source": "campaign",
+      "success_rate": 1.0,
+      "template": "gpridge/pt-heptamer-gp-local-published",
+      "tuning": "adjusted",
+      "unit": "force calls per band"
+    },
+    {
       "asv_commit": "21ca7a8cdb95342b07929c946488380ef3d90bfb",
       "call_unit": "total",
       "cap": 10000,
@@ -1163,7 +1224,7 @@
         "wrong_stationary": 0
       },
       "family": "band",
-      "family_rank": 1,
+      "family_rank": 2,
       "fd_calls": 0.0,
       "full_n": 13,
       "hessian_calls": 0.0,
@@ -1371,7 +1432,7 @@
         "wrong_stationary": 0
       },
       "family": "band",
-      "family_rank": 2,
+      "family_rank": 3,
       "fd_calls": 0.0,
       "full_n": 13,
       "hessian_calls": 0.0,
@@ -1475,7 +1536,7 @@
         "wrong_stationary": 0
       },
       "family": "band",
-      "family_rank": 3,
+      "family_rank": 4,
       "fd_calls": 0.0,
       "full_n": 13,
       "hessian_calls": 0.0,
@@ -1683,7 +1744,7 @@
         "wrong_stationary": 0
       },
       "family": "band",
-      "family_rank": 4,
+      "family_rank": 5,
       "fd_calls": 0.0,
       "full_n": 13,
       "hessian_calls": 0.0,
@@ -1735,7 +1796,7 @@
         "wrong_stationary": 0
       },
       "family": "band",
-      "family_rank": 5,
+      "family_rank": 6,
       "fd_calls": 0.0,
       "full_n": 13,
       "hessian_calls": 0.0,
@@ -1787,7 +1848,7 @@
         "wrong_stationary": 0
       },
       "family": "band",
-      "family_rank": 6,
+      "family_rank": 7,
       "fd_calls": 0.0,
       "full_n": 13,
       "hessian_calls": 0.0,
@@ -1839,7 +1900,7 @@
         "wrong_stationary": 0
       },
       "family": "band",
-      "family_rank": 7,
+      "family_rank": 8,
       "fd_calls": 0.0,
       "full_n": 13,
       "hessian_calls": 0.0,
@@ -1891,7 +1952,7 @@
         "wrong_stationary": 0
       },
       "family": "band",
-      "family_rank": 8,
+      "family_rank": 9,
       "fd_calls": 0.0,
       "full_n": 13,
       "hessian_calls": 0.0,
@@ -1943,7 +2004,7 @@
         "wrong_stationary": 0
       },
       "family": "band",
-      "family_rank": 9,
+      "family_rank": 10,
       "fd_calls": 0.0,
       "full_n": 13,
       "hessian_calls": 0.0,
@@ -2255,7 +2316,7 @@
         "wrong_stationary": 0
       },
       "family": "band",
-      "family_rank": 10,
+      "family_rank": 11,
       "fd_calls": 0.0,
       "full_n": 13,
       "hessian_calls": 0.0,
@@ -2307,7 +2368,7 @@
         "wrong_stationary": 0
       },
       "family": "band",
-      "family_rank": 11,
+      "family_rank": 12,
       "fd_calls": 0.0,
       "full_n": 13,
       "hessian_calls": 0.0,
@@ -2359,7 +2420,7 @@
         "wrong_stationary": 0
       },
       "family": "band",
-      "family_rank": 12,
+      "family_rank": 13,
       "fd_calls": 0.0,
       "full_n": 13,
       "hessian_calls": 0.0,
@@ -2463,7 +2524,7 @@
         "wrong_stationary": 0
       },
       "family": "band",
-      "family_rank": 13,
+      "family_rank": 14,
       "fd_calls": 0.0,
       "full_n": 13,
       "hessian_calls": 0.0,
@@ -2515,7 +2576,7 @@
         "wrong_stationary": 0
       },
       "family": "band",
-      "family_rank": 14,
+      "family_rank": 15,
       "fd_calls": 0.0,
       "full_n": 13,
       "hessian_calls": 0.0,
@@ -2601,6 +2662,58 @@
       "source": "campaign",
       "success_rate": 0.0,
       "template": "gpridge/pt-heptamer-ci-neb-fast",
+      "tuning": "adjusted",
+      "unit": "force calls per band"
+    },
+    {
+      "asv_commit": "",
+      "call_unit": "total",
+      "cap": 10000,
+      "code": "gpridge",
+      "code_version": "1.0.0",
+      "commit": "ffd7a79c73dd7891d3f6f038a539b22eb59960e3",
+      "counter": "harness",
+      "entry": "gpridge-1.0.0-pt-heptamer-ci-neb-published",
+      "failure_note": "",
+      "failures": {
+        "cap": 0,
+        "crash": 0,
+        "divergence": 0,
+        "wrong_stationary": 0
+      },
+      "family": "band",
+      "family_rank": null,
+      "fd_calls": 0.0,
+      "full_n": 13,
+      "hessian_calls": 0.0,
+      "kind": "",
+      "label": "GPRidge (1.0.0) \u00b7 ci-neb",
+      "max_calls": 810.0,
+      "mean_calls": 647.5384615384615,
+      "mean_per_image": 80.9423076923077,
+      "median": 618.0,
+      "median_calls": 618.0,
+      "median_high": 714.0,
+      "median_low": 602.0,
+      "median_per_image": 77.25,
+      "method": "ci-neb",
+      "min_calls": 426.0,
+      "n": 13,
+      "nfailed": 0,
+      "note": "starts.jsonl",
+      "origin": "harness",
+      "par2_mean": 647.5384615384615,
+      "path": "results/campaign/gpridge-1.0.0-pt-heptamer-ci-neb-published.dat",
+      "problem": "neb/Pt-heptamer",
+      "published": null,
+      "rank_cost": 647.5384615384615,
+      "registry_match": true,
+      "scored": true,
+      "short": true,
+      "short_reason": "result file sets ranked false",
+      "source": "campaign",
+      "success_rate": 1.0,
+      "template": "gpridge/pt-heptamer-ci-neb-published",
       "tuning": "adjusted",
       "unit": "force calls per band"
     },

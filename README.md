@@ -28,7 +28,7 @@ A committed campaign or asv row keeps the label it was recorded with, so `oracle
 For a first command, `docs/orgmode/tutorial.org` runs without a compiled client: two Atomic Simulation Environment (ASE) optimizers on 100 Lennard-Jones 38 starts, scored and plotted.
 It is the Tutorial page on the site.
 
-`uv run optbench board` reads `results/campaign` and `results/asv` and writes `results/board` plus the v2 table on the Board page. It does not start a search. A band method is ranked on the harness force-call total across every image, and the per-image mean is a second column from that same total. A ranked row is one code, one version, and one stock method. Older full versions stay in the same tables. A run that is both a campaign file and an asv track is one row, with the source kept as a column. A row that used fewer starts than the problem's full set stays off the ranked table. An asv result that covers one start stays out of the ranked mean.
+`uv run optbench board` reads `results/campaign` and `results/asv` and writes `results/board` plus the v2 table on the Board page. It does not start a search. A band method is ranked on the harness force-call total across every image, and the per-image mean is a second column from that same total. A ranked row is one code, one version, and one method. Adjusted settings rank, and the tuning column shows which settings the row used. Older full versions stay in the same tables. A run that is both a campaign file and an asv track is one row, with the source kept as a column. A row that used fewer starts than the problem's full set stays off the ranked table. An asv result that covers one start stays out of the ranked mean.
 
 `uv run optbench board --output DIR` writes the JSON, the SVG plots, and the Board page include `v2-board.org` under `DIR`.
 It leaves `docs/` as it was.
@@ -159,7 +159,7 @@ uv run optbench/sella_lj38.py \
 
 The recorded file is `results/campaign/sella-2.6.0-ts-lj38.dat`: mean 93, two starts at the step cap. Sella 0.1.1 was mean 69.55 with none failed. Those 0.1.1 rows stay in the same tables as the later rows.
 
-ASE 3.29.0 and Sella 2.6.0 templates live under `templates/ase/` and `templates/sella/`. A default row is the library constructor. An adjusted row is the archived script when one exists, and it stays off the ranked table. Force calls are calculator evaluations counted by the harness, for both codes. The ranked set is:
+ASE 3.29.0 and Sella 2.6.0 templates live under `templates/ase/` and `templates/sella/`. A default row is the library constructor. An adjusted row is the archived script when one exists, and it stays on the ranked table. The tuning column shows the settings. Force calls are calculator evaluations counted by the harness, for both codes. The ranked set is:
 
 ```bash
 uv run --group campaign optbench campaign-ase --workers 4 --output-dir results/campaign
@@ -409,6 +409,6 @@ The template is a separate file under `templates/`.
 It fails when the template `code` and `commit` name no pin in `codes/registry.toml`.
 `docs/asv.md` lists the steps that add an asv track for the pin.
 `uv run optbench board` writes the ranked table.
-A ranked row is one code, one version, and one stock method or preset.
+A ranked row is one code, one version, and one method or preset. Adjusted settings stay on the ranked table.
 A row with fewer starts than the problem's full set stays off the ranked table.
-`docs/design/par2.md` defines `tuning` as `default` or `adjusted`.
+`docs/design/par2.md` defines `tuning`. Adjusted settings stay on the ranked table.

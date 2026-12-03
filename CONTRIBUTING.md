@@ -120,6 +120,6 @@ The template is a separate file under `templates/`.
 It fails when the template `code` and `commit` name no pin in `codes/registry.toml`.
 `docs/asv.md` lists the steps that add an asv track for the pin.
 `uv run optbench board` writes the ranked table.
-A ranked row is one code, one version, and one stock method or preset.
+A ranked row is one code, one version, and one method or preset. Adjusted settings stay on the ranked table.
 A row with fewer starts than the problem's full set stays off the ranked table.
-`docs/design/par2.md` defines `tuning` as `default` or `adjusted`.
+`docs/design/par2.md` defines `tuning`. Adjusted settings stay on the ranked table.

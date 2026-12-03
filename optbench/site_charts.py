@@ -383,7 +383,7 @@ def _cost_chart(title: str, rows: list[dict]) -> str:
     else:
         y += 8
     for row, value, mid in zip(rows, values, row_mids):
-        code = str(row.get("code") or "")
+        code = str(row.get("code_label") or row.get("code") or "")
         parts.append("<g>")
         parts.append(f"<title>{_esc(code)}: {_fmt(value)}</title>")
         parts.append(

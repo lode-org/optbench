@@ -5,7 +5,9 @@
 ``uv run optbench board render`` reads the saved rows in
 ``results/board/index.json`` and writes the PNG and WebP thumbnails.
 Those thumbnails are not stored in git.
-A ranked row is one code, one version, and one stock method or preset.
+A ranked row is one code, one version, and one method or preset.
+Adjusted settings stay on the ranked table. The tuning column names
+the settings that row used.
 Harness rows use the v2 PAR-2 mean. An archived row uses its published
 primary number and sits in the same tables.
 
@@ -18,7 +20,8 @@ An asv result that covers one start is short.
 The full set is the problem file's sample, or the Morse archive when
 that file gives no sample count. It is not the largest campaign file.
 A result that sets ``ranked false``, or the previous short token, stays
-off the ranked table. A row that is not the stock method stays off too.
+off the ranked table. An adjusted configuration stays on the ranked
+table as its own row. A row whose tuning is tuned stays off.
 A campaign file and an asv track for the same run are one row. Two full
 versions of one method are two rows.
 """
@@ -53,6 +56,7 @@ from .families import (
     is_adjusted,
     method_name,
     row_label,
+    tuning_text,
     version_text,
 )
 from .pins import pin_gap, same_commit
@@ -1278,7 +1282,11 @@ def _prefer_row(group: list[dict]) -> dict:
 
 
 def _collapse_methods(rows: list[dict]) -> list[dict]:
-    """One ranked row per code, version, and method. Short rows stay as they are."""
+    """One stock row per code, version, and method.
+
+    An adjusted configuration stays its own row, so a changed parameter
+    set is not folded into the stock method. Short rows stay as they are.
+    """
     other: list[dict] = []
     groups: dict[tuple, list[dict]] = defaultdict(list)
     for row in rows:
@@ -1389,8 +1397,8 @@ def rank_violations(document: dict) -> list[str]:
             label = str(row.get("label") or row.get("template") or row.get("entry") or "")
             if row.get("short"):
                 errors.append(f"short row {ident} {label}")
-            if is_adjusted(row):
-                errors.append(f"adjusted row {ident} {label}")
+            if _row_is_tuned(row):
+                errors.append(f"tuned row {ident} {label}")
             reason = str(row.get("short_reason") or "")
             if "ranked false" in reason:
                 errors.append(f"unranked row {ident} {label}")
@@ -1398,9 +1406,13 @@ def rank_violations(document: dict) -> list[str]:
 
 
 def _row_is_tuned(row: dict) -> bool:
-    """A tuned template or a ``tuning = "tuned"`` row stays off the board."""
+    """A tuned template or ``tuning`` ``tuned`` stays off the ranked table.
+
+    Adjusted settings rank. The tuning column shows which settings a row used.
+    """
+    tuning = str(row.get("tuning") or row.get("profile") or "").strip().lower()
     template = str(row.get("template") or "")
-    return template.endswith("-tuned") or row.get("tuned") is True or row.get("tuning") == "tuned"
+    return tuning == "tuned" or template.endswith("-tuned") or row.get("tuned") is True
 
 
 def build_board(root: Path) -> dict:
@@ -1466,7 +1478,7 @@ def build_board(root: Path) -> dict:
             elif not row.get("comparable"):
                 held_client.append(row)
                 not_comparable.append(row)
-            elif is_adjusted(row):
+            elif _row_is_tuned(row):
                 held_adjusted.append(row)
                 withheld.append(row)
             elif row.get("_over_budget"):
@@ -1734,6 +1746,7 @@ def _show_per_image(problem: dict) -> bool:
 def _headers(problem: dict) -> list[str]:
     headers = [
         "Row",
+        "Tuning",
         "Family",
         "Family rank",
         "Unit",
@@ -1755,6 +1768,7 @@ def ranked_cells(row: dict, per_image: bool) -> list[tuple[str, str]]:
     """
     cells = [
         ("label", str(row.get("label") or "")),
+        ("tuning", tuning_text(row)),
         ("family", family_title(str(row.get("family") or ""))),
         ("family_rank", "" if row.get("family_rank") is None else str(row.get("family_rank"))),
         ("unit", str(row.get("unit") or "")),
@@ -1777,6 +1791,7 @@ def family_cells(row: dict) -> list[tuple[str, str]]:
     return [
         ("family_rank", "" if row.get("family_rank") is None else str(row.get("family_rank"))),
         ("label", str(row.get("label") or "")),
+        ("tuning", tuning_text(row)),
         ("rank_cost", _format_number(row.get("rank_cost"))),
         ("unit", str(row.get("unit") or "")),
         ("hessian_calls", _format_number(row.get("hessian_calls"))),
@@ -1830,8 +1845,10 @@ def gap_paragraph(problem: dict, unparsed: list[dict] | None = None) -> str:
         bits.append(f"{_joined_names(missing)} {kind} are not yet on the harness counter")
     if other:
         bits.append(f"{_joined_names(other)} {kind} are off the ranked table")
-    if problem.get("short") or problem.get("withheld"):
-        bits.append("A run short of the full set, or a run that is not the stock method, stays off the ranked table")
+    if problem.get("short"):
+        bits.append("A run short of the full set stays off the ranked table")
+    if problem.get("withheld"):
+        bits.append("A row whose tuning is tuned stays off the ranked table")
     if unparsed:
         bits.append("Files with no per-start harness record stay off the ranked table")
     if not bits and not problem.get("ranked"):
@@ -2069,7 +2086,7 @@ def _caption(per_image: bool) -> str:
 
 
 def _family_table(problem: dict, family_id: str, rows: list[dict]) -> str:
-    headers = ["Rank", "Row", "Cost", "Unit", "Hessians", "FD calls", "Runs"]
+    headers = ["Rank", "Row", "Tuning", "Cost", "Unit", "Hessians", "FD calls", "Runs"]
     lines = [
         '<div class="bench-scroll">',
         (

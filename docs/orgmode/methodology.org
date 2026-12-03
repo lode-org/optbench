@@ -15,6 +15,21 @@ A run that fails counts as twice the cap.
 The success rate is the share of runs that finished.
 A dash means the row did not record a success rate.
 
+* Tuning
+
+tuning names the settings a row used.
+
+default means every optimizer parameter is the value the code ships.
+
+adjusted means a parameter was changed, including a change that copies the 2014 archive.
+Adjusted settings stay on the ranked table.
+The tuning column on the board and on the problem pages shows that value.
+
+ablation means the optimizer parameters match a stock row and one input is exchanged, such as the initial path.
+That row stays on the ranked table.
+
+The token tuned stays off the ranked table.
+
 * Archived scores
 
 An archived score is the average of the runs that finished under the cap.
