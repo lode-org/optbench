@@ -41,8 +41,9 @@ COORDINATES: dict[str, int] = {
     "hTST/Al": 303,
 }
 
-# Result-file tokens that keep a row off the ranked table. Both the
-# previous spellings and the renamed spellings are rejected.
+# ``tuned`` is the rejected spelling and stays off the ranked table.
+# ``adjusted`` is a settings class. Those rows rank, and the table
+# shows the tuning value. The set is still the pair the older gate used.
 ADJUSTED_TOKENS = frozenset({"tuned", "adjusted"})
 SHORT_TOKENS = frozenset({"partial", "short"})
 
@@ -184,11 +185,30 @@ def family_of(method: str, *, suite: str = "", kind: str = "") -> str:
 
 
 def is_adjusted(row: dict) -> bool:
+    """True when the recorded settings differ from the stock method.
+
+    The row stays out of the stock-method collapse so that configuration
+    remains visible. An ``adjusted`` row then ranks. A ``tuned`` row is
+    withheld on its own.
+    """
     tuning = str(row.get("tuning") or row.get("profile") or "").strip().lower()
     if tuning in ADJUSTED_TOKENS:
         return True
     template = str(row.get("template") or "")
     return template.endswith("-tuned") or template.endswith("-adjusted")
+
+
+def tuning_text(row: dict) -> str:
+    """Settings class shown on the board and the problem pages."""
+    text = str(row.get("tuning") or row.get("profile") or "").strip()
+    if text:
+        return text
+    template = str(row.get("template") or "")
+    if template.endswith("-tuned"):
+        return "tuned"
+    if template.endswith("-adjusted"):
+        return "adjusted"
+    return "—"
 
 
 def is_short_token(value: str) -> bool:

@@ -381,6 +381,8 @@ def _format_rate(value: float | None) -> str:
 
 def code_summaries(problem: dict, ranked: list[dict], registry: list[dict]) -> list[dict]:
     """Best and median ranked cost, and the success rate of the best row, per code."""
+    from .families import tuning_text
+
     grouped: dict[str, list[dict]] = defaultdict(list)
     for row in ranked:
         grouped[code_page_name(row, registry)].append(row)
@@ -393,9 +395,12 @@ def code_summaries(problem: dict, ranked: list[dict], registry: list[dict]) -> l
         values = [item[0] for item in scored]
         best_value, best_row = scored[0]
         par2 = best_row.get("par2_mean")
+        tuning = tuning_text(best_row)
         found.append(
             {
                 "code": code,
+                "code_label": code if tuning == "—" else f"{code} ({tuning})",
+                "tuning": tuning,
                 "best": best_value,
                 "median": float(statistics.median(values)),
                 "success": _success(best_row),
@@ -476,6 +481,7 @@ def leaderboard_html(items: list[dict], *, show_problem: bool, bench: str) -> st
     headers.extend(
         [
             _th("Code"),
+            _th("Tuning", "Settings recorded for the best row of this code."),
             _th("Best", "Lowest cost for this code. A shorter bar is a lower cost on the shared log scale."),
             _th("Median", "Median of this code's costs on that problem."),
             _th("Success", "Share of runs that finished."),
@@ -528,6 +534,9 @@ def leaderboard_html(items: list[dict], *, show_problem: bool, bench: str) -> st
             '<td class="code" data-label="Code">'
             f'<a href="{_cell(item.get("code_href") or "")}">{_cell(item.get("code") or "")}</a></td>'
         )
+        lines.append(
+            f'<td data-label="Tuning">{_cell(item.get("tuning") or "—")}</td>'
+        )
         if fraction is None:
             bar = ""
         else:
@@ -549,7 +558,7 @@ def leaderboard_html(items: list[dict], *, show_problem: bool, bench: str) -> st
         lines.append(f'<td class="num" data-label="PAR-2">{_cell(par2 or "—")}{par2_mark}</td>')
         lines.append("</tr>")
     if not items:
-        span = 7 if show_problem else 6
+        span = 8 if show_problem else 7
         lines.append(f'<tr><td colspan="{span}">No ranked row.</td></tr>')
     lines.append("</tbody></table></div>")
     for index, note in enumerate(notes, start=1):
@@ -709,7 +718,7 @@ def write_suite_plot(suite: str, series: list[dict], directory: Path) -> str | N
 
     for axis, title in zip(axes[:, 0], problems):
         rows = [row for row in series if row["title"] == title]
-        labels = [row["code"] for row in rows]
+        labels = [str(row.get("code_label") or row["code"]) for row in rows]
         values = [float(row["best"]) for row in rows]
         _style_axes(axis)
         axis.set_title(title)
