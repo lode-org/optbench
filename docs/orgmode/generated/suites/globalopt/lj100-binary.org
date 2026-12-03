@@ -45,6 +45,7 @@
    </tr>
    </tbody></table></div>
    <p class="bench-note">The tables below list every ranked row, by method family and overall.</p>
+   <p class="bench-gaps">A run short of the full set, or a run that is not the stock method, stays off the ranked table.</p>
    <p class="bench-gaps" data-board-note="failures">These archived rows rank on the value each one published, which leaves out any failure. The failure rule has no score for them, for the reason given with each.</p><ul><li>GMIN · basin-hopping (the entry records no failure count)</li><li>eOn (r2156) · eon-basinhopping (the entry records no failure count)</li></ul>
    <h3>Basin hopping / global</h3>
    <div class="bench-scroll">

@@ -43,6 +43,7 @@
    </tr>
    </tbody></table></div>
    <p class="bench-note">The tables below list every ranked row, by method family and overall.</p>
+   <p class="bench-gaps">A run short of the full set, or a run that is not the stock method, stays off the ranked table.</p>
    <h3>Basin hopping / global</h3>
    <div class="bench-scroll">
    <table class="bench-sortable" data-board-table="family" data-family="global" data-problem="globalopt/lj150">
