@@ -49,7 +49,7 @@
       "source": "campaign",
       "success_rate": 1.0,
       "template": "eon/ts-pt-dimer-m100",
-      "tuning": "",
+      "tuning": "memory 100",
       "unit": "force calls"
     },
     {
@@ -101,7 +101,7 @@
       "source": "campaign",
       "success_rate": 1.0,
       "template": "eon/ts-pt-dimer",
-      "tuning": "",
+      "tuning": "default",
       "unit": "force calls"
     }
   ],
@@ -414,7 +414,7 @@
       "source": "archive",
       "success_rate": null,
       "template": "",
-      "tuning": "",
+      "tuning": "first order (forward finite differences)",
       "unit": "force calls"
     },
     {
@@ -513,7 +513,7 @@
       "source": "archive",
       "success_rate": null,
       "template": "",
-      "tuning": "",
+      "tuning": "first order (forward finite differences)",
       "unit": "force calls"
     },
     {

@@ -723,7 +723,7 @@ def _problem_preamble(root: Path, problem: dict, ranked: list[dict], note: str =
     from .site_pages import atom_text, recorded_runs, system_text
 
     system = system_text(problem)
-    atoms = atom_text(problem)
+    atoms = atom_text(problem, root)
     runs, run_note = recorded_runs(root, problem, ranked)
     caps = [text for label, text in _bits(problem) if label == "Cap"]
     cap = ", ".join(caps)

@@ -386,7 +386,7 @@
       "source": "archive",
       "success_rate": null,
       "template": "",
-      "tuning": "",
+      "tuning": "first order (front finite differences)",
       "unit": "force calls"
     },
     {
@@ -480,7 +480,7 @@
       "source": "archive",
       "success_rate": null,
       "template": "",
-      "tuning": "",
+      "tuning": "first order (forward finite differences)",
       "unit": "force calls"
     },
     {

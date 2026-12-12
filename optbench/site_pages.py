@@ -90,7 +90,9 @@ def code_page_name(row: dict, registry: list[dict]) -> str:
             return identified
         return code
     inferred = _infer_empty(row, registry)
-    return inferred or "unknown"
+    if inferred:
+        return inferred
+    return "not recorded"
 
 
 def group_pins(registry: list[dict]) -> list[tuple[str, list[dict]]]:
@@ -290,7 +292,7 @@ def system_text(problem: dict) -> str:
     return kind
 
 
-def atom_text(problem: dict) -> str:
+def atom_text(problem: dict, root: Path | None = None) -> str:
     remark = str(problem.get("remark") or "")
     found = re.search(r"(\d+)-atom", remark)
     if found:
@@ -300,11 +302,214 @@ def atom_text(problem: dict) -> str:
     coords = coordinate_count(problem)
     if coords and coords % 3 == 0:
         return str(coords // 3)
+    if root is not None:
+        counted = structure_atom_count(root, problem)
+        if counted:
+            return counted
     title = str(problem.get("title") or "")
     found = re.search(r"\bPt\s+(\d+)\b", title)
     if found:
         return found.group(1)
     return ""
+
+
+def structure_atom_count(root: Path, problem: dict) -> str:
+    """Atom count a structure file states in its header.
+
+    The count is used only when every geometry that states one agrees, or
+    when a single initial file states a count its own records match.
+    A coordinate list with no header is left blank. Finite-difference
+    calls stay on the coordinate count already stored for the problem.
+    """
+    path = _geometry_path(root, problem)
+    if path is None:
+        return ""
+    counts = _stated_atom_counts(path)
+    if len(counts) == 1:
+        return str(next(iter(counts)))
+    return ""
+
+
+def _geometry_path(root: Path, problem: dict) -> Path | None:
+    from .campaign import geometry_archive
+
+    try:
+        return geometry_archive(root, problem)
+    except (OSError, ValueError, FileNotFoundError, KeyError):
+        directory = (problem.get("input") or {}).get("directory")
+        if not directory:
+            return None
+        path = root / str(directory)
+        return path if path.is_dir() else None
+
+
+def _stated_atom_counts(path: Path) -> set[int]:
+    if path.is_dir():
+        return _directory_atom_counts(path)
+    count = _file_atom_count(path)
+    return {count} if count else set()
+
+
+# Problem configs name a start ``initial_%d`` or ``*-init_*``. The token
+# ``init`` has to begin the filename or follow a non-alphanumeric character.
+# A name that merely contains those letters, such as ``finite.con``, does not.
+_INITIAL_FILE = re.compile(r"(^|[^a-z0-9])init")
+
+
+def _counts_from_names(found: dict[str, int]) -> set[int]:
+    """Shared count, or the one initial file when the others disagree.
+
+    Directories and tarball members use the same filename rule.
+    """
+    counts = set(found.values())
+    if len(counts) == 1:
+        return counts
+    matched = [
+        count
+        for name, count in found.items()
+        if _INITIAL_FILE.search(Path(name).name.casefold())
+    ]
+    if len(matched) == 1:
+        return set(matched)
+    return set()
+
+
+def _directory_atom_counts(path: Path) -> set[int]:
+    found: dict[str, int] = {}
+    for child in sorted(path.iterdir()):
+        if not child.is_file():
+            continue
+        count = _file_atom_count(child)
+        if count:
+            found[child.name] = count
+    return _counts_from_names(found)
+
+
+def _file_atom_count(path: Path) -> int | None:
+    import tarfile
+
+    name = path.name.casefold()
+    if tarfile.is_tarfile(path):
+        counts = _tar_atom_counts(path)
+        if len(counts) == 1:
+            return next(iter(counts))
+        return None
+    try:
+        if name.endswith(".traj"):
+            return _traj_atom_count(path.read_bytes())
+        text = path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return None
+    if name.endswith(".con"):
+        return _con_atom_count(text)
+    if name.endswith(".xyz"):
+        return _xyz_atom_count(text)
+    if text.startswith("conf "):
+        return _conf_atom_count(text)
+    return None
+
+
+def _tar_atom_counts(path: Path) -> set[int]:
+    import tarfile
+
+    found: dict[str, int] = {}
+    try:
+        tar = tarfile.open(path, "r:*")
+    except (OSError, tarfile.TarError):
+        return set()
+    with tar:
+        for member in tar.getmembers():
+            if not member.isfile():
+                continue
+            name = member.name.casefold()
+            if not name.endswith((".con", ".xyz", ".traj")):
+                continue
+            extracted = tar.extractfile(member)
+            if extracted is None:
+                continue
+            raw = extracted.read()
+            if name.endswith(".traj"):
+                count = _traj_atom_count(raw)
+            else:
+                text = raw.decode("utf-8", errors="replace")
+                count = _con_atom_count(text) if name.endswith(".con") else _xyz_atom_count(text)
+            if count:
+                found[member.name] = count
+    return _counts_from_names(found)
+
+
+def _con_atom_count(text: str) -> int | None:
+    from .pes import read_con
+
+    try:
+        coords, _free, _box = read_con(text)
+    except (OSError, ValueError):
+        return None
+    count = int(coords.shape[0])
+    return count if count > 0 else None
+
+
+def _xyz_atom_count(text: str) -> int | None:
+    """Atom count when every XYZ frame header states the same count."""
+    lines = text.splitlines()
+    index = 0
+    counts: list[int] = []
+    while index < len(lines):
+        if not lines[index].strip():
+            index += 1
+            continue
+        header = lines[index].split()
+        try:
+            count = int(header[0])
+        except (ValueError, IndexError):
+            return None
+        if count < 1:
+            return None
+        start = index + 2
+        end = start + count
+        if end > len(lines):
+            return None
+        for line in lines[start:end]:
+            parts = line.split()
+            if len(parts) < 4:
+                return None
+            try:
+                float(parts[1])
+                float(parts[2])
+                float(parts[3])
+            except ValueError:
+                return None
+        counts.append(count)
+        index = end
+    if len(set(counts)) != 1:
+        return None
+    return counts[0]
+
+
+def _traj_atom_count(data: bytes) -> int | None:
+    """ASE trajectory frame shape ``[natoms, 3]`` written in the file."""
+    found = {int(item) for item in re.findall(rb'"ndarray"\s*:\s*\[\[(\d+)\s*,\s*3\]', data)}
+    if len(found) == 1:
+        count = next(iter(found))
+        return count if count > 0 else None
+    return None
+
+
+def _conf_atom_count(text: str) -> int | None:
+    """``conf N width`` followed by N records of that width."""
+    tokens = text.split()
+    if len(tokens) < 3 or tokens[0] != "conf":
+        return None
+    try:
+        announced = int(tokens[1])
+        width = int(tokens[2])
+    except ValueError:
+        return None
+    if announced < 1 or width < 1:
+        return None
+    if len(tokens) - 3 != announced * width:
+        return None
+    return announced
 
 
 def run_text(root: Path, problem: dict) -> str:
@@ -615,9 +820,13 @@ def leaderboard_html(items: list[dict], *, show_problem: bool, bench: str) -> st
                 '<td class="problem" data-label="Problem">'
                 f'<a href="{_cell(item.get("problem_href") or "")}">{_cell(item.get("problem_title") or "")}</a></td>'
             )
+        code = str(item.get("code") or "")
+        tip = ""
+        if code == "not recorded":
+            tip = ' title="The archive entry names the algorithm, not the code."'
         lines.append(
             '<td class="code" data-label="Code">'
-            f'<a href="{_cell(item.get("code_href") or "")}">{_cell(item.get("code") or "")}</a></td>'
+            f'<a href="{_cell(item.get("code_href") or "")}"{tip}>{_cell(code)}</a></td>'
         )
         lines.append(
             f'<td data-label="Tuning">{_cell(item.get("tuning") or "—")}</td>'
@@ -671,7 +880,7 @@ def suite_tables(
                 "title": human_title(problem, by_slug),
                 "href": f"{suite}/{problem['problem']}.html",
                 "system": system_text(problem),
-                "atoms": atom_text(problem),
+                "atoms": atom_text(problem, root),
                 "runs": runs,
                 "note": note,
                 "view": view,
@@ -995,10 +1204,10 @@ def _first_sentence(text: str) -> str:
 
 def code_blurb(name: str, pins: list[dict]) -> str:
     """What the code is, from the registry role and the first sentence of a note."""
-    if name == "unknown" and not pins:
+    if name == "not recorded" and not pins:
         return (
-            "These archived files have no code field, and the entry name does not match a registry id. "
-            "They stay on this page."
+            "The archived benchmark file records no code field, and the entry name does not match a registry id. "
+            "The archive entry names the algorithm, not the code."
         )
     if not pins:
         return "The registry has no pin for this code string. The rows below use the spelling on the archived file."

@@ -208,7 +208,7 @@
       "source": "campaign",
       "success_rate": 0.14,
       "template": "eon/de-lj38-lbfgs-m100",
-      "tuning": "",
+      "tuning": "memory 100",
       "unit": "force calls"
     },
     {
@@ -263,7 +263,7 @@
       "source": "campaign",
       "success_rate": 0.12,
       "template": "eon/de-lj38-lbfgs",
-      "tuning": "",
+      "tuning": "default",
       "unit": "force calls"
     },
     {
@@ -318,7 +318,7 @@
       "source": "campaign",
       "success_rate": 0.5084745762711864,
       "template": "eon/de-pt-lbfgs-m100",
-      "tuning": "",
+      "tuning": "memory 100",
       "unit": "force calls"
     },
     {
@@ -373,7 +373,7 @@
       "source": "campaign",
       "success_rate": 0.5423728813559322,
       "template": "eon/de-pt-lbfgs",
-      "tuning": "",
+      "tuning": "default",
       "unit": "force calls"
     },
     {
@@ -633,7 +633,7 @@
       "source": "campaign",
       "success_rate": 1.0,
       "template": "eon/neb-pt-lbfgs-m100",
-      "tuning": "",
+      "tuning": "memory 100",
       "unit": "force calls per band"
     },
     {
@@ -685,7 +685,7 @@
       "source": "campaign",
       "success_rate": 1.0,
       "template": "eon/neb-pt-lbfgs",
-      "tuning": "",
+      "tuning": "default",
       "unit": "force calls per band"
     },
     {
@@ -845,7 +845,7 @@
       "source": "campaign",
       "success_rate": 0.855,
       "template": "eon/ts-lj38-dimer-m100",
-      "tuning": "",
+      "tuning": "memory 100",
       "unit": "force calls"
     },
     {
@@ -901,7 +901,7 @@
       "source": "campaign",
       "success_rate": 0.845,
       "template": "eon/ts-lj38-dimer",
-      "tuning": "",
+      "tuning": "default",
       "unit": "force calls"
     },
     {
@@ -953,7 +953,7 @@
       "source": "campaign",
       "success_rate": 1.0,
       "template": "eon/ts-pt-dimer-m100",
-      "tuning": "",
+      "tuning": "memory 100",
       "unit": "force calls"
     },
     {
@@ -1005,7 +1005,7 @@
       "source": "campaign",
       "success_rate": 1.0,
       "template": "eon/ts-pt-dimer",
-      "tuning": "",
+      "tuning": "default",
       "unit": "force calls"
     }
   ],
@@ -1697,7 +1697,7 @@
           "source": "campaign",
           "success_rate": 0.14,
           "template": "eon/de-lj38-lbfgs-m100",
-          "tuning": "",
+          "tuning": "memory 100",
           "unit": "force calls"
         },
         {
@@ -1752,7 +1752,7 @@
           "source": "campaign",
           "success_rate": 0.12,
           "template": "eon/de-lj38-lbfgs",
-          "tuning": "",
+          "tuning": "default",
           "unit": "force calls"
         }
       ],
@@ -2203,7 +2203,7 @@
           "source": "archive",
           "success_rate": null,
           "template": "",
-          "tuning": "",
+          "tuning": "first order (forward finite differences)",
           "unit": "force calls"
         },
         {
@@ -7548,7 +7548,7 @@
           "source": "campaign",
           "success_rate": 0.5084745762711864,
           "template": "eon/de-pt-lbfgs-m100",
-          "tuning": "",
+          "tuning": "memory 100",
           "unit": "force calls"
         },
         {
@@ -7603,7 +7603,7 @@
           "source": "campaign",
           "success_rate": 0.5423728813559322,
           "template": "eon/de-pt-lbfgs",
-          "tuning": "",
+          "tuning": "default",
           "unit": "force calls"
         }
       ],
@@ -7957,7 +7957,7 @@
           "source": "archive",
           "success_rate": null,
           "template": "",
-          "tuning": "",
+          "tuning": "first order (forward finite differences)",
           "unit": "force calls"
         },
         {
@@ -13279,7 +13279,7 @@
           "source": "archive",
           "success_rate": null,
           "template": "",
-          "tuning": "",
+          "tuning": "max=10 tol=1",
           "unit": "force calls"
         },
         {
@@ -13326,7 +13326,7 @@
           "source": "archive",
           "success_rate": null,
           "template": "",
-          "tuning": "",
+          "tuning": "max=50 tol=1",
           "unit": "force calls"
         },
         {
@@ -13852,7 +13852,7 @@
           "source": "archive",
           "success_rate": null,
           "template": "",
-          "tuning": "",
+          "tuning": "max=10, tol=1",
           "unit": "force calls"
         },
         {
@@ -13951,7 +13951,7 @@
           "source": "archive",
           "success_rate": null,
           "template": "",
-          "tuning": "",
+          "tuning": "max=50, tol=0.05",
           "unit": "force calls"
         },
         {
@@ -14050,7 +14050,7 @@
           "source": "archive",
           "success_rate": null,
           "template": "",
-          "tuning": "",
+          "tuning": "max=10, tol=0.05",
           "unit": "force calls"
         },
         {
@@ -14097,7 +14097,7 @@
           "source": "archive",
           "success_rate": null,
           "template": "",
-          "tuning": "",
+          "tuning": "max=50, tol=1",
           "unit": "force calls"
         },
         {
@@ -14144,7 +14144,7 @@
           "source": "archive",
           "success_rate": null,
           "template": "",
-          "tuning": "",
+          "tuning": "max=50, tol=1",
           "unit": "force calls"
         },
         {
@@ -14191,7 +14191,7 @@
           "source": "archive",
           "success_rate": null,
           "template": "",
-          "tuning": "",
+          "tuning": "max=10, tol=1",
           "unit": "force calls"
         },
         {
@@ -14238,7 +14238,7 @@
           "source": "archive",
           "success_rate": null,
           "template": "",
-          "tuning": "",
+          "tuning": "max=10, tol=0.05",
           "unit": "force calls"
         },
         {
@@ -14285,7 +14285,7 @@
           "source": "archive",
           "success_rate": null,
           "template": "",
-          "tuning": "",
+          "tuning": "max=50, tol=0.05",
           "unit": "force calls"
         },
         {
@@ -14384,7 +14384,7 @@
           "source": "archive",
           "success_rate": null,
           "template": "",
-          "tuning": "",
+          "tuning": "max=50, tol=5",
           "unit": "force calls"
         },
         {
@@ -14934,7 +14934,7 @@
           "source": "archive",
           "success_rate": null,
           "template": "",
-          "tuning": "",
+          "tuning": "first order (front finite differences)",
           "unit": "force calls"
         },
         {
@@ -15028,7 +15028,7 @@
           "source": "archive",
           "success_rate": null,
           "template": "",
-          "tuning": "",
+          "tuning": "first order (forward finite differences)",
           "unit": "force calls"
         },
         {
@@ -17015,7 +17015,7 @@
           "source": "archive",
           "success_rate": null,
           "template": "",
-          "tuning": "",
+          "tuning": "maxstep=0.25",
           "unit": "force calls"
         },
         {
@@ -17166,7 +17166,7 @@
           "source": "archive",
           "success_rate": null,
           "template": "",
-          "tuning": "",
+          "tuning": "maxstep=0.1 optimizer='maxatom'",
           "unit": "force calls"
         },
         {
@@ -17317,7 +17317,7 @@
           "source": "archive",
           "success_rate": null,
           "template": "",
-          "tuning": "",
+          "tuning": "memory 100, max move 0.2",
           "unit": "force calls"
         },
         {
@@ -17364,7 +17364,7 @@
           "source": "archive",
           "success_rate": null,
           "template": "",
-          "tuning": "",
+          "tuning": "M=100 maxstep=0.2",
           "unit": "force calls"
         },
         {
@@ -17416,7 +17416,7 @@
           "source": "campaign",
           "success_rate": 1.0,
           "template": "eon/lj38-lbfgs-m100",
-          "tuning": "",
+          "tuning": "memory 100",
           "unit": "force calls"
         },
         {
@@ -17463,7 +17463,7 @@
           "source": "archive",
           "success_rate": null,
           "template": "",
-          "tuning": "",
+          "tuning": "memory 100, max move 0.2, initial diagonal inverse hessian 0.004 distance squared per energy",
           "unit": "force calls"
         },
         {
@@ -17973,7 +17973,7 @@
           "source": "archive",
           "success_rate": null,
           "template": "",
-          "tuning": "",
+          "tuning": "M=5 maxstep=0.2",
           "unit": "force calls"
         },
         {
@@ -18020,7 +18020,7 @@
           "source": "archive",
           "success_rate": null,
           "template": "",
-          "tuning": "",
+          "tuning": "M=5 maxstep=0.2",
           "unit": "force calls"
         },
         {
@@ -18114,7 +18114,7 @@
           "source": "archive",
           "success_rate": null,
           "template": "",
-          "tuning": "",
+          "tuning": "maxstep=0.1",
           "unit": "force calls"
         },
         {
@@ -18265,7 +18265,7 @@
           "source": "archive",
           "success_rate": null,
           "template": "",
-          "tuning": "",
+          "tuning": "alpha_0=0.001",
           "unit": "force calls"
         },
         {
@@ -19806,7 +19806,7 @@
           "source": "archive",
           "success_rate": null,
           "template": "",
-          "tuning": "",
+          "tuning": "maxstep=0.1",
           "unit": "force calls"
         },
         {
@@ -20160,7 +20160,7 @@
           "source": "archive",
           "success_rate": null,
           "template": "",
-          "tuning": "",
+          "tuning": "alpha=0.001",
           "unit": "force calls"
         },
         {
@@ -23753,7 +23753,7 @@
           "source": "archive",
           "success_rate": null,
           "template": "",
-          "tuning": "",
+          "tuning": "maxstep=0.1 optimizer='maxatom'",
           "unit": "force calls"
         },
         {
@@ -24112,7 +24112,7 @@
           "source": "archive",
           "success_rate": null,
           "template": "",
-          "tuning": "",
+          "tuning": "maxstep=0.1",
           "unit": "force calls"
         },
         {
@@ -24419,7 +24419,7 @@
           "source": "archive",
           "success_rate": null,
           "template": "",
-          "tuning": "",
+          "tuning": "memory 100, max move 2.0",
           "unit": "force calls"
         },
         {
@@ -24669,7 +24669,7 @@
           "source": "archive",
           "success_rate": null,
           "template": "",
-          "tuning": "",
+          "tuning": "memory 100, max move 0.2, initial diagonal inverse hessian 0.04 distance squared per energy",
           "unit": "force calls"
         },
         {
@@ -24976,7 +24976,7 @@
           "source": "campaign",
           "success_rate": 1.0,
           "template": "eon/morse-lbfgs-m100",
-          "tuning": "",
+          "tuning": "memory 100",
           "unit": "force calls"
         },
         {
@@ -25335,7 +25335,7 @@
           "source": "archive",
           "success_rate": null,
           "template": "",
-          "tuning": "",
+          "tuning": "alpha_0=0.04",
           "unit": "force calls"
         },
         {
@@ -26147,7 +26147,7 @@
           "source": "archive",
           "success_rate": null,
           "template": "",
-          "tuning": "",
+          "tuning": "alpha=0.001",
           "unit": "force calls"
         },
         {
@@ -29483,7 +29483,7 @@
           "source": "campaign",
           "success_rate": 1.0,
           "template": "eon/neb-pt-lbfgs-m100",
-          "tuning": "",
+          "tuning": "memory 100",
           "unit": "force calls per band"
         },
         {
@@ -29535,7 +29535,7 @@
           "source": "campaign",
           "success_rate": 1.0,
           "template": "eon/neb-pt-lbfgs",
-          "tuning": "",
+          "tuning": "default",
           "unit": "force calls per band"
         }
       ],
@@ -29588,7 +29588,7 @@
               "source": "archive",
               "success_rate": null,
               "template": "",
-              "tuning": "",
+              "tuning": "memory 20, max move 0.2",
               "unit": "force calls per image"
             },
             {
@@ -29917,7 +29917,7 @@
               "source": "archive",
               "success_rate": null,
               "template": "",
-              "tuning": "",
+              "tuning": "max move 0.20",
               "unit": "force calls per image"
             },
             {
@@ -31730,7 +31730,7 @@
           "source": "asv",
           "success_rate": 1.0,
           "template": "eon/neb-pt-lbfgs",
-          "tuning": "",
+          "tuning": "default",
           "unit": "force calls per band"
         },
         {
@@ -33995,7 +33995,7 @@
           "source": "campaign",
           "success_rate": 0.855,
           "template": "eon/ts-lj38-dimer-m100",
-          "tuning": "",
+          "tuning": "memory 100",
           "unit": "force calls"
         },
         {
@@ -34051,7 +34051,7 @@
           "source": "campaign",
           "success_rate": 0.845,
           "template": "eon/ts-lj38-dimer",
-          "tuning": "",
+          "tuning": "default",
           "unit": "force calls"
         }
       ],
@@ -34477,7 +34477,7 @@
           "source": "archive",
           "success_rate": null,
           "template": "",
-          "tuning": "",
+          "tuning": "first order (forward finite differences)",
           "unit": "force calls"
         },
         {
@@ -34524,7 +34524,7 @@
           "source": "archive",
           "success_rate": null,
           "template": "",
-          "tuning": "",
+          "tuning": "first order (forward finite differences)",
           "unit": "force calls"
         },
         {
@@ -36353,7 +36353,7 @@
           "source": "campaign",
           "success_rate": 1.0,
           "template": "eon/ts-pt-dimer-m100",
-          "tuning": "",
+          "tuning": "memory 100",
           "unit": "force calls"
         },
         {
@@ -36405,7 +36405,7 @@
           "source": "campaign",
           "success_rate": 1.0,
           "template": "eon/ts-pt-dimer",
-          "tuning": "",
+          "tuning": "default",
           "unit": "force calls"
         }
       ],
@@ -36718,7 +36718,7 @@
           "source": "archive",
           "success_rate": null,
           "template": "",
-          "tuning": "",
+          "tuning": "first order (forward finite differences)",
           "unit": "force calls"
         },
         {
@@ -36817,7 +36817,7 @@
           "source": "archive",
           "success_rate": null,
           "template": "",
-          "tuning": "",
+          "tuning": "first order (forward finite differences)",
           "unit": "force calls"
         },
         {
