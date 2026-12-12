@@ -1346,6 +1346,7 @@ def _archive_rows(root: Path, problems: dict[str, dict], registry: list[dict], f
             published=published,
             mean_calls=mean_calls,
             median_calls=_float(fields.get("force_calls_median", "")),
+            min_calls=_float(fields.get("force_calls_min", "")),
             nfailed=nfailed,
             n=stated or 0,
             hessian_calls=0.0,

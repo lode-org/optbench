@@ -196,7 +196,7 @@
       "median_low": null,
       "median_per_image": null,
       "method": "basin-hopping with symmetrise csm moves",
-      "min_calls": null,
+      "min_calls": 1100.0,
       "n": 200,
       "nfailed": 0,
       "note": "archived score",
