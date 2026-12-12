@@ -257,7 +257,7 @@
       "source": "campaign",
       "success_rate": 1.0,
       "template": "eon/neb-pt-lbfgs-m100",
-      "tuning": "",
+      "tuning": "memory 100",
       "unit": "force calls per band"
     },
     {
@@ -309,7 +309,7 @@
       "source": "campaign",
       "success_rate": 1.0,
       "template": "eon/neb-pt-lbfgs",
-      "tuning": "",
+      "tuning": "default",
       "unit": "force calls per band"
     }
   ],
@@ -362,7 +362,7 @@
           "source": "archive",
           "success_rate": null,
           "template": "",
-          "tuning": "",
+          "tuning": "memory 20, max move 0.2",
           "unit": "force calls per image"
         },
         {
@@ -691,7 +691,7 @@
           "source": "archive",
           "success_rate": null,
           "template": "",
-          "tuning": "",
+          "tuning": "max move 0.20",
           "unit": "force calls per image"
         },
         {
@@ -2504,7 +2504,7 @@
       "source": "asv",
       "success_rate": 1.0,
       "template": "eon/neb-pt-lbfgs",
-      "tuning": "",
+      "tuning": "default",
       "unit": "force calls per band"
     },
     {

@@ -82,7 +82,7 @@
       "source": "archive",
       "success_rate": null,
       "template": "",
-      "tuning": "",
+      "tuning": "max=10 tol=1",
       "unit": "force calls"
     },
     {
@@ -129,7 +129,7 @@
       "source": "archive",
       "success_rate": null,
       "template": "",
-      "tuning": "",
+      "tuning": "max=50 tol=1",
       "unit": "force calls"
     },
     {

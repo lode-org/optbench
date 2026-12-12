@@ -6,6 +6,8 @@ is derived from that method. ``docs/design/families.md`` is the map.
 
 from __future__ import annotations
 
+import re
+
 FAMILIES: tuple[tuple[str, str], ...] = (
     ("band", "Band / NEB"),
     ("min-mode", "Minimum mode"),
@@ -198,8 +200,131 @@ def is_adjusted(row: dict) -> bool:
     return template.endswith("-tuned") or template.endswith("-adjusted")
 
 
+_ASSIGNMENT = re.compile(
+    r"[A-Za-z][A-Za-z0-9_]*\s*=\s*(?:'[^']*'|\"[^\"]*\"|[^\s,;]+)"
+)
+_ENTRY_MEMORY = re.compile(r"(?:^|[-_])M(\d+)(?=[-_]|$)")
+_ENTRY_MAXSTEP = re.compile(r"maxstep([0-9]*\.?[0-9]+)", re.IGNORECASE)
+_IMAGE_WORDS = {
+    "one": "1",
+    "two": "2",
+    "three": "3",
+    "four": "4",
+    "five": "5",
+    "six": "6",
+    "seven": "7",
+    "eight": "8",
+}
+
+
+def stated_assignments(text: str) -> str:
+    """Parameter assignments written on an algorithm or method line.
+
+    The returned text is the line's own slice, so a comma the line wrote
+    stays in the tuning cell.
+    """
+    raw = str(text or "")
+    matches = list(_ASSIGNMENT.finditer(raw))
+    if not matches:
+        return ""
+    return raw[matches[0].start() : matches[-1].end()].strip()
+
+
+def settings_from_entry(entry: str) -> str:
+    """Memory and max step encoded in an archived entry name."""
+    parts = []
+    memory = _ENTRY_MEMORY.search(str(entry or ""))
+    step = _ENTRY_MAXSTEP.search(str(entry or ""))
+    if memory:
+        parts.append(f"M={memory.group(1)}")
+    if step:
+        parts.append(f"maxstep={step.group(1)}")
+    return " ".join(parts)
+
+
+def settings_from_comments(text: str) -> str:
+    """Words or numbers a comment states were used.
+
+    Numeric settings come first. When none match, the cell is the
+    finite-difference expansion the comment states, first order or
+    second order, including the parenthetical the comment wrote.
+    """
+    flat = " ".join(str(text or "").split())
+    if not flat:
+        return ""
+    parts: list[str] = []
+    memory = re.search(r"memory length was set to (\d+)", flat, re.IGNORECASE)
+    move = re.search(r"maximum move distance was ([0-9]+(?:\.[0-9]+)?)", flat, re.IGNORECASE)
+    if move is None:
+        move = re.search(r"max move of ([0-9]+(?:\.[0-9]+)?)", flat, re.IGNORECASE)
+    hess = re.search(
+        r"initial diagonal inverse hessian equal to ([0-9]+(?:\.[0-9]+)?) distance squared per energy",
+        flat,
+        re.IGNORECASE,
+    )
+    alpha = re.search(r"\\alpha = ([0-9]+(?:\.[0-9]+)?)", flat)
+    alpha0 = re.search(r"\\alpha_0\$ was set to ([0-9]+(?:\.[0-9]+)?)", flat)
+    images = re.search(
+        r"\b(one|two|three|four|five|six|seven|eight|\d+) images are used\b",
+        flat,
+        re.IGNORECASE,
+    )
+    if memory:
+        parts.append(f"memory {memory.group(1)}")
+    if move:
+        parts.append(f"max move {move.group(1)}")
+    if hess:
+        parts.append(
+            f"initial diagonal inverse hessian {hess.group(1)} distance squared per energy"
+        )
+    if alpha:
+        parts.append(f"alpha={alpha.group(1)}")
+    if alpha0:
+        parts.append(f"alpha_0={alpha0.group(1)}")
+    if images:
+        token = images.group(1)
+        parts.append(f"{_IMAGE_WORDS.get(token.casefold(), token)} images")
+    if parts:
+        return ", ".join(parts)
+    order = re.search(
+        r"\b((?:first|second) order\s*\([^)]+\))",
+        flat,
+        re.IGNORECASE,
+    )
+    if order:
+        return order.group(1)
+    return ""
+
+
+def tuning_from_note(note: str) -> str:
+    """Settings a template note states in its own words.
+
+    A note that opens with Default records that class. A note that says
+    published settings records that class. A note that states a memory
+    value as the change, the scored setting, or the matching setting
+    records that memory.
+    """
+    text = " ".join(str(note or "").split())
+    lowered = text.casefold()
+    if not lowered:
+        return ""
+    if lowered.startswith("default"):
+        return "default"
+    if "published settings" in lowered:
+        return "published settings"
+    for pattern in (
+        r"\bmemory\s+(\d+)\s+is the only change\b",
+        r"\bmemory\s+(\d+)\s+is the setting\b",
+        r"\bmemory\s+(\d+)\s+matches\b",
+    ):
+        memory = re.search(pattern, lowered)
+        if memory:
+            return f"memory {memory.group(1)}"
+    return ""
+
+
 def tuning_text(row: dict) -> str:
-    """Settings class shown on the board and the problem pages."""
+    """Settings text shown on the board and the problem pages."""
     text = str(row.get("tuning") or row.get("profile") or "").strip()
     if text:
         return text

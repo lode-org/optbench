@@ -159,14 +159,16 @@ def test_suite_pages_name_problems_and_fold_code_spellings(site: Path):
     assert 'href="generated/codes/eon--develop-f6817b53.html"' not in codes
     assert 'href="generated/codes/eon--svn-r2549.html"' not in codes
     assert 'href="generated/codes/eon--develop-500350d9.html"' not in codes
-    assert 'href="generated/codes/unknown.html"' in codes
+    assert 'href="generated/codes/not-recorded.html"' in codes
+    assert 'href="generated/codes/unknown.html"' not in codes
     assert not (site / "docs" / "orgmode" / "generated" / "codes" / "eon-r2006.org").exists()
     eon_svn = (site / "docs" / "orgmode" / "generated" / "codes" / "eon-svn.org").read_text(encoding="utf-8")
     assert "Eon r2006" in eon_svn
     assert "EON (SVN r2549)" in eon_svn
-    unknown = (site / "docs" / "orgmode" / "generated" / "codes" / "unknown.org").read_text(encoding="utf-8")
-    assert "Newtons Method" in unknown
-    assert "ase-BFGS" not in unknown
+    recorded = (site / "docs" / "orgmode" / "generated" / "codes" / "not-recorded.org").read_text(encoding="utf-8")
+    assert "Newtons Method" in recorded
+    assert "ase-BFGS" not in recorded
+    assert not (site / "docs" / "orgmode" / "generated" / "codes" / "unknown.org").exists()
     problem = (site / "docs" / "orgmode" / "generated" / "suites" / "mlopt" / "emt-pt38.org").read_text(encoding="utf-8")
     assert "The main metric is" in problem
     assert "bench-sortable" in problem
@@ -335,6 +337,29 @@ def test_a_stale_summary_number_fails_the_check(site: Path):
         assert any("par2" in line and "minimization/lj38" in line for line in errors)
     finally:
         path.write_text(original, encoding="utf-8")
+
+
+def test_an_lbfgs_comment_does_not_fill_a_fire_row():
+    from optbench.board import _archive_tuning
+    from optbench.dat import normalize
+
+    rows = {
+        row["entry"]: row
+        for row in load_oracle(ROOT / "oracle" / "entries.jsonl")
+        if f"{row['suite']}/{row['problem']}" == "minimization/morse-bulk"
+    }
+
+    def tuning(entry: str) -> str:
+        row = rows[entry]
+        fields, _renamed = normalize(row["fields"])
+        method = str(fields.get("algorithm") or fields.get("preset") or fields.get("method") or row.get("entry") or "")
+        return _archive_tuning(ROOT, row, method)
+
+    assert tuning("eon-fire") == ""
+    assert tuning("eon-lbfgs") == (
+        "memory 100, max move 0.2, initial diagonal inverse hessian 0.04 distance squared per energy"
+    )
+    assert tuning("optim") == "memory 100, max move 2.0"
 
 
 def test_a_stale_ranked_number_fails_the_check(site: Path):

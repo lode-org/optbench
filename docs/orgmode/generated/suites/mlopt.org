@@ -80,11 +80,10 @@
    <tr>
    <th scope="row" data-label="Problem"><a href="mlopt/C2H4.html">Ethene</a></th>
    <td data-label="System">Ethene (C2H4)</td>
-   <td class="num" data-label="Atoms">—</td>
+   <td class="num" data-label="Atoms">6</td>
    <td class="num" data-label="Runs">50</td>
    </tr>
    </tbody></table></div>
-   <p class="bench-note">A dash means the problem file does not state an atom count.</p>
    </section>
 #+end_export
 

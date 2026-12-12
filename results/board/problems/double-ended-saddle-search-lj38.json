@@ -104,7 +104,7 @@
       "source": "campaign",
       "success_rate": 0.14,
       "template": "eon/de-lj38-lbfgs-m100",
-      "tuning": "",
+      "tuning": "memory 100",
       "unit": "force calls"
     },
     {
@@ -159,7 +159,7 @@
       "source": "campaign",
       "success_rate": 0.12,
       "template": "eon/de-lj38-lbfgs",
-      "tuning": "",
+      "tuning": "default",
       "unit": "force calls"
     }
   ],
@@ -610,7 +610,7 @@
       "source": "archive",
       "success_rate": null,
       "template": "",
-      "tuning": "",
+      "tuning": "first order (forward finite differences)",
       "unit": "force calls"
     },
     {

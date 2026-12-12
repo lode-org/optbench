@@ -56,6 +56,10 @@ from .families import (
     is_adjusted,
     method_name,
     row_label,
+    settings_from_comments,
+    settings_from_entry,
+    stated_assignments,
+    tuning_from_note,
     tuning_text,
     version_text,
 )
@@ -883,6 +887,7 @@ def _campaign_rows(root: Path, problems: dict[str, dict], templates: dict[str, d
             or fields.get("profile")
             or str(probe.get("tuning") or "")
             or str((template or {}).get("tuning") or (template or {}).get("profile") or "")
+            or tuning_from_note(str((template or {}).get("note") or ""))
         )
         row = _blank_row(
             problem=problem_id,
@@ -1116,7 +1121,10 @@ def _asv_rows(root: Path, problems: dict[str, dict], templates: dict[str, dict])
                 code=str((source_template or {}).get("code") or ""),
                 code_version=str((source_template or {}).get("code_version") or ""),
                 commit=code_commit,
-                tuning=str((source_template or {}).get("tuning") or (source_template or {}).get("profile") or ""),
+                tuning=(
+                    str((source_template or {}).get("tuning") or (source_template or {}).get("profile") or "")
+                    or tuning_from_note(str((source_template or {}).get("note") or ""))
+                ),
                 entry=f"{module_name}.{class_name}",
                 source="asv",
                 path=f"results/asv/{result.commit_hash}",
@@ -1297,6 +1305,40 @@ def _collapse_methods(rows: list[dict]) -> list[dict]:
     return other + [_prefer_row(group) for group in groups.values()]
 
 
+def _archive_comments(root: Path, item: dict) -> str:
+    """comments.txt stored beside an archived benchmark.dat."""
+    rel = Path(str(item.get("path") or ""))
+    if not rel.parts or rel.parts[0] != "website" or rel.name != "benchmark.dat":
+        return ""
+    comments = root / "archive" / "entries" / Path(*rel.parts[1:-1]) / "comments.txt"
+    if not comments.is_file():
+        return ""
+    return comments.read_text(encoding="utf-8")
+
+
+def _archive_tuning(root: Path, item: dict, method: str) -> str:
+    """Settings the archived record itself states.
+
+    An algorithm line with assignments wins. An entry name that encodes
+    memory or a max step is next. A comments file supplies the words or
+    numbers it says were set. A comment that names L-BFGS does not fill
+    a method that does not. A config file, a driver script, or a paper
+    flag does not fill a cell the record leaves blank.
+    """
+    named = stated_assignments(method)
+    if named:
+        return named
+    named = settings_from_entry(str(item.get("entry") or ""))
+    if named:
+        return named
+    comments = _archive_comments(root, item)
+    if re.search(r"\bL-?BFGS\b", comments, re.IGNORECASE) and not re.search(
+        r"\bL-?BFGS\b", str(method or ""), re.IGNORECASE
+    ):
+        return ""
+    return settings_from_comments(comments)
+
+
 def _archive_rows(root: Path, problems: dict[str, dict], registry: list[dict], full_n: dict[str, int | None]) -> list[dict]:
     from .check import load_oracle
     from .dat import normalize
@@ -1320,6 +1362,7 @@ def _archive_rows(root: Path, problems: dict[str, dict], registry: list[dict], f
         primary = _primary(problem)
         published = _float(fields.get(primary, "")) if primary else None
         method = str(fields.get("algorithm") or fields.get("preset") or fields.get("method") or item.get("entry") or "")
+        tuning = _archive_tuning(root, item, method)
         nfailed_raw = fields.get("nfailed")
         try:
             nfailed = int(float(nfailed_raw)) if nfailed_raw not in (None, "") else None
@@ -1342,6 +1385,7 @@ def _archive_rows(root: Path, problems: dict[str, dict], registry: list[dict], f
             comparable=True,
             origin="archive",
             method=method,
+            tuning=tuning,
             scored=True,
             published=published,
             mean_calls=mean_calls,
