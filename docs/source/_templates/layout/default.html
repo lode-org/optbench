@@ -1,0 +1,4 @@
+{%- extends "!layout/default.html" -%}
+{%- block htmltitle -%}
+<title>{{ seo_document_title|default(title)|striptags|e }}</title>
+{%- endblock -%}
