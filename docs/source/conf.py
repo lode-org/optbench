@@ -1,6 +1,9 @@
 """Sphinx configuration for the OptBench site."""
 
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "_ext"))
 
 project = "OptBench"
 author = "OptBench"
@@ -19,7 +22,7 @@ version = "0.0.0"
 release = "0.0.0"
 # [[[end]]]
 
-extensions = []
+extensions = ["sphinx_sitemap", "optbench_seo"]
 exclude_patterns = ["_build"]
 
 html_theme = "shibuya"
@@ -67,6 +70,12 @@ html_theme_options = {
     ],
 }
 html_baseurl = "https://lode-org.github.io/optbench/"
+# Sphinx defaults language to "en", and version is the project version.
+# The default sitemap scheme would prefix both. These pages have neither segment.
+sitemap_url_scheme = "{link}"
+sitemap_locales = [None]
+sitemap_excludes = ["search.html", "genindex.html"]
+html_extra_path = ["extra"]
 
 
 _FLAG_FONT = "@font-face{font-family:Twemoji Country Flags;"
