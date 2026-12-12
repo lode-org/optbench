@@ -352,3 +352,52 @@ def test_a_stale_ranked_number_fails_the_check(site: Path):
         assert any("par2_mean" in line and "minimization/lj38" in line for line in errors)
     finally:
         path.write_text(original, encoding="utf-8")
+
+
+def test_leaderboard_shows_stored_calls_and_a_blank_median():
+    """Best and Median show stored call counts that differ from the PAR-2."""
+    from optbench.site_pages import code_summaries, leaderboard_html
+
+    problem = {"id": "neb/Pt-heptamer"}
+    stored = {
+        "code": "GPRidge",
+        "label": "GPRidge",
+        "unit": "force calls",
+        "tuning": "adjusted",
+        "min_calls": 19,
+        "median_calls": 26,
+        "par2_mean": 29.0769,
+        "rank_cost": 29.0769,
+        "nfailed": 0,
+        "n": 13,
+        "success_rate": 1.0,
+    }
+    missing_median = {
+        "code": "Eon svn",
+        "label": "Eon svn",
+        "unit": "force calls",
+        "min_calls": 4579,
+        "par2_mean": 508011,
+        "rank_cost": 508011,
+        "nfailed": 0,
+        "n": 100,
+        "success_rate": 1.0,
+    }
+    items = code_summaries(problem, [stored, missing_median], [])
+    html = leaderboard_html(items, show_problem=False, bench="calls")
+    body = html.split("<tbody>", 1)[1].split("</tbody>", 1)[0]
+    rows = [part for part in body.split("<tr") if 'data-label="Best"' in part]
+    assert len(rows) == 2
+
+    def cell(row: str, label: str) -> str:
+        chunk = row.split(f'data-label="{label}">', 1)[1]
+        if label == "Best":
+            return chunk.split('class="bar-num">', 1)[1].split("<", 1)[0]
+        return chunk.split("<", 1)[0]
+
+    assert "GPRidge" in rows[0]
+    assert cell(rows[0], "Best") == "19"
+    assert cell(rows[0], "Median") == "26"
+    assert cell(rows[0], "PAR-2") == "29.0769"
+    assert "Eon svn" in rows[1]
+    assert cell(rows[1], "Median") == "—"

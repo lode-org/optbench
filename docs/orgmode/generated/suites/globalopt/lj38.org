@@ -26,18 +26,18 @@
    <p class="chart-files"><a href="../../../_static/board/globalopt-lj38-profile.svg">Performance profile SVG</a> <a href="../../../_static/board/globalopt-lj38-cost.svg">Cost and success SVG</a></p>
    <div class="bench-export"><figure class="bench-plot"><a href="../../../_static/board/globalopt-lj38-profile.svg"><picture><source srcset="../../../_static/board/globalopt-lj38-profile.webp" type="image/webp"><img src="../../../_static/board/globalopt-lj38-profile.png" alt="Performance profile for Lennard-Jones 38 global minimum" loading="lazy" decoding="async"></picture></a><figcaption>Performance profile. Select the plot for the full SVG.</figcaption></figure><figure class="bench-plot"><a href="../../../_static/board/globalopt-lj38-cost.svg"><picture><source srcset="../../../_static/board/globalopt-lj38-cost.webp" type="image/webp"><img src="../../../_static/board/globalopt-lj38-cost.png" alt="Cost and success for Lennard-Jones 38 global minimum" loading="lazy" decoding="async"></picture></a><figcaption>Cost and success. Select the plot for the full SVG.</figcaption></figure></div>
    </div>
-   <figure class="plate-figure"><svg class="plate-chart" role="img" aria-labelledby="lennard-jones-38-global-minimum-cost-bars-title" viewBox="0 0 680 204.0"><title id="lennard-jones-38-global-minimum-cost-bars-title">Best cost for Lennard-Jones 38 global minimum</title><text class="group-label" x="0" y="18">Lennard-Jones 38 global minimum</text><line class="axis" x1="168.00" y1="168.00" x2="584.00" y2="168.00"/><line class="grid" x1="168.00" y1="32.00" x2="168.00" y2="168.00"/><line class="axis" x1="168.00" y1="164.00" x2="168.00" y2="168.00"/><text class="num" x="168.00" y="182.00" text-anchor="middle">10³</text><line class="grid" x1="306.67" y1="32.00" x2="306.67" y2="168.00"/><line class="axis" x1="306.67" y1="164.00" x2="306.67" y2="168.00"/><text class="num" x="306.67" y="182.00" text-anchor="middle">10⁴</text><line class="grid" x1="445.33" y1="32.00" x2="445.33" y2="168.00"/><line class="axis" x1="445.33" y1="164.00" x2="445.33" y2="168.00"/><text class="num" x="445.33" y="182.00" text-anchor="middle">10⁵</text><line class="grid" x1="584.00" y1="32.00" x2="584.00" y2="168.00"/><line class="axis" x1="584.00" y1="164.00" x2="584.00" y2="168.00"/><text class="num" x="584.00" y="182.00" text-anchor="middle">10⁶</text><text class="axis-name" x="376.00" y="198.00" text-anchor="middle">cost (force calls, log scale)</text><g><title>GMIN (default): 5883.83</title><text class="code-label" x="156" y="46.00" text-anchor="end">GMIN (default)</text><rect class="suite-bar is-best" x="168.00" y="37.00" width="106.7262" height="10"/><text class="num" x="592.00" y="46.00">5883.83</text></g><g><title>anneal (adjusted): 8143.48</title><text class="code-label" x="156" y="68.00" text-anchor="end">anneal (adjusted)</text><rect class="suite-bar" x="168.00" y="59.00" width="126.2990" height="10"/><text class="num" x="592.00" y="68.00">8143.48</text></g><g><title>AIRSS (default): 112134</title><text class="code-label" x="156" y="90.00" text-anchor="end">AIRSS (default)</text><rect class="suite-bar" x="168.00" y="81.00" width="284.2303" height="10"/><text class="num" x="592.00" y="90.00">112134</text></g><g><title>eOn: 503146</title><text class="code-label" x="156" y="112.00" text-anchor="end">eOn</text><rect class="suite-bar" x="168.00" y="103.00" width="374.6349" height="10"/><text class="num" x="592.00" y="112.00">503146</text></g><g><title>Eon svn: 508011</title><text class="code-label" x="156" y="134.00" text-anchor="end">Eon svn</text><rect class="suite-bar" x="168.00" y="125.00" width="375.2144" height="10"/><text class="num" x="592.00" y="134.00">508011</text></g><g><title>pele (default): 597627</title><text class="code-label" x="156" y="156.00" text-anchor="end">pele (default)</text><rect class="suite-bar" x="168.00" y="147.00" width="384.9984" height="10"/><text class="num" x="592.00" y="156.00">597627</text></g></svg><figcaption>A shorter bar is a lower cost on a log scale shared by the codes of this problem.</figcaption></figure>
+   <figure class="plate-figure"><svg class="plate-chart" role="img" aria-labelledby="lennard-jones-38-global-minimum-cost-bars-title" viewBox="0 0 680 204.0"><title id="lennard-jones-38-global-minimum-cost-bars-title">Ranking cost for Lennard-Jones 38 global minimum</title><text class="group-label" x="0" y="18">Lennard-Jones 38 global minimum</text><line class="axis" x1="168.00" y1="168.00" x2="584.00" y2="168.00"/><line class="grid" x1="168.00" y1="32.00" x2="168.00" y2="168.00"/><line class="axis" x1="168.00" y1="164.00" x2="168.00" y2="168.00"/><text class="num" x="168.00" y="182.00" text-anchor="middle">10³</text><line class="grid" x1="306.67" y1="32.00" x2="306.67" y2="168.00"/><line class="axis" x1="306.67" y1="164.00" x2="306.67" y2="168.00"/><text class="num" x="306.67" y="182.00" text-anchor="middle">10⁴</text><line class="grid" x1="445.33" y1="32.00" x2="445.33" y2="168.00"/><line class="axis" x1="445.33" y1="164.00" x2="445.33" y2="168.00"/><text class="num" x="445.33" y="182.00" text-anchor="middle">10⁵</text><line class="grid" x1="584.00" y1="32.00" x2="584.00" y2="168.00"/><line class="axis" x1="584.00" y1="164.00" x2="584.00" y2="168.00"/><text class="num" x="584.00" y="182.00" text-anchor="middle">10⁶</text><text class="axis-name" x="376.00" y="198.00" text-anchor="middle">cost (force calls, log scale)</text><g><title>GMIN (default): 5883.83</title><text class="code-label" x="156" y="46.00" text-anchor="end">GMIN (default)</text><rect class="suite-bar is-best" x="168.00" y="37.00" width="106.7262" height="10"/><text class="num" x="592.00" y="46.00">5883.83</text></g><g><title>anneal (adjusted): 8143.48</title><text class="code-label" x="156" y="68.00" text-anchor="end">anneal (adjusted)</text><rect class="suite-bar" x="168.00" y="59.00" width="126.2990" height="10"/><text class="num" x="592.00" y="68.00">8143.48</text></g><g><title>AIRSS (default): 112134</title><text class="code-label" x="156" y="90.00" text-anchor="end">AIRSS (default)</text><rect class="suite-bar" x="168.00" y="81.00" width="284.2303" height="10"/><text class="num" x="592.00" y="90.00">112134</text></g><g><title>eOn: 503146</title><text class="code-label" x="156" y="112.00" text-anchor="end">eOn</text><rect class="suite-bar" x="168.00" y="103.00" width="374.6349" height="10"/><text class="num" x="592.00" y="112.00">503146</text></g><g><title>Eon svn: 508011</title><text class="code-label" x="156" y="134.00" text-anchor="end">Eon svn</text><rect class="suite-bar" x="168.00" y="125.00" width="375.2144" height="10"/><text class="num" x="592.00" y="134.00">508011</text></g><g><title>pele (default): 597627</title><text class="code-label" x="156" y="156.00" text-anchor="end">pele (default)</text><rect class="suite-bar" x="168.00" y="147.00" width="384.9984" height="10"/><text class="num" x="592.00" y="156.00">597627</text></g></svg><figcaption>A shorter bar is a lower cost on a log scale shared by the codes of this problem.</figcaption></figure>
    <h2>Leaderboard</h2>
    <div class="bench-scroll">
    <table class="bench-sortable leader" data-bench="leader">
-   <caption>A shorter bar is a lower cost on the log scale for that problem. Select a column heading to sort.</caption>
-   <thead><tr><th>Rank</th><th>Code</th><th title="Settings recorded for the best row of this code.">Tuning</th><th title="Lowest cost for this code. A shorter bar is a lower cost on the shared log scale.">Best</th><th title="Median of this code&#x27;s costs on that problem.">Median</th><th title="Share of runs that finished.">Success</th><th title="Mean cost of the runs. A failure counts as twice the cap.">PAR-2</th></tr></thead><tbody>
+   <caption>The rank and the bar follow the ranking cost. Best is the fewest calls in the problem's unit on the row with the lowest ranking cost. When no minimum is stored and the unit is force calls, Best keeps the ranking cost. When no minimum is stored and the unit is a non-call unit, such as an escape rate, Best is blank. Median is the median count of calls in the problem's unit on that row. Median is blank when the row stored no call median, and when the row records failures and stores no penalised median. A shorter bar is a lower cost on the log scale for that problem. Select a column heading to sort.</caption>
+   <thead><tr><th title="Order by the ranking cost. The bar uses that cost.">Rank</th><th>Code</th><th title="Settings recorded for the best row of this code.">Tuning</th><th title="Fewest calls in the problem&#x27;s unit on the row with the lowest ranking cost. When no minimum is stored and the unit is force calls, Best keeps the ranking cost. When no minimum is stored and the unit is a non-call unit, such as an escape rate, Best is blank. The bar follows the ranking cost.">Best</th><th title="Median count of calls in the problem&#x27;s unit on that row. The cell is blank when the row stored no call median, and when the row records failures and stores no penalised median.">Median</th><th title="Share of runs that finished.">Success</th><th title="Mean cost of the runs. A failure counts as twice the cap.">PAR-2</th></tr></thead><tbody>
    <tr class="is-best">
    <td class="rank-cell" data-label="Rank"><span class="rank r1">1</span></td>
    <td class="code" data-label="Code"><a href="../../codes/gmin.html">GMIN</a></td>
    <td data-label="Tuning">default</td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:25.6553%"><i></i></span><span class="bar-num">5883.83</span></td>
-   <td class="num" data-label="Median">144331</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:25.6553%"><i></i></span><span class="bar-num">101</span></td>
+   <td class="num" data-label="Median">3980.5</td>
    <td class="num" data-label="Success">100.0%</td>
    <td class="num" data-label="PAR-2">5883.83</td>
    </tr>
@@ -45,8 +45,8 @@
    <td class="rank-cell" data-label="Rank"><span class="rank r2">2</span></td>
    <td class="code" data-label="Code"><a href="../../codes/anneal.html">anneal</a></td>
    <td data-label="Tuning">adjusted</td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:30.3603%"><i></i></span><span class="bar-num">8143.48</span></td>
-   <td class="num" data-label="Median">8761.46</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:30.3603%"><i></i></span><span class="bar-num">104</span></td>
+   <td class="num" data-label="Median">3628</td>
    <td class="num" data-label="Success">100.0%</td>
    <td class="num" data-label="PAR-2">8143.48</td>
    </tr>
@@ -54,8 +54,8 @@
    <td class="rank-cell" data-label="Rank"><span class="rank r3">3</span></td>
    <td class="code" data-label="Code"><a href="../../codes/airss.html">AIRSS</a></td>
    <td data-label="Tuning">default</td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:68.3246%"><i></i></span><span class="bar-num">112134</span></td>
-   <td class="num" data-label="Median">112134</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:68.3246%"><i></i></span><span class="bar-num">1672</span></td>
+   <td class="num" data-label="Median">70635.5</td>
    <td class="num" data-label="Success">100.0%</td>
    <td class="num" data-label="PAR-2">112134</td>
    </tr>
@@ -63,8 +63,8 @@
    <td class="rank-cell" data-label="Rank"><span class="rank">4</span></td>
    <td class="code" data-label="Code"><a href="../../codes/eon.html">eOn</a></td>
    <td data-label="Tuning">—</td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:90.0565%"><i></i></span><span class="bar-num">503146</span></td>
-   <td class="num" data-label="Median">503146</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:90.0565%"><i></i></span><span class="bar-num">3257</span></td>
+   <td class="num" data-label="Median">369028</td>
    <td class="num" data-label="Success">100.0%</td>
    <td class="num" data-label="PAR-2">503146</td>
    </tr>
@@ -72,8 +72,8 @@
    <td class="rank-cell" data-label="Rank"><span class="rank">5</span></td>
    <td class="code" data-label="Code"><a href="../../codes/eon-svn.html">Eon svn</a></td>
    <td data-label="Tuning">—</td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:90.1958%"><i></i></span><span class="bar-num">508011</span></td>
-   <td class="num" data-label="Median">553271</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:90.1958%"><i></i></span><span class="bar-num">4579</span></td>
+   <td class="num" data-label="Median">—</td>
    <td class="num" data-label="Success">—<sup>1</sup></td>
    <td class="num" data-label="PAR-2">—<sup>2</sup></td>
    </tr>
@@ -81,8 +81,8 @@
    <td class="rank-cell" data-label="Rank"><span class="rank">6</span></td>
    <td class="code" data-label="Code"><a href="../../codes/pele.html">pele</a></td>
    <td data-label="Tuning">default</td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:92.5477%"><i></i></span><span class="bar-num">597627</span></td>
-   <td class="num" data-label="Median">597627</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:92.5477%"><i></i></span><span class="bar-num">6208</span></td>
+   <td class="num" data-label="Median">385464</td>
    <td class="num" data-label="Success">96.0%</td>
    <td class="num" data-label="PAR-2">597627</td>
    </tr>

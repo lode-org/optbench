@@ -9,11 +9,11 @@ from __future__ import annotations
 
 import html
 import re
-import statistics
 from collections import defaultdict
 from pathlib import Path
 
 from .families import coordinate_count
+from .units import FORCE_CALLS
 
 _KIND = {
     "lennard-jones": "Lennard-Jones",
@@ -354,6 +354,63 @@ def _metric_value(row: dict) -> float | None:
     return None
 
 
+def _finite(value: object) -> float | None:
+    if isinstance(value, bool) or value is None:
+        return None
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    if number != number or number in (float("inf"), float("-inf")):
+        return None
+    return number
+
+
+def _whole(value: object) -> int | None:
+    if isinstance(value, bool) or value is None or value == "":
+        return None
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    if number != number or number in (float("inf"), float("-inf")):
+        return None
+    if number != int(number):
+        return None
+    return int(number)
+
+
+def _shown_best(row: dict, rank_cost: float) -> float | None:
+    """Fewest calls in the problem's unit on the chosen row.
+
+    When no minimum is stored and the unit is force calls, the ranking
+    cost stands in. When no minimum is stored and the unit is a non-call
+    unit, Best is blank.
+    """
+    found = _finite(row.get("min_calls"))
+    if found is not None:
+        return found
+    if str(row.get("unit") or "") == FORCE_CALLS:
+        return rank_cost
+    return None
+
+
+def _shown_median(row: dict) -> float | None:
+    """Median count of calls in the problem's unit on the chosen row.
+
+    The cell stays blank when the row stored no call median.
+    It also stays blank when the row records failures and stores
+    no penalised median.
+    """
+    calls = _finite(row.get("median_calls"))
+    if calls is None:
+        return None
+    failed = _whole(row.get("nfailed"))
+    if failed not in (0, None) and _finite(row.get("median")) is None:
+        return None
+    return calls
+
+
 def _success(row: dict) -> float | None:
     if row.get("success_rate") is not None:
         return float(row["success_rate"])
@@ -380,7 +437,16 @@ def _format_rate(value: float | None) -> str:
 
 
 def code_summaries(problem: dict, ranked: list[dict], registry: list[dict]) -> list[dict]:
-    """Best and median ranked cost, and the success rate of the best row, per code."""
+    """One line per code from the row with the lowest ranking cost.
+
+    Best is that row's fewest calls in the problem's unit. When no minimum
+    is stored and the unit is force calls, Best keeps the ranking cost. When
+    no minimum is stored and the unit is a non-call unit, Best is blank.
+    Median is the median count of calls in the problem's unit on that row.
+    Median is blank when no call median is stored, and when the row
+    records failures and stores no penalised median. The order and the
+    bar follow the ranking cost.
+    """
     from .families import tuning_text
 
     grouped: dict[str, list[dict]] = defaultdict(list)
@@ -392,8 +458,7 @@ def code_summaries(problem: dict, ranked: list[dict], registry: list[dict]) -> l
         if not scored:
             continue
         scored.sort(key=lambda item: (item[0], str(item[1].get("label") or "")))
-        values = [item[0] for item in scored]
-        best_value, best_row = scored[0]
+        order, best_row = scored[0]
         par2 = best_row.get("par2_mean")
         tuning = tuning_text(best_row)
         found.append(
@@ -401,8 +466,9 @@ def code_summaries(problem: dict, ranked: list[dict], registry: list[dict]) -> l
                 "code": code,
                 "code_label": code if tuning == "—" else f"{code} ({tuning})",
                 "tuning": tuning,
-                "best": best_value,
-                "median": float(statistics.median(values)),
+                "best": order,
+                "best_calls": _shown_best(best_row, order),
+                "median": _shown_median(best_row),
                 "success": _success(best_row),
                 "par2": None if par2 is None else float(par2),
                 "n": len(scored),
@@ -475,15 +541,26 @@ def leaderboard_html(items: list[dict], *, show_problem: bool, bench: str) -> st
             notes.append(text)
         return f"<sup>{notes.index(text) + 1}</sup>"
 
-    headers = [_th("Rank")]
+    headers = [_th("Rank", "Order by the ranking cost. The bar uses that cost.")]
     if show_problem:
         headers.append(_th("Problem"))
     headers.extend(
         [
             _th("Code"),
             _th("Tuning", "Settings recorded for the best row of this code."),
-            _th("Best", "Lowest cost for this code. A shorter bar is a lower cost on the shared log scale."),
-            _th("Median", "Median of this code's costs on that problem."),
+            _th(
+                "Best",
+                "Fewest calls in the problem's unit on the row with the lowest ranking cost. "
+                "When no minimum is stored and the unit is force calls, Best keeps the ranking cost. "
+                "When no minimum is stored and the unit is a non-call unit, such as an escape rate, Best is blank. "
+                "The bar follows the ranking cost.",
+            ),
+            _th(
+                "Median",
+                "Median count of calls in the problem's unit on that row. "
+                "The cell is blank when the row stored no call median, "
+                "and when the row records failures and stores no penalised median.",
+            ),
             _th("Success", "Share of runs that finished."),
             _th("PAR-2", "Mean cost of the runs. A failure counts as twice the cap."),
         ]
@@ -495,7 +572,15 @@ def leaderboard_html(items: list[dict], *, show_problem: bool, bench: str) -> st
     lines = [
         '<div class="bench-scroll">',
         f'<table class="bench-sortable leader" data-bench="{_cell(bench)}">',
-        "<caption>A shorter bar is a lower cost on the log scale for that problem. Select a column heading to sort.</caption>",
+        "<caption>The rank and the bar follow the ranking cost. "
+        "Best is the fewest calls in the problem's unit on the row with the lowest ranking cost. "
+        "When no minimum is stored and the unit is force calls, Best keeps the ranking cost. "
+        "When no minimum is stored and the unit is a non-call unit, such as an escape rate, Best is blank. "
+        "Median is the median count of calls in the problem's unit on that row. "
+        "Median is blank when the row stored no call median, "
+        "and when the row records failures and stores no penalised median. "
+        "A shorter bar is a lower cost on the log scale for that problem. "
+        "Select a column heading to sort.</caption>",
         "<thead><tr>" + "".join(headers) + "</tr></thead><tbody>",
     ]
     rank = 0
@@ -541,10 +626,11 @@ def leaderboard_html(items: list[dict], *, show_problem: bool, bench: str) -> st
             bar = ""
         else:
             bar = f'<span class="bar" aria-hidden="true" style="--w:{percent:.4f}%"><i></i></span>'
+        shown_best = item["best_calls"] if "best_calls" in item else item["best"]
         lines.append(
             '<td class="num best" data-label="Best">'
             f"{bar}"
-            f'<span class="bar-num">{_cell(_format_number(item["best"]) or "—")}</span>'
+            f'<span class="bar-num">{_cell(_format_number(shown_best) or "—")}</span>'
             "</td>"
         )
         lines.append(
@@ -650,8 +736,8 @@ def suite_tables(
             )
             series.append({**item, "title": title})
     archive_rule = (
-        "<p>An archived row is ranked by its PAR-2 when its entry counts its failures, "
-        "and otherwise by the average it published.</p>\n"
+        "<p>An archived row is ranked by the PAR-2 when its entry records a failure count "
+        "the failure rule can score, and otherwise by the published value.</p>\n"
     )
     leaderboard = "<h2>Leaderboard</h2>\n" + archive_rule + leaderboard_html(board_items, show_problem=True, bench="codes")
     return leaderboard, problems_html, series
