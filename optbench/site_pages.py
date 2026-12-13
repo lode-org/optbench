@@ -292,20 +292,37 @@ def system_text(problem: dict) -> str:
     return kind
 
 
+def _tip4p_molecules(remark: str) -> str:
+    """Molecule count a TIP4P remark states as N.
+
+    A coordinate block is one molecule, so the cell keeps that unit.
+    """
+    found = re.search(r"\bN=(\d+)\b", remark)
+    if not found:
+        return ""
+    count = int(found.group(1))
+    if count < 1:
+        return ""
+    unit = "molecule" if count == 1 else "molecules"
+    return f"{count} {unit}"
+
+
 def atom_text(problem: dict, root: Path | None = None) -> str:
     remark = str(problem.get("remark") or "")
     found = re.search(r"(\d+)-atom", remark)
     if found:
         return found.group(1)
-    if "same as the 250 K problem" in remark or _kind_of(problem) == "tip4p":
+    if "same as the 250 K problem" in remark:
         return ""
-    coords = coordinate_count(problem)
-    if coords and coords % 3 == 0:
-        return str(coords // 3)
+    if _kind_of(problem) == "tip4p":
+        return _tip4p_molecules(remark)
     if root is not None:
         counted = structure_atom_count(root, problem)
         if counted:
             return counted
+    coords = coordinate_count(problem)
+    if coords and coords % 3 == 0:
+        return str(coords // 3)
     title = str(problem.get("title") or "")
     found = re.search(r"\bPt\s+(\d+)\b", title)
     if found:
@@ -439,14 +456,28 @@ def _tar_atom_counts(path: Path) -> set[int]:
 
 
 def _con_atom_count(text: str) -> int | None:
-    from .pes import read_con
+    """Sum the type counts in the header block above the coordinate table.
 
-    try:
-        coords, _free, _box = read_con(text)
-    except (OSError, ValueError):
+    The type line states how many integers on the next line are types.
+    A second number is another type only when that line says so.
+    """
+    lines = text.splitlines()
+    if len(lines) < 9:
         return None
-    count = int(coords.shape[0])
-    return count if count > 0 else None
+    try:
+        n_types = int(lines[6].split()[0])
+        stated = [int(value) for value in lines[7].split()]
+    except (ValueError, IndexError):
+        return None
+    if n_types < 1 or len(stated) < n_types:
+        return None
+    total = sum(stated[:n_types])
+    if total < 1:
+        return None
+    for line in lines[9:]:
+        if line.strip().lower().startswith("coordinate"):
+            return total
+    return None
 
 
 def _xyz_atom_count(text: str) -> int | None:
