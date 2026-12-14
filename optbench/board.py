@@ -45,7 +45,7 @@ from .corrections import corrected, load_corrections
 from .differences import difference_note, load_differences
 from .counts import entry_count, load_counts
 from .dat import DatError, parse_lenient
-from .failures import FAILURES, failure_of
+from .failures import CLASSES, FAILURES, failure_of
 from .families import (
     FAMILIES,
     coordinate_count,
@@ -448,7 +448,7 @@ def _record_from_raw(raw: dict, cap: int | None, force_tol: float | None) -> dic
         record["call_unit"] = str(raw["call_unit"])
     if success:
         return record
-    if failure in FAILURES:
+    if failure in CLASSES:
         record["failure"] = failure
         return record
     reasons = raw.get("reasons")
@@ -502,6 +502,11 @@ def _recorded_summary(fields: dict[str, str]) -> dict | None:
     }
     for name in FAILURES:
         summary[f"n_{name}"] = int(float(fields.get(f"board_n_{name}") or 0))
+    raw_wall = fields.get("board_n_wall")
+    if raw_wall not in (None, ""):
+        wall = int(float(raw_wall))
+        if wall:
+            summary["n_wall"] = wall
     return summary
 
 
@@ -708,7 +713,11 @@ def _apply_summary(row: dict, summary: dict, records: list[dict]) -> None:
     row["call_unit"] = summary.get("call_unit") or "total"
     row["mean_per_image"] = summary.get("mean_per_image")
     row["median_per_image"] = summary.get("median_per_image")
-    row["failures"] = {name: summary[f"n_{name}"] for name in FAILURES}
+    failures = {name: int(summary[f"n_{name}"]) for name in FAILURES}
+    wall = int(summary.get("n_wall") or 0)
+    if wall:
+        failures["wall"] = wall
+    row["failures"] = failures
     inferred: dict[str, int] = defaultdict(int)
     for record in records:
         if record.get("failure_inferred"):
@@ -716,7 +725,7 @@ def _apply_summary(row: dict, summary: dict, records: list[dict]) -> None:
             if label is not None:
                 inferred[label] += 1
     if inferred:
-        row["failures_inferred"] = {name: inferred[name] for name in FAILURES if inferred[name]}
+        row["failures_inferred"] = {name: inferred[name] for name in CLASSES if inferred[name]}
     hessians = [
         float(record["hessian_calls"])
         for record in records
@@ -1633,14 +1642,39 @@ def profile_gap(rows: list[dict]) -> str:
     try:
         performance_profile(costs)
     except ValueError as exc:
-        return f"No performance profile. {_profile_reason(exc)}"
+        return f"No performance profile. {_profile_reason(exc, costs, rows)}"
     return ""
 
 
-def _profile_reason(exc: ValueError) -> str:
+def _starts_without_finite_cost(costs: dict[str, list[float]]) -> int:
+    labels = list(costs)
+    if not labels:
+        return 0
+    width = len(costs[labels[0]])
+    missing = 0
+    for index in range(width):
+        if not any(math.isfinite(float(costs[label][index])) for label in labels):
+            missing += 1
+    return missing
+
+
+def _finite_cost_sentence(count: int, rows: list[dict] | None = None) -> str:
+    """Use the counted gap on tip4p20. Other profiles keep the published sentence."""
+    problems = {str(row.get("problem") or "") for row in rows or []}
+    if problems == {"globalopt/tip4p20"} and count != 1:
+        return f"{count} starts have no finite cost."
+    return "One start has no finite cost."
+
+
+def _profile_reason(
+    exc: ValueError,
+    costs: dict[str, list[float]] | None = None,
+    rows: list[dict] | None = None,
+) -> str:
     text = str(exc)
     if text.startswith("problem ") and text.endswith(" has no finite cost"):
-        return "One start has no finite cost."
+        count = _starts_without_finite_cost(costs) if costs else 1
+        return _finite_cost_sentence(count, rows)
     if not text:
         return "The profile could not be built."
     if text[-1] not in ".!?":
@@ -1759,7 +1793,8 @@ def _format_number(value) -> str:
 
 def _failure_text(failures: dict, inferred: dict | None = None) -> str:
     parts = []
-    for name in FAILURES:
+    names = [name for name in CLASSES if name != "wall" or failures.get(name)]
+    for name in names:
         part = f"{name} {failures.get(name, 0)}"
         if (inferred or {}).get(name):
             part += f" ({inferred[name]} inferred)"

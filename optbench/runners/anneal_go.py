@@ -8,12 +8,18 @@ Rigid TIP4P uses the stock water-site presets. The archived angle-axis
 file is centres followed by rotations, and that block is the start.
 ``optbench.tip4p`` uses the passive angle-axis map, so the rotation
 half is negated on the way into the harness and on the gradient that
-comes back.
+comes back. The harness call uses ``optbench.tip4p_fast.evaluate``.
+The native kernel handles that call when the check matches
+``optbench.tip4p.tip4p``. The Python potential handles that call when
+the check fails.
 
 Quenches go through the rgmin crate this anneal pin links. Energy and
 gradient at the same coordinates are one harness call, the same counter
 a GMIN row uses. A start stops when the energy is inside the problem
-bound or the harness count reaches the problem cap.
+bound or the harness count reaches the problem cap. TIP4P-20 also stops
+at a 14400 s wall. A finite TIP4P-20 stop under the 200000000 call cap
+at that wall is stored with success false and failure wall, and PAR-2
+charges 400000000.
 
 The random seed follows the GMIN basin-hopping template for that
 problem when one exists. Lennard-Jones 98 emits no seed and does not
@@ -30,6 +36,7 @@ import os
 import platform
 import subprocess
 import tarfile
+import time
 import tomllib
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
@@ -41,7 +48,8 @@ from optbench.counter import CountedPotential
 from optbench.globalopt import energy_tolerance, force_cap, judge_globalopt, reference_energy
 from optbench.potentials import binary_lennard_jones, lennard_jones
 from optbench.score import half_even, score_v2
-from optbench.tip4p import reference_sites, tip4p
+from optbench.tip4p import reference_sites
+from optbench.tip4p_fast import evaluate as tip4p_energy, record_fields
 from optbench.v2 import collect_provenance
 
 ANNEAL_VERSION = "0.12.0"
@@ -50,6 +58,7 @@ RGMIN_VERSION = "0.5.2"
 SEED_BASE = 20261018
 BUDGET_FACTOR = 3
 CODE_ID = "anneal-15ab3c27"
+TIP4P20_WALL_S = 14400.0
 
 
 class SearchStop(KeyboardInterrupt):
@@ -373,9 +382,14 @@ def load_frames(root: Path, problem: dict, work: Path) -> list[dict]:
     return frames
 
 
-def bind_potential(evaluate, cap: int, target: float):
-    """Harness-counted energy and gradient callables for one start."""
+def bind_potential(evaluate, cap: int, target: float, wall_s: float | None = None):
+    """Harness-counted energy and gradient callables for one start.
+
+    ``wall_s`` is the per-start clock in seconds. It is set for TIP4P-20
+    and left unset for every other problem.
+    """
     potential = CountedPotential(evaluate)
+    started = time.monotonic()
     state = {
         "seen": 0,
         "obj_calls": 0,
@@ -383,6 +397,7 @@ def bind_potential(evaluate, cap: int, target: float):
         "best_energy": math.inf,
         "hit": False,
         "cap_hit": False,
+        "wall_hit": False,
         "stop": False,
     }
 
@@ -405,6 +420,10 @@ def bind_potential(evaluate, cap: int, target: float):
             raise SearchStop()
         if potential.calls >= cap:
             state["cap_hit"] = True
+            state["stop"] = True
+            raise SearchStop()
+        if wall_s is not None and (time.monotonic() - started) >= float(wall_s):
+            state["wall_hit"] = True
             state["stop"] = True
             raise SearchStop()
         return float(energy), np.asarray(gradient, dtype=np.float64)
@@ -446,7 +465,7 @@ def _evaluate_factory(job: dict):
         def evaluate(coords):
             state = np.asarray(coords, dtype=np.float64).reshape(-1)
             interleaved = block_to_interleaved(_negate_rotations(state))
-            energy, gradient = tip4p(interleaved)
+            energy, gradient = tip4p_energy(interleaved)
             count = state.size // 6
             laid = np.asarray(gradient, dtype=np.float64).reshape(count, 6)
             block = np.concatenate([laid[:, :3].reshape(-1), laid[:, 3:].reshape(-1)])
@@ -482,7 +501,13 @@ def search_start(job: dict) -> dict:
     coords = np.asarray(job["start_coords"], dtype=np.float64).reshape(-1)
     cap = int(job["cap"])
     evaluate = _evaluate_factory(job)
-    potential, state, objective, gradient = bind_potential(evaluate, cap, float(job["target"]))
+    wall_s = job.get("wall_s")
+    potential, state, objective, gradient = bind_potential(
+        evaluate,
+        cap,
+        float(job["target"]),
+        None if wall_s in (None, "") else float(wall_s),
+    )
     returned = None
     error = ""
     try:
@@ -508,6 +533,7 @@ def search_start(job: dict) -> dict:
         reference=float(job["reference"]),
         tolerance=float(job["tolerance"]),
         cap=cap,
+        wall=bool(state["wall_hit"]),
     )
     if error:
         judged = {
@@ -525,7 +551,7 @@ def search_start(job: dict) -> dict:
         profile["hops"] = int(returned.get("hops") or 0)
         if returned.get("spent") is not None:
             profile["spent"] = int(returned["spent"])
-    return {
+    row = {
         "index": int(job["index"]),
         "start": str(job["start"]),
         "seed": int(job["seed"]),
@@ -539,6 +565,9 @@ def search_start(job: dict) -> dict:
         "profile": profile,
         "error": error,
     }
+    if str(job["kind"]) == "tip4p":
+        row.update(record_fields())
+    return row
 
 
 def _format_field(value: object) -> str:
@@ -605,6 +634,8 @@ def _dat(summary: dict, template: dict, metrics: dict, host: dict, partial: bool
         "os": host.get("os"),
         "compiler": host.get("compiler"),
         "rustc": host.get("rustc"),
+        "numpy": summary.get("numpy"),
+        "kernel_sha256": summary.get("kernel_sha256"),
     }
     if partial:
         rows["partial"] = True
@@ -665,6 +696,12 @@ def _write_result(
         "emit_seed": bool(scheme["emit_seed"]),
         "partial_reason": f"scored {len(public)} of {full} starts",
     }
+    if kind == "tip4p":
+        for key in ("numpy", "kernel_sha256"):
+            values = {str(row.get(key) or "") for row in public}
+            values.discard("")
+            if len(values) == 1:
+                summary[key] = values.pop()
     scored = [
         {
             "force_calls": row["force_calls"],
@@ -848,6 +885,8 @@ def run_template(
                 "water_sites": None if water is None else water.reshape(-1).tolist(),
             }
         )
+        if str(problem["id"]) == "globalopt/tip4p20":
+            jobs[-1]["wall_s"] = TIP4P20_WALL_S
     host = host_fields()
     if jobs:
         os.environ["OMP_NUM_THREADS"] = "1"

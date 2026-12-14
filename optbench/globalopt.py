@@ -4,7 +4,7 @@ The published minimum is the Cambridge Cluster Database value stored on the
 problem. A start succeeds when the energy is finite and at or below that
 minimum plus ``energy_above_minimum``, and the harness force-call count is
 below the cap. A lower energy still succeeds. The class of a failure follows
-``optbench.failures``: divergence, then cap, then a high energy.
+``optbench.failures``: divergence, then cap, then a wall stop, then a high energy.
 """
 
 from __future__ import annotations
@@ -42,12 +42,16 @@ def judge_globalopt(
     reference: float,
     tolerance: float,
     cap: int,
+    wall: bool = False,
 ) -> dict:
     """Classify one global-optimisation start.
 
     ``energy`` may be missing when the search stopped before a finite value
     was returned. A call count at or above ``cap`` is the cap class when the
-    energy is finite.
+    energy is finite. ``wall`` records a time stop whose call count is still
+    under ``cap``. When that stop already missed the energy bound, the
+    reasons are exactly ``wall`` and success is false. A non-finite energy
+    stays divergence. A start that met the bound stays a success.
     """
     reasons: list[str] = []
     finite = energy is not None and math.isfinite(float(energy))
@@ -57,6 +61,8 @@ def judge_globalopt(
         reasons.append("energy")
     if force_calls >= cap:
         reasons.append("cap")
+    elif wall and reasons == ["energy"]:
+        reasons = ["wall"]
     failure = classify_failure(reasons)
     return {
         "success": failure is None,
