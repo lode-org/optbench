@@ -1,0 +1,40 @@
+# counter harness. One force call is one energy and gradient at the same coordinates.
+# cluster_search quenches through rgmin 0.5.2, the crate this anneal pin links.
+# A start succeeds inside the problem energy bound and under the problem cap.
+# Preset recommended. This is the shipped default of cluster_search. cluster_search uses that preset and quenches through rgmin 0.5.2, the crate anneal 0.12.0 at 15ab3c27342e08fb532b8fc379277f26a25ed643 links. This problem has no GMIN basin-hopping row in the 02aaf45245af series. The random seed is 20261018 plus the start index. The angle-axis coordinates are not recentered. One harness call is one energy and gradient at the same coordinates. This TIP4P-20 search stops at the energy bound, at 200000000 harness calls, or at a 14400 s wall. A finite stop under that call cap at the wall is stored with success false and failure wall, and PAR-2 charges 400000000.
+force_calls 18936652
+force_calls_min 133828
+force_calls_max 167305667
+nfailed 8
+median 14617494
+code anneal-15ab3c27
+code_version 0.12.0 (recommended)
+commit 15ab3c27342e08fb532b8fc379277f26a25ed643
+algorithm cluster search
+template anneal/tip4p20-recommended
+tuning default
+problem globalopt/tip4p20
+counter harness
+par2_mean 49421720.05
+par2_median 14617494
+par2_median_low 10596191.125
+par2_median_high 20015583.5
+rate_low 0.850018922991
+rate_high 0.958906538516
+v2_nfailed 8
+v2_successes 92
+n 100
+energy_min -872.988849934
+energy_max -864.04428691
+cap 200000000
+preset recommended
+seed_base 20261018
+emit_seed true
+rgmin_version 0.5.2
+cpu Intel(R) Xeon(R) Processor
+num_cpu 8
+os Linux 6.12.115+
+compiler GCC 13.3.0
+rustc rustc 1.100.1 (20ddd0171 2026-11-25)
+numpy 2.5.5
+kernel_sha256 bb8d5650f8a700a9902abc99cfabeb3bee3549aaa9fb713677b81b38a8cb0dad
