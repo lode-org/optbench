@@ -1679,43 +1679,61 @@ L 507.869291 1787.433599
     <g id="ytick_16">
      <g id="line2d_152">
       <g>
-       <use xlink:href="#m97dde00479" x="89.260709" y="1888.096289" style="fill: #1c1915; stroke: #1c1915; stroke-width: 0.8"/>
+       <use xlink:href="#m97dde00479" x="89.260709" y="1831.607687" style="fill: #1c1915; stroke: #1c1915; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_59">
-      <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #1c1915" x="82.260709" y="1891.515234" transform="rotate(-0 82.260709 1891.515234)">GMIN</text>
+      <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #1c1915" x="82.260709" y="1835.026632" transform="rotate(-0 82.260709 1835.026632)">GMIN</text>
+     </g>
+    </g>
+    <g id="ytick_17">
+     <g id="line2d_153">
+      <g>
+       <use xlink:href="#m97dde00479" x="89.260709" y="1944.584892" style="fill: #1c1915; stroke: #1c1915; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_60">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #1c1915" x="82.260709" y="1948.004188" transform="rotate(-0 82.260709 1948.004188)">anneal (default)</text>
      </g>
     </g>
    </g>
    <g id="patch_53">
     <path d="M 89.260709 1796.584753 
 L 259.916827 1796.584753 
-L 259.916827 1979.607825 
-L 89.260709 1979.607825 
+L 259.916827 1866.63062 
+L 89.260709 1866.63062 
 z
 " clip-path="url(#p40c2c35faf)" style="fill: #c2410c"/>
    </g>
    <g id="patch_54">
+    <path d="M 89.260709 1909.561958 
+L 379.740679 1909.561958 
+L 379.740679 1979.607825 
+L 89.260709 1979.607825 
+z
+" clip-path="url(#p40c2c35faf)" style="fill: #1c1915"/>
+   </g>
+   <g id="patch_55">
     <path d="M 89.260709 1988.758979 
 L 89.260709 1787.433599 
 " style="fill: none; stroke: #c8c0b4; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="patch_55">
+   <g id="patch_56">
     <path d="M 507.869291 1988.758979 
 L 507.869291 1787.433599 
 " style="fill: none; stroke: #c8c0b4; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="patch_56">
+   <g id="patch_57">
     <path d="M 89.260709 1988.758979 
 L 507.869291 1988.758979 
 " style="fill: none; stroke: #c8c0b4; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="patch_57">
+   <g id="patch_58">
     <path d="M 89.260709 1787.433599 
 L 507.869291 1787.433599 
 " style="fill: none; stroke: #c8c0b4; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="text_60">
+   <g id="text_61">
     <text style="font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #1c1915" x="298.565" y="1781.433599" transform="rotate(-0 298.565 1781.433599)">TIP4P 20</text>
    </g>
   </g>
