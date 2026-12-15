@@ -1,10 +1,23 @@
 /* Same formulas as optbench.tip4p.
-   Three-element dots follow NumPy's fma(z, z, fma(y, y, x * x)) rounding. */
+   Three-element dots are (x0*y0 + x1*y1) + x2*y2.
+   The fastpot build sets -ffp-contract=off.
+   Each product and each add then rounds on its own.
+   A length-3 BLAS dot is an fma chain on some CPUs.
+   It is a plain product sum on some other CPUs.
+   Those two results can differ. */
 #include <math.h>
 #include <stddef.h>
 
 static double dot3(double ax, double ay, double az, double bx, double by, double bz) {
-    return fma(az, bz, fma(ay, by, ax * bx));
+    return (ax * bx + ay * by) + az * bz;
+}
+
+/* Scalar product with the left factor as the destination.
+   An inlined update can mix a packed multiply and a scalar multiply.
+   Those two can give opposite signs to a product of NaNs. */
+static double product(double left, double right) __attribute__((noinline));
+static double product(double left, double right) {
+    return left * right;
 }
 
 static void rotate4(const double omega[3], const double points[4][3],
@@ -114,12 +127,12 @@ void tip4p_fast(const double *refs, const double *coords, int count,
             double r12 = r6 * r6;
             energy += c12 * r12 - c6 * r6;
             double slope = (-12.0 * c12 * r12 + 6.0 * c6 * r6) * inverse;
-            site_g[left][0][0] += slope * delta0;
-            site_g[left][0][1] += slope * delta1;
-            site_g[left][0][2] += slope * delta2;
-            site_g[right][0][0] -= slope * delta0;
-            site_g[right][0][1] -= slope * delta1;
-            site_g[right][0][2] -= slope * delta2;
+            site_g[left][0][0] += product(slope, delta0);
+            site_g[left][0][1] += product(slope, delta1);
+            site_g[left][0][2] += product(slope, delta2);
+            site_g[right][0][0] -= product(slope, delta0);
+            site_g[right][0][1] -= product(slope, delta1);
+            site_g[right][0][2] -= product(slope, delta2);
             for (int a = 1; a <= 3; a++) {
                 for (int b = 1; b <= 3; b++) {
                     double d0 = placed[left][a][0] - placed[right][b][0];
@@ -130,12 +143,12 @@ void tip4p_fast(const double *refs, const double *coords, int count,
                     double pair = coulomb * charges[a] * charges[b] / dist;
                     energy += pair;
                     double cslope = -pair / dist2;
-                    site_g[left][a][0] += cslope * d0;
-                    site_g[left][a][1] += cslope * d1;
-                    site_g[left][a][2] += cslope * d2;
-                    site_g[right][b][0] -= cslope * d0;
-                    site_g[right][b][1] -= cslope * d1;
-                    site_g[right][b][2] -= cslope * d2;
+                    site_g[left][a][0] += product(cslope, d0);
+                    site_g[left][a][1] += product(cslope, d1);
+                    site_g[left][a][2] += product(cslope, d2);
+                    site_g[right][b][0] -= product(cslope, d0);
+                    site_g[right][b][1] -= product(cslope, d1);
+                    site_g[right][b][2] -= product(cslope, d2);
                 }
             }
         }
