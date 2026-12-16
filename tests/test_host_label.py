@@ -184,11 +184,12 @@ def test_documented_asv_commands_name_the_label():
     lines.extend(
         (snakefile.relative_to(ROOT), line.strip())
         for line in folded.splitlines()
-        if "uv run asv" in line
+        if "uv run asv" in line or "optbench.asv_launch" in line
     )
     assert [hit for hit in lines if "asv machine" in hit[1]] == []
-    writers = [hit for hit in lines if re.search(r"asv (run|compare)\b", hit[1])]
+    writers = [hit for hit in lines if re.search(r"asv(_launch)? (run|compare)\b", hit[1])]
     assert writers
+    assert [hit for hit in writers if hit[0] == snakefile.relative_to(ROOT)]
     assert [hit for hit in writers if "--machine" not in hit[1]] == []
     workflow = (ROOT / ".github" / "workflows" / "asv.yml").read_text(encoding="utf-8")
     assert "uv run optbench asv-machine" in workflow
