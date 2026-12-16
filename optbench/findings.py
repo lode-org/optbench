@@ -107,6 +107,7 @@ SHA = {
     "cells/optim/saddle-pt-repro": "b60e4596c60931ce37347442b3bcc59c8877c4e7",
     "cells/pele/min": "5bb7c3801f52b697c48ada5811c5f766dd81a23d",
     "cells/pele/go": "0528a37b8ff6e54805b9fa75345ee3c40b756a5d",
+    "cells/pele/ts": "158d27812f76160469f6134a14eda16e4ab151e1",
     "cells/pele/ts-repro": "54ac7e7a1aa6581c261c17fc2c52a20e77121911",
     "cells/softsaddle/ts-reps": "bd1a5c9fc2685f5876266d53715accb31a049e73",
     "entries/eon-svn-htst": "715bc521c827f1f18102c1c027d99d0d8624b0fb",
@@ -428,26 +429,52 @@ def screen_fields(text: str) -> dict[str, str]:
     }
 
 
+PINNED_FETCH_TIMEOUT_SECONDS = 120
+
+
+def _commit_present(root: Path, sha: str) -> bool:
+    try:
+        subprocess.check_output(
+            ["git", "cat-file", "-e", f"{sha}^{{commit}}"],
+            cwd=root,
+            stderr=subprocess.DEVNULL,
+        )
+    except subprocess.CalledProcessError:
+        return False
+    return True
+
+
 def read_campaign(root: Path, branch: str, path: str) -> str:
     local = root / path
     if branch in LOCAL_BRANCHES and local.is_file():
         return local.read_text(encoding="utf-8")
     if branch == "main":
         return local.read_text(encoding="utf-8")
+    sha = _sha(branch)
+    if not _commit_present(root, sha):
+        try:
+            subprocess.check_output(
+                ["git", "fetch", "--no-tags", "origin", sha],
+                cwd=root,
+                stderr=subprocess.DEVNULL,
+                timeout=PINNED_FETCH_TIMEOUT_SECONDS,
+            )
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+            pass
+        if not _commit_present(root, sha):
+            raise RuntimeError(f"pinned commit for {branch} is missing: {sha}")
     return subprocess.check_output(
-        ["git", "show", f"origin/{branch}:{path}"],
+        ["git", "show", f"{sha}:{path}"],
         cwd=root,
         text=True,
     )
 
 
 def _sha(branch: str) -> str:
-    if branch == "cells/pele/ts" and "cells/pele/ts" not in SHA:
-        SHA[branch] = subprocess.check_output(
-            ["git", "rev-parse", "origin/cells/pele/ts"],
-            text=True,
-        ).strip()
-    return SHA[branch]
+    pinned = SHA.get(branch)
+    if pinned is None:
+        raise KeyError(f"no pinned commit for {branch}")
+    return pinned
 
 
 def load_ledger(path: Path) -> list[dict]:
