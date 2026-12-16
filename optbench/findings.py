@@ -10,6 +10,8 @@ eigenvector search, with the transverse-screen calls left out.
 from __future__ import annotations
 
 import json
+import os
+import signal
 import subprocess
 from pathlib import Path
 
@@ -444,6 +446,31 @@ def _commit_present(root: Path, sha: str) -> bool:
     return True
 
 
+def _fetch_pinned(root: Path, sha: str) -> None:
+    # git fetch hands the transfer to a git-remote-* child. Killing only git on
+    # a timeout leaves that child holding the stalled connection.
+    process = subprocess.Popen(
+        ["git", "fetch", "--no-tags", "origin", sha],
+        cwd=root,
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        env={**os.environ, "GIT_TERMINAL_PROMPT": "0"},
+        start_new_session=True,
+    )
+    try:
+        process.wait(timeout=PINNED_FETCH_TIMEOUT_SECONDS)
+    except subprocess.TimeoutExpired:
+        try:
+            if hasattr(os, "killpg"):
+                os.killpg(process.pid, signal.SIGKILL)
+            else:
+                process.kill()
+        except ProcessLookupError:
+            pass
+        process.wait()
+
+
 def read_campaign(root: Path, branch: str, path: str) -> str:
     local = root / path
     if branch in LOCAL_BRANCHES and local.is_file():
@@ -452,15 +479,7 @@ def read_campaign(root: Path, branch: str, path: str) -> str:
         return local.read_text(encoding="utf-8")
     sha = _sha(branch)
     if not _commit_present(root, sha):
-        try:
-            subprocess.check_output(
-                ["git", "fetch", "--no-tags", "origin", sha],
-                cwd=root,
-                stderr=subprocess.DEVNULL,
-                timeout=PINNED_FETCH_TIMEOUT_SECONDS,
-            )
-        except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
-            pass
+        _fetch_pinned(root, sha)
         if not _commit_present(root, sha):
             raise RuntimeError(f"pinned commit for {branch} is missing: {sha}")
     return subprocess.check_output(
