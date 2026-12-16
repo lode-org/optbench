@@ -179,7 +179,14 @@ def tip4p(coords: Sequence[float] | np.ndarray) -> tuple[float, np.ndarray]:
     gradient = np.zeros((count, 6), dtype=np.float64)
     for index in range(count):
         gradient[index, :3] = np.sum(site_gradient[index], axis=0)
-        gradient[index, 3:] = np.einsum("sak,sa->k", derivative[index], site_gradient[index])
+        local = derivative[index]
+        sites = site_gradient[index]
+        for component in range(3):
+            total = 0.0
+            for site in range(4):
+                for axis in range(3):
+                    total = float(local[site, axis, component]) * float(sites[site, axis]) + total
+            gradient[index, 3 + component] = total
     return energy, gradient.reshape(-1)
 
 
