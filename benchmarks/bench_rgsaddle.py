@@ -37,6 +37,7 @@ import sys
 import time
 from pathlib import Path
 
+# The asv server loads NumPy first. Launch with python -m optbench.asv_launch.
 os.environ.setdefault("OMP_NUM_THREADS", "1")
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 os.environ.setdefault("MKL_NUM_THREADS", "1")
