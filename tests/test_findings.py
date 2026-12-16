@@ -1,8 +1,14 @@
 """Archive numbers stay the archived rows. A later file is a finding, not a gate."""
 
 import json
+import socket
+import subprocess
+import time
 from pathlib import Path
 
+import pytest
+
+from optbench import findings
 from optbench.check import banned_word_errors, held_back_errors, load_oracle
 from optbench.findings import campaign_mismatch, findings_errors, load_ledger, row_id
 from optbench.problems import load_problem
@@ -98,3 +104,36 @@ def test_archive_rows_stay_on_the_archive_table():
     assert ">eon-cg<" in html
     assert "not reproduced" not in html
     assert "2014 archive" in html
+
+
+def test_a_branch_without_a_pin_is_a_key_error(tmp_path: Path):
+    with pytest.raises(KeyError, match="cells/unpinned"):
+        findings.read_campaign(tmp_path, "cells/unpinned", "results/campaign/x.dat")
+
+
+def test_a_stalled_pin_fetch_names_the_branch_and_lets_go(tmp_path: Path, monkeypatch):
+    listener = socket.socket()
+    listener.bind(("127.0.0.1", 0))
+    listener.listen(1)
+    listener.settimeout(30)
+    port = listener.getsockname()[1]
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    subprocess.run(
+        ["git", "remote", "add", "origin", f"http://127.0.0.1:{port}/optbench.git"],
+        cwd=tmp_path,
+        check=True,
+    )
+    monkeypatch.setattr(findings, "PINNED_FETCH_TIMEOUT_SECONDS", 1)
+    branch = "cells/softsaddle/ts-reps"
+    started = time.monotonic()
+    with pytest.raises(RuntimeError) as raised:
+        findings.read_campaign(tmp_path, branch, "results/campaign/x.dat")
+    assert time.monotonic() - started < 30
+    assert branch in str(raised.value)
+    assert findings.SHA[branch] in str(raised.value)
+    connection, _ = listener.accept()
+    connection.settimeout(10)
+    while connection.recv(4096):
+        pass
+    connection.close()
+    listener.close()
