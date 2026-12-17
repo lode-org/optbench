@@ -28,7 +28,11 @@ jobs:
 
       - uses: astral-sh/setup-uv@v6
         with:
+          version: "0.13.17"
           enable-cache: true
+
+      - name: uv lock --check
+        run: uv lock --check
 
       - name: cog --check
         run: >-
