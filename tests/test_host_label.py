@@ -206,14 +206,23 @@ def test_stored_host_labels_are_neutral_or_allowlisted(tmp_path: Path):
             [
                 {"node": "unspecified", "host": "localhost"},
                 {"node": "xeon-8c", "host": "xeon-8c"},
+                {"provenance": {"machine": {"machine": "x86_64", "node": "unspecified"}}},
             ]
         )
         + "\n",
         encoding="utf-8",
     )
     (results / "planted.json").write_text(
-        json.dumps({"host": "vmhost"}) + "\n",
+        json.dumps([{"host": "vmhost"}]) + "\n",
+        encoding="utf-8",
+    )
+    (results / "asv" / "unspecified").mkdir(parents=True)
+    (results / "asv" / "unspecified" / "planted.json").write_text(
+        json.dumps({"params": {"arch": "x86_64", "machine": "vmhost"}}) + "\n",
         encoding="utf-8",
     )
     errors = stored_host_label_errors(tmp_path)
-    assert errors == ["results/planted.json host is 'vmhost'"]
+    assert errors == [
+        "results/asv/unspecified/planted.json machine is 'vmhost'",
+        "results/planted.json host is 'vmhost'",
+    ]
