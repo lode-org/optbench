@@ -30,7 +30,7 @@ SEED = "0"
 
 
 def _cache_dir() -> Path:
-    return Path(os.environ.get("OPTBENCH_ASV_CACHE", "/tmp/optbench-asv-rgmin"))
+    return Path(os.environ.get("OPTBENCH_ASV_CACHE", str(ROOT / "build" / "optbench-asv-rgmin")))
 
 
 def _rgmin_ready() -> bool:
@@ -77,7 +77,7 @@ def _geometries(problem_id: str):
         from optbench.runners.rgmin_min import _load_geometries
 
         problem = resolve_problem(ROOT, problem_id)
-        work = Path("/tmp/optbench-asv-geo")
+        work = ROOT / "build" / "optbench-asv-geo"
         _GEOMETRIES[problem_id] = _load_geometries(ROOT, problem, None, work, work / "unused.dat")
     return _GEOMETRIES[problem_id]
 

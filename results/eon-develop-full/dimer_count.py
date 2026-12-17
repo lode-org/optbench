@@ -24,7 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-CACHE = Path("/tmp/optbench-asv/harness-1/7095b23ac17d49f434a5e08ccb072897ceca698e")
+CACHE = ROOT / "build" / "optbench-asv" / "harness-1" / "7095b23ac17d49f434a5e08ccb072897ceca698e"
 
 
 def _fields(text: str) -> dict[str, str]:

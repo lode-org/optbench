@@ -1514,7 +1514,7 @@ def run_template(
     if template["engine"] not in {"ase", "sella"} and not _geodesic_ase(template):
         raise ValueError(f"{template_name} is not an ASE or Sella template")
     problem = resolve_problem(root, template["problem"])
-    cache = cache or Path("/tmp/optbench-geometry")
+    cache = cache or Path(__file__).resolve().parents[1] / "build" / "optbench-geometry"
     material = materialize(root, template, problem, cache)
     jobs = discover(material, template)
     if limit > 0:
@@ -1634,7 +1634,7 @@ def run_point(root: Path, template_name: str, start: str, seed: int, *, cache: P
 
     template = load_template(root, template_name)
     problem = resolve_problem(root, template["problem"])
-    cache = cache or Path("/tmp/optbench-geometry")
+    cache = cache or Path(__file__).resolve().parents[1] / "build" / "optbench-geometry"
     material = materialize(root, template, problem, cache)
     jobs = discover(material, template)
     chosen = None
@@ -1754,7 +1754,7 @@ def run_many(
         return (score, ident)
 
     summaries = []
-    cache = Path("/tmp/optbench-geometry")
+    cache = Path(__file__).resolve().parents[1] / "build" / "optbench-geometry"
     for template in sorted(found, key=weight):
         output = output_dir / f"{entry_id(template)}.dat"
         print(f"run {template['id']} -> {output.name}", flush=True)

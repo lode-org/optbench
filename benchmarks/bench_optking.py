@@ -44,7 +44,7 @@ PIN = "767e2c0c13ff2b851ac82101ccd5aab9a558a4f1"
 
 
 def _cache_dir() -> Path:
-    return Path(os.environ.get("OPTBENCH_ASV_CACHE", "/tmp/optbench-asv-optking"))
+    return Path(os.environ.get("OPTBENCH_ASV_CACHE", str(ROOT / "build" / "optbench-asv-optking")))
 
 
 def _optking_ready() -> bool:
@@ -68,7 +68,8 @@ def ensure_optking() -> None:
             uv = str(candidate)
     if uv is None:
         raise NotImplementedError("optking is not installed and uv is not available")
-    lock = Path("/tmp/optbench-optking-install.lock")
+    lock = ROOT / "build" / "optbench-optking-install.lock"
+    lock.parent.mkdir(parents=True, exist_ok=True)
     import fcntl
 
     with lock.open("a", encoding="utf-8") as handle:
@@ -110,7 +111,7 @@ def _start_names(problem_id: str) -> list[str]:
 
     problem = resolve_problem(ROOT, problem_id)
     template = next(row for row in _template_rows() if row["problem"] == problem_id)
-    work = Path("/tmp/optbench-asv-optking-geo")
+    work = ROOT / "build" / "optbench-asv-optking-geo"
     jobs = load_jobs(ROOT, problem, template, geometries=None, work=work, output=work / "unused.dat")
     return [str(job["start"]) for job in jobs]
 
@@ -158,7 +159,7 @@ def _compute(spec: dict, seed: str, start: str) -> dict:
 
     template = load_template(ROOT, spec["template_id"])
     problem = resolve_problem(ROOT, spec["problem_id"])
-    work = Path("/tmp/optbench-asv-optking-geo")
+    work = ROOT / "build" / "optbench-asv-optking-geo"
     jobs = load_jobs(ROOT, problem, template, geometries=None, work=work, output=work / "unused.dat")
     matched = [job for job in jobs if job["start"] == str(start)]
     if len(matched) != 1:

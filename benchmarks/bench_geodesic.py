@@ -134,7 +134,7 @@ def _ase_starts(template_name: str) -> tuple[str, list[str], int]:
 
     template = load_template(ROOT, template_name)
     problem = resolve_problem(ROOT, template["problem"])
-    material = materialize(ROOT, template, problem, Path("/tmp/optbench-geometry"))
+    material = materialize(ROOT, template, problem, ROOT / "build" / "optbench-geometry")
     jobs = discover(material, template)
     if not jobs:
         raise RuntimeError(f"{template_name} has no starts")

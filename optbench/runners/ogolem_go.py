@@ -856,7 +856,8 @@ def run_template(
             raise RuntimeError(
                 f"lj38 threshold {threshold} is not the archived stop energy {LJ38_STOP_ENERGY}"
             )
-    scratch = work or Path(os.environ.get("OPTBENCH_OGOLEM_WORK", "/tmp/optbench-ogolem")) / template["id"].replace("/", "-")
+    default_work = str(Path(__file__).resolve().parents[2] / "build" / "optbench-ogolem")
+    scratch = work or Path(os.environ.get("OPTBENCH_OGOLEM_WORK", default_work)) / template["id"].replace("/", "-")
     if geometries is not None:
         raise ValueError("ogolem reads the problem archive; pass no geometries directory")
     loaded = load_starts(root, problem, template, scratch)
@@ -943,7 +944,7 @@ def smoke_dimer() -> dict:
         raise RuntimeError(f"OGOLEM jars for {COMMIT} are not installed under {home}")
     distance = 2.0 ** (1.0 / 6.0)
     coords = [[-0.5 * distance, 0.0, 0.0], [0.5 * distance, 0.0, 0.0]]
-    work = Path("/tmp/optbench-ogolem-dimer")
+    work = Path(__file__).resolve().parents[2] / "build" / "optbench-ogolem-dimer"
     job = {
         "index": 0,
         "start": "dimer",

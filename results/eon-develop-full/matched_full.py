@@ -120,7 +120,7 @@ def write_asv(commit: str, dest: Path) -> None:
     from benchmarks.bench_eon_develop import EON_COMMIT
 
     sample = json.loads(
-        (ROOT / "results/asv/xeon-8c/06efc6dd-existing-py_workspace_.venv_bin_python.json").read_text(
+        (ROOT / "results/asv/xeon-8c/06efc6dd-existing-py.json").read_text(
             encoding="utf-8"
         )
     )
@@ -179,7 +179,7 @@ def main() -> None:
     if args and args[0] == "--write-asv":
         commit = args[1]
         prefix = commit[:8]
-        env = "existing-py_workspace_.venv_bin_python"
+        env = "existing-py"
         dest = ROOT / "results" / "asv" / "xeon-8c" / f"{prefix}-{env}.json"
         write_asv(commit, dest)
         return

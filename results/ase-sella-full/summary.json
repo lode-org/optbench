@@ -2861,7 +2861,7 @@
     "ase": "3.29.0",
     "asv": null,
     "asv-runner": "0.3.2",
-    "interpreter": "/tmp/asv-full/w1/env/88db567784e3bd521507a26797493af6/bin/python",
+    "interpreter": "<venv>",
     "launcher": {
       "asv": "0.6.6",
       "asv-runner": "0.3.1",

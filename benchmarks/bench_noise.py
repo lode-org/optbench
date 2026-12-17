@@ -20,7 +20,7 @@ SEED = "0"
 
 
 def _cache_dir() -> Path:
-    return Path(os.environ.get("OPTBENCH_ASV_CACHE", "/tmp/optbench-asv-noise"))
+    return Path(os.environ.get("OPTBENCH_ASV_CACHE", str(ROOT / "build" / "optbench-asv-noise")))
 
 
 def selected_indices(count: int) -> list[str]:
@@ -86,7 +86,8 @@ def _job(spec: dict, start: str) -> dict:
 
     index = int(start)
     problem = resolve_problem(ROOT, spec["problem_id"])
-    geometries = _load_geometries(ROOT, problem, None, Path("/tmp/optbench-asv-geo"), Path("/tmp/optbench-asv-geo/unused.dat"))
+    work = ROOT / "build" / "optbench-asv-geo"
+    geometries = _load_geometries(ROOT, problem, None, work, work / "unused.dat")
     if index < 0 or index >= len(geometries):
         raise IndexError(f"{spec['template_id']} start {start} is outside the archive")
     name, coords, _box = geometries[index]
