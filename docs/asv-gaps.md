@@ -136,13 +136,13 @@ uv run python docs/asv-gaps/install_executable.py
 This run of the script printed:
 
 ```
-Could not find 'uv' in /tmp/tmpa0820ny2/bin
+Could not find 'uv' in <tmp>/bin
 ```
 
 The same lookup, from `asv run a20986fa^! -b quadratic` before `uv` was installed into the environment:
 
 ```
-OSError: Could not find 'uv' in /workspace/env/88db567784e3bd521507a26797493af6/bin
+OSError: Could not find 'uv' in <venv>/bin
 ```
 
 ## 8. `--quick` saves, and the help says it does not

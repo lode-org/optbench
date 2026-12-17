@@ -23,7 +23,7 @@ _FULL = {"minimization/lj38": 1000, "minimization/morse-bulk": 100}
 
 
 def _cache_dir() -> Path:
-    return Path(os.environ.get("OPTBENCH_ASV_CACHE", "/tmp/optbench-asv-geometric"))
+    return Path(os.environ.get("OPTBENCH_ASV_CACHE", str(ROOT / "build" / "optbench-asv-geometric")))
 
 
 def _ready() -> bool:
@@ -76,7 +76,7 @@ def _geometries(problem_id: str):
         from optbench.runners.rgmin_min import _load_geometries
 
         problem = resolve_problem(ROOT, problem_id)
-        work = Path("/tmp/optbench-asv-geo")
+        work = ROOT / "build" / "optbench-asv-geo"
         _GEOMETRIES[problem_id] = _load_geometries(ROOT, problem, None, work, work / "unused.dat")
     return _GEOMETRIES[problem_id]
 
