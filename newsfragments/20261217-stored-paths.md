@@ -1,8 +1,7 @@
-Renamed xeon-8c results for the existing interpreter use `existing-py`.
+Renamed asv results for the existing interpreter use `existing-py`.
 Those filenames match that name.
 The interpreter field in those results is `<venv>`.
 Other asv environment names stay.
-The unspecified asv result keeps its machine path.
 The campaign result keeps its name and its environment name.
 Its recorded interpreter path is `<venv>`.
 A recorded bridge path is `<extpot>`.
