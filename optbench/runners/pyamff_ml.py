@@ -606,7 +606,8 @@ def _job(template: dict, problem: dict, meta: dict, index: int, record_path: Pat
 
 
 def _record_dir(output: Path) -> Path:
-    return Path(__file__).resolve().parents[2] / "build" / "optbench-pyamff" / "records" / output.stem
+    records = Path(__file__).resolve().parents[2] / "build" / "optbench-pyamff" / "records"
+    return records / output.stem
 
 
 def _load_done(output: Path) -> dict[int, dict]:
