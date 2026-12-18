@@ -23,7 +23,9 @@ _FULL = {"minimization/lj38": 1000, "minimization/morse-bulk": 100}
 
 
 def _cache_dir() -> Path:
-    return Path(os.environ.get("OPTBENCH_ASV_CACHE", str(ROOT / "build" / "optbench-asv-geometric")))
+    return Path(
+        os.environ.get("OPTBENCH_ASV_CACHE", str(ROOT / "build" / "optbench-asv-geometric"))
+    )
 
 
 def _ready() -> bool:
