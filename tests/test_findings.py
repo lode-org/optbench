@@ -62,6 +62,53 @@ def test_a_list_that_keeps_templates_off_the_table_is_rejected(tmp_path: Path):
     assert any("oracle/findings.jsonl" in line for line in errors)
 
 
+def test_a_doc_row_that_disagrees_with_the_ledger_names_both_values():
+    row = {
+        "suite": "minimization",
+        "problem": "lj38",
+        "entry": "ase-lbfgs",
+        "values": [{"metric": "force_calls", "archive": 355.0, "harness": 365.0}],
+        "failure_counts": {"archive": 1.0, "harness": 42.0},
+        "gap": "force_calls 365 vs 355 (2.8%); nfailed 42 vs 1",
+        "finding_id": "",
+        "finding": "",
+    }
+    ledger_text = findings.render_markdown([row])
+    doc_text = ledger_text.replace("| 365 |", "| 356 |", 1)
+    errors = findings.docs_row_errors([row], doc_text)
+    assert errors == [
+        "docs/findings.md minimization/lj38/ase-lbfgs has "
+        "force_calls 355 | 356 | force_calls 365 vs 355 (2.8%); nfailed 42 vs 1 "
+        "and the ledger has "
+        "force_calls 355 | 365 | force_calls 365 vs 355 (2.8%); nfailed 42 vs 1"
+    ]
+    assert findings.docs_row_errors([row], ledger_text) == []
+
+
+def test_a_missing_findings_row_names_the_ledger_value():
+    row = {
+        "suite": "minimization",
+        "problem": "lj38",
+        "entry": "ase-lbfgs",
+        "values": [{"metric": "force_calls", "archive": 355.0, "harness": 365.0}],
+        "failure_counts": {"archive": 1.0, "harness": 42.0},
+        "gap": "force_calls 365 vs 355 (2.8%); nfailed 42 vs 1",
+        "finding_id": "",
+        "finding": "",
+    }
+    ledger_text = findings.render_markdown([row])
+    kept = [
+        line
+        for line in ledger_text.splitlines()
+        if not line.startswith("| lj38/ase-lbfgs |")
+    ]
+    errors = findings.docs_row_errors([row], "\n".join(kept) + "\n")
+    assert errors == [
+        "docs/findings.md minimization/lj38/ase-lbfgs has no row and the ledger has "
+        "force_calls 355 | 365 | force_calls 365 vs 355 (2.8%); nfailed 42 vs 1"
+    ]
+
+
 def test_a_campaign_file_that_disagrees_is_reported(tmp_path: Path):
     row = {
         "suite": "minimization",

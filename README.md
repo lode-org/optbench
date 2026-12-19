@@ -147,17 +147,15 @@ uv run optbench run minimization/lj38 pele/lj38-lbfgs \
   --output results/campaign/pele-lj38-lbfgs.dat
 ```
 
-Sella 2.6.0 needs `sella==2.6.0` and ASE. The stop is the Euclidean norm of the force at 0.001, or 1000 steps, on 200 geometries, with cutoff 40 and the archived trust-region numbers:
+Sella 2.6.0 needs `sella==2.6.0` and ASE. The findings row is the constructor default, stopped at force norm 0.001 or 1000 steps. The geometry set has 200 starts and the cutoff is 40.
 
 ```bash
-uv run optbench/sella_lj38.py \
-  --coords inputs/sha256/bda818f7fd3c2ee47ad4d4fd74524881814544c1a805054656f612724d9d5ce6/coords-con.tar.gz \
-  --output sella.dat \
+uv run --group campaign optbench run tsopt/LJ38 sella/lj38-ts-default \
   --workers 4 \
-  --version 2.6.0
+  --output results/campaign/sella-2.6.0-lj38-ts-default.dat
 ```
 
-The recorded file is `results/campaign/sella-2.6.0-ts-lj38.dat`: mean 93, two starts at the step cap. Sella 0.1.1 was mean 69.55 with none failed. Those 0.1.1 rows stay in the same tables as the later rows.
+The recorded file is `results/campaign/sella-2.6.0-lj38-ts-default.dat`: mean 69, with no failed start. Sella 0.1.1 was mean 69.55 with none failed. Those 0.1.1 rows stay in the same tables as the later rows.
 
 ASE 3.29.0 and Sella 2.6.0 templates live under `templates/ase/` and `templates/sella/`. A default row is the library constructor. An adjusted row is the archived script when one exists, and it stays on the ranked table. The tuning column shows the settings. Force calls are calculator evaluations counted by the harness, for both codes. The ranked set is:
 
