@@ -13,7 +13,7 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-from optbench.asv_tracks import TrackedSearch
+from optbench.asv_tracks import TrackedSearch as _TrackedSearch
 
 ROOT = Path(__file__).resolve().parents[1]
 SEED = "0"
@@ -137,7 +137,7 @@ def _build(spec: dict) -> dict | None:
     return build()
 
 
-class _NoiseSearch(TrackedSearch):
+class _NoiseSearch(_TrackedSearch):
     def setup(self, seed, start):
         if not _ready(self.spec["family"]):
             raise NotImplementedError(f"{self.spec['family']} is not installed in this environment")

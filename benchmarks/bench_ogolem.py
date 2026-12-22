@@ -17,7 +17,7 @@ import json
 import os
 from pathlib import Path
 
-from optbench.asv_tracks import TrackedSearch
+from optbench.asv_tracks import TrackedSearch as _TrackedSearch
 
 ROOT = Path(__file__).resolve().parents[1]
 SEED = "0"
@@ -142,7 +142,7 @@ def _load(spec: dict, seed: str, start: str) -> dict:
     return _compute(spec, seed, start)
 
 
-class _OgolemSearch(TrackedSearch):
+class _OgolemSearch(_TrackedSearch):
     def setup(self, seed, start):
         from optbench.runners.ogolem_go import jars_ready
 

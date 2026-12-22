@@ -15,7 +15,7 @@ import json
 import os
 from pathlib import Path
 
-from optbench.asv_tracks import TrackedSearch
+from optbench.asv_tracks import TrackedSearch as _TrackedSearch
 
 ROOT = Path(__file__).resolve().parents[1]
 SEED = "0"
@@ -139,7 +139,7 @@ def _load(spec: dict, seed: str, start: str) -> dict:
     return _compute(spec, seed, start)
 
 
-class _GeometricSearch(TrackedSearch):
+class _GeometricSearch(_TrackedSearch):
     def setup(self, seed, start):
         if not _ready():
             raise NotImplementedError("geometric is not installed in this environment")
