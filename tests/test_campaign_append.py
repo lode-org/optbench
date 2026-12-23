@@ -1,4 +1,8 @@
-"""Record files are added once. A later commit cannot edit, delete, or rename one."""
+"""Record files are added once. A later commit cannot edit, delete, or rename one.
+
+The commit that moves the stored results to the Hugging Face dataset may
+delete those result files from git. ``results/store.toml`` marks that move.
+"""
 
 from __future__ import annotations
 
@@ -18,6 +22,8 @@ def _git(repo: Path, *args: str) -> str:
 def _is_record(path: str) -> bool:
     if path.startswith("archive/entries/"):
         return True
+    if path == "results/store.toml":
+        return False
     if not path.startswith("results/") or path.startswith("results/board/"):
         return False
     return not (path.endswith(".py") or path == "results/README.md" or path.endswith("/README.md"))
@@ -36,6 +42,14 @@ def _record_paths(repo: Path) -> set[str]:
             continue
         names.update(part.lstrip("\n") for part in out.split("\0") if part.lstrip("\n"))
     return {path for path in names if _is_record(path)}
+
+
+def _moved_to_store(repo: Path, commit: str) -> bool:
+    try:
+        _git(repo, "cat-file", "-e", f"{commit}:results/store.toml")
+    except subprocess.CalledProcessError:
+        return False
+    return True
 
 
 def record_history_violations(repo: Path, base: str | None = None) -> list[str]:
@@ -84,8 +98,11 @@ def record_history_violations(repo: Path, base: str | None = None) -> list[str]:
         if status[0] == "A":
             continue
         for path in paths:
-            if path in records:
-                violations.append(f"{commit} {status} {path}")
+            if path not in records:
+                continue
+            if status[0] == "D" and path.startswith("results/") and _moved_to_store(repo, commit):
+                continue
+            violations.append(f"{commit} {status} {path}")
     return violations
 
 

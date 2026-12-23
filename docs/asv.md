@@ -4,6 +4,12 @@ asv is the measurement store. A result file is keyed to the commit asv checked o
 
 `asv==0.6.6` and `asv-runner==0.3.1` are pinned in `pyproject.toml` and `uv.lock`. The benchmark classes use asv-runner's `track_*` and `time_*` discovery. The comparison comment is posted from `.github/workflows/asv-comment.yml`. Gaps that would otherwise be local forks are `docs/asv-gaps.md`.
 
+## Where the results live
+
+The asv result files live in the Hugging Face dataset [HaoZeke/optbench-results](https://huggingface.co/datasets/HaoZeke/optbench-results).
+`uv run optbench results fetch` writes them back under `results/asv`.
+`results/store.toml` names the dataset and the revision.
+
 ## What is committed
 
 | Path | Role |
@@ -16,8 +22,8 @@ asv is the measurement store. A result file is keyed to the commit asv checked o
 | `environments/ogolem.yml` | Python pin for the OGOLEM source build. Not a conda package |
 | `environments/vcsqnm.yml` | Python pin for the vc-SQNM v1.3 source build. Not a conda package |
 | `benchmarks/` | The suite asv-runner imports |
-| `results/asv/<label>/machine.json` | The machine record for one `BENCH_HOST_LABEL` value. `machine` is the label and `os`, `arch`, `cpu`, `num_cpu`, and `ram` are `unspecified` |
-| `results/asv/<label>/<commit[:8]>-<env>.json` | Track values for that commit on that machine |
+| `results/asv/<label>/machine.json` (Hugging Face) | The machine record for one `BENCH_HOST_LABEL` value. `machine` is the label and `os`, `arch`, `cpu`, `num_cpu`, and `ram` are `unspecified` |
+| `results/asv/<label>/<commit[:8]>-<env>.json` (Hugging Face) | Track values for that commit on that machine |
 
 `results/asv` has one directory per machine label. The archived directory `results/asv/xeon-8c` keeps the 8-core Xeon machine record. A result inside a directory has to name the same machine as its `machine.json`, or asv skips it, so those archived results stay in `xeon-8c`.
 
@@ -40,11 +46,11 @@ asv is the measurement store. A result file is keyed to the commit asv checked o
 5. Set `repeat = 1`, `rounds = 1`, `number = 1`, `sample_time = 0`, `warmup_time = 0`. `repeat == 0` means up to ten repeats.
 6. Commit the benchmark. `asv run` installs that commit. Uncommitted edits are not the run.
 7. `uv run python -m optbench.asv_launch machine --yes --machine xeon-8c` once on the machine.
-   The committed machine is `xeon-8c`.
+   The stored machine is `xeon-8c`.
    That writes every field to `~/.asv-machine.json`.
    Upstream `asv machine --yes --machine NAME` stores only the name (gap 9 in `docs/asv-gaps.md`).
    Without `--machine`, asv names the machine after the host, and `asv run` writes a new folder beside `results/asv/xeon-8c`.
-   The copy that is committed is `results/asv/xeon-8c/machine.json`.
+   The stored copy is `results/asv/xeon-8c/machine.json` in the Hugging Face dataset.
    A new result that is not that archive sets `BENCH_HOST_LABEL` and runs `uv run optbench asv-machine`.
    Campaign runs set `BENCH_HOST_LABEL=workstation-a`.
    That entry names the machine with the label and sets `os`, `arch`, `cpu`, `num_cpu`, and `ram` to `unspecified`.
@@ -56,10 +62,10 @@ asv is the measurement store. A result file is keyed to the commit asv checked o
    On asv 0.6.6 a quick run still writes `results/asv`.
    The help text says it does not.
    That is `docs/asv-gaps.md`.
-   The committed file is the run without `--quick`.
+   The stored file is the run without `--quick`.
    A new label passes the same label to `asv run --machine` and writes `results/asv/<label>/`.
    It does not replace `results/asv/xeon-8c`.
-9. Commit the new files under `results/asv`. The run writes them to `results/asv/<label>/` and updates `results/asv/benchmarks.json`.
+9. Upload the new files with `uv run optbench results push`. The run writes them to `results/asv/<label>/` and updates `results/asv/benchmarks.json`. The push pins the new dataset revision in `results/store.toml`, and that pin is committed.
 10. Score with `asv.results.iter_results` and `Results.get_result_value`, then `score_v2`. `optbench.asv_score` does that for the quadratic sample. Parameter strings in the result JSON are wrapped in `repr` quotes; the reader unwraps them with `ast.literal_eval`. `uv run optbench statistics` refuses to write a document when those tracks are absent. It also refuses when `--machine` is not given and more than one machine directory has quadratic tracks, and the machine directory it reads has to hold one quadratic result.
 
 `benchmarks/pending.py` has one skipped class per registry code, named `Pending` and the code.
@@ -83,7 +89,7 @@ A one-start file is not a published mean.
 `optbench.asv_engines` builds the classes for the campaign engines in `optbench/engines`.
 Each engine has one `benchmarks/bench_<engine>.py`.
 A class is one template on one problem.
-Its parameters are the seed and the campaign job name, which is the `start` field of the committed `.starts.jsonl`.
+Its parameters are the seed and the campaign job name, which is the `start` field of the stored `.starts.jsonl`.
 The class runs the job that the engine's `plan` gives `optbench run`, alone in a spawned process.
 The default parameter list is the first start, and `OPTBENCH_ASV_FULL=1` selects every start.
 Each track runs in a fresh process.
@@ -138,7 +144,7 @@ On `sella/de-lj38-default` that moved 4 of the 50 starts, and one of them reache
 The geodesic starting path changes in its last bits.
 
 The launcher sets every variable in `optbench.blas_threads.PINNED` to 1 before it probes, and asv copies that environment into the server.
-One thread is what the committed rows ran with.
+One thread is what the stored rows ran with.
 The launch stops unless every probed BLAS pool runs one thread.
 Gap 11 in `docs/asv-gaps.md` says why `asv.conf.json` has no place for the variables.
 

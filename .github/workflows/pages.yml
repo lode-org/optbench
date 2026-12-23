@@ -28,6 +28,9 @@ jobs:
           cache: true
           environments: docs
 
+      - name: Fetch stored results
+        run: pixi run -e docs uv run optbench results fetch
+
       - name: Build the site
         # Draws board PNG and WebP into docs/build and publishes them with the site.
         run: pixi run -e docs html

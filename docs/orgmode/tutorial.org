@@ -176,10 +176,13 @@ FIRE spends 576 of its 726 calls at force norms between 0.1 and 10.
 * Compare with the board
 
 The ranked rows on the minimization page use all 1000 starts, so a 100-start run is not a published score.
+The stored campaign files come from the Hugging Face dataset
+[[https://huggingface.co/datasets/HaoZeke/optbench-results][HaoZeke/optbench-results]]
+through =uv run optbench results fetch=.
 The ranked FIRE row is =results/campaign/ase-3.29.0-lj38-fire-default.dat=.
 Its per-start file has the same force calls as this run on all 100 starts.
 Its records carry no Hessian index, so it counts =cluster_0025.con= and =cluster_0057.con= as finished.
-The committed L-BFGS campaign file used =maxstep= 0.2, so its counts are a different run.
+The stored L-BFGS campaign file used =maxstep= 0.2, so its counts are a different run.
 
 * Next steps
 

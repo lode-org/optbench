@@ -44,6 +44,9 @@ pixi exec --spec eon --spec uv -- uv run optbench run \
 
 The geometries come from =inputs/manifest.jsonl=. For this problem that
 is =inputs/sha256/86bf774955b906c486d37282c48e42628e8fe4af3579222f6e07fcf5913157b1/lj38-clusters.tgz=.
+The stored results are in the Hugging Face dataset
+[[https://huggingface.co/datasets/HaoZeke/optbench-results][HaoZeke/optbench-results]].
+=uv run optbench results fetch= restores them under =results/=.
 Compare =force_calls= with =results/campaign/eon-client-lbfgs-m20.dat=.
 A directory passed as =--geometries= checks the client. It is not the
 published mean.

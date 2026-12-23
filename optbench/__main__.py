@@ -423,6 +423,33 @@ def validate_counter(
     )
 
 
+results_app = cyclopts.App(name="results")
+
+
+@results_app.command(name="fetch")
+def results_fetch(root: Path = Path(".")) -> None:
+    """Download the stored results from the pinned Hugging Face dataset."""
+    from optbench.results_store import FetchError, fetch
+
+    try:
+        report = fetch(root)
+    except FetchError as exc:
+        raise SystemExit(str(exc)) from None
+    print(f"downloaded={report.downloaded} unchanged={report.unchanged}")
+
+
+@results_app.command(name="push")
+def results_push(root: Path = Path(".")) -> None:
+    """Upload the stored results and pin the new Hugging Face revision."""
+    from optbench.results_store import push
+
+    revision = push(root)
+    print(f"pinned {revision}")
+
+
+app.command(results_app)
+
+
 def main(argv: list[str] | None = None) -> None:
     from optbench.v2 import host_label
 

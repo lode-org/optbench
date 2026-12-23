@@ -17,7 +17,7 @@ It was merged when it appeared, after those two, without rewriting them.
 | 8 | `entries/ase-sella-full` | absent | not on origin |
 | 9 | `entries/eon-develop-full` | absent | not on origin |
 
-No campaign was run. `uv run optbench board` scored the committed `results/campaign` files and `results/asv` tracks.
+No campaign was run. `uv run optbench board` scored the stored `results/campaign` files and `results/asv` tracks.
 The ranked cell is the v2 PAR-2 mean of harness force calls. For a band method that cost is the harness total across every moving image.
 Per-image mean divides that same total by the problem's `band.interior_images`. Every code on the problem uses that divisor.
 Only the newest full version of a template is ranked. Older full versions are history.

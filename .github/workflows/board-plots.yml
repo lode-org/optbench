@@ -23,6 +23,9 @@ jobs:
         with:
           enable-cache: true
 
+      - name: Fetch stored results
+        run: uv run optbench results fetch
+
       - name: Render board plots
         run: uv run optbench board render
 

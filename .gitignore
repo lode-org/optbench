@@ -30,3 +30,11 @@ results/board/plots/*.png
 results/board/plots/*.webp
 docs/source/_static/board/*.png
 docs/source/_static/board/*.webp
+results/**
+!results/**/
+!results/README.md
+!results/store.toml
+!results/**/*.py
+!results/**/*.md
+!results/board/**
+results/**/.fetch-*

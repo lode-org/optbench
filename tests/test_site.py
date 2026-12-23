@@ -111,6 +111,12 @@ def site(tmp_path_factory) -> Path:
             target = root / os.fsdecode(raw)
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(source, target)
+    for source in (ROOT / "results").rglob("*"):
+        if source.is_file():
+            target = root / source.relative_to(ROOT)
+            if not target.exists():
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(source, target)
     subprocess.run(["git", "init", "-q", str(root)], check=True)
     objects = (ROOT / os.fsdecode(_git("rev-parse", "--git-common-dir").strip())).resolve() / "objects"
     (root / ".git" / "objects" / "info" / "alternates").write_text(f"{objects}\n", encoding="utf-8")

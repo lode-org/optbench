@@ -48,6 +48,7 @@ jobs:
         run: |
           uv python install 3.12.3
           uv sync --frozen --group dev
+          uv run optbench results fetch
           uv run optbench asv-machine
           uvx --from snakemake==9.14.1 snakemake --cores 1 asv_compare
 
