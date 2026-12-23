@@ -12,26 +12,27 @@
    </div>
    <h2>Charts</h2>
    <div class="lead-charts">
-   <figure class="plate-figure"><svg class="plate-chart" role="img" aria-labelledby="lennard-jones-38-clusters-cost-bars-title" viewBox="0 0 680 402.0"><title id="lennard-jones-38-clusters-cost-bars-title">Best cost for Lennard-Jones 38 clusters</title><text class="group-label" x="0" y="18">Lennard-Jones 38 clusters</text><line class="axis" x1="168.00" y1="366.00" x2="584.00" y2="366.00"/><line class="grid" x1="168.00" y1="32.00" x2="168.00" y2="366.00"/><line class="axis" x1="168.00" y1="362.00" x2="168.00" y2="366.00"/><text class="num" x="168.00" y="380.00" text-anchor="middle">10¹</text><line class="grid" x1="272.00" y1="32.00" x2="272.00" y2="366.00"/><line class="axis" x1="272.00" y1="362.00" x2="272.00" y2="366.00"/><text class="num" x="272.00" y="380.00" text-anchor="middle">10²</text><line class="grid" x1="376.00" y1="32.00" x2="376.00" y2="366.00"/><line class="axis" x1="376.00" y1="362.00" x2="376.00" y2="366.00"/><text class="num" x="376.00" y="380.00" text-anchor="middle">10³</text><line class="grid" x1="480.00" y1="32.00" x2="480.00" y2="366.00"/><line class="axis" x1="480.00" y1="362.00" x2="480.00" y2="366.00"/><text class="num" x="480.00" y="380.00" text-anchor="middle">10⁴</text><line class="grid" x1="584.00" y1="32.00" x2="584.00" y2="366.00"/><line class="axis" x1="584.00" y1="362.00" x2="584.00" y2="366.00"/><text class="num" x="584.00" y="380.00" text-anchor="middle">10⁵</text><text class="axis-name" x="376.00" y="396.00" text-anchor="middle">cost (force calls, log scale)</text><g><title>unknown: 79</title><text class="code-label" x="156" y="46.00" text-anchor="end">unknown</text><rect class="suite-bar is-best" x="168.00" y="37.00" width="93.3532" height="10"/><text class="num" x="592.00" y="46.00">79</text></g><g><title>rgmin: 81.881</title><text class="code-label" x="156" y="68.00" text-anchor="end">rgmin</text><rect class="suite-bar" x="168.00" y="59.00" width="94.9710" height="10"/><text class="num" x="592.00" y="68.00">81.881</text></g><g><title>TSASE: 166</title><text class="code-label" x="156" y="90.00" text-anchor="end">TSASE</text><rect class="suite-bar" x="168.00" y="81.00" width="126.8912" height="10"/><text class="num" x="592.00" y="90.00">166</text></g><g><title>OPTIM: 176</title><text class="code-label" x="156" y="112.00" text-anchor="end">OPTIM</text><rect class="suite-bar" x="168.00" y="103.00" width="129.5333" height="10"/><text class="num" x="592.00" y="112.00">176</text></g><g><title>pele: 179</title><text class="code-label" x="156" y="134.00" text-anchor="end">pele</text><rect class="suite-bar" x="168.00" y="125.00" width="130.2967" height="10"/><text class="num" x="592.00" y="134.00">179</text></g><g><title>eOn: 180.137</title><text class="code-label" x="156" y="156.00" text-anchor="end">eOn</text><rect class="suite-bar" x="168.00" y="147.00" width="130.5827" height="10"/><text class="num" x="592.00" y="156.00">180.137</text></g><g><title>Eon svn: 181</title><text class="code-label" x="156" y="178.00" text-anchor="end">Eon svn</text><rect class="suite-bar" x="168.00" y="169.00" width="130.7986" height="10"/><text class="num" x="592.00" y="178.00">181</text></g><g><title>DL-FIND: 231.908</title><text class="code-label" x="156" y="200.00" text-anchor="end">DL-FIND</text><rect class="suite-bar" x="168.00" y="191.00" width="141.9928" height="10"/><text class="num" x="592.00" y="200.00">231.908</text></g><g><title>GMIN: 301.399</title><text class="code-label" x="156" y="222.00" text-anchor="end">GMIN</text><rect class="suite-bar" x="168.00" y="213.00" width="153.8307" height="10"/><text class="num" x="592.00" y="222.00">301.399</text></g><g><title>ASE: 374.645</title><text class="code-label" x="156" y="244.00" text-anchor="end">ASE</text><rect class="suite-bar" x="168.00" y="235.00" width="163.6565" height="10"/><text class="num" x="592.00" y="244.00">374.645</text></g><g><title>geomeTRIC: 507.683</title><text class="code-label" x="156" y="266.00" text-anchor="end">geomeTRIC</text><rect class="suite-bar" x="168.00" y="257.00" width="177.3816" height="10"/><text class="num" x="592.00" y="266.00">507.683</text></g><g><title>vc-SQNM: 598.05</title><text class="code-label" x="156" y="288.00" text-anchor="end">vc-SQNM</text><rect class="suite-bar" x="168.00" y="279.00" width="184.7807" height="10"/><text class="num" x="592.00" y="288.00">598.05</text></g><g><title>Sella: 710.089</title><text class="code-label" x="156" y="310.00" text-anchor="end">Sella</text><rect class="suite-bar" x="168.00" y="301.00" width="192.5365" height="10"/><text class="num" x="592.00" y="310.00">710.089</text></g><g><title>LAMMPS: 1123.81</title><text class="code-label" x="156" y="332.00" text-anchor="end">LAMMPS</text><rect class="suite-bar" x="168.00" y="323.00" width="213.2722" height="10"/><text class="num" x="592.00" y="332.00">1123.81</text></g><g><title>pysisyphus: 15124.7</title><text class="code-label" x="156" y="354.00" text-anchor="end">pysisyphus</text><rect class="suite-bar" x="168.00" y="345.00" width="330.6874" height="10"/><text class="num" x="592.00" y="354.00">15124.7</text></g></svg><figcaption>A shorter bar is a lower cost on a log scale shared by the codes of this problem.</figcaption></figure>
-   <figure class="plate-figure"><svg class="plate-chart" role="img" aria-labelledby="lennard-jones-38-clusters-with-gaussian-force-noise-cost-bars-title" viewBox="0 0 680 292.0"><title id="lennard-jones-38-clusters-with-gaussian-force-noise-cost-bars-title">Best cost for Lennard-Jones 38 clusters with Gaussian force noise</title><text class="group-label" x="0" y="18">Lennard-Jones 38 clusters with Gaussian force noise</text><line class="axis" x1="168.00" y1="256.00" x2="584.00" y2="256.00"/><line class="grid" x1="168.00" y1="32.00" x2="168.00" y2="256.00"/><line class="axis" x1="168.00" y1="252.00" x2="168.00" y2="256.00"/><text class="num" x="168.00" y="270.00" text-anchor="middle">10¹</text><line class="grid" x1="306.67" y1="32.00" x2="306.67" y2="256.00"/><line class="axis" x1="306.67" y1="252.00" x2="306.67" y2="256.00"/><text class="num" x="306.67" y="270.00" text-anchor="middle">10²</text><line class="grid" x1="445.33" y1="32.00" x2="445.33" y2="256.00"/><line class="axis" x1="445.33" y1="252.00" x2="445.33" y2="256.00"/><text class="num" x="445.33" y="270.00" text-anchor="middle">10³</text><line class="grid" x1="584.00" y1="32.00" x2="584.00" y2="256.00"/><line class="axis" x1="584.00" y1="252.00" x2="584.00" y2="256.00"/><text class="num" x="584.00" y="270.00" text-anchor="middle">10⁴</text><text class="axis-name" x="376.00" y="286.00" text-anchor="middle">cost (force calls, log scale)</text><g><title>rgmin: 81.881</title><text class="code-label" x="156" y="46.00" text-anchor="end">rgmin</text><rect class="suite-bar is-best" x="168.00" y="37.00" width="126.6281" height="10"/><text class="num" x="592.00" y="46.00">81.881</text></g><g><title>DL-FIND: 231.908</title><text class="code-label" x="156" y="68.00" text-anchor="end">DL-FIND</text><rect class="suite-bar" x="168.00" y="59.00" width="189.3238" height="10"/><text class="num" x="592.00" y="68.00">231.908</text></g><g><title>pele: 268.036</title><text class="code-label" x="156" y="90.00" text-anchor="end">pele</text><rect class="suite-bar" x="168.00" y="81.00" width="198.0428" height="10"/><text class="num" x="592.00" y="90.00">268.036</text></g><g><title>Eon svn: 300.052</title><text class="code-label" x="156" y="112.00" text-anchor="end">Eon svn</text><rect class="suite-bar" x="168.00" y="103.00" width="204.8379" height="10"/><text class="num" x="592.00" y="112.00">300.052</text></g><g><title>GMIN: 301.399</title><text class="code-label" x="156" y="134.00" text-anchor="end">GMIN</text><rect class="suite-bar" x="168.00" y="125.00" width="205.1077" height="10"/><text class="num" x="592.00" y="134.00">301.399</text></g><g><title>ASE: 396.55</title><text class="code-label" x="156" y="156.00" text-anchor="end">ASE</text><rect class="suite-bar" x="168.00" y="147.00" width="221.6306" height="10"/><text class="num" x="592.00" y="156.00">396.55</text></g><g><title>geomeTRIC: 488.502</title><text class="code-label" x="156" y="178.00" text-anchor="end">geomeTRIC</text><rect class="suite-bar" x="168.00" y="169.00" width="234.1895" height="10"/><text class="num" x="592.00" y="178.00">488.502</text></g><g><title>vc-SQNM: 598.05</title><text class="code-label" x="156" y="200.00" text-anchor="end">vc-SQNM</text><rect class="suite-bar" x="168.00" y="191.00" width="246.3743" height="10"/><text class="num" x="592.00" y="200.00">598.05</text></g><g><title>Sella: 729.433</title><text class="code-label" x="156" y="222.00" text-anchor="end">Sella</text><rect class="suite-bar" x="168.00" y="213.00" width="258.3340" height="10"/><text class="num" x="592.00" y="222.00">729.433</text></g><g><title>LAMMPS: 1123.81</title><text class="code-label" x="156" y="244.00" text-anchor="end">LAMMPS</text><rect class="suite-bar" x="168.00" y="235.00" width="284.3630" height="10"/><text class="num" x="592.00" y="244.00">1123.81</text></g></svg><figcaption>A shorter bar is a lower cost on a log scale shared by the codes of this problem.</figcaption></figure>
-   <figure class="plate-figure"><svg class="plate-chart" role="img" aria-labelledby="morse-bulk-cost-bars-title" viewBox="0 0 680 358.0"><title id="morse-bulk-cost-bars-title">Best cost for Morse bulk</title><text class="group-label" x="0" y="18">Morse bulk</text><line class="axis" x1="168.00" y1="322.00" x2="584.00" y2="322.00"/><line class="grid" x1="168.00" y1="32.00" x2="168.00" y2="322.00"/><line class="axis" x1="168.00" y1="318.00" x2="168.00" y2="322.00"/><text class="num" x="168.00" y="336.00" text-anchor="middle">10⁰</text><line class="grid" x1="251.20" y1="32.00" x2="251.20" y2="322.00"/><line class="axis" x1="251.20" y1="318.00" x2="251.20" y2="322.00"/><text class="num" x="251.20" y="336.00" text-anchor="middle">10¹</text><line class="grid" x1="334.40" y1="32.00" x2="334.40" y2="322.00"/><line class="axis" x1="334.40" y1="318.00" x2="334.40" y2="322.00"/><text class="num" x="334.40" y="336.00" text-anchor="middle">10²</text><line class="grid" x1="417.60" y1="32.00" x2="417.60" y2="322.00"/><line class="axis" x1="417.60" y1="318.00" x2="417.60" y2="322.00"/><text class="num" x="417.60" y="336.00" text-anchor="middle">10³</text><line class="grid" x1="500.80" y1="32.00" x2="500.80" y2="322.00"/><line class="axis" x1="500.80" y1="318.00" x2="500.80" y2="322.00"/><text class="num" x="500.80" y="336.00" text-anchor="middle">10⁴</text><line class="grid" x1="584.00" y1="32.00" x2="584.00" y2="322.00"/><line class="axis" x1="584.00" y1="318.00" x2="584.00" y2="322.00"/><text class="num" x="584.00" y="336.00" text-anchor="middle">10⁵</text><text class="axis-name" x="376.00" y="352.00" text-anchor="middle">cost (force calls, log scale)</text><g><title>rgmin: 8.35</title><text class="code-label" x="156" y="46.00" text-anchor="end">rgmin</text><rect class="suite-bar is-best" x="168.00" y="37.00" width="76.6843" height="10"/><text class="num" x="592.00" y="46.00">8.35</text></g><g><title>TSASE: 19</title><text class="code-label" x="156" y="68.00" text-anchor="end">TSASE</text><rect class="suite-bar" x="168.00" y="59.00" width="106.3923" height="10"/><text class="num" x="592.00" y="68.00">19</text></g><g><title>Sella: 28.89</title><text class="code-label" x="156" y="90.00" text-anchor="end">Sella</text><rect class="suite-bar" x="168.00" y="81.00" width="121.5342" height="10"/><text class="num" x="592.00" y="90.00">28.89</text></g><g><title>ASE: 28.91</title><text class="code-label" x="156" y="112.00" text-anchor="end">ASE</text><rect class="suite-bar" x="168.00" y="103.00" width="121.5592" height="10"/><text class="num" x="592.00" y="112.00">28.91</text></g><g><title>GMIN: 34.4</title><text class="code-label" x="156" y="134.00" text-anchor="end">GMIN</text><rect class="suite-bar" x="168.00" y="125.00" width="127.8417" height="10"/><text class="num" x="592.00" y="134.00">34.4</text></g><g><title>vc-SQNM: 40.51</title><text class="code-label" x="156" y="156.00" text-anchor="end">vc-SQNM</text><rect class="suite-bar" x="168.00" y="147.00" width="133.7492" height="10"/><text class="num" x="592.00" y="156.00">40.51</text></g><g><title>geomeTRIC: 43.96</title><text class="code-label" x="156" y="178.00" text-anchor="end">geomeTRIC</text><rect class="suite-bar" x="168.00" y="169.00" width="136.7024" height="10"/><text class="num" x="592.00" y="178.00">43.96</text></g><g><title>OPTIM: 46</title><text class="code-label" x="156" y="200.00" text-anchor="end">OPTIM</text><rect class="suite-bar" x="168.00" y="191.00" width="138.3415" height="10"/><text class="num" x="592.00" y="200.00">46</text></g><g><title>pele: 51</title><text class="code-label" x="156" y="222.00" text-anchor="end">pele</text><rect class="suite-bar" x="168.00" y="213.00" width="142.0698" height="10"/><text class="num" x="592.00" y="222.00">51</text></g><g><title>Eon svn: 52</title><text class="code-label" x="156" y="244.00" text-anchor="end">Eon svn</text><rect class="suite-bar" x="168.00" y="235.00" width="142.7715" height="10"/><text class="num" x="592.00" y="244.00">52</text></g><g><title>eOn: 54.18</title><text class="code-label" x="156" y="266.00" text-anchor="end">eOn</text><rect class="suite-bar" x="168.00" y="257.00" width="144.2554" height="10"/><text class="num" x="592.00" y="266.00">54.18</text></g><g><title>DL-FIND: 13626.5</title><text class="code-label" x="156" y="288.00" text-anchor="end">DL-FIND</text><rect class="suite-bar" x="168.00" y="279.00" width="343.9807" height="10"/><text class="num" x="592.00" y="288.00">13626.5</text></g><g><title>LAMMPS: 17656.7</title><text class="code-label" x="156" y="310.00" text-anchor="end">LAMMPS</text><rect class="suite-bar" x="168.00" y="301.00" width="353.3428" height="10"/><text class="num" x="592.00" y="310.00">17656.7</text></g></svg><figcaption>A shorter bar is a lower cost on a log scale shared by the codes of this problem.</figcaption></figure>
+   <figure class="plate-figure"><svg class="plate-chart" role="img" aria-labelledby="lennard-jones-38-clusters-cost-bars-title" viewBox="0 0 680 402.0"><title id="lennard-jones-38-clusters-cost-bars-title">Ranking cost for Lennard-Jones 38 clusters</title><text class="group-label" x="0" y="18">Lennard-Jones 38 clusters</text><line class="axis" x1="168.00" y1="366.00" x2="584.00" y2="366.00"/><line class="grid" x1="168.00" y1="32.00" x2="168.00" y2="366.00"/><line class="axis" x1="168.00" y1="362.00" x2="168.00" y2="366.00"/><text class="num" x="168.00" y="380.00" text-anchor="middle">10¹</text><line class="grid" x1="272.00" y1="32.00" x2="272.00" y2="366.00"/><line class="axis" x1="272.00" y1="362.00" x2="272.00" y2="366.00"/><text class="num" x="272.00" y="380.00" text-anchor="middle">10²</text><line class="grid" x1="376.00" y1="32.00" x2="376.00" y2="366.00"/><line class="axis" x1="376.00" y1="362.00" x2="376.00" y2="366.00"/><text class="num" x="376.00" y="380.00" text-anchor="middle">10³</text><line class="grid" x1="480.00" y1="32.00" x2="480.00" y2="366.00"/><line class="axis" x1="480.00" y1="362.00" x2="480.00" y2="366.00"/><text class="num" x="480.00" y="380.00" text-anchor="middle">10⁴</text><line class="grid" x1="584.00" y1="32.00" x2="584.00" y2="366.00"/><line class="axis" x1="584.00" y1="362.00" x2="584.00" y2="366.00"/><text class="num" x="584.00" y="380.00" text-anchor="middle">10⁵</text><text class="axis-name" x="376.00" y="396.00" text-anchor="middle">cost (force calls, log scale)</text><g><title>not recorded (maxstep=0.25): 79</title><text class="code-label" x="156" y="46.00" text-anchor="end">not recorded (maxstep=0.25)</text><rect class="suite-bar is-best" x="168.00" y="37.00" width="93.3532" height="10"/><text class="num" x="592.00" y="46.00">79</text></g><g><title>rgmin (default): 81.881</title><text class="code-label" x="156" y="68.00" text-anchor="end">rgmin (default)</text><rect class="suite-bar" x="168.00" y="59.00" width="94.9710" height="10"/><text class="num" x="592.00" y="68.00">81.881</text></g><g><title>TSASE (maxstep=0.1 optimizer=&#x27;maxatom&#x27;): 166</title><text class="code-label" x="156" y="90.00" text-anchor="end">TSASE (maxstep=0.1 optimizer=&#x27;maxatom&#x27;)</text><rect class="suite-bar" x="168.00" y="81.00" width="126.8912" height="10"/><text class="num" x="592.00" y="90.00">166</text></g><g><title>OPTIM (memory 100, max move 0.2): 176</title><text class="code-label" x="156" y="112.00" text-anchor="end">OPTIM (memory 100, max move 0.2)</text><rect class="suite-bar" x="168.00" y="103.00" width="129.5333" height="10"/><text class="num" x="592.00" y="112.00">176</text></g><g><title>pele (M=100 maxstep=0.2): 179</title><text class="code-label" x="156" y="134.00" text-anchor="end">pele (M=100 maxstep=0.2)</text><rect class="suite-bar" x="168.00" y="125.00" width="130.2967" height="10"/><text class="num" x="592.00" y="134.00">179</text></g><g><title>eOn (memory 100): 180.137</title><text class="code-label" x="156" y="156.00" text-anchor="end">eOn (memory 100)</text><rect class="suite-bar" x="168.00" y="147.00" width="130.5827" height="10"/><text class="num" x="592.00" y="156.00">180.137</text></g><g><title>Eon svn (memory 100, max move 0.2, initial diagonal inverse hessian 0.004 distance squared per energy): 181</title><text class="code-label" x="156" y="178.00" text-anchor="end">Eon svn (memory 100, max move 0.2, initial diagonal inverse hessian 0.004 distance squared per energy)</text><rect class="suite-bar" x="168.00" y="169.00" width="130.7986" height="10"/><text class="num" x="592.00" y="178.00">181</text></g><g><title>DL-FIND (default): 231.908</title><text class="code-label" x="156" y="200.00" text-anchor="end">DL-FIND (default)</text><rect class="suite-bar" x="168.00" y="191.00" width="141.9928" height="10"/><text class="num" x="592.00" y="200.00">231.908</text></g><g><title>GMIN (default): 301.399</title><text class="code-label" x="156" y="222.00" text-anchor="end">GMIN (default)</text><rect class="suite-bar" x="168.00" y="213.00" width="153.8307" height="10"/><text class="num" x="592.00" y="222.00">301.399</text></g><g><title>ASE (M=5 maxstep=0.2): 374.645</title><text class="code-label" x="156" y="244.00" text-anchor="end">ASE (M=5 maxstep=0.2)</text><rect class="suite-bar" x="168.00" y="235.00" width="163.6565" height="10"/><text class="num" x="592.00" y="244.00">374.645</text></g><g><title>geomeTRIC (default): 507.683</title><text class="code-label" x="156" y="266.00" text-anchor="end">geomeTRIC (default)</text><rect class="suite-bar" x="168.00" y="257.00" width="177.3816" height="10"/><text class="num" x="592.00" y="266.00">507.683</text></g><g><title>vc-SQNM (default): 598.05</title><text class="code-label" x="156" y="288.00" text-anchor="end">vc-SQNM (default)</text><rect class="suite-bar" x="168.00" y="279.00" width="184.7807" height="10"/><text class="num" x="592.00" y="288.00">598.05</text></g><g><title>Sella (default): 710.089</title><text class="code-label" x="156" y="310.00" text-anchor="end">Sella (default)</text><rect class="suite-bar" x="168.00" y="301.00" width="192.5365" height="10"/><text class="num" x="592.00" y="310.00">710.089</text></g><g><title>LAMMPS (default): 1123.81</title><text class="code-label" x="156" y="332.00" text-anchor="end">LAMMPS (default)</text><rect class="suite-bar" x="168.00" y="323.00" width="213.2722" height="10"/><text class="num" x="592.00" y="332.00">1123.81</text></g><g><title>pysisyphus (default): 15124.7</title><text class="code-label" x="156" y="354.00" text-anchor="end">pysisyphus (default)</text><rect class="suite-bar" x="168.00" y="345.00" width="330.6874" height="10"/><text class="num" x="592.00" y="354.00">15124.7</text></g></svg><figcaption>A shorter bar is a lower cost on a log scale shared by the codes of this problem.</figcaption></figure>
+   <figure class="plate-figure"><svg class="plate-chart" role="img" aria-labelledby="lennard-jones-38-clusters-with-gaussian-force-noise-cost-bars-title" viewBox="0 0 680 292.0"><title id="lennard-jones-38-clusters-with-gaussian-force-noise-cost-bars-title">Ranking cost for Lennard-Jones 38 clusters with Gaussian force noise</title><text class="group-label" x="0" y="18">Lennard-Jones 38 clusters with Gaussian force noise</text><line class="axis" x1="168.00" y1="256.00" x2="584.00" y2="256.00"/><line class="grid" x1="168.00" y1="32.00" x2="168.00" y2="256.00"/><line class="axis" x1="168.00" y1="252.00" x2="168.00" y2="256.00"/><text class="num" x="168.00" y="270.00" text-anchor="middle">10¹</text><line class="grid" x1="306.67" y1="32.00" x2="306.67" y2="256.00"/><line class="axis" x1="306.67" y1="252.00" x2="306.67" y2="256.00"/><text class="num" x="306.67" y="270.00" text-anchor="middle">10²</text><line class="grid" x1="445.33" y1="32.00" x2="445.33" y2="256.00"/><line class="axis" x1="445.33" y1="252.00" x2="445.33" y2="256.00"/><text class="num" x="445.33" y="270.00" text-anchor="middle">10³</text><line class="grid" x1="584.00" y1="32.00" x2="584.00" y2="256.00"/><line class="axis" x1="584.00" y1="252.00" x2="584.00" y2="256.00"/><text class="num" x="584.00" y="270.00" text-anchor="middle">10⁴</text><text class="axis-name" x="376.00" y="286.00" text-anchor="middle">cost (force calls, log scale)</text><g><title>rgmin (default): 81.881</title><text class="code-label" x="156" y="46.00" text-anchor="end">rgmin (default)</text><rect class="suite-bar is-best" x="168.00" y="37.00" width="126.6281" height="10"/><text class="num" x="592.00" y="46.00">81.881</text></g><g><title>DL-FIND (default): 231.908</title><text class="code-label" x="156" y="68.00" text-anchor="end">DL-FIND (default)</text><rect class="suite-bar" x="168.00" y="59.00" width="189.3238" height="10"/><text class="num" x="592.00" y="68.00">231.908</text></g><g><title>pele (default): 268.036</title><text class="code-label" x="156" y="90.00" text-anchor="end">pele (default)</text><rect class="suite-bar" x="168.00" y="81.00" width="198.0428" height="10"/><text class="num" x="592.00" y="90.00">268.036</text></g><g><title>Eon svn (default): 300.052</title><text class="code-label" x="156" y="112.00" text-anchor="end">Eon svn (default)</text><rect class="suite-bar" x="168.00" y="103.00" width="204.8379" height="10"/><text class="num" x="592.00" y="112.00">300.052</text></g><g><title>GMIN (default): 301.399</title><text class="code-label" x="156" y="134.00" text-anchor="end">GMIN (default)</text><rect class="suite-bar" x="168.00" y="125.00" width="205.1077" height="10"/><text class="num" x="592.00" y="134.00">301.399</text></g><g><title>ASE (default): 396.55</title><text class="code-label" x="156" y="156.00" text-anchor="end">ASE (default)</text><rect class="suite-bar" x="168.00" y="147.00" width="221.6306" height="10"/><text class="num" x="592.00" y="156.00">396.55</text></g><g><title>geomeTRIC (default): 488.502</title><text class="code-label" x="156" y="178.00" text-anchor="end">geomeTRIC (default)</text><rect class="suite-bar" x="168.00" y="169.00" width="234.1895" height="10"/><text class="num" x="592.00" y="178.00">488.502</text></g><g><title>vc-SQNM (default): 598.05</title><text class="code-label" x="156" y="200.00" text-anchor="end">vc-SQNM (default)</text><rect class="suite-bar" x="168.00" y="191.00" width="246.3743" height="10"/><text class="num" x="592.00" y="200.00">598.05</text></g><g><title>Sella (default): 729.433</title><text class="code-label" x="156" y="222.00" text-anchor="end">Sella (default)</text><rect class="suite-bar" x="168.00" y="213.00" width="258.3340" height="10"/><text class="num" x="592.00" y="222.00">729.433</text></g><g><title>LAMMPS (default): 1123.81</title><text class="code-label" x="156" y="244.00" text-anchor="end">LAMMPS (default)</text><rect class="suite-bar" x="168.00" y="235.00" width="284.3630" height="10"/><text class="num" x="592.00" y="244.00">1123.81</text></g></svg><figcaption>A shorter bar is a lower cost on a log scale shared by the codes of this problem.</figcaption></figure>
+   <figure class="plate-figure"><svg class="plate-chart" role="img" aria-labelledby="morse-bulk-cost-bars-title" viewBox="0 0 680 358.0"><title id="morse-bulk-cost-bars-title">Ranking cost for Morse bulk</title><text class="group-label" x="0" y="18">Morse bulk</text><line class="axis" x1="168.00" y1="322.00" x2="584.00" y2="322.00"/><line class="grid" x1="168.00" y1="32.00" x2="168.00" y2="322.00"/><line class="axis" x1="168.00" y1="318.00" x2="168.00" y2="322.00"/><text class="num" x="168.00" y="336.00" text-anchor="middle">10⁰</text><line class="grid" x1="251.20" y1="32.00" x2="251.20" y2="322.00"/><line class="axis" x1="251.20" y1="318.00" x2="251.20" y2="322.00"/><text class="num" x="251.20" y="336.00" text-anchor="middle">10¹</text><line class="grid" x1="334.40" y1="32.00" x2="334.40" y2="322.00"/><line class="axis" x1="334.40" y1="318.00" x2="334.40" y2="322.00"/><text class="num" x="334.40" y="336.00" text-anchor="middle">10²</text><line class="grid" x1="417.60" y1="32.00" x2="417.60" y2="322.00"/><line class="axis" x1="417.60" y1="318.00" x2="417.60" y2="322.00"/><text class="num" x="417.60" y="336.00" text-anchor="middle">10³</text><line class="grid" x1="500.80" y1="32.00" x2="500.80" y2="322.00"/><line class="axis" x1="500.80" y1="318.00" x2="500.80" y2="322.00"/><text class="num" x="500.80" y="336.00" text-anchor="middle">10⁴</text><line class="grid" x1="584.00" y1="32.00" x2="584.00" y2="322.00"/><line class="axis" x1="584.00" y1="318.00" x2="584.00" y2="322.00"/><text class="num" x="584.00" y="336.00" text-anchor="middle">10⁵</text><text class="axis-name" x="376.00" y="352.00" text-anchor="middle">cost (force calls, log scale)</text><g><title>rgmin (default): 8.35</title><text class="code-label" x="156" y="46.00" text-anchor="end">rgmin (default)</text><rect class="suite-bar is-best" x="168.00" y="37.00" width="76.6843" height="10"/><text class="num" x="592.00" y="46.00">8.35</text></g><g><title>TSASE (maxstep=0.1 optimizer=&#x27;maxatom&#x27;): 19</title><text class="code-label" x="156" y="68.00" text-anchor="end">TSASE (maxstep=0.1 optimizer=&#x27;maxatom&#x27;)</text><rect class="suite-bar" x="168.00" y="59.00" width="106.3923" height="10"/><text class="num" x="592.00" y="68.00">19</text></g><g><title>Sella (default): 28.89</title><text class="code-label" x="156" y="90.00" text-anchor="end">Sella (default)</text><rect class="suite-bar" x="168.00" y="81.00" width="121.5342" height="10"/><text class="num" x="592.00" y="90.00">28.89</text></g><g><title>ASE (default): 28.91</title><text class="code-label" x="156" y="112.00" text-anchor="end">ASE (default)</text><rect class="suite-bar" x="168.00" y="103.00" width="121.5592" height="10"/><text class="num" x="592.00" y="112.00">28.91</text></g><g><title>GMIN (default): 34.4</title><text class="code-label" x="156" y="134.00" text-anchor="end">GMIN (default)</text><rect class="suite-bar" x="168.00" y="125.00" width="127.8417" height="10"/><text class="num" x="592.00" y="134.00">34.4</text></g><g><title>vc-SQNM (default): 40.51</title><text class="code-label" x="156" y="156.00" text-anchor="end">vc-SQNM (default)</text><rect class="suite-bar" x="168.00" y="147.00" width="133.7492" height="10"/><text class="num" x="592.00" y="156.00">40.51</text></g><g><title>geomeTRIC (default): 43.96</title><text class="code-label" x="156" y="178.00" text-anchor="end">geomeTRIC (default)</text><rect class="suite-bar" x="168.00" y="169.00" width="136.7024" height="10"/><text class="num" x="592.00" y="178.00">43.96</text></g><g><title>OPTIM (memory 100, max move 2.0): 46</title><text class="code-label" x="156" y="200.00" text-anchor="end">OPTIM (memory 100, max move 2.0)</text><rect class="suite-bar" x="168.00" y="191.00" width="138.3415" height="10"/><text class="num" x="592.00" y="200.00">46</text></g><g><title>pele: 51</title><text class="code-label" x="156" y="222.00" text-anchor="end">pele</text><rect class="suite-bar" x="168.00" y="213.00" width="142.0698" height="10"/><text class="num" x="592.00" y="222.00">51</text></g><g><title>Eon svn (memory 100, max move 0.2, initial diagonal inverse hessian 0.04 distance squared per energy): 52</title><text class="code-label" x="156" y="244.00" text-anchor="end">Eon svn (memory 100, max move 0.2, initial diagonal inverse hessian 0.04 distance squared per energy)</text><rect class="suite-bar" x="168.00" y="235.00" width="142.7715" height="10"/><text class="num" x="592.00" y="244.00">52</text></g><g><title>eOn (memory 100): 54.18</title><text class="code-label" x="156" y="266.00" text-anchor="end">eOn (memory 100)</text><rect class="suite-bar" x="168.00" y="257.00" width="144.2554" height="10"/><text class="num" x="592.00" y="266.00">54.18</text></g><g><title>DL-FIND (default): 13626.5</title><text class="code-label" x="156" y="288.00" text-anchor="end">DL-FIND (default)</text><rect class="suite-bar" x="168.00" y="279.00" width="343.9807" height="10"/><text class="num" x="592.00" y="288.00">13626.5</text></g><g><title>LAMMPS (default): 17656.7</title><text class="code-label" x="156" y="310.00" text-anchor="end">LAMMPS (default)</text><rect class="suite-bar" x="168.00" y="301.00" width="353.3428" height="10"/><text class="num" x="592.00" y="310.00">17656.7</text></g></svg><figcaption>A shorter bar is a lower cost on a log scale shared by the codes of this problem.</figcaption></figure>
    <p class="chart-files"><a href="../../_static/board/suite-minimization.svg">SVG file</a></p>
    <div class="bench-export">
-   <figure class="bench-plot"><a href="../../_static/board/suite-minimization.svg"><picture><source srcset="../../_static/board/suite-minimization.webp" type="image/webp"><img src="../../_static/board/suite-minimization.png" alt="Minimization best ranked cost" loading="lazy" decoding="async"></picture></a><figcaption>Minimization best ranked cost. Select the plot for the full SVG.</figcaption></figure>
+   <figure class="bench-plot"><a href="../../_static/board/suite-minimization.svg"><picture><source srcset="../../_static/board/suite-minimization.webp" type="image/webp"><img src="../../_static/board/suite-minimization.png" alt="Minimization ranking cost" loading="lazy" decoding="async"></picture></a><figcaption>Minimization ranking cost. Select the plot for the full SVG.</figcaption></figure>
    </div>
    </div>
    <h2>Leaderboard</h2>
-   <p>An archived row is ranked by its PAR-2 when its entry counts its failures, and otherwise by the average it published.</p>
+   <p>An archived row is ranked by the PAR-2 when its entry records a failure count the failure rule can score, and otherwise by the published value.</p>
    <div class="bench-scroll">
    <table class="bench-sortable leader" data-bench="codes">
-   <caption>A shorter bar is a lower cost on the log scale for that problem. Select a column heading to sort.</caption>
-   <thead><tr><th>Rank</th><th>Problem</th><th>Code</th><th title="Lowest cost for this code. A shorter bar is a lower cost on the shared log scale.">Best</th><th title="Median of this code&#x27;s costs on that problem.">Median</th><th title="Share of runs that finished.">Success</th><th title="Mean cost of the runs. A failure counts as twice the cap.">PAR-2</th></tr></thead><tbody>
+   <caption>The rank and the bar follow the ranking cost. Best is the fewest calls in the problem's unit on the row with the lowest ranking cost. When no minimum is stored and the unit is force calls, Best keeps the ranking cost. When no minimum is stored and the unit is a non-call unit, such as an escape rate, Best is blank. Median is the median count of calls in the problem's unit on that row. Median is blank when the row stored no call median, and when the row records failures and stores no penalised median. A shorter bar is a lower cost on the log scale for that problem. Select a column heading to sort.</caption>
+   <thead><tr><th title="Order by the ranking cost. The bar uses that cost.">Rank</th><th>Problem</th><th>Code</th><th title="Settings recorded for the best row of this code.">Tuning</th><th title="Fewest calls in the problem&#x27;s unit on the row with the lowest ranking cost. When no minimum is stored and the unit is force calls, Best keeps the ranking cost. When no minimum is stored and the unit is a non-call unit, such as an escape rate, Best is blank. The bar follows the ranking cost.">Best</th><th title="Median count of calls in the problem&#x27;s unit on that row. The cell is blank when the row stored no call median, and when the row records failures and stores no penalised median.">Median</th><th title="Share of runs that finished.">Success</th><th title="Mean cost of the runs. A failure counts as twice the cap.">PAR-2</th></tr></thead><tbody>
    <tr class="is-best group-start">
    <td class="rank-cell" data-label="Rank"><span class="rank r1">1</span></td>
    <td class="problem" data-label="Problem"><a href="minimization/lj38.html">Lennard-Jones 38 clusters</a></td>
-   <td class="code" data-label="Code"><a href="../codes/unknown.html">unknown</a></td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:22.4407%"><i></i></span><span class="bar-num">79</span></td>
-   <td class="num" data-label="Median">79</td>
+   <td class="code" data-label="Code"><a href="../codes/not-recorded.html" title="The archive entry names the algorithm, not the code.">not recorded</a></td>
+   <td data-label="Tuning">maxstep=0.25</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:22.4407%"><i></i></span><span class="bar-num">46</span></td>
+   <td class="num" data-label="Median">—</td>
    <td class="num" data-label="Success">100.0%</td>
    <td class="num" data-label="PAR-2">79</td>
    </tr>
@@ -39,8 +40,9 @@
    <td class="rank-cell" data-label="Rank"><span class="rank r2">2</span></td>
    <td class="problem" data-label="Problem"><a href="minimization/lj38.html">Lennard-Jones 38 clusters</a></td>
    <td class="code" data-label="Code"><a href="../codes/rgmin.html">rgmin</a></td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:22.8296%"><i></i></span><span class="bar-num">81.881</span></td>
-   <td class="num" data-label="Median">928.197</td>
+   <td data-label="Tuning">default</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:22.8296%"><i></i></span><span class="bar-num">45</span></td>
+   <td class="num" data-label="Median">79</td>
    <td class="num" data-label="Success">100.0%</td>
    <td class="num" data-label="PAR-2">81.881</td>
    </tr>
@@ -48,8 +50,9 @@
    <td class="rank-cell" data-label="Rank"><span class="rank r3">3</span></td>
    <td class="problem" data-label="Problem"><a href="minimization/lj38.html">Lennard-Jones 38 clusters</a></td>
    <td class="code" data-label="Code"><a href="../codes/tsase.html">TSASE</a></td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:30.5027%"><i></i></span><span class="bar-num">166</span></td>
-   <td class="num" data-label="Median">257.2</td>
+   <td data-label="Tuning">maxstep=0.1 optimizer=&#x27;maxatom&#x27;</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:30.5027%"><i></i></span><span class="bar-num">86</span></td>
+   <td class="num" data-label="Median">—</td>
    <td class="num" data-label="Success">100.0%</td>
    <td class="num" data-label="PAR-2">166</td>
    </tr>
@@ -57,8 +60,9 @@
    <td class="rank-cell" data-label="Rank"><span class="rank">4</span></td>
    <td class="problem" data-label="Problem"><a href="minimization/lj38.html">Lennard-Jones 38 clusters</a></td>
    <td class="code" data-label="Code"><a href="../codes/optim.html">OPTIM</a></td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:31.1378%"><i></i></span><span class="bar-num">176</span></td>
-   <td class="num" data-label="Median">223.171</td>
+   <td data-label="Tuning">memory 100, max move 0.2</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:31.1378%"><i></i></span><span class="bar-num">90</span></td>
+   <td class="num" data-label="Median">166</td>
    <td class="num" data-label="Success">100.0%</td>
    <td class="num" data-label="PAR-2">176</td>
    </tr>
@@ -66,8 +70,9 @@
    <td class="rank-cell" data-label="Rank"><span class="rank">5</span></td>
    <td class="problem" data-label="Problem"><a href="minimization/lj38.html">Lennard-Jones 38 clusters</a></td>
    <td class="code" data-label="Code"><a href="../codes/pele.html">pele</a></td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:31.3213%"><i></i></span><span class="bar-num">179</span></td>
-   <td class="num" data-label="Median">288.145</td>
+   <td data-label="Tuning">M=100 maxstep=0.2</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:31.3213%"><i></i></span><span class="bar-num">90</span></td>
+   <td class="num" data-label="Median">—</td>
    <td class="num" data-label="Success">100.0%</td>
    <td class="num" data-label="PAR-2">179</td>
    </tr>
@@ -75,8 +80,9 @@
    <td class="rank-cell" data-label="Rank"><span class="rank">6</span></td>
    <td class="problem" data-label="Problem"><a href="minimization/lj38.html">Lennard-Jones 38 clusters</a></td>
    <td class="code" data-label="Code"><a href="../codes/eon.html">eOn</a></td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:31.3901%"><i></i></span><span class="bar-num">180.137</span></td>
-   <td class="num" data-label="Median">180.137</td>
+   <td data-label="Tuning">memory 100</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:31.3901%"><i></i></span><span class="bar-num">90</span></td>
+   <td class="num" data-label="Median">171</td>
    <td class="num" data-label="Success">100.0%</td>
    <td class="num" data-label="PAR-2">180.137</td>
    </tr>
@@ -84,8 +90,9 @@
    <td class="rank-cell" data-label="Rank"><span class="rank">7</span></td>
    <td class="problem" data-label="Problem"><a href="minimization/lj38.html">Lennard-Jones 38 clusters</a></td>
    <td class="code" data-label="Code"><a href="../codes/eon-svn.html">Eon svn</a></td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:31.4420%"><i></i></span><span class="bar-num">181</span></td>
-   <td class="num" data-label="Median">635</td>
+   <td data-label="Tuning">memory 100, max move 0.2, initial diagonal inverse hessian 0.004 distance squared per energy</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:31.4420%"><i></i></span><span class="bar-num">90</span></td>
+   <td class="num" data-label="Median">—</td>
    <td class="num" data-label="Success">100.0%</td>
    <td class="num" data-label="PAR-2">181</td>
    </tr>
@@ -93,8 +100,9 @@
    <td class="rank-cell" data-label="Rank"><span class="rank">8</span></td>
    <td class="problem" data-label="Problem"><a href="minimization/lj38.html">Lennard-Jones 38 clusters</a></td>
    <td class="code" data-label="Code"><a href="../codes/dl-find.html">DL-FIND</a></td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:34.1329%"><i></i></span><span class="bar-num">231.908</span></td>
-   <td class="num" data-label="Median">3048.62</td>
+   <td data-label="Tuning">default</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:34.1329%"><i></i></span><span class="bar-num">99</span></td>
+   <td class="num" data-label="Median">184</td>
    <td class="num" data-label="Success">99.8%</td>
    <td class="num" data-label="PAR-2">231.908</td>
    </tr>
@@ -102,8 +110,9 @@
    <td class="rank-cell" data-label="Rank"><span class="rank">9</span></td>
    <td class="problem" data-label="Problem"><a href="minimization/lj38.html">Lennard-Jones 38 clusters</a></td>
    <td class="code" data-label="Code"><a href="../codes/gmin.html">GMIN</a></td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:36.9785%"><i></i></span><span class="bar-num">301.399</span></td>
-   <td class="num" data-label="Median">301.399</td>
+   <td data-label="Tuning">default</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:36.9785%"><i></i></span><span class="bar-num">100</span></td>
+   <td class="num" data-label="Median">223</td>
    <td class="num" data-label="Success">99.7%</td>
    <td class="num" data-label="PAR-2">301.399</td>
    </tr>
@@ -111,8 +120,9 @@
    <td class="rank-cell" data-label="Rank"><span class="rank">10</span></td>
    <td class="problem" data-label="Problem"><a href="minimization/lj38.html">Lennard-Jones 38 clusters</a></td>
    <td class="code" data-label="Code"><a href="../codes/ase.html">ASE</a></td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:39.3405%"><i></i></span><span class="bar-num">374.645</span></td>
-   <td class="num" data-label="Median">656</td>
+   <td data-label="Tuning">M=5 maxstep=0.2</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:39.3405%"><i></i></span><span class="bar-num">166</span></td>
+   <td class="num" data-label="Median">—</td>
    <td class="num" data-label="Success">99.9%</td>
    <td class="num" data-label="PAR-2">374.645</td>
    </tr>
@@ -120,8 +130,9 @@
    <td class="rank-cell" data-label="Rank"><span class="rank">11</span></td>
    <td class="problem" data-label="Problem"><a href="minimization/lj38.html">Lennard-Jones 38 clusters</a></td>
    <td class="code" data-label="Code"><a href="../codes/geometric.html">geomeTRIC</a></td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:42.6398%"><i></i></span><span class="bar-num">507.683</span></td>
-   <td class="num" data-label="Median">861.949</td>
+   <td data-label="Tuning">default</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:42.6398%"><i></i></span><span class="bar-num">250</span></td>
+   <td class="num" data-label="Median">329</td>
    <td class="num" data-label="Success">99.4%</td>
    <td class="num" data-label="PAR-2">507.683</td>
    </tr>
@@ -129,8 +140,9 @@
    <td class="rank-cell" data-label="Rank"><span class="rank">12</span></td>
    <td class="problem" data-label="Problem"><a href="minimization/lj38.html">Lennard-Jones 38 clusters</a></td>
    <td class="code" data-label="Code"><a href="../codes/vc-sqnm.html">vc-SQNM</a></td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:44.4184%"><i></i></span><span class="bar-num">598.05</span></td>
-   <td class="num" data-label="Median">598.05</td>
+   <td data-label="Tuning">default</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:44.4184%"><i></i></span><span class="bar-num">248</span></td>
+   <td class="num" data-label="Median">365.5</td>
    <td class="num" data-label="Success">98.9%</td>
    <td class="num" data-label="PAR-2">598.05</td>
    </tr>
@@ -138,8 +150,9 @@
    <td class="rank-cell" data-label="Rank"><span class="rank">13</span></td>
    <td class="problem" data-label="Problem"><a href="minimization/lj38.html">Lennard-Jones 38 clusters</a></td>
    <td class="code" data-label="Code"><a href="../codes/sella.html">Sella</a></td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:46.2828%"><i></i></span><span class="bar-num">710.089</span></td>
-   <td class="num" data-label="Median">710.089</td>
+   <td data-label="Tuning">default</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:46.2828%"><i></i></span><span class="bar-num">410</span></td>
+   <td class="num" data-label="Median">692.5</td>
    <td class="num" data-label="Success">100.0%</td>
    <td class="num" data-label="PAR-2">710.089</td>
    </tr>
@@ -147,8 +160,9 @@
    <td class="rank-cell" data-label="Rank"><span class="rank">14</span></td>
    <td class="problem" data-label="Problem"><a href="minimization/lj38.html">Lennard-Jones 38 clusters</a></td>
    <td class="code" data-label="Code"><a href="../codes/lammps.html">LAMMPS</a></td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:51.2674%"><i></i></span><span class="bar-num">1123.81</span></td>
-   <td class="num" data-label="Median">4361.3</td>
+   <td data-label="Tuning">default</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:51.2674%"><i></i></span><span class="bar-num">463</span></td>
+   <td class="num" data-label="Median">974</td>
    <td class="num" data-label="Success">99.7%</td>
    <td class="num" data-label="PAR-2">1123.81</td>
    </tr>
@@ -156,8 +170,9 @@
    <td class="rank-cell" data-label="Rank"><span class="rank">15</span></td>
    <td class="problem" data-label="Problem"><a href="minimization/lj38.html">Lennard-Jones 38 clusters</a></td>
    <td class="code" data-label="Code"><a href="../codes/pysisyphus.html">pysisyphus</a></td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:79.4922%"><i></i></span><span class="bar-num">15124.7</span></td>
-   <td class="num" data-label="Median">16094.8</td>
+   <td data-label="Tuning">default</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:79.4922%"><i></i></span><span class="bar-num">220</span></td>
+   <td class="num" data-label="Median">10000</td>
    <td class="num" data-label="Success">25.4%</td>
    <td class="num" data-label="PAR-2">15124.7</td>
    </tr>
@@ -165,8 +180,9 @@
    <td class="rank-cell" data-label="Rank"><span class="rank r1">1</span></td>
    <td class="problem" data-label="Problem"><a href="minimization/lj38-noise.html">Lennard-Jones 38 clusters with Gaussian force noise</a></td>
    <td class="code" data-label="Code"><a href="../codes/rgmin.html">rgmin</a></td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:30.4394%"><i></i></span><span class="bar-num">81.881</span></td>
-   <td class="num" data-label="Median">197.228</td>
+   <td data-label="Tuning">default</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:30.4394%"><i></i></span><span class="bar-num">45</span></td>
+   <td class="num" data-label="Median">79</td>
    <td class="num" data-label="Success">100.0%</td>
    <td class="num" data-label="PAR-2">81.881</td>
    </tr>
@@ -174,8 +190,9 @@
    <td class="rank-cell" data-label="Rank"><span class="rank r2">2</span></td>
    <td class="problem" data-label="Problem"><a href="minimization/lj38-noise.html">Lennard-Jones 38 clusters with Gaussian force noise</a></td>
    <td class="code" data-label="Code"><a href="../codes/dl-find.html">DL-FIND</a></td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:45.5105%"><i></i></span><span class="bar-num">231.908</span></td>
-   <td class="num" data-label="Median">2747.86</td>
+   <td data-label="Tuning">default</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:45.5105%"><i></i></span><span class="bar-num">99</span></td>
+   <td class="num" data-label="Median">184</td>
    <td class="num" data-label="Success">99.8%</td>
    <td class="num" data-label="PAR-2">231.908</td>
    </tr>
@@ -183,8 +200,9 @@
    <td class="rank-cell" data-label="Rank"><span class="rank r3">3</span></td>
    <td class="problem" data-label="Problem"><a href="minimization/lj38-noise.html">Lennard-Jones 38 clusters with Gaussian force noise</a></td>
    <td class="code" data-label="Code"><a href="../codes/pele.html">pele</a></td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:47.6064%"><i></i></span><span class="bar-num">268.036</span></td>
-   <td class="num" data-label="Median">1098.85</td>
+   <td data-label="Tuning">default</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:47.6064%"><i></i></span><span class="bar-num">127</span></td>
+   <td class="num" data-label="Median">235</td>
    <td class="num" data-label="Success">99.9%</td>
    <td class="num" data-label="PAR-2">268.036</td>
    </tr>
@@ -192,8 +210,9 @@
    <td class="rank-cell" data-label="Rank"><span class="rank">4</span></td>
    <td class="problem" data-label="Problem"><a href="minimization/lj38-noise.html">Lennard-Jones 38 clusters with Gaussian force noise</a></td>
    <td class="code" data-label="Code"><a href="../codes/eon-svn.html">Eon svn</a></td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:49.2399%"><i></i></span><span class="bar-num">300.052</span></td>
-   <td class="num" data-label="Median">300.052</td>
+   <td data-label="Tuning">default</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:49.2399%"><i></i></span><span class="bar-num">100</span></td>
+   <td class="num" data-label="Median">189</td>
    <td class="num" data-label="Success">99.5%</td>
    <td class="num" data-label="PAR-2">300.052</td>
    </tr>
@@ -201,8 +220,9 @@
    <td class="rank-cell" data-label="Rank"><span class="rank">5</span></td>
    <td class="problem" data-label="Problem"><a href="minimization/lj38-noise.html">Lennard-Jones 38 clusters with Gaussian force noise</a></td>
    <td class="code" data-label="Code"><a href="../codes/gmin.html">GMIN</a></td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:49.3047%"><i></i></span><span class="bar-num">301.399</span></td>
-   <td class="num" data-label="Median">301.399</td>
+   <td data-label="Tuning">default</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:49.3047%"><i></i></span><span class="bar-num">100</span></td>
+   <td class="num" data-label="Median">223</td>
    <td class="num" data-label="Success">99.7%</td>
    <td class="num" data-label="PAR-2">301.399</td>
    </tr>
@@ -210,8 +230,9 @@
    <td class="rank-cell" data-label="Rank"><span class="rank">6</span></td>
    <td class="problem" data-label="Problem"><a href="minimization/lj38-noise.html">Lennard-Jones 38 clusters with Gaussian force noise</a></td>
    <td class="code" data-label="Code"><a href="../codes/ase.html">ASE</a></td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:53.2766%"><i></i></span><span class="bar-num">396.55</span></td>
-   <td class="num" data-label="Median">555.614</td>
+   <td data-label="Tuning">default</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:53.2766%"><i></i></span><span class="bar-num">162</span></td>
+   <td class="num" data-label="Median">256.5</td>
    <td class="num" data-label="Success">99.4%</td>
    <td class="num" data-label="PAR-2">396.55</td>
    </tr>
@@ -219,8 +240,9 @@
    <td class="rank-cell" data-label="Rank"><span class="rank">7</span></td>
    <td class="problem" data-label="Problem"><a href="minimization/lj38-noise.html">Lennard-Jones 38 clusters with Gaussian force noise</a></td>
    <td class="code" data-label="Code"><a href="../codes/geometric.html">geomeTRIC</a></td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:56.2955%"><i></i></span><span class="bar-num">488.502</span></td>
-   <td class="num" data-label="Median">852.358</td>
+   <td data-label="Tuning">default</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:56.2955%"><i></i></span><span class="bar-num">247</span></td>
+   <td class="num" data-label="Median">330</td>
    <td class="num" data-label="Success">99.5%</td>
    <td class="num" data-label="PAR-2">488.502</td>
    </tr>
@@ -228,8 +250,9 @@
    <td class="rank-cell" data-label="Rank"><span class="rank">8</span></td>
    <td class="problem" data-label="Problem"><a href="minimization/lj38-noise.html">Lennard-Jones 38 clusters with Gaussian force noise</a></td>
    <td class="code" data-label="Code"><a href="../codes/vc-sqnm.html">vc-SQNM</a></td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:59.2246%"><i></i></span><span class="bar-num">598.05</span></td>
-   <td class="num" data-label="Median">598.05</td>
+   <td data-label="Tuning">default</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:59.2246%"><i></i></span><span class="bar-num">248</span></td>
+   <td class="num" data-label="Median">365.5</td>
    <td class="num" data-label="Success">98.9%</td>
    <td class="num" data-label="PAR-2">598.05</td>
    </tr>
@@ -237,8 +260,9 @@
    <td class="rank-cell" data-label="Rank"><span class="rank">9</span></td>
    <td class="problem" data-label="Problem"><a href="minimization/lj38-noise.html">Lennard-Jones 38 clusters with Gaussian force noise</a></td>
    <td class="code" data-label="Code"><a href="../codes/sella.html">Sella</a></td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:62.0995%"><i></i></span><span class="bar-num">729.433</span></td>
-   <td class="num" data-label="Median">729.433</td>
+   <td data-label="Tuning">default</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:62.0995%"><i></i></span><span class="bar-num">410</span></td>
+   <td class="num" data-label="Median">691.5</td>
    <td class="num" data-label="Success">99.9%</td>
    <td class="num" data-label="PAR-2">729.433</td>
    </tr>
@@ -246,8 +270,9 @@
    <td class="rank-cell" data-label="Rank"><span class="rank">10</span></td>
    <td class="problem" data-label="Problem"><a href="minimization/lj38-noise.html">Lennard-Jones 38 clusters with Gaussian force noise</a></td>
    <td class="code" data-label="Code"><a href="../codes/lammps.html">LAMMPS</a></td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:68.3565%"><i></i></span><span class="bar-num">1123.81</span></td>
-   <td class="num" data-label="Median">3138.21</td>
+   <td data-label="Tuning">default</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:68.3565%"><i></i></span><span class="bar-num">463</span></td>
+   <td class="num" data-label="Median">974</td>
    <td class="num" data-label="Success">99.7%</td>
    <td class="num" data-label="PAR-2">1123.81</td>
    </tr>
@@ -255,8 +280,9 @@
    <td class="rank-cell" data-label="Rank"><span class="rank r1">1</span></td>
    <td class="problem" data-label="Problem"><a href="minimization/morse-bulk.html">Morse bulk</a></td>
    <td class="code" data-label="Code"><a href="../codes/rgmin.html">rgmin</a></td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:18.4337%"><i></i></span><span class="bar-num">8.35</span></td>
-   <td class="num" data-label="Median">61.89</td>
+   <td data-label="Tuning">default</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:18.4337%"><i></i></span><span class="bar-num">4</span></td>
+   <td class="num" data-label="Median">9</td>
    <td class="num" data-label="Success">100.0%</td>
    <td class="num" data-label="PAR-2">8.35</td>
    </tr>
@@ -264,8 +290,9 @@
    <td class="rank-cell" data-label="Rank"><span class="rank r2">2</span></td>
    <td class="problem" data-label="Problem"><a href="minimization/morse-bulk.html">Morse bulk</a></td>
    <td class="code" data-label="Code"><a href="../codes/tsase.html">TSASE</a></td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:25.5751%"><i></i></span><span class="bar-num">19</span></td>
-   <td class="num" data-label="Median">8812.68</td>
+   <td data-label="Tuning">maxstep=0.1 optimizer=&#x27;maxatom&#x27;</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:25.5751%"><i></i></span><span class="bar-num">11</span></td>
+   <td class="num" data-label="Median">—</td>
    <td class="num" data-label="Success">100.0%</td>
    <td class="num" data-label="PAR-2">19</td>
    </tr>
@@ -273,8 +300,9 @@
    <td class="rank-cell" data-label="Rank"><span class="rank r3">3</span></td>
    <td class="problem" data-label="Problem"><a href="minimization/morse-bulk.html">Morse bulk</a></td>
    <td class="code" data-label="Code"><a href="../codes/sella.html">Sella</a></td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:29.2150%"><i></i></span><span class="bar-num">28.89</span></td>
-   <td class="num" data-label="Median">28.89</td>
+   <td data-label="Tuning">default</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:29.2150%"><i></i></span><span class="bar-num">20</span></td>
+   <td class="num" data-label="Median">28</td>
    <td class="num" data-label="Success">100.0%</td>
    <td class="num" data-label="PAR-2">28.89</td>
    </tr>
@@ -282,8 +310,9 @@
    <td class="rank-cell" data-label="Rank"><span class="rank">4</span></td>
    <td class="problem" data-label="Problem"><a href="minimization/morse-bulk.html">Morse bulk</a></td>
    <td class="code" data-label="Code"><a href="../codes/ase.html">ASE</a></td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:29.2210%"><i></i></span><span class="bar-num">28.91</span></td>
-   <td class="num" data-label="Median">53.58</td>
+   <td data-label="Tuning">default</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:29.2210%"><i></i></span><span class="bar-num">21</span></td>
+   <td class="num" data-label="Median">28</td>
    <td class="num" data-label="Success">100.0%</td>
    <td class="num" data-label="PAR-2">28.91</td>
    </tr>
@@ -291,8 +320,9 @@
    <td class="rank-cell" data-label="Rank"><span class="rank">5</span></td>
    <td class="problem" data-label="Problem"><a href="minimization/morse-bulk.html">Morse bulk</a></td>
    <td class="code" data-label="Code"><a href="../codes/gmin.html">GMIN</a></td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:30.7312%"><i></i></span><span class="bar-num">34.4</span></td>
-   <td class="num" data-label="Median">34.4</td>
+   <td data-label="Tuning">default</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:30.7312%"><i></i></span><span class="bar-num">21</span></td>
+   <td class="num" data-label="Median">35</td>
    <td class="num" data-label="Success">100.0%</td>
    <td class="num" data-label="PAR-2">34.4</td>
    </tr>
@@ -300,8 +330,9 @@
    <td class="rank-cell" data-label="Rank"><span class="rank">6</span></td>
    <td class="problem" data-label="Problem"><a href="minimization/morse-bulk.html">Morse bulk</a></td>
    <td class="code" data-label="Code"><a href="../codes/vc-sqnm.html">vc-SQNM</a></td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:32.1512%"><i></i></span><span class="bar-num">40.51</span></td>
-   <td class="num" data-label="Median">44.62</td>
+   <td data-label="Tuning">default</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:32.1512%"><i></i></span><span class="bar-num">23</span></td>
+   <td class="num" data-label="Median">41</td>
    <td class="num" data-label="Success">100.0%</td>
    <td class="num" data-label="PAR-2">40.51</td>
    </tr>
@@ -309,8 +340,9 @@
    <td class="rank-cell" data-label="Rank"><span class="rank">7</span></td>
    <td class="problem" data-label="Problem"><a href="minimization/morse-bulk.html">Morse bulk</a></td>
    <td class="code" data-label="Code"><a href="../codes/geometric.html">geomeTRIC</a></td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:32.8612%"><i></i></span><span class="bar-num">43.96</span></td>
-   <td class="num" data-label="Median">677.985</td>
+   <td data-label="Tuning">default</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:32.8612%"><i></i></span><span class="bar-num">37</span></td>
+   <td class="num" data-label="Median">45</td>
    <td class="num" data-label="Success">100.0%</td>
    <td class="num" data-label="PAR-2">43.96</td>
    </tr>
@@ -318,8 +350,9 @@
    <td class="rank-cell" data-label="Rank"><span class="rank">8</span></td>
    <td class="problem" data-label="Problem"><a href="minimization/morse-bulk.html">Morse bulk</a></td>
    <td class="code" data-label="Code"><a href="../codes/optim.html">OPTIM</a></td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:33.2552%"><i></i></span><span class="bar-num">46</span></td>
-   <td class="num" data-label="Median">8727.4</td>
+   <td data-label="Tuning">memory 100, max move 2.0</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:33.2552%"><i></i></span><span class="bar-num">21</span></td>
+   <td class="num" data-label="Median">45</td>
    <td class="num" data-label="Success">100.0%</td>
    <td class="num" data-label="PAR-2">46</td>
    </tr>
@@ -327,8 +360,9 @@
    <td class="rank-cell" data-label="Rank"><span class="rank">9</span></td>
    <td class="problem" data-label="Problem"><a href="minimization/morse-bulk.html">Morse bulk</a></td>
    <td class="code" data-label="Code"><a href="../codes/pele.html">pele</a></td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:34.1514%"><i></i></span><span class="bar-num">51</span></td>
-   <td class="num" data-label="Median">92.06</td>
+   <td data-label="Tuning">—</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:34.1514%"><i></i></span><span class="bar-num">24</span></td>
+   <td class="num" data-label="Median">—</td>
    <td class="num" data-label="Success">100.0%</td>
    <td class="num" data-label="PAR-2">51</td>
    </tr>
@@ -336,8 +370,9 @@
    <td class="rank-cell" data-label="Rank"><span class="rank">10</span></td>
    <td class="problem" data-label="Problem"><a href="minimization/morse-bulk.html">Morse bulk</a></td>
    <td class="code" data-label="Code"><a href="../codes/eon-svn.html">Eon svn</a></td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:34.3201%"><i></i></span><span class="bar-num">52</span></td>
-   <td class="num" data-label="Median">106</td>
+   <td data-label="Tuning">memory 100, max move 0.2, initial diagonal inverse hessian 0.04 distance squared per energy</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:34.3201%"><i></i></span><span class="bar-num">35</span></td>
+   <td class="num" data-label="Median">—</td>
    <td class="num" data-label="Success">100.0%</td>
    <td class="num" data-label="PAR-2">52</td>
    </tr>
@@ -345,8 +380,9 @@
    <td class="rank-cell" data-label="Rank"><span class="rank">11</span></td>
    <td class="problem" data-label="Problem"><a href="minimization/morse-bulk.html">Morse bulk</a></td>
    <td class="code" data-label="Code"><a href="../codes/eon.html">eOn</a></td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:34.6768%"><i></i></span><span class="bar-num">54.18</span></td>
-   <td class="num" data-label="Median">122</td>
+   <td data-label="Tuning">memory 100</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:34.6768%"><i></i></span><span class="bar-num">36</span></td>
+   <td class="num" data-label="Median">53</td>
    <td class="num" data-label="Success">100.0%</td>
    <td class="num" data-label="PAR-2">54.18</td>
    </tr>
@@ -354,8 +390,9 @@
    <td class="rank-cell" data-label="Rank"><span class="rank">12</span></td>
    <td class="problem" data-label="Problem"><a href="minimization/morse-bulk.html">Morse bulk</a></td>
    <td class="code" data-label="Code"><a href="../codes/dl-find.html">DL-FIND</a></td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:82.6877%"><i></i></span><span class="bar-num">13626.5</span></td>
-   <td class="num" data-label="Median">16449.2</td>
+   <td data-label="Tuning">default</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:82.6877%"><i></i></span><span class="bar-num">46</span></td>
+   <td class="num" data-label="Median">74.5</td>
    <td class="num" data-label="Success">32.0%</td>
    <td class="num" data-label="PAR-2">13626.5</td>
    </tr>
@@ -363,8 +400,9 @@
    <td class="rank-cell" data-label="Rank"><span class="rank">13</span></td>
    <td class="problem" data-label="Problem"><a href="minimization/morse-bulk.html">Morse bulk</a></td>
    <td class="code" data-label="Code"><a href="../codes/lammps.html">LAMMPS</a></td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:84.9382%"><i></i></span><span class="bar-num">17656.7</span></td>
-   <td class="num" data-label="Median">19150.8</td>
+   <td data-label="Tuning">default</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:84.9382%"><i></i></span><span class="bar-num">225</span></td>
+   <td class="num" data-label="Median">478</td>
    <td class="num" data-label="Success">12.0%</td>
    <td class="num" data-label="PAR-2">17656.7</td>
    </tr>
@@ -389,11 +427,10 @@
    <tr>
    <th scope="row" data-label="Problem"><a href="minimization/morse-bulk.html">Morse bulk</a></th>
    <td data-label="System">Morse</td>
-   <td class="num" data-label="Atoms">—</td>
+   <td class="num" data-label="Atoms">256</td>
    <td class="num" data-label="Runs">100</td>
    </tr>
    </tbody></table></div>
-   <p class="bench-note">A dash means the problem file does not state an atom count.</p>
    </section>
 #+end_export
 

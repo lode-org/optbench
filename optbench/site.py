@@ -547,7 +547,7 @@ def _code_page_html(name: str, pins: list[dict], document: dict, registry: list[
         title = titles.get(ident) or str(problem.get("title") or ident)
         charts.append((title, items))
     if charts:
-        lines.append("<h3>Best cost</h3>")
+        lines.append("<h3>Ranking cost</h3>")
         lines.append(cost_bars_svg(charts))
     lines.append("<h3>Results</h3>")
     lines.append(
@@ -654,7 +654,7 @@ def _write_code_pages(root: Path, document: dict) -> None:
         "",
         "Each code has its own page.",
         "The name is the registry page name.",
-        "A ranked row is one version and one stock method.",
+        "A ranked row is one version and one method. Adjusted settings rank, and the tuning column names them.",
         "Archived rows that spell the same code are on that page.",
         "",
         '#+INCLUDE: "../include/codes.org"',
@@ -723,7 +723,7 @@ def _problem_preamble(root: Path, problem: dict, ranked: list[dict], note: str =
     from .site_pages import atom_text, recorded_runs, system_text
 
     system = system_text(problem)
-    atoms = atom_text(problem)
+    atoms = atom_text(problem, root)
     runs, run_note = recorded_runs(root, problem, ranked)
     caps = [text for label, text in _bits(problem) if label == "Cap"]
     cap = ", ".join(caps)
@@ -869,7 +869,7 @@ def render(root: Path) -> None:
                     + '">SVG file</a></p>'
                 )
                 parts.append('<div class="bench-export">')
-                parts.append(plot_figure("../../_static/board", plot_name, f"{suite_title(suite)} best ranked cost"))
+                parts.append(plot_figure("../../_static/board", plot_name, f"{suite_title(suite)} ranking cost"))
                 parts.append("</div>")
             parts.append("</div>")
         parts.append(leaderboard)

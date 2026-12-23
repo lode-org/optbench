@@ -9,11 +9,11 @@ from __future__ import annotations
 
 import html
 import re
-import statistics
 from collections import defaultdict
 from pathlib import Path
 
 from .families import coordinate_count
+from .units import FORCE_CALLS
 
 _KIND = {
     "lennard-jones": "Lennard-Jones",
@@ -90,7 +90,9 @@ def code_page_name(row: dict, registry: list[dict]) -> str:
             return identified
         return code
     inferred = _infer_empty(row, registry)
-    return inferred or "unknown"
+    if inferred:
+        return inferred
+    return "not recorded"
 
 
 def group_pins(registry: list[dict]) -> list[tuple[str, list[dict]]]:
@@ -290,13 +292,34 @@ def system_text(problem: dict) -> str:
     return kind
 
 
-def atom_text(problem: dict) -> str:
+def _tip4p_molecules(remark: str) -> str:
+    """Molecule count a TIP4P remark states as N.
+
+    A coordinate block is one molecule, so the cell keeps that unit.
+    """
+    found = re.search(r"\bN=(\d+)\b", remark)
+    if not found:
+        return ""
+    count = int(found.group(1))
+    if count < 1:
+        return ""
+    unit = "molecule" if count == 1 else "molecules"
+    return f"{count} {unit}"
+
+
+def atom_text(problem: dict, root: Path | None = None) -> str:
     remark = str(problem.get("remark") or "")
     found = re.search(r"(\d+)-atom", remark)
     if found:
         return found.group(1)
-    if "same as the 250 K problem" in remark or _kind_of(problem) == "tip4p":
+    if "same as the 250 K problem" in remark:
         return ""
+    if _kind_of(problem) == "tip4p":
+        return _tip4p_molecules(remark)
+    if root is not None:
+        counted = structure_atom_count(root, problem)
+        if counted:
+            return counted
     coords = coordinate_count(problem)
     if coords and coords % 3 == 0:
         return str(coords // 3)
@@ -305,6 +328,219 @@ def atom_text(problem: dict) -> str:
     if found:
         return found.group(1)
     return ""
+
+
+def structure_atom_count(root: Path, problem: dict) -> str:
+    """Atom count a structure file states in its header.
+
+    The count is used only when every geometry that states one agrees, or
+    when a single initial file states a count its own records match.
+    A coordinate list with no header is left blank. Finite-difference
+    calls stay on the coordinate count already stored for the problem.
+    """
+    path = _geometry_path(root, problem)
+    if path is None:
+        return ""
+    counts = _stated_atom_counts(path)
+    if len(counts) == 1:
+        return str(next(iter(counts)))
+    return ""
+
+
+def _geometry_path(root: Path, problem: dict) -> Path | None:
+    from .campaign import geometry_archive
+
+    try:
+        return geometry_archive(root, problem)
+    except (OSError, ValueError, FileNotFoundError, KeyError):
+        directory = (problem.get("input") or {}).get("directory")
+        if not directory:
+            return None
+        path = root / str(directory)
+        return path if path.is_dir() else None
+
+
+def _stated_atom_counts(path: Path) -> set[int]:
+    if path.is_dir():
+        return _directory_atom_counts(path)
+    count = _file_atom_count(path)
+    return {count} if count else set()
+
+
+# Problem configs name a start ``initial_%d`` or ``*-init_*``. The token
+# ``init`` has to begin the filename or follow a non-alphanumeric character.
+# A name that merely contains those letters, such as ``finite.con``, does not.
+_INITIAL_FILE = re.compile(r"(^|[^a-z0-9])init")
+
+
+def _counts_from_names(found: dict[str, int]) -> set[int]:
+    """Shared count, or the one initial file when the others disagree.
+
+    Directories and tarball members use the same filename rule.
+    """
+    counts = set(found.values())
+    if len(counts) == 1:
+        return counts
+    matched = [
+        count
+        for name, count in found.items()
+        if _INITIAL_FILE.search(Path(name).name.casefold())
+    ]
+    if len(matched) == 1:
+        return set(matched)
+    return set()
+
+
+def _directory_atom_counts(path: Path) -> set[int]:
+    found: dict[str, int] = {}
+    for child in sorted(path.iterdir()):
+        if not child.is_file():
+            continue
+        count = _file_atom_count(child)
+        if count:
+            found[child.name] = count
+    return _counts_from_names(found)
+
+
+def _file_atom_count(path: Path) -> int | None:
+    import tarfile
+
+    name = path.name.casefold()
+    if tarfile.is_tarfile(path):
+        counts = _tar_atom_counts(path)
+        if len(counts) == 1:
+            return next(iter(counts))
+        return None
+    try:
+        if name.endswith(".traj"):
+            return _traj_atom_count(path.read_bytes())
+        text = path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return None
+    if name.endswith(".con"):
+        return _con_atom_count(text)
+    if name.endswith(".xyz"):
+        return _xyz_atom_count(text)
+    if text.startswith("conf "):
+        return _conf_atom_count(text)
+    return None
+
+
+def _tar_atom_counts(path: Path) -> set[int]:
+    import tarfile
+
+    found: dict[str, int] = {}
+    try:
+        tar = tarfile.open(path, "r:*")
+    except (OSError, tarfile.TarError):
+        return set()
+    with tar:
+        for member in tar.getmembers():
+            if not member.isfile():
+                continue
+            name = member.name.casefold()
+            if not name.endswith((".con", ".xyz", ".traj")):
+                continue
+            extracted = tar.extractfile(member)
+            if extracted is None:
+                continue
+            raw = extracted.read()
+            if name.endswith(".traj"):
+                count = _traj_atom_count(raw)
+            else:
+                text = raw.decode("utf-8", errors="replace")
+                count = _con_atom_count(text) if name.endswith(".con") else _xyz_atom_count(text)
+            if count:
+                found[member.name] = count
+    return _counts_from_names(found)
+
+
+def _con_atom_count(text: str) -> int | None:
+    """Sum the type counts in the header block above the coordinate table.
+
+    The type line states how many integers on the next line are types.
+    A second number is another type only when that line says so.
+    """
+    lines = text.splitlines()
+    if len(lines) < 9:
+        return None
+    try:
+        n_types = int(lines[6].split()[0])
+        stated = [int(value) for value in lines[7].split()]
+    except (ValueError, IndexError):
+        return None
+    if n_types < 1 or len(stated) < n_types:
+        return None
+    total = sum(stated[:n_types])
+    if total < 1:
+        return None
+    for line in lines[9:]:
+        if line.strip().lower().startswith("coordinate"):
+            return total
+    return None
+
+
+def _xyz_atom_count(text: str) -> int | None:
+    """Atom count when every XYZ frame header states the same count."""
+    lines = text.splitlines()
+    index = 0
+    counts: list[int] = []
+    while index < len(lines):
+        if not lines[index].strip():
+            index += 1
+            continue
+        header = lines[index].split()
+        try:
+            count = int(header[0])
+        except (ValueError, IndexError):
+            return None
+        if count < 1:
+            return None
+        start = index + 2
+        end = start + count
+        if end > len(lines):
+            return None
+        for line in lines[start:end]:
+            parts = line.split()
+            if len(parts) < 4:
+                return None
+            try:
+                float(parts[1])
+                float(parts[2])
+                float(parts[3])
+            except ValueError:
+                return None
+        counts.append(count)
+        index = end
+    if len(set(counts)) != 1:
+        return None
+    return counts[0]
+
+
+def _traj_atom_count(data: bytes) -> int | None:
+    """ASE trajectory frame shape ``[natoms, 3]`` written in the file."""
+    found = {int(item) for item in re.findall(rb'"ndarray"\s*:\s*\[\[(\d+)\s*,\s*3\]', data)}
+    if len(found) == 1:
+        count = next(iter(found))
+        return count if count > 0 else None
+    return None
+
+
+def _conf_atom_count(text: str) -> int | None:
+    """``conf N width`` followed by N records of that width."""
+    tokens = text.split()
+    if len(tokens) < 3 or tokens[0] != "conf":
+        return None
+    try:
+        announced = int(tokens[1])
+        width = int(tokens[2])
+    except ValueError:
+        return None
+    if announced < 1 or width < 1:
+        return None
+    if len(tokens) - 3 != announced * width:
+        return None
+    return announced
 
 
 def run_text(root: Path, problem: dict) -> str:
@@ -354,6 +590,63 @@ def _metric_value(row: dict) -> float | None:
     return None
 
 
+def _finite(value: object) -> float | None:
+    if isinstance(value, bool) or value is None:
+        return None
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    if number != number or number in (float("inf"), float("-inf")):
+        return None
+    return number
+
+
+def _whole(value: object) -> int | None:
+    if isinstance(value, bool) or value is None or value == "":
+        return None
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    if number != number or number in (float("inf"), float("-inf")):
+        return None
+    if number != int(number):
+        return None
+    return int(number)
+
+
+def _shown_best(row: dict, rank_cost: float) -> float | None:
+    """Fewest calls in the problem's unit on the chosen row.
+
+    When no minimum is stored and the unit is force calls, the ranking
+    cost stands in. When no minimum is stored and the unit is a non-call
+    unit, Best is blank.
+    """
+    found = _finite(row.get("min_calls"))
+    if found is not None:
+        return found
+    if str(row.get("unit") or "") == FORCE_CALLS:
+        return rank_cost
+    return None
+
+
+def _shown_median(row: dict) -> float | None:
+    """Median count of calls in the problem's unit on the chosen row.
+
+    The cell stays blank when the row stored no call median.
+    It also stays blank when the row records failures and stores
+    no penalised median.
+    """
+    calls = _finite(row.get("median_calls"))
+    if calls is None:
+        return None
+    failed = _whole(row.get("nfailed"))
+    if failed not in (0, None) and _finite(row.get("median")) is None:
+        return None
+    return calls
+
+
 def _success(row: dict) -> float | None:
     if row.get("success_rate") is not None:
         return float(row["success_rate"])
@@ -380,7 +673,18 @@ def _format_rate(value: float | None) -> str:
 
 
 def code_summaries(problem: dict, ranked: list[dict], registry: list[dict]) -> list[dict]:
-    """Best and median ranked cost, and the success rate of the best row, per code."""
+    """One line per code from the row with the lowest ranking cost.
+
+    Best is that row's fewest calls in the problem's unit. When no minimum
+    is stored and the unit is force calls, Best keeps the ranking cost. When
+    no minimum is stored and the unit is a non-call unit, Best is blank.
+    Median is the median count of calls in the problem's unit on that row.
+    Median is blank when no call median is stored, and when the row
+    records failures and stores no penalised median. The order and the
+    bar follow the ranking cost.
+    """
+    from .families import tuning_text
+
     grouped: dict[str, list[dict]] = defaultdict(list)
     for row in ranked:
         grouped[code_page_name(row, registry)].append(row)
@@ -390,14 +694,17 @@ def code_summaries(problem: dict, ranked: list[dict], registry: list[dict]) -> l
         if not scored:
             continue
         scored.sort(key=lambda item: (item[0], str(item[1].get("label") or "")))
-        values = [item[0] for item in scored]
-        best_value, best_row = scored[0]
+        order, best_row = scored[0]
         par2 = best_row.get("par2_mean")
+        tuning = tuning_text(best_row)
         found.append(
             {
                 "code": code,
-                "best": best_value,
-                "median": float(statistics.median(values)),
+                "code_label": code if tuning == "—" else f"{code} ({tuning})",
+                "tuning": tuning,
+                "best": order,
+                "best_calls": _shown_best(best_row, order),
+                "median": _shown_median(best_row),
                 "success": _success(best_row),
                 "par2": None if par2 is None else float(par2),
                 "n": len(scored),
@@ -470,14 +777,26 @@ def leaderboard_html(items: list[dict], *, show_problem: bool, bench: str) -> st
             notes.append(text)
         return f"<sup>{notes.index(text) + 1}</sup>"
 
-    headers = [_th("Rank")]
+    headers = [_th("Rank", "Order by the ranking cost. The bar uses that cost.")]
     if show_problem:
         headers.append(_th("Problem"))
     headers.extend(
         [
             _th("Code"),
-            _th("Best", "Lowest cost for this code. A shorter bar is a lower cost on the shared log scale."),
-            _th("Median", "Median of this code's costs on that problem."),
+            _th("Tuning", "Settings recorded for the best row of this code."),
+            _th(
+                "Best",
+                "Fewest calls in the problem's unit on the row with the lowest ranking cost. "
+                "When no minimum is stored and the unit is force calls, Best keeps the ranking cost. "
+                "When no minimum is stored and the unit is a non-call unit, such as an escape rate, Best is blank. "
+                "The bar follows the ranking cost.",
+            ),
+            _th(
+                "Median",
+                "Median count of calls in the problem's unit on that row. "
+                "The cell is blank when the row stored no call median, "
+                "and when the row records failures and stores no penalised median.",
+            ),
             _th("Success", "Share of runs that finished."),
             _th("PAR-2", "Mean cost of the runs. A failure counts as twice the cap."),
         ]
@@ -489,7 +808,15 @@ def leaderboard_html(items: list[dict], *, show_problem: bool, bench: str) -> st
     lines = [
         '<div class="bench-scroll">',
         f'<table class="bench-sortable leader" data-bench="{_cell(bench)}">',
-        "<caption>A shorter bar is a lower cost on the log scale for that problem. Select a column heading to sort.</caption>",
+        "<caption>The rank and the bar follow the ranking cost. "
+        "Best is the fewest calls in the problem's unit on the row with the lowest ranking cost. "
+        "When no minimum is stored and the unit is force calls, Best keeps the ranking cost. "
+        "When no minimum is stored and the unit is a non-call unit, such as an escape rate, Best is blank. "
+        "Median is the median count of calls in the problem's unit on that row. "
+        "Median is blank when the row stored no call median, "
+        "and when the row records failures and stores no penalised median. "
+        "A shorter bar is a lower cost on the log scale for that problem. "
+        "Select a column heading to sort.</caption>",
         "<thead><tr>" + "".join(headers) + "</tr></thead><tbody>",
     ]
     rank = 0
@@ -524,18 +851,26 @@ def leaderboard_html(items: list[dict], *, show_problem: bool, bench: str) -> st
                 '<td class="problem" data-label="Problem">'
                 f'<a href="{_cell(item.get("problem_href") or "")}">{_cell(item.get("problem_title") or "")}</a></td>'
             )
+        code = str(item.get("code") or "")
+        tip = ""
+        if code == "not recorded":
+            tip = ' title="The archive entry names the algorithm, not the code."'
         lines.append(
             '<td class="code" data-label="Code">'
-            f'<a href="{_cell(item.get("code_href") or "")}">{_cell(item.get("code") or "")}</a></td>'
+            f'<a href="{_cell(item.get("code_href") or "")}"{tip}>{_cell(code)}</a></td>'
+        )
+        lines.append(
+            f'<td data-label="Tuning">{_cell(item.get("tuning") or "—")}</td>'
         )
         if fraction is None:
             bar = ""
         else:
             bar = f'<span class="bar" aria-hidden="true" style="--w:{percent:.4f}%"><i></i></span>'
+        shown_best = item["best_calls"] if "best_calls" in item else item["best"]
         lines.append(
             '<td class="num best" data-label="Best">'
             f"{bar}"
-            f'<span class="bar-num">{_cell(_format_number(item["best"]) or "—")}</span>'
+            f'<span class="bar-num">{_cell(_format_number(shown_best) or "—")}</span>'
             "</td>"
         )
         lines.append(
@@ -549,7 +884,7 @@ def leaderboard_html(items: list[dict], *, show_problem: bool, bench: str) -> st
         lines.append(f'<td class="num" data-label="PAR-2">{_cell(par2 or "—")}{par2_mark}</td>')
         lines.append("</tr>")
     if not items:
-        span = 7 if show_problem else 6
+        span = 8 if show_problem else 7
         lines.append(f'<tr><td colspan="{span}">No ranked row.</td></tr>')
     lines.append("</tbody></table></div>")
     for index, note in enumerate(notes, start=1):
@@ -576,7 +911,7 @@ def suite_tables(
                 "title": human_title(problem, by_slug),
                 "href": f"{suite}/{problem['problem']}.html",
                 "system": system_text(problem),
-                "atoms": atom_text(problem),
+                "atoms": atom_text(problem, root),
                 "runs": runs,
                 "note": note,
                 "view": view,
@@ -641,8 +976,8 @@ def suite_tables(
             )
             series.append({**item, "title": title})
     archive_rule = (
-        "<p>An archived row is ranked by its PAR-2 when its entry counts its failures, "
-        "and otherwise by the average it published.</p>\n"
+        "<p>An archived row is ranked by the PAR-2 when its entry records a failure count "
+        "the failure rule can score, and otherwise by the published value.</p>\n"
     )
     leaderboard = "<h2>Leaderboard</h2>\n" + archive_rule + leaderboard_html(board_items, show_problem=True, bench="codes")
     return leaderboard, problems_html, series
@@ -709,7 +1044,7 @@ def write_suite_plot(suite: str, series: list[dict], directory: Path) -> str | N
 
     for axis, title in zip(axes[:, 0], problems):
         rows = [row for row in series if row["title"] == title]
-        labels = [row["code"] for row in rows]
+        labels = [str(row.get("code_label") or row["code"]) for row in rows]
         values = [float(row["best"]) for row in rows]
         _style_axes(axis)
         axis.set_title(title)
@@ -900,10 +1235,10 @@ def _first_sentence(text: str) -> str:
 
 def code_blurb(name: str, pins: list[dict]) -> str:
     """What the code is, from the registry role and the first sentence of a note."""
-    if name == "unknown" and not pins:
+    if name == "not recorded" and not pins:
         return (
-            "These archived files have no code field, and the entry name does not match a registry id. "
-            "They stay on this page."
+            "The archived benchmark file records no code field, and the entry name does not match a registry id. "
+            "The archive entry names the algorithm, not the code."
         )
     if not pins:
         return "The registry has no pin for this code string. The rows below use the spelling on the archived file."

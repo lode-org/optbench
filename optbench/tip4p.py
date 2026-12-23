@@ -39,6 +39,24 @@ TIP4P_MASSES = np.array([16.0, 1.0, 1.0, 0.0], dtype=np.float64)
 _CHARGED = (1, 2, 3)
 
 
+def _dot3(left: np.ndarray, right: np.ndarray) -> float:
+    """(x0 * y0 + x1 * y1) + x2 * y2, each product and each add rounded alone.
+
+    A length-3 np.dot is an fma chain on some CPUs.
+    It is a plain product sum on some other CPUs.
+    Those two results can differ.
+    The native kernel uses this same order.
+    Each of its products and adds rounds on its own.
+    This value and the native dot stay identical.
+    """
+    left = np.asarray(left, dtype=np.float64).reshape(3)
+    right = np.asarray(right, dtype=np.float64).reshape(3)
+    product0 = float(left[0]) * float(right[0])
+    product1 = float(left[1]) * float(right[1])
+    product2 = float(left[2]) * float(right[2])
+    return (product0 + product1) + product2
+
+
 def reference_sites() -> np.ndarray:
     """O, H, H, M in the centre-of-mass frame. Shape (4, 3)."""
     theta = math.radians(TIP4P_ANGLE_DEG)
@@ -59,7 +77,7 @@ def _rotate(omega: np.ndarray, points: np.ndarray) -> tuple[np.ndarray, np.ndarr
     """
     omega = np.asarray(omega, dtype=np.float64)
     points = np.asarray(points, dtype=np.float64)
-    alpha2 = float(np.dot(omega, omega))
+    alpha2 = _dot3(omega, omega)
     alpha = math.sqrt(alpha2)
     small = alpha < 1e-8
     if small:
@@ -69,24 +87,30 @@ def _rotate(omega: np.ndarray, points: np.ndarray) -> tuple[np.ndarray, np.ndarr
         d_cosine = d_c3 = d_sine = 0.0
         d_alpha = np.zeros(3, dtype=np.float64)
     else:
-        cosine = math.cos(alpha)
-        sine = math.sin(alpha)
+        try:
+            cosine = math.cos(alpha)
+            sine = math.sin(alpha)
+        except ValueError:
+            cosine = sine = math.copysign(math.nan, -1.0)
         c3 = (cosine - 1.0) / alpha2
         sine_over = sine / alpha
         d_cosine = -sine
         d_c3 = (-sine * alpha2 - (cosine - 1.0) * 2.0 * alpha) / (alpha2 * alpha2)
         d_sine = (cosine * alpha - sine) / alpha2
         d_alpha = omega / alpha
-    projection = points @ omega
+    projection = np.empty(points.shape[0], dtype=np.float64)
+    for index in range(points.shape[0]):
+        projection[index] = _dot3(points[index], omega)
     crossed = np.cross(omega, points)
     rotated = cosine * points - c3 * projection[:, None] * omega - sine_over * crossed
     derivative = np.zeros((points.shape[0], 3, 3), dtype=np.float64)
     for axis in range(3):
         unit = np.zeros(3, dtype=np.float64)
         unit[axis] = 1.0
-        scale_cosine = 0.0 if small else d_cosine * d_alpha[axis]
-        scale_c3 = 0.0 if small else d_c3 * d_alpha[axis]
-        scale_sine = 0.0 if small else d_sine * d_alpha[axis]
+        axis_scale = float(d_alpha[axis])
+        scale_cosine = 0.0 if small else d_cosine * axis_scale
+        scale_c3 = 0.0 if small else d_c3 * axis_scale
+        scale_sine = 0.0 if small else d_sine * axis_scale
         term = scale_cosine * points
         term = term - scale_c3 * projection[:, None] * omega
         term = term - c3 * points[:, axis : axis + 1] * omega
@@ -117,8 +141,8 @@ def site_energy_forces(placed: np.ndarray) -> tuple[float, np.ndarray]:
     for left in range(count - 1):
         for right in range(left + 1, count):
             delta = placed[left, 0] - placed[right, 0]
-            distance2 = float(np.dot(delta, delta))
-            inverse = 1.0 / distance2
+            distance2 = _dot3(delta, delta)
+            inverse = math.copysign(math.inf, distance2) if distance2 == 0.0 else 1.0 / distance2
             r6 = inverse * inverse * inverse
             r12 = r6 * r6
             energy += TIP4P_C12 * r12 - TIP4P_C6 * r6
@@ -129,7 +153,7 @@ def site_energy_forces(placed: np.ndarray) -> tuple[float, np.ndarray]:
             for a in _CHARGED:
                 for b in _CHARGED:
                     delta = placed[left, a] - placed[right, b]
-                    distance2 = float(np.dot(delta, delta))
+                    distance2 = _dot3(delta, delta)
                     distance = math.sqrt(distance2)
                     pair = TIP4P_COULOMB * TIP4P_CHARGES[a] * TIP4P_CHARGES[b] / distance
                     energy += pair
@@ -155,7 +179,14 @@ def tip4p(coords: Sequence[float] | np.ndarray) -> tuple[float, np.ndarray]:
     gradient = np.zeros((count, 6), dtype=np.float64)
     for index in range(count):
         gradient[index, :3] = np.sum(site_gradient[index], axis=0)
-        gradient[index, 3:] = np.einsum("sak,sa->k", derivative[index], site_gradient[index])
+        local = derivative[index]
+        sites = site_gradient[index]
+        for component in range(3):
+            total = 0.0
+            for site in range(4):
+                for axis in range(3):
+                    total = float(local[site, axis, component]) * float(sites[site, axis]) + total
+            gradient[index, 3 + component] = total
     return energy, gradient.reshape(-1)
 
 

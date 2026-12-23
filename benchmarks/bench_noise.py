@@ -13,14 +13,14 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-from optbench.asv_tracks import TrackedSearch
+from optbench.asv_tracks import TrackedSearch as _TrackedSearch
 
 ROOT = Path(__file__).resolve().parents[1]
 SEED = "0"
 
 
 def _cache_dir() -> Path:
-    return Path(os.environ.get("OPTBENCH_ASV_CACHE", "/tmp/optbench-asv-noise"))
+    return Path(os.environ.get("OPTBENCH_ASV_CACHE", str(ROOT / "build" / "optbench-asv-noise")))
 
 
 def selected_indices(count: int) -> list[str]:
@@ -86,7 +86,8 @@ def _job(spec: dict, start: str) -> dict:
 
     index = int(start)
     problem = resolve_problem(ROOT, spec["problem_id"])
-    geometries = _load_geometries(ROOT, problem, None, Path("/tmp/optbench-asv-geo"), Path("/tmp/optbench-asv-geo/unused.dat"))
+    work = ROOT / "build" / "optbench-asv-geo"
+    geometries = _load_geometries(ROOT, problem, None, work, work / "unused.dat")
     if index < 0 or index >= len(geometries):
         raise IndexError(f"{spec['template_id']} start {start} is outside the archive")
     name, coords, _box = geometries[index]
@@ -136,7 +137,7 @@ def _build(spec: dict) -> dict | None:
     return build()
 
 
-class _NoiseSearch(TrackedSearch):
+class _NoiseSearch(_TrackedSearch):
     def setup(self, seed, start):
         if not _ready(self.spec["family"]):
             raise NotImplementedError(f"{self.spec['family']} is not installed in this environment")

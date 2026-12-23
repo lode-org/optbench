@@ -159,14 +159,16 @@ def test_suite_pages_name_problems_and_fold_code_spellings(site: Path):
     assert 'href="generated/codes/eon--develop-f6817b53.html"' not in codes
     assert 'href="generated/codes/eon--svn-r2549.html"' not in codes
     assert 'href="generated/codes/eon--develop-500350d9.html"' not in codes
-    assert 'href="generated/codes/unknown.html"' in codes
+    assert 'href="generated/codes/not-recorded.html"' in codes
+    assert 'href="generated/codes/unknown.html"' not in codes
     assert not (site / "docs" / "orgmode" / "generated" / "codes" / "eon-r2006.org").exists()
     eon_svn = (site / "docs" / "orgmode" / "generated" / "codes" / "eon-svn.org").read_text(encoding="utf-8")
     assert "Eon r2006" in eon_svn
     assert "EON (SVN r2549)" in eon_svn
-    unknown = (site / "docs" / "orgmode" / "generated" / "codes" / "unknown.org").read_text(encoding="utf-8")
-    assert "Newtons Method" in unknown
-    assert "ase-BFGS" not in unknown
+    recorded = (site / "docs" / "orgmode" / "generated" / "codes" / "not-recorded.org").read_text(encoding="utf-8")
+    assert "Newtons Method" in recorded
+    assert "ase-BFGS" not in recorded
+    assert not (site / "docs" / "orgmode" / "generated" / "codes" / "unknown.org").exists()
     problem = (site / "docs" / "orgmode" / "generated" / "suites" / "mlopt" / "emt-pt38.org").read_text(encoding="utf-8")
     assert "The main metric is" in problem
     assert "bench-sortable" in problem
@@ -337,6 +339,29 @@ def test_a_stale_summary_number_fails_the_check(site: Path):
         path.write_text(original, encoding="utf-8")
 
 
+def test_an_lbfgs_comment_does_not_fill_a_fire_row():
+    from optbench.board import _archive_tuning
+    from optbench.dat import normalize
+
+    rows = {
+        row["entry"]: row
+        for row in load_oracle(ROOT / "oracle" / "entries.jsonl")
+        if f"{row['suite']}/{row['problem']}" == "minimization/morse-bulk"
+    }
+
+    def tuning(entry: str) -> str:
+        row = rows[entry]
+        fields, _renamed = normalize(row["fields"])
+        method = str(fields.get("algorithm") or fields.get("preset") or fields.get("method") or row.get("entry") or "")
+        return _archive_tuning(ROOT, row, method)
+
+    assert tuning("eon-fire") == ""
+    assert tuning("eon-lbfgs") == (
+        "memory 100, max move 0.2, initial diagonal inverse hessian 0.04 distance squared per energy"
+    )
+    assert tuning("optim") == "memory 100, max move 2.0"
+
+
 def test_a_stale_ranked_number_fails_the_check(site: Path):
     document = json.loads((site / "results" / "board" / "index.json").read_text(encoding="utf-8"))
     top = document["problems"]["minimization/lj38"]["ranked"][0]
@@ -352,3 +377,52 @@ def test_a_stale_ranked_number_fails_the_check(site: Path):
         assert any("par2_mean" in line and "minimization/lj38" in line for line in errors)
     finally:
         path.write_text(original, encoding="utf-8")
+
+
+def test_leaderboard_shows_stored_calls_and_a_blank_median():
+    """Best and Median show stored call counts that differ from the PAR-2."""
+    from optbench.site_pages import code_summaries, leaderboard_html
+
+    problem = {"id": "neb/Pt-heptamer"}
+    stored = {
+        "code": "GPRidge",
+        "label": "GPRidge",
+        "unit": "force calls",
+        "tuning": "adjusted",
+        "min_calls": 19,
+        "median_calls": 26,
+        "par2_mean": 29.0769,
+        "rank_cost": 29.0769,
+        "nfailed": 0,
+        "n": 13,
+        "success_rate": 1.0,
+    }
+    missing_median = {
+        "code": "Eon svn",
+        "label": "Eon svn",
+        "unit": "force calls",
+        "min_calls": 4579,
+        "par2_mean": 508011,
+        "rank_cost": 508011,
+        "nfailed": 0,
+        "n": 100,
+        "success_rate": 1.0,
+    }
+    items = code_summaries(problem, [stored, missing_median], [])
+    html = leaderboard_html(items, show_problem=False, bench="calls")
+    body = html.split("<tbody>", 1)[1].split("</tbody>", 1)[0]
+    rows = [part for part in body.split("<tr") if 'data-label="Best"' in part]
+    assert len(rows) == 2
+
+    def cell(row: str, label: str) -> str:
+        chunk = row.split(f'data-label="{label}">', 1)[1]
+        if label == "Best":
+            return chunk.split('class="bar-num">', 1)[1].split("<", 1)[0]
+        return chunk.split("<", 1)[0]
+
+    assert "GPRidge" in rows[0]
+    assert cell(rows[0], "Best") == "19"
+    assert cell(rows[0], "Median") == "26"
+    assert cell(rows[0], "PAR-2") == "29.0769"
+    assert "Eon svn" in rows[1]
+    assert cell(rows[1], "Median") == "—"

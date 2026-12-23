@@ -27,7 +27,7 @@ from optbench.score import score_v2, summarize_capped
 from optbench.v2 import collect_provenance, write_starts
 
 SEED_BASE = 20261015
-CACHE_ROOT = Path("/tmp/optbench-pyamff/cache")
+CACHE_ROOT = Path(__file__).resolve().parents[2] / "build" / "optbench-pyamff" / "cache"
 OPTIMIZERS = ("Adam", "Rprop", "LBFGS")
 
 
@@ -606,7 +606,8 @@ def _job(template: dict, problem: dict, meta: dict, index: int, record_path: Pat
 
 
 def _record_dir(output: Path) -> Path:
-    return Path("/tmp/optbench-pyamff/records") / output.stem
+    records = Path(__file__).resolve().parents[2] / "build" / "optbench-pyamff" / "records"
+    return records / output.stem
 
 
 def _load_done(output: Path) -> dict[int, dict]:

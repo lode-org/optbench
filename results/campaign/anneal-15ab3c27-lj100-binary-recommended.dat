@@ -1,0 +1,40 @@
+# counter harness. One force call is one energy and gradient at the same coordinates.
+# cluster_search quenches through rgmin 0.5.2, the crate this anneal pin links.
+# A start succeeds inside the problem energy bound and under the problem cap.
+# Preset recommended. cluster_search uses that preset and quenches through rgmin 0.5.2, the crate anneal 0.12.0 at 15ab3c27342e08fb532b8fc379277f26a25ed643 links. This problem has no GMIN basin-hopping row in the 02aaf45245af series. The random seed is 20261018 plus the start index. Coordinates are recentered. One harness call is one energy and gradient at the same coordinates. The search stops at the energy bound or at 2000000 harness calls.
+force_calls 2000000
+force_calls_min 2000000
+force_calls_max 2000000
+nfailed 63
+median 4000000
+code anneal-15ab3c27
+code_version 0.12.0 (recommended)
+commit 15ab3c27342e08fb532b8fc379277f26a25ed643
+algorithm cluster search
+template anneal/lj100-binary-recommended
+tuning default
+problem globalopt/lj100-binary
+counter harness
+par2_mean 4000000
+par2_median 4000000
+par2_median_low 4000000
+par2_median_high 4000000
+rate_low 0
+rate_high 0.0574711995889
+v2_nfailed 63
+v2_successes 0
+n 63
+energy_min -602.913523642
+energy_max -586.475380602
+cap 2000000
+preset recommended
+seed_base 20261018
+emit_seed true
+rgmin_version 0.5.2
+cpu Intel(R) Xeon(R) Processor
+num_cpu 8
+os Linux 6.12.113+
+compiler GCC 13.3.0
+rustc rustc 1.100.1 (20ddd0171 2026-11-25)
+partial true
+partial_reason scored 63 of 100 starts

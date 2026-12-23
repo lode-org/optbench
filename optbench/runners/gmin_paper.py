@@ -330,7 +330,7 @@ def main(argv: list[str] | None = None) -> None:
             root,
             row,
             workers=args.workers,
-            work=Path("/tmp/gmin-paper") / name,
+            work=Path(__file__).resolve().parents[2] / "build" / "gmin-paper" / name,
             output=root / "results" / "campaign" / f"{name}.dat",
         )
 

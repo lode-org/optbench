@@ -743,7 +743,7 @@
       "median_low": null,
       "median_per_image": null,
       "method": "tsase-SDLBFGS maxstep=0.1 optimizer='maxatom'",
-      "min_calls": null,
+      "min_calls": 11.0,
       "n": 100,
       "nfailed": 0,
       "note": "archived score",
@@ -760,7 +760,7 @@
       "source": "archive",
       "success_rate": null,
       "template": "",
-      "tuning": "",
+      "tuning": "maxstep=0.1 optimizer='maxatom'",
       "unit": "force calls"
     },
     {
@@ -1102,7 +1102,7 @@
       "median_low": null,
       "median_per_image": null,
       "method": "ase-PreconLBFGS maxstep=0.1",
-      "min_calls": null,
+      "min_calls": 17.0,
       "n": 100,
       "nfailed": 0,
       "note": "archived score",
@@ -1119,7 +1119,7 @@
       "source": "archive",
       "success_rate": null,
       "template": "",
-      "tuning": "",
+      "tuning": "maxstep=0.1",
       "unit": "force calls"
     },
     {
@@ -1409,7 +1409,7 @@
       "median_low": null,
       "median_per_image": null,
       "method": "L-BFGS",
-      "min_calls": null,
+      "min_calls": 21.0,
       "n": 100,
       "nfailed": 0,
       "note": "archived score",
@@ -1426,7 +1426,7 @@
       "source": "archive",
       "success_rate": null,
       "template": "",
-      "tuning": "",
+      "tuning": "memory 100, max move 2.0",
       "unit": "force calls"
     },
     {
@@ -1612,7 +1612,7 @@
       "median_low": null,
       "median_per_image": null,
       "method": "pele-lbfgs",
-      "min_calls": null,
+      "min_calls": 24.0,
       "n": 100,
       "nfailed": 0,
       "note": "archived score",
@@ -1659,7 +1659,7 @@
       "median_low": null,
       "median_per_image": null,
       "method": "eon-lbfgs",
-      "min_calls": null,
+      "min_calls": 35.0,
       "n": 100,
       "nfailed": 0,
       "note": "archived score",
@@ -1676,7 +1676,7 @@
       "source": "archive",
       "success_rate": null,
       "template": "",
-      "tuning": "",
+      "tuning": "memory 100, max move 0.2, initial diagonal inverse hessian 0.04 distance squared per energy",
       "unit": "force calls"
     },
     {
@@ -1810,7 +1810,7 @@
       "median_low": null,
       "median_per_image": null,
       "method": "ase-lbfgs",
-      "min_calls": null,
+      "min_calls": 35.0,
       "n": 100,
       "nfailed": null,
       "note": "archived score",
@@ -1983,7 +1983,7 @@
       "source": "campaign",
       "success_rate": 1.0,
       "template": "eon/morse-lbfgs-m100",
-      "tuning": "",
+      "tuning": "memory 100",
       "unit": "force calls"
     },
     {
@@ -2325,7 +2325,7 @@
       "median_low": null,
       "median_per_image": null,
       "method": "eon-sd-twopoint",
-      "min_calls": null,
+      "min_calls": 28.0,
       "n": 100,
       "nfailed": 0,
       "note": "archived score",
@@ -2342,7 +2342,7 @@
       "source": "archive",
       "success_rate": null,
       "template": "",
-      "tuning": "",
+      "tuning": "alpha_0=0.04",
       "unit": "force calls"
     },
     {
@@ -2580,7 +2580,7 @@
       "median_low": null,
       "median_per_image": null,
       "method": "eon-cg",
-      "min_calls": null,
+      "min_calls": 67.0,
       "n": 100,
       "nfailed": 0,
       "note": "archived score",
@@ -3043,7 +3043,7 @@
       "median_low": null,
       "median_per_image": null,
       "method": "ase-fire",
-      "min_calls": null,
+      "min_calls": 102.0,
       "n": 100,
       "nfailed": null,
       "note": "archived score",
@@ -3090,7 +3090,7 @@
       "median_low": null,
       "median_per_image": null,
       "method": "eon-fire",
-      "min_calls": null,
+      "min_calls": 107.0,
       "n": 100,
       "nfailed": 0,
       "note": "archived score",
@@ -3137,7 +3137,7 @@
       "median_low": null,
       "median_per_image": null,
       "method": "eon-sd",
-      "min_calls": null,
+      "min_calls": 95.0,
       "n": 100,
       "nfailed": 0,
       "note": "archived score",
@@ -3154,7 +3154,7 @@
       "source": "archive",
       "success_rate": null,
       "template": "",
-      "tuning": "",
+      "tuning": "alpha=0.001",
       "unit": "force calls"
     },
     {

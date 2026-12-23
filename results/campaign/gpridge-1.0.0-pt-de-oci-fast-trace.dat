@@ -1,0 +1,19 @@
+partial true
+partial_reason incomplete
+ranked false
+library_build trace
+method oci-neb
+bootstrap_seed 20261015
+successes 0
+nfailed 1
+n 1
+transition_states 0
+code gpridge
+code_version 1.0.0
+commit ffd7a79c73dd7891d3f6f038a539b22eb59960e3
+algorithm OCI-NEB fast
+template gpridge/pt-island-de-oci-neb-fast
+problem double-ended-saddle-search/pt-island
+tuning adjusted
+counter harness
+images 3

@@ -34,6 +34,7 @@ emacs = ">=30.2,<31"
 
 [feature.docs.pypi-dependencies]
 shibuya = ">=2026.1.9,<2027"
+sphinx-sitemap = "==2.9.1"
 
 [feature.docs.tasks]
 tables = { cmd = "uv run python -m optbench.site" }

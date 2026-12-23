@@ -2,22 +2,28 @@
 
 The order is fixed, so a start lands in one bin:
 
-1. ``crash`` — the optimizer raised, or the record says so.
-2. ``divergence`` — the record says so, a coordinate or energy or force is non-finite, a timeout, or the return is still above the force stop and under the cap.
-3. ``cap`` — the search used the whole force-call budget and did not
+1. ``crash``: the optimizer raised, or the record says so.
+2. ``divergence``: the record says so, or a coordinate, an energy or a
+   force is not finite.
+3. ``cap``: the search used the whole force-call budget and did not
    blow up.
-4. ``duplicate`` — the saddle repeats one already kept.
-5. ``over_barrier`` — the barrier is at or above the problem ceiling.
-6. ``disconnected`` — the minimized endpoints are not the reactant.
-7. ``high_energy`` — eOn stopped the saddle search with
+4. ``wall``: the search stopped at a time limit while calls remained
+   under the force cap.
+5. ``duplicate``: the saddle repeats one already kept.
+6. ``over_barrier``: the barrier is at or above the problem ceiling.
+7. ``disconnected``: the minimized endpoints are not the reactant.
+8. ``high_energy``: eOn stopped the saddle search with
    ``Saddle Search Terminated High Energy``.
-8. ``wrong_stationary`` — the force stop, the Hessian index, the
+9. ``wrong_stationary``: the force stop, the Hessian index, the
    energy, or the Kabsch RMSD rejects the point.
 
-A success has no class. Every failure stays in the PAR-2 mean; the
-class says why it is there. ``FAILURES`` is the four bins an asv
-track records. ``CATALOG_FAILURES`` are the saddle-catalog misses
-that used to fall through to ``divergence``, plus ``high_energy``.
+A record with no reason and no class is ``cap`` at the budget and
+``divergence`` under it.
+
+A success has no class. Every failure stays in the PAR-2 mean. The
+class says why it is there. ``FAILURES`` is the four bins an asv track
+records; an asv benchmark stores a time stop as ``divergence``.
+``CATALOG_FAILURES`` are the misses of a saddle catalog.
 """
 
 from __future__ import annotations
@@ -25,6 +31,8 @@ from __future__ import annotations
 FAILURES = ("crash", "divergence", "cap", "wrong_stationary")
 CATALOG_FAILURES = ("duplicate", "over_barrier", "disconnected", "high_energy")
 ALL_FAILURES = FAILURES + CATALOG_FAILURES
+# Every class a record can carry. ``wall`` is counted apart from the others.
+CLASSES = (*ALL_FAILURES, "wall")
 HIGH_ENERGY_RESULT = "Saddle Search Terminated High Energy"
 
 
@@ -37,10 +45,10 @@ def classify_failure(reasons: list[str], result: str | None = None) -> str | Non
         return "crash"
     if "divergence" in reasons:
         return "divergence"
-    if "timeout" in reasons:
-        return "divergence"
     if "cap" in reasons:
         return "cap"
+    if "wall" in reasons or "timeout" in reasons:
+        return "wall"
     if "duplicate" in reasons:
         return "duplicate"
     if "barrier" in reasons or "over_barrier" in reasons:
@@ -49,8 +57,6 @@ def classify_failure(reasons: list[str], result: str | None = None) -> str | Non
         return "disconnected"
     if high:
         return "high_energy"
-    if any(name in reasons for name in ("hessian_index", "energy", "rmsd", "force_norm")):
-        return "wrong_stationary"
     return "wrong_stationary"
 
 
@@ -68,7 +74,7 @@ def failure_of(record: dict, cap: int | None) -> str | None:
         if label is not None:
             return label
     label = record.get("failure")
-    if label in ALL_FAILURES:
+    if label in CLASSES:
         return str(label)
     calls = float(record["force_calls"])
     if cap is not None and calls >= cap:
@@ -77,8 +83,8 @@ def failure_of(record: dict, cap: int | None) -> str | None:
 
 
 def failure_tally(records: list[dict], cap: int | None) -> dict[str, int]:
-    """Count each class. The counts plus nothing else equal ``nfailed``."""
-    counts = {name: 0 for name in ALL_FAILURES}
+    """Count each class. The counts equal ``nfailed``."""
+    counts = {name: 0 for name in CLASSES}
     for record in records:
         label = failure_of(record, cap)
         if label is None:

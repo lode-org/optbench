@@ -12,25 +12,26 @@
    </div>
    <h2>Charts</h2>
    <div class="lead-charts">
-   <figure class="plate-figure"><svg class="plate-chart" role="img" aria-labelledby="eam-aluminum-cost-bars-title" viewBox="0 0 680 94.0"><title id="eam-aluminum-cost-bars-title">Best cost for EAM aluminum</title><text class="group-label" x="0" y="18">EAM aluminum</text><line class="axis" x1="168.00" y1="58.00" x2="584.00" y2="58.00"/><line class="grid" x1="168.00" y1="32.00" x2="168.00" y2="58.00"/><line class="axis" x1="168.00" y1="54.00" x2="168.00" y2="58.00"/><text class="num" x="168.00" y="72.00" text-anchor="middle">10⁴</text><line class="grid" x1="584.00" y1="32.00" x2="584.00" y2="58.00"/><line class="axis" x1="584.00" y1="54.00" x2="584.00" y2="58.00"/><text class="num" x="584.00" y="72.00" text-anchor="middle">10⁵</text><text class="axis-name" x="376.00" y="88.00" text-anchor="middle">cost (force calls, log scale)</text><g><title>Eon svn: 21070</title><text class="code-label" x="156" y="46.00" text-anchor="end">Eon svn</text><rect class="suite-bar is-best" x="168.00" y="37.00" width="134.6444" height="10"/><text class="num" x="592.00" y="46.00">21070</text></g></svg><figcaption>A shorter bar is a lower cost on a log scale shared by the codes of this problem.</figcaption></figure>
-   <figure class="plate-figure"><svg class="plate-chart" role="img" aria-labelledby="pt-heptamer-island-cost-bars-title" viewBox="0 0 680 138.0"><title id="pt-heptamer-island-cost-bars-title">Best cost for Pt heptamer island</title><text class="group-label" x="0" y="18">Pt heptamer island</text><line class="axis" x1="168.00" y1="102.00" x2="584.00" y2="102.00"/><line class="grid" x1="168.00" y1="32.00" x2="168.00" y2="102.00"/><line class="axis" x1="168.00" y1="98.00" x2="168.00" y2="102.00"/><text class="num" x="168.00" y="116.00" text-anchor="middle">10⁵</text><line class="grid" x1="584.00" y1="32.00" x2="584.00" y2="102.00"/><line class="axis" x1="584.00" y1="98.00" x2="584.00" y2="102.00"/><text class="num" x="584.00" y="116.00" text-anchor="middle">10⁶</text><text class="axis-name" x="376.00" y="132.00" text-anchor="middle">cost (force calls, log scale)</text><g><title>TSASE: 293200</title><text class="code-label" x="156" y="46.00" text-anchor="end">TSASE</text><rect class="suite-bar is-best" x="168.00" y="37.00" width="194.3402" height="10"/><text class="num" x="592.00" y="46.00">293200</text></g><g><title>Eon svn: 496000</title><text class="code-label" x="156" y="68.00" text-anchor="end">Eon svn</text><rect class="suite-bar" x="168.00" y="59.00" width="289.3204" height="10"/><text class="num" x="592.00" y="68.00">496000</text></g><g><title>eOn: 607393</title><text class="code-label" x="156" y="90.00" text-anchor="end">eOn</text><rect class="suite-bar" x="168.00" y="81.00" width="325.9233" height="10"/><text class="num" x="592.00" y="90.00">607393</text></g></svg><figcaption>A shorter bar is a lower cost on a log scale shared by the codes of this problem.</figcaption></figure>
+   <figure class="plate-figure"><svg class="plate-chart" role="img" aria-labelledby="eam-aluminum-cost-bars-title" viewBox="0 0 680 94.0"><title id="eam-aluminum-cost-bars-title">Ranking cost for EAM aluminum</title><text class="group-label" x="0" y="18">EAM aluminum</text><line class="axis" x1="168.00" y1="58.00" x2="584.00" y2="58.00"/><line class="grid" x1="168.00" y1="32.00" x2="168.00" y2="58.00"/><line class="axis" x1="168.00" y1="54.00" x2="168.00" y2="58.00"/><text class="num" x="168.00" y="72.00" text-anchor="middle">10⁴</text><line class="grid" x1="584.00" y1="32.00" x2="584.00" y2="58.00"/><line class="axis" x1="584.00" y1="54.00" x2="584.00" y2="58.00"/><text class="num" x="584.00" y="72.00" text-anchor="middle">10⁵</text><text class="axis-name" x="376.00" y="88.00" text-anchor="middle">cost (force calls, log scale)</text><g><title>Eon svn (max=10 tol=1): 21070</title><text class="code-label" x="156" y="46.00" text-anchor="end">Eon svn (max=10 tol=1)</text><rect class="suite-bar is-best" x="168.00" y="37.00" width="134.6444" height="10"/><text class="num" x="592.00" y="46.00">21070</text></g></svg><figcaption>A shorter bar is a lower cost on a log scale shared by the codes of this problem.</figcaption></figure>
+   <figure class="plate-figure"><svg class="plate-chart" role="img" aria-labelledby="pt-heptamer-island-cost-bars-title" viewBox="0 0 680 138.0"><title id="pt-heptamer-island-cost-bars-title">Ranking cost for Pt heptamer island</title><text class="group-label" x="0" y="18">Pt heptamer island</text><line class="axis" x1="168.00" y1="102.00" x2="584.00" y2="102.00"/><line class="grid" x1="168.00" y1="32.00" x2="168.00" y2="102.00"/><line class="axis" x1="168.00" y1="98.00" x2="168.00" y2="102.00"/><text class="num" x="168.00" y="116.00" text-anchor="middle">10⁵</text><line class="grid" x1="584.00" y1="32.00" x2="584.00" y2="102.00"/><line class="axis" x1="584.00" y1="98.00" x2="584.00" y2="102.00"/><text class="num" x="584.00" y="116.00" text-anchor="middle">10⁶</text><text class="axis-name" x="376.00" y="132.00" text-anchor="middle">cost (force calls, log scale)</text><g><title>TSASE: 293200</title><text class="code-label" x="156" y="46.00" text-anchor="end">TSASE</text><rect class="suite-bar is-best" x="168.00" y="37.00" width="194.3402" height="10"/><text class="num" x="592.00" y="46.00">293200</text></g><g><title>Eon svn (max=10, tol=1): 496000</title><text class="code-label" x="156" y="68.00" text-anchor="end">Eon svn (max=10, tol=1)</text><rect class="suite-bar" x="168.00" y="59.00" width="289.3204" height="10"/><text class="num" x="592.00" y="68.00">496000</text></g><g><title>eOn: 607393</title><text class="code-label" x="156" y="90.00" text-anchor="end">eOn</text><rect class="suite-bar" x="168.00" y="81.00" width="325.9233" height="10"/><text class="num" x="592.00" y="90.00">607393</text></g></svg><figcaption>A shorter bar is a lower cost on a log scale shared by the codes of this problem.</figcaption></figure>
    <p class="chart-files"><a href="../../_static/board/suite-hTST.svg">SVG file</a></p>
    <div class="bench-export">
-   <figure class="bench-plot"><a href="../../_static/board/suite-hTST.svg"><picture><source srcset="../../_static/board/suite-hTST.webp" type="image/webp"><img src="../../_static/board/suite-hTST.png" alt="Harmonic transition state theory best ranked cost" loading="lazy" decoding="async"></picture></a><figcaption>Harmonic transition state theory best ranked cost. Select the plot for the full SVG.</figcaption></figure>
+   <figure class="bench-plot"><a href="../../_static/board/suite-hTST.svg"><picture><source srcset="../../_static/board/suite-hTST.webp" type="image/webp"><img src="../../_static/board/suite-hTST.png" alt="Harmonic transition state theory ranking cost" loading="lazy" decoding="async"></picture></a><figcaption>Harmonic transition state theory ranking cost. Select the plot for the full SVG.</figcaption></figure>
    </div>
    </div>
    <h2>Leaderboard</h2>
-   <p>An archived row is ranked by its PAR-2 when its entry counts its failures, and otherwise by the average it published.</p>
+   <p>An archived row is ranked by the PAR-2 when its entry records a failure count the failure rule can score, and otherwise by the published value.</p>
    <div class="bench-scroll">
    <table class="bench-sortable leader" data-bench="codes">
-   <caption>A shorter bar is a lower cost on the log scale for that problem. Select a column heading to sort.</caption>
-   <thead><tr><th>Rank</th><th>Problem</th><th>Code</th><th title="Lowest cost for this code. A shorter bar is a lower cost on the shared log scale.">Best</th><th title="Median of this code&#x27;s costs on that problem.">Median</th><th title="Share of runs that finished.">Success</th><th title="Mean cost of the runs. A failure counts as twice the cap.">PAR-2</th></tr></thead><tbody>
+   <caption>The rank and the bar follow the ranking cost. Best is the fewest calls in the problem's unit on the row with the lowest ranking cost. When no minimum is stored and the unit is force calls, Best keeps the ranking cost. When no minimum is stored and the unit is a non-call unit, such as an escape rate, Best is blank. Median is the median count of calls in the problem's unit on that row. Median is blank when the row stored no call median, and when the row records failures and stores no penalised median. A shorter bar is a lower cost on the log scale for that problem. Select a column heading to sort.</caption>
+   <thead><tr><th title="Order by the ranking cost. The bar uses that cost.">Rank</th><th>Problem</th><th>Code</th><th title="Settings recorded for the best row of this code.">Tuning</th><th title="Fewest calls in the problem&#x27;s unit on the row with the lowest ranking cost. When no minimum is stored and the unit is force calls, Best keeps the ranking cost. When no minimum is stored and the unit is a non-call unit, such as an escape rate, Best is blank. The bar follows the ranking cost.">Best</th><th title="Median count of calls in the problem&#x27;s unit on that row. The cell is blank when the row stored no call median, and when the row records failures and stores no penalised median.">Median</th><th title="Share of runs that finished.">Success</th><th title="Mean cost of the runs. A failure counts as twice the cap.">PAR-2</th></tr></thead><tbody>
    <tr class="is-best group-start">
    <td class="rank-cell" data-label="Rank"><span class="rank r1">1</span></td>
    <td class="problem" data-label="Problem"><a href="hTST/Al.html">EAM aluminum</a></td>
    <td class="code" data-label="Code"><a href="../codes/eon-svn.html">Eon svn</a></td>
+   <td data-label="Tuning">max=10 tol=1</td>
    <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:32.3665%"><i></i></span><span class="bar-num">21070</span></td>
-   <td class="num" data-label="Median">24970</td>
+   <td class="num" data-label="Median">—</td>
    <td class="num" data-label="Success">—<sup>1</sup></td>
    <td class="num" data-label="PAR-2">—<sup>2</sup></td>
    </tr>
@@ -38,8 +39,9 @@
    <td class="rank-cell" data-label="Rank"><span class="rank r1">1</span></td>
    <td class="problem" data-label="Problem"><a href="hTST/Pt.html">Pt heptamer island</a></td>
    <td class="code" data-label="Code"><a href="../codes/tsase.html">TSASE</a></td>
+   <td data-label="Tuning">—</td>
    <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:46.7164%"><i></i></span><span class="bar-num">293200</span></td>
-   <td class="num" data-label="Median">2.47555e+06</td>
+   <td class="num" data-label="Median">—</td>
    <td class="num" data-label="Success">—<sup>1</sup></td>
    <td class="num" data-label="PAR-2">—<sup>2</sup></td>
    </tr>
@@ -47,8 +49,9 @@
    <td class="rank-cell" data-label="Rank"><span class="rank r2">2</span></td>
    <td class="problem" data-label="Problem"><a href="hTST/Pt.html">Pt heptamer island</a></td>
    <td class="code" data-label="Code"><a href="../codes/eon-svn.html">Eon svn</a></td>
+   <td data-label="Tuning">max=10, tol=1</td>
    <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:69.5482%"><i></i></span><span class="bar-num">496000</span></td>
-   <td class="num" data-label="Median">752950</td>
+   <td class="num" data-label="Median">—</td>
    <td class="num" data-label="Success">—<sup>1</sup></td>
    <td class="num" data-label="PAR-2">—<sup>2</sup></td>
    </tr>
@@ -56,8 +59,9 @@
    <td class="rank-cell" data-label="Rank"><span class="rank r3">3</span></td>
    <td class="problem" data-label="Problem"><a href="hTST/Pt.html">Pt heptamer island</a></td>
    <td class="code" data-label="Code"><a href="../codes/eon.html">eOn</a></td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:78.3469%"><i></i></span><span class="bar-num">607393</span></td>
-   <td class="num" data-label="Median">639460</td>
+   <td data-label="Tuning">—</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:78.3469%"><i></i></span><span class="bar-num">225739</span></td>
+   <td class="num" data-label="Median">580349</td>
    <td class="num" data-label="Success">100.0%</td>
    <td class="num" data-label="PAR-2">607393</td>
    </tr>
@@ -72,7 +76,7 @@
    <tr>
    <th scope="row" data-label="Problem"><a href="hTST/Al.html">EAM aluminum</a></th>
    <td data-label="System">EAM</td>
-   <td class="num" data-label="Atoms">101</td>
+   <td class="num" data-label="Atoms">385</td>
    <td class="num" data-label="Runs">639</td>
    </tr>
    <tr>

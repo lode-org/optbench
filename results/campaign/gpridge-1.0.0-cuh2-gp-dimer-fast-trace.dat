@@ -1,0 +1,20 @@
+ranked false
+library_build trace
+method gp-dimer
+bootstrap_seed 20261015
+force_calls 19
+force_calls_min 19
+force_calls_max 19
+force_calls_median 19
+successes 1
+nfailed 3
+n 4
+transition_states 1
+code gpridge
+code_version 1.0.0
+commit ffd7a79c73dd7891d3f6f038a539b22eb59960e3
+algorithm GP-dimer fast
+template gpridge/cuh2-gp-dimer-fast
+problem tsopt/cuh2
+tuning adjusted
+counter harness

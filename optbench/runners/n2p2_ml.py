@@ -199,7 +199,7 @@ def run_template(
     count = int(template.get("starts") or N_STARTS)
     if limit:
         count = min(count, int(limit))
-    scratch = work or Path("/tmp/optbench-n2p2")
+    scratch = work or Path(__file__).resolve().parents[2] / "build" / "optbench-n2p2"
     cache_path = _cache_path(scratch, problem["id"], loss)
     if loss == "force":
         cache = cache_force_dataset(root, problem["id"], cache_path)

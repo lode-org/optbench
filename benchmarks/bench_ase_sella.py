@@ -34,7 +34,7 @@ def _class_name(spec: dict) -> str:
 def _axes(spec: dict) -> tuple[list[str], list[str]]:
     from optbench.ase_sella import discover, materialize
 
-    material = materialize(ROOT, spec, spec, Path("/tmp/optbench-geometry"))
+    material = materialize(ROOT, spec, spec, ROOT / "build" / "optbench-geometry")
     jobs = discover(material, spec)
     if not jobs:
         raise RuntimeError(f"{spec['id']} has no starts")
@@ -78,7 +78,8 @@ def ensure_campaign() -> None:
             uv = str(candidate)
     if uv is None:
         raise RuntimeError("uv is required to install ASE and Sella into the ASV environment")
-    lock = Path("/tmp/optbench-campaign-install.lock")
+    lock = ROOT / "build" / "optbench-campaign-install.lock"
+    lock.parent.mkdir(parents=True, exist_ok=True)
     import fcntl
 
     with lock.open("a", encoding="utf-8") as handle:

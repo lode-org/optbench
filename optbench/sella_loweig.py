@@ -259,7 +259,7 @@ def main() -> None:
         raise FileNotFoundError("coords-con.tar.gz is not in inputs/manifest.jsonl")
     import tarfile
 
-    dest = Path("/tmp/optbench-sella-loweig")
+    dest = ROOT / "build" / "optbench-sella-loweig"
     dest.mkdir(parents=True, exist_ok=True)
     with tarfile.open(archive, "r:gz") as handle:
         handle.extractall(dest)

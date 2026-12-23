@@ -21,7 +21,7 @@ SEED = "20261015"
 
 
 def _cache_dir() -> Path:
-    return Path(os.environ.get("OPTBENCH_ASV_CACHE", "/tmp/optbench-asv-n2p2"))
+    return Path(os.environ.get("OPTBENCH_ASV_CACHE", str(ROOT / "build" / "optbench-asv" / "n2p2")))
 
 
 def _ready() -> bool:
@@ -88,7 +88,7 @@ def _compute(spec: dict, seed: str, start: str) -> dict:
     from optbench.runners.n2p2_ml import _cache_path as _dataset_cache
 
     loss = spec.get("loss") or "energy"
-    dataset_path = _dataset_cache(Path("/tmp/optbench-n2p2"), spec["problem_id"], loss)
+    dataset_path = _dataset_cache(ROOT / "build" / "optbench-n2p2", spec["problem_id"], loss)
     if loss == "force":
         dataset_path = cache_force_dataset(ROOT, spec["problem_id"], dataset_path)
     else:

@@ -217,6 +217,87 @@ def tuned_template_errors(root: Path) -> list[str]:
     return errors
 
 
+# Stored string ``node`` and ``host`` values, and ``machine`` under
+# ``results/asv``, may use only these labels.
+# ``unspecified`` and ``localhost`` are neutral.
+# ``xeon-8c`` is the committed Xeon archive label.
+# ``workstation-a`` is the campaign label.
+_NEUTRAL_HOST_LABELS = frozenset({"unspecified", "localhost"})
+_HOST_LABEL_ALLOWLIST = frozenset({"xeon-8c", "workstation-a"})
+_ALLOWED_HOST_LABELS = _NEUTRAL_HOST_LABELS | _HOST_LABEL_ALLOWLIST
+_LABEL_KEYS = frozenset({"node", "host"})
+_ASV_LABEL_KEYS = _LABEL_KEYS | {"machine"}
+
+
+def _stored_label_errors(document: object, rel: str, errors: list[str], keys: frozenset[str] = _LABEL_KEYS) -> None:
+    if isinstance(document, dict):
+        for key, value in document.items():
+            if key in keys and isinstance(value, str):
+                if value not in _ALLOWED_HOST_LABELS:
+                    errors.append(f"{rel} {key} is {value!r}")
+            else:
+                _stored_label_errors(value, rel, errors, keys)
+    elif isinstance(document, list):
+        for item in document:
+            _stored_label_errors(item, rel, errors, keys)
+
+
+def stored_host_label_errors(root: Path) -> list[str]:
+    """``node`` and ``host`` in stored results are neutral or allowlisted.
+
+    JSON and JSONL records are walked.
+    A ``.dat`` line ``host <label>`` or ``node <label>`` is the same
+    field.
+    Under ``results/asv`` the label is also read from ``machine``.
+    That covers ``params.machine`` in a result and ``machine`` in
+    ``machine.json``.
+    Elsewhere provenance stores an architecture such as ``x86_64``
+    under ``machine``, so ``machine`` is not read there.
+    """
+    results = Path(root) / "results"
+    if not results.is_dir():
+        return []
+    errors: list[str] = []
+    for path in sorted(results.rglob("*")):
+        if not path.is_file():
+            continue
+        rel = path.relative_to(root).as_posix()
+        if path.suffix == ".json":
+            try:
+                document = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+                errors.append(f"{rel} is unreadable {exc}")
+                continue
+            keys = _ASV_LABEL_KEYS if rel.startswith("results/asv/") else _LABEL_KEYS
+            _stored_label_errors(document, rel, errors, keys)
+        elif path.suffix == ".jsonl":
+            try:
+                lines = path.read_text(encoding="utf-8").splitlines()
+            except (OSError, UnicodeError) as exc:
+                errors.append(f"{rel} is unreadable {exc}")
+                continue
+            for lineno, line in enumerate(lines, 1):
+                if not line.strip():
+                    continue
+                try:
+                    document = json.loads(line)
+                except json.JSONDecodeError as exc:
+                    errors.append(f"{rel}:{lineno} is unreadable {exc}")
+                    continue
+                _stored_label_errors(document, f"{rel}:{lineno}", errors)
+        elif path.suffix == ".dat":
+            try:
+                lines = path.read_text(encoding="utf-8").splitlines()
+            except (OSError, UnicodeError) as exc:
+                errors.append(f"{rel} is unreadable {exc}")
+                continue
+            for lineno, line in enumerate(lines, 1):
+                parts = line.split(None, 1)
+                if len(parts) == 2 and parts[0] in _LABEL_KEYS and parts[1] not in _ALLOWED_HOST_LABELS:
+                    errors.append(f"{rel}:{lineno} {parts[0]} is {parts[1]!r}")
+    return errors
+
+
 def tuned_row_errors(document: dict) -> list[str]:
     """Board rows whose template is tuned, on every list."""
     errors: list[str] = []
@@ -307,6 +388,7 @@ def check(problems_dir: Path, oracle_path: Path) -> int:
     site_errors.extend(pin_errors(root, list_templates(root), document["_scored_rows"]))
     site_errors.extend(held_back_errors(root))
     site_errors.extend(banned_word_errors(root))
+    site_errors.extend(stored_host_label_errors(root))
     if site_errors:
         print(f"site {len(site_errors)}")
         for line in site_errors:

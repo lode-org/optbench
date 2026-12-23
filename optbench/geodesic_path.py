@@ -278,7 +278,8 @@ def _snap_ends(
 
 
 def _cache_dir() -> Path | None:
-    raw = os.environ.get("OPTBENCH_GEODESIC_CACHE", "/tmp/optbench-geodesic-cache")
+    default = Path(__file__).resolve().parents[1] / "build" / "optbench-geodesic-cache"
+    raw = os.environ.get("OPTBENCH_GEODESIC_CACHE", str(default))
     if raw in {"", "0", "off"}:
         return None
     return Path(raw)

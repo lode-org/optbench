@@ -1,0 +1,39 @@
+id = "gpridge/pt-island-gp-dimer-published"
+code = "gpridge"
+code_version = "1.0.0"
+commit = "ffd7a79c73dd7891d3f6f038a539b22eb59960e3"
+engine = "gpridge-harness"
+tuning = "adjusted"
+ranked = false
+counter = "harness"
+comparable = true
+algorithm = "GP-dimer"
+problem = "tsopt/pt-island"
+note = "The published profiles name no Pt-island dimer. The closest file is inputs/gpridge/cuh2/params.toml, the frozen-substrate dimer the CuH2 profile loads: actdistFro 5.0 at line 10, maxOuterIterations 500 at line 32, maxInnerIterations 200 at line 33, gpSigma2 1e-5 at line 45, jitterSigma2 0 at line 46, noiseSigma2 1e-7 at line 47, prior nu 28 at line 51, maxIter 0 at line 57, tolFunc and tolSol 0.01 at lines 58 and 59. The same activation distance is templates/gpridge/cuh2-gp-dimer-auto.toml:24, the template named by HaoZeke/gpridge_repro optbench/profiles/elja-cuh2-frozen.toml:21. The launch flags are that template's lines 16 to 21. The free-molecule actdistFro 30.3 at umaRuns/params/paper_c555918f7.toml:10 is not used, because this problem has a fixed substrate. The force threshold and the norm come from the problem. fps_history 10 is gpr/ParameterDefaults.h:19. fmax is written to T_dimer at python/gpridge/dimer/_driver.py:291. steps is the published outer count. max_oracle_calls is the problem max_force_calls."
+
+[input]
+select = "initial"
+
+[gpridge]
+method = "gp-dimer"
+model_profile = "gprd_zbl"
+hyperparameter_mode = "rgmin:lbfgs"
+hssvd = false
+active_posterior = true
+prior_mean_statistic = "max"
+seed_full_chain = true
+arithmetic = "library"
+actdist_fro = 5.0
+num_bigiter = 500
+num_iter = 200
+max_iter = 0
+fps_history = 10
+gp_sigma2 = 1.0e-5
+jitter_sigma2 = 0.0
+sigma2 = 1.0e-7
+prior_mu = 0.0
+prior_nu = 28.0
+prior_s2 = 1.0
+tolerance_func = 0.01
+tolerance_sol = 0.01
+report_level = 2

@@ -19,14 +19,14 @@ import json
 import os
 from pathlib import Path
 
-from optbench.asv_tracks import TrackedSearch
+from optbench.asv_tracks import TrackedSearch as _TrackedSearch
 
 ROOT = Path(__file__).resolve().parents[1]
 SEED = "0"
 
 
 def _cache_dir() -> Path:
-    return Path(os.environ.get("OPTBENCH_ASV_CACHE", "/tmp/optbench-asv-airss"))
+    return Path(os.environ.get("OPTBENCH_ASV_CACHE", str(ROOT / "build" / "optbench-asv-airss")))
 
 
 def _templates() -> list[dict]:
@@ -99,7 +99,7 @@ def _load(template_id: str, seed: str, start: str) -> dict:
     return _compute(template_id, seed, start)
 
 
-class _AirssSearch(TrackedSearch):
+class _AirssSearch(_TrackedSearch):
     """One random structure search. ``time_search`` is the timed search."""
 
     param_names = ["seed", "start"]

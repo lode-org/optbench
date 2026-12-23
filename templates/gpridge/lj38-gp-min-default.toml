@@ -1,0 +1,15 @@
+id = "gpridge/lj38-gp-min-default"
+code = "gpridge"
+code_version = "1.0.0"
+commit = "ffd7a79c73dd7891d3f6f038a539b22eb59960e3"
+engine = "gpridge-harness"
+tuning = "default"
+ranked = true
+counter = "harness"
+comparable = true
+algorithm = "GP minimiser"
+problem = "minimization/lj38"
+note = "The force stop and call cap come from the problem file. conv_tol is that stop and max_iter is at least the cap, so the library default of 500 iterations does not bind first. The seed is the start name mixed with the problem bootstrap seed. Other minimizer settings stay at the library defaults."
+
+[gpridge]
+method = "gp-min"

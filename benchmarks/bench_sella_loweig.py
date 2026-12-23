@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from optbench.asv_tracks import TrackedSearch
+from optbench.asv_tracks import TrackedSearch as _TrackedSearch
 
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATE_ID = "sella-0.1.1/lj38-loweig"
@@ -30,7 +30,7 @@ def _load(start: str) -> dict:
     raise KeyError(f"{TEMPLATE_ID} has no start {start}")
 
 
-class Lj38Loweig(TrackedSearch):
+class Lj38Loweig(_TrackedSearch):
     param_names = ["seed", "start"]
     params = [["0"], _STARTS]
     timeout = 60

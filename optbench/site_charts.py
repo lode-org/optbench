@@ -327,7 +327,7 @@ def cost_distribution_svg(rows: list[dict], title: str = "") -> str:
 
 
 def _cost_chart(title: str, rows: list[dict]) -> str:
-    """One problem, one log10 axis, one sentence underneath."""
+    """One problem, one log10 axis of the ranking cost, one sentence underneath."""
     if not rows:
         return ""
     values = [float(row["best"]) for row in rows]
@@ -383,7 +383,7 @@ def _cost_chart(title: str, rows: list[dict]) -> str:
     else:
         y += 8
     for row, value, mid in zip(rows, values, row_mids):
-        code = str(row.get("code") or "")
+        code = str(row.get("code_label") or row.get("code") or "")
         parts.append("<g>")
         parts.append(f"<title>{_esc(code)}: {_fmt(value)}</title>")
         parts.append(
@@ -401,7 +401,7 @@ def _cost_chart(title: str, rows: list[dict]) -> str:
         )
         parts.append("</g>")
     slug = _slug(title) + "-cost-bars"
-    return _figure(slug, f"Best cost for {title}", (width, y, "".join(parts)), _esc(caption))
+    return _figure(slug, f"Ranking cost for {title}", (width, y, "".join(parts)), _esc(caption))
 
 
 def cost_bars_svg(groups: list[tuple[str, list[dict]]]) -> str:
@@ -410,7 +410,7 @@ def cost_bars_svg(groups: list[tuple[str, list[dict]]]) -> str:
 
 
 def suite_bars_svg(series: list[dict]) -> str:
-    """Horizontal bars of best cost, one log scale per problem."""
+    """Horizontal bars of the ranking cost, one log scale per problem."""
     groups: list[tuple[str, list[dict]]] = []
     for item in series:
         title = str(item.get("title") or "")

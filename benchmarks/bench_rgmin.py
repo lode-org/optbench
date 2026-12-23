@@ -22,7 +22,7 @@ import os
 import tarfile
 from pathlib import Path
 
-from optbench.asv_tracks import TrackedSearch
+from optbench.asv_tracks import TrackedSearch as _TrackedSearch
 from optbench.failures import FAILURES
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,7 +30,7 @@ SEED = "0"
 
 
 def _cache_dir() -> Path:
-    return Path(os.environ.get("OPTBENCH_ASV_CACHE", "/tmp/optbench-asv-rgmin"))
+    return Path(os.environ.get("OPTBENCH_ASV_CACHE", str(ROOT / "build" / "optbench-asv-rgmin")))
 
 
 def _rgmin_ready() -> bool:
@@ -77,7 +77,7 @@ def _geometries(problem_id: str):
         from optbench.runners.rgmin_min import _load_geometries
 
         problem = resolve_problem(ROOT, problem_id)
-        work = Path("/tmp/optbench-asv-geo")
+        work = ROOT / "build" / "optbench-asv-geo"
         _GEOMETRIES[problem_id] = _load_geometries(ROOT, problem, None, work, work / "unused.dat")
     return _GEOMETRIES[problem_id]
 
@@ -167,7 +167,7 @@ def _load(spec: dict, seed: str, start: str) -> dict:
     return _compute(spec, seed, start)
 
 
-class _RgminSearch(TrackedSearch):
+class _RgminSearch(_TrackedSearch):
     """Shared track methods. ``time_search`` is the only timed minimization."""
 
     def setup(self, seed, start):

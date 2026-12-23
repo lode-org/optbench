@@ -110,15 +110,15 @@ The 2014 GMIN CSM binary wales-27058 is not published. GMIN df8da599 has SYMMETR
 
 | Row | Archive | Campaign | Gap |
 | --- | --- | --- | --- |
-| lj38/ase-BFGS | force_calls 463 | 461 | force_calls 461 vs 463 (0.4%); nfailed 3 vs 1 |
-| lj38/ase-bfgslinesearch | force_calls 500 | 506 | force_calls 506 vs 500 (1.2%) |
-| lj38/ase-fire | force_calls 656 | 720 | force_calls 720 vs 656 (9.8%) |
-| lj38/ase-lbfgs | force_calls 355 | 356 | force_calls 356 vs 355 (0.3%); nfailed 2 vs 1 |
+| lj38/ase-BFGS | force_calls 463 | 656 | force_calls 656 vs 463 (41.7%); nfailed 18 vs 1 |
+| lj38/ase-bfgslinesearch | force_calls 500 | 561 | force_calls 561 vs 500 (12.2%) |
+| lj38/ase-fire | force_calls 656 | 706 | force_calls 706 vs 656 (7.6%) |
+| lj38/ase-lbfgs | force_calls 355 | 365 | force_calls 365 vs 355 (2.8%); nfailed 42 vs 1 |
 | lj38/ase-lbfgslinesearch | — | — |  |
 | lj38/ase-preconlbfgs | — | — |  |
 | lj38/eon-cg | force_calls 453 | 454 | force_calls 454 vs 453 (0.2%) |
 | lj38/eon-fire | force_calls 731 | 731 |  |
-| lj38/eon-lbfgs | force_calls 181 | 181 |  |
+| lj38/eon-lbfgs | force_calls 181 | 201 | force_calls 201 vs 181 (11.0%) |
 | lj38/eon-qm | force_calls 3523 | 3514 | force_calls 3514 vs 3523 (0.3%); nfailed 25 vs 23 |
 | lj38/eon-sd | force_calls 4901 | 4901 |  |
 | lj38/eon-sd-twopoint | force_calls 539 | 532 | force_calls 532 vs 539 (1.3%) |
@@ -135,8 +135,8 @@ The 2014 GMIN CSM binary wales-27058 is not published. GMIN df8da599 has SYMMETR
 | lj38/scipy-lbfgs | — | — |  |
 | lj38/tsase-sdlbfgs | — | — |  |
 | morse-bulk/ase-fire | force_calls 147.47 | 113 | force_calls 113 vs 147.47 (23.4%); ase_morse_script |
-| morse-bulk/ase-lbfgs | force_calls 53.8 | 32 | force_calls 32 vs 53.8 (40.5%); ase_morse_script |
-| morse-bulk/ase-preconLBFGS | force_calls 34 | 29 | force_calls 29 vs 34 (14.7%); ase_morse_script |
+| morse-bulk/ase-lbfgs | force_calls 53.8 | 53 | force_calls 53 vs 53.8 (1.5%); ase_morse_script |
+| morse-bulk/ase-preconLBFGS | force_calls 34 | 60 | force_calls 60 vs 34 (76.5%); ase_morse_script |
 | morse-bulk/eon-cg | force_calls 106 | 106 |  |
 | morse-bulk/eon-fire | force_calls 156 | 156 |  |
 | morse-bulk/eon-lbfgs | force_calls 52 | 52 |  |
@@ -184,9 +184,9 @@ The 2014 GMIN CSM binary wales-27058 is not published. GMIN df8da599 has SYMMETR
 
 | Row | Archive | Campaign | Gap |
 | --- | --- | --- | --- |
-| pt-island/adaptive_HSphere-lbfgs-davidson-sm50 | force_calls 423491, unique_saddles 114.9, fraction_connected 0.8 | 1.02189e+06, 131, 0.876085 | force_calls 1.02189e+06 vs 423491 (141.3%); unique_saddles 131 vs 114.9 (14.0%); fraction_connected 0.876085 vs 0.8 (9.5%); saddle_novelty |
-| pt-island/adaptive_HSphere-lbfgs-lanczos-sm0 | force_calls 1.00343e+06, unique_saddles 130.4, fraction_connected 0.9 | 1.61264e+06, 165.7, 0.717906 | force_calls 1.61264e+06 vs 1.00343e+06 (60.7%); unique_saddles 165.7 vs 130.4 (27.1%); fraction_connected 0.717906 vs 0.9 (20.2%); saddle_novelty |
-| pt-island/adaptive_HSphere-lbfgs-lanczos-sm50 | force_calls 814519, unique_saddles 142.6, fraction_connected 0.9 | 1.61864e+06, 180.2, 0.702107 | force_calls 1.61864e+06 vs 814519 (98.7%); unique_saddles 180.2 vs 142.6 (26.4%); fraction_connected 0.702107 vs 0.9 (22.0%); saddle_novelty |
+| pt-island/adaptive_HSphere-lbfgs-davidson-sm50 | force_calls 423491, unique_saddles 114.9, fraction_connected 0.8 | 5.2987e+06, 0, 1 | force_calls 5.2987e+06 vs 423491 (1151.2%); unique_saddles 0 vs 114.9 (100.0%); fraction_connected 1 vs 0.8 (25.0%); saddle_novelty |
+| pt-island/adaptive_HSphere-lbfgs-lanczos-sm0 | force_calls 1.00343e+06, unique_saddles 130.4, fraction_connected 0.9 | 1.92665e+06, 0.5, 0.9682 | force_calls 1.92665e+06 vs 1.00343e+06 (92.0%); unique_saddles 0.5 vs 130.4 (99.6%); fraction_connected 0.9682 vs 0.9 (7.6%); saddle_novelty |
+| pt-island/adaptive_HSphere-lbfgs-lanczos-sm50 | force_calls 814519, unique_saddles 142.6, fraction_connected 0.9 | 1.58264e+06, 0.7, 0.93584 | force_calls 1.58264e+06 vs 814519 (94.3%); unique_saddles 0.7 vs 142.6 (99.5%); fraction_connected 0.93584 vs 0.9 (4.0%); saddle_novelty |
 | pt-island/eon-dimer | force_calls 3.77888e+06, unique_saddles 109.222, fraction_connected 0.746017 | 6.97488e+06, 91.7, 0.691952 | force_calls 6.97488e+06 vs 3.77888e+06 (84.6%); unique_saddles 91.7 vs 109.222 (16.0%); fraction_connected 0.691952 vs 0.746017 (7.2%); eon_saddle_count |
 | pt-island/eon-dimer-cg-20-rotations | — | — |  |
 | pt-island/eon-dimer-cg-20-rotations-20-bowl_breakout | — | — |  |
@@ -208,14 +208,14 @@ The 2014 GMIN CSM binary wales-27058 is not published. GMIN df8da599 has SYMMETR
 | LJ38/optim_ffd | force_calls 145 | 489 | force_calls 489 vs 145 (237.2%); optim_lj38_ts |
 | LJ38/pele_cd | force_calls 254 | 263.52 | force_calls 263.52 vs 254 (3.7%); lj38_ts_starts_cd |
 | LJ38/pele_ffd | force_calls 192 | 207.51 | force_calls 207.51 vs 192 (8.1%); lj38_ts_starts |
-| LJ38/sella | force_calls 69.55 | 93 | force_calls 93 vs 69.55 (33.7%); nfailed 2 vs 0; sella_trust |
+| LJ38/sella | force_calls 69.55 | 69 | force_calls 69 vs 69.55 (0.8%); sella_trust |
 | pt-island/eon-dimer | force_calls 116 | 115 | force_calls 115 vs 116 (0.9%) |
 | pt-island/eon-lanczos | force_calls 143 | 146 | force_calls 146 vs 143 (2.1%) |
 | pt-island/eon-lanczos-improved | force_calls 106 | 106 |  |
 | pt-island/optim_cd | — | — |  |
 | pt-island/optim_ffd | force_calls 71 | 170 | force_calls 170 vs 71 (139.4%); optim_pt_units |
 | pt-island/pele | force_calls 88 | 88.551 | force_calls 88.551 vs 88 (0.6%) |
-| pt-island/sella | force_calls 53 | 88 | force_calls 88 vs 53 (66.0%); sella_trust |
+| pt-island/sella | force_calls 53 | 74 | force_calls 74 vs 53 (39.6%); sella_trust |
 
 ## Notes
 
@@ -239,9 +239,9 @@ The 2014 GMIN CSM binary wales-27058 is not published. GMIN df8da599 has SYMMETR
 - hTST/Al/eon-dimer-cg: The r2549 Al dimer with the archived rotation string (CG, max 50, tol 1) differs on barrier_force_calls and rate_force_calls by about 30 percent. Pt dimer CG with max 10 matches all four hTST counts.
 - lowest-eigenvector/lj38/optim-first-order: The Rayleigh-Ritz template uses updates 4. The archived first-order mean is 25 and the second-order mean is 46. This default scores 61, so it is not either archived order.
 - minimization/lj38/pele-fire: pele FIRE on LJ38 scores 1264 with 7 failures. The archive is 709 with 0 failures. The M100 L-BFGS row on the same build matches the archive, so this is the FIRE step, not the LJ kernel.
-- minimization/morse-bulk/ase-fire: ASE 3.29 with the archived Morse script (L-BFGS memory 20, maxstep 0.2, alpha 25; FIRE maxstep 0.2; PreconLBFGS Exp A 3) scores 32, 113, and 29 against 53.8, 147.47, and 34. Constructor-default L-BFGS scores 53, next to 53.8, but that is not the archived alpha and memory. eOn Morse L-BFGS and FIRE on the same bulk file match the archive, so the geometry set is not the split.
-- minimization/morse-bulk/ase-lbfgs: ASE 3.29 with the archived Morse script (L-BFGS memory 20, maxstep 0.2, alpha 25; FIRE maxstep 0.2; PreconLBFGS Exp A 3) scores 32, 113, and 29 against 53.8, 147.47, and 34. Constructor-default L-BFGS scores 53, next to 53.8, but that is not the archived alpha and memory. eOn Morse L-BFGS and FIRE on the same bulk file match the archive, so the geometry set is not the split.
-- minimization/morse-bulk/ase-preconLBFGS: ASE 3.29 with the archived Morse script (L-BFGS memory 20, maxstep 0.2, alpha 25; FIRE maxstep 0.2; PreconLBFGS Exp A 3) scores 32, 113, and 29 against 53.8, 147.47, and 34. Constructor-default L-BFGS scores 53, next to 53.8, but that is not the archived alpha and memory. eOn Morse L-BFGS and FIRE on the same bulk file match the archive, so the geometry set is not the split.
+- minimization/morse-bulk/ase-fire: The findings rows are ASE 3.29 constructor defaults on the Morse bulk file. L-BFGS scores 53 against the archive 53.8, and FIRE scores 113 against 147.47. PreconLBFGS scores 60 against 34. eOn Morse L-BFGS and FIRE on the same bulk file match the archive, so the geometry set is not the split.
+- minimization/morse-bulk/ase-lbfgs: The findings rows are ASE 3.29 constructor defaults on the Morse bulk file. L-BFGS scores 53 against the archive 53.8, and FIRE scores 113 against 147.47. PreconLBFGS scores 60 against 34. eOn Morse L-BFGS and FIRE on the same bulk file match the archive, so the geometry set is not the split.
+- minimization/morse-bulk/ase-preconLBFGS: The findings rows are ASE 3.29 constructor defaults on the Morse bulk file. L-BFGS scores 53 against the archive 53.8, and FIRE scores 113 against 147.47. PreconLBFGS scores 60 against 34. eOn Morse L-BFGS and FIRE on the same bulk file match the archive, so the geometry set is not the split.
 - minimization/morse-bulk/eon-sd: eOn Morse steepest descent scores 7038 with 19 failures. The archive is 196 with 0. Morse L-BFGS, CG, and FIRE on the same client match the archive, so the kernel is not the split.
 - minimization/morse-bulk/optim: comments.txt sets L-BFGS memory 100 and maximum move 2.0. That run scores 27. OPTIM defaults (updates 4) score 46, which is the archived integer, but that is not the comment's setup. The odata preamble was not archived.
 - minimization/morse-bulk/pele-lbfgs: pele Morse L-BFGS scores 92. The archive is 51. eOn Morse L-BFGS on the same bulk file matches the archive at 52, so the gap is the pele memory and step, not the shared Morse parameters.
@@ -254,6 +254,6 @@ The 2014 GMIN CSM binary wales-27058 is not published. GMIN df8da599 has SYMMETR
 - tsopt/LJ38/optim_ffd: Archive run.sh unpacks coords-xyz.tar.gz. The harness uses the problem coords-con set (Kabsch RMS about 6.33). The odata preamble is not in the archive snapshot. The template uses updates 4. The mean is 489 against 145.
 - tsopt/LJ38/pele_cd: The 2014-stop mean is 263.52 against the archive 254. The same xyz-versus-con starting set as ts-ffd. findTS_local.py for the CD row does not pass orthogZeroEigs; the harness template sets orthog translations-rotations. The archive row is this 2014-stop mean. The harness-stop mean is 335.06.
 - tsopt/LJ38/pele_ffd: The 2014-stop mean is 207.51 against the archive 192. Archive run.sh unpacks coords-xyz.tar.gz (200 xyz, max pair about 4.4). The harness problem points at coords-con.tar.gz (max pair about 37). Kabsch RMS is about 6.33, so the sets are not the same geometry. Neither set has a pair past cutoff 40, and both drivers use RMS tolerance 1e-3/sqrt(114). The starting set is the gap. The archive row is this 2014-stop mean. The harness-stop mean is 254.48.
-- tsopt/LJ38/sella: Sella 2.6.0 with the archived trust-region numbers (eta, gamma, delta0, rho, sigma) is the parameter_source=archive row. The mean differs from the 2014 row. The constructor-default row is a different setup.
+- tsopt/LJ38/sella: The LJ38 findings row is the Sella 2.6.0 constructor default, with order 1 and v0 unset. The Pt-island row uses those defaults and takes the initial mode from reactant.con. parameter_source is default. LJ38 scores 69 against the archive 69.55, with no failures. Pt-island scores 74 against the archive 53. The archived trust-region run is a different setup.
 - tsopt/pt-island/optim_ffd: archive run.sh divides coordinates by r0 = 2.897 and scales rho and rcut into those units. The harness keeps the problem Morse in eV/Angstrom on the unscaled con file.
-- tsopt/pt-island/sella: Sella 2.6.0 with the archived trust-region numbers (eta, gamma, delta0, rho, sigma) is the parameter_source=archive row. The mean differs from the 2014 row. The constructor-default row is a different setup.
+- tsopt/pt-island/sella: The LJ38 findings row is the Sella 2.6.0 constructor default, with order 1 and v0 unset. The Pt-island row uses those defaults and takes the initial mode from reactant.con. parameter_source is default. LJ38 scores 69 against the archive 69.55, with no failures. Pt-island scores 74 against the archive 53. The archived trust-region run is a different setup.

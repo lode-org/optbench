@@ -15,7 +15,7 @@ import json
 import os
 from pathlib import Path
 
-from optbench.asv_tracks import TrackedSearch
+from optbench.asv_tracks import TrackedSearch as _TrackedSearch
 
 ROOT = Path(__file__).resolve().parents[1]
 SEED = "0"
@@ -23,7 +23,9 @@ _FULL = {"minimization/lj38": 1000, "minimization/morse-bulk": 100}
 
 
 def _cache_dir() -> Path:
-    return Path(os.environ.get("OPTBENCH_ASV_CACHE", "/tmp/optbench-asv-geometric"))
+    return Path(
+        os.environ.get("OPTBENCH_ASV_CACHE", str(ROOT / "build" / "optbench-asv-geometric"))
+    )
 
 
 def _ready() -> bool:
@@ -76,7 +78,7 @@ def _geometries(problem_id: str):
         from optbench.runners.rgmin_min import _load_geometries
 
         problem = resolve_problem(ROOT, problem_id)
-        work = Path("/tmp/optbench-asv-geo")
+        work = ROOT / "build" / "optbench-asv-geo"
         _GEOMETRIES[problem_id] = _load_geometries(ROOT, problem, None, work, work / "unused.dat")
     return _GEOMETRIES[problem_id]
 
@@ -137,7 +139,7 @@ def _load(spec: dict, seed: str, start: str) -> dict:
     return _compute(spec, seed, start)
 
 
-class _GeometricSearch(TrackedSearch):
+class _GeometricSearch(_TrackedSearch):
     def setup(self, seed, start):
         if not _ready():
             raise NotImplementedError("geometric is not installed in this environment")

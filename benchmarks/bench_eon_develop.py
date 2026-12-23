@@ -62,7 +62,7 @@ MORSE_RE = 2.897
 MORSE_CUTOFF = 9.5
 _MORSE_GAP_CUT = 1.0 - math.exp(-MORSE_A * (MORSE_CUTOFF - MORSE_RE))
 MORSE_SHIFT = MORSE_D * _MORSE_GAP_CUT * _MORSE_GAP_CUT - MORSE_D
-_CACHE = Path(os.environ.get("OPTBENCH_ASV_CACHE", "/tmp/optbench-asv"))
+_CACHE = Path(os.environ.get("OPTBENCH_ASV_CACHE", str(ROOT / "build" / "optbench-asv")))
 _CLIENT_OK = False
 
 

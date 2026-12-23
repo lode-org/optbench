@@ -15,14 +15,14 @@ import json
 import os
 from pathlib import Path
 
-from optbench.asv_tracks import TrackedSearch
+from optbench.asv_tracks import TrackedSearch as _TrackedSearch
 
 ROOT = Path(__file__).resolve().parents[1]
 SEED = "0"
 
 
 def _cache_dir() -> Path:
-    return Path(os.environ.get("OPTBENCH_ASV_CACHE", "/tmp/optbench-asv-pyamff"))
+    return Path(os.environ.get("OPTBENCH_ASV_CACHE", str(ROOT / "build" / "optbench-asv-pyamff")))
 
 
 def _ready() -> bool:
@@ -98,7 +98,7 @@ def _load(spec: dict, seed: str, start: str) -> dict:
     return _compute(spec, seed, start)
 
 
-class _PyamffSearch(TrackedSearch):
+class _PyamffSearch(_TrackedSearch):
     timeout = 21600
 
     def setup(self, seed, start):

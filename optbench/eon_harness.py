@@ -72,7 +72,7 @@ from .stationary import negative_index, vibrational_eigenvalues
 from .surfaces import lennard_jones, morse_smooth_linear, read_con
 
 ROOT = Path(__file__).resolve().parents[1]
-CACHE = Path(os.environ.get("OPTBENCH_ASV_CACHE", "/tmp/optbench-asv"))
+CACHE = Path(os.environ.get("OPTBENCH_ASV_CACHE", str(ROOT / "build" / "optbench-asv")))
 KERNEL = "problem-surface-2"
 SVN_COMMIT = "r2549"
 CLIENT_COMMIT = "4d8b34baf1ba8d2d980df29838bac1f969d1662c"
@@ -238,7 +238,7 @@ def ensure_eam() -> Path:
     sources = sorted(folder.glob("*.f"))
     if not sources:
         raise RuntimeError(proc.stderr.strip() or "gfortran could not link libeam_al.so")
-    pic = Path("/tmp/optbench-eam-pic")
+    pic = ROOT / "build" / "optbench-eam-pic"
     pic.mkdir(parents=True, exist_ok=True)
     compiled = []
     for source in sources:

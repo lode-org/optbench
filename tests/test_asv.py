@@ -5,6 +5,7 @@ import stat
 from pathlib import Path
 
 import pytest
+from asv_runner.discovery import disc_benchmarks
 
 from benchmarks import bench_rgsaddle
 from benchmarks.bench_lj38 import Lj38EonLbfgsM20, selected_starts, start_names
@@ -159,6 +160,13 @@ def test_asv_commands_name_the_committed_machine():
     assert f"7. `{launch} machine --yes --machine {name}` once on the machine." in steps
     assert f"The committed machine is `{name}`." in steps
     assert f"8. `{launch} run --machine {name} <commit>^! -b YourClass`." in steps
+
+
+def test_asv_lists_the_searches_and_not_their_base():
+    names = [benchmark.name for benchmark in disc_benchmarks("benchmarks")]
+    for module in ("quadratic", "bench_gmin", "bench_rgmin", "bench_noise"):
+        assert any(name.startswith(f"{module}.") for name in names)
+    assert [name for name in names if "TrackedSearch" in name] == []
 
 
 def test_rgsaddle_grid_is_seed_then_one_start_until_full(monkeypatch):
@@ -353,6 +361,7 @@ def test_pending_grid_is_every_problem_and_code():
         "sella-0.1.1",
         "geometric",
         "gpridge",
+        "anneal-15ab3c27",
     ]
     covered = pending.covered()
     grid = set()

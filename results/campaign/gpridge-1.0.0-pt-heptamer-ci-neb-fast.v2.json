@@ -1,0 +1,71 @@
+{
+  "counter": "harness",
+  "problem": "neb/Pt-heptamer",
+  "provenance": {
+    "code": "gpridge",
+    "code_version": "1.0.0",
+    "commit": "ffd7a79c73dd7891d3f6f038a539b22eb59960e3",
+    "machine": {
+      "machine": "x86_64",
+      "node": "unspecified",
+      "python": "3.12.3",
+      "system": "Linux"
+    },
+    "parameters": {
+      "bootstrap_seed": 20261015,
+      "compiler": "GCC 13.3.0",
+      "cpu_count": 8,
+      "cpu_model": "Intel(R) Xeon(R) Processor",
+      "gp_train_iter": 100,
+      "hp_max_iter": 100,
+      "library_version": "1.0.0",
+      "machine": "x86_64",
+      "max_training_points": 100,
+      "method": "ci-neb",
+      "num_bigiter": 3,
+      "num_iter": 50,
+      "python": "3.12.3",
+      "report_level": 0,
+      "seed_rule": "pair_seed of the start name and the problem bootstrap seed",
+      "system": "Linux"
+    }
+  },
+  "schema": "optbench.score/v2",
+  "score": {
+    "bootstrap_resamples": 2000,
+    "bootstrap_seed": 20261015,
+    "cap": 10000,
+    "includes_failures": true,
+    "iqr": 0.0,
+    "iqr_high": 0.0,
+    "iqr_low": 0.0,
+    "mean": 20000.0,
+    "median": 20000.0,
+    "median_high": 20000.0,
+    "median_low": 20000.0,
+    "n": 13,
+    "n_cap": 0,
+    "n_crash": 0,
+    "n_divergence": 13,
+    "n_wrong_stationary": 0,
+    "nfailed": 13,
+    "par2_mean": 20000.0,
+    "par_applied": true,
+    "par_factor": 2,
+    "q25": 20000.0,
+    "q75": 20000.0,
+    "rate_high": 0.22809537235419838,
+    "rate_low": 0.0,
+    "scoring": "par2-bootstrap",
+    "success_only_mean": null,
+    "success_rate": 0.0,
+    "successes": 0
+  },
+  "success_mean": {
+    "n": 13,
+    "nfailed": 13,
+    "successes": 0,
+    "transition_states": 0
+  },
+  "template": "gpridge/pt-heptamer-ci-neb-fast"
+}

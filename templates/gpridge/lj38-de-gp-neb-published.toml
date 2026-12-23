@@ -1,0 +1,33 @@
+id = "gpridge/lj38-de-gp-neb-published"
+code = "gpridge"
+code_version = "1.0.0"
+commit = "ffd7a79c73dd7891d3f6f038a539b22eb59960e3"
+engine = "gpridge-harness"
+tuning = "adjusted"
+ranked = false
+counter = "harness"
+comparable = true
+algorithm = "GP-NEB"
+problem = "double-ended-saddle-search/lj38"
+note = "The published profiles name no LJ38 band. The closest campaign is HaoZeke/gpridge_repro optbench/profiles/elja-pt-full.toml:33, template gpridge/pt-island-gp-neb. The flags are templates/gpridge/pt-island-gp-neb.toml:16-22. optbench/gpridge_band.py:140-146 passes the problem force, the l2 norm, the problem call cap as max-iterations, spring 5, idpp false and sidpp false. The GP block the band binary installs is main_neb.cpp:3375-3392: gp_sigma2, jitter and sigma2 1e-4, prior nu 20, max_iter 400. fps_history 10 is gpr/neb/GPNEB.h:811. Image count and the call cap stay the problem's. The profile's matching search is GP-NEB, not OCI-NEB."
+
+[gpridge]
+method = "gp-neb"
+model_profile = "gprd_zbl"
+hyperparameter_mode = "rgmin:lbfgs"
+hssvd = false
+active_posterior = true
+prior_mean_statistic = "max"
+seed_full_chain = true
+arithmetic = "library"
+use_idpp = false
+use_sidpp = false
+spring_constant = 5.0
+fps_history = 10
+max_iter = 400
+gp_sigma2 = 1.0e-4
+jitter_sigma2 = 1.0e-4
+sigma2 = 1.0e-4
+prior_mu = 0.0
+prior_nu = 20.0
+prior_s2 = 1.0

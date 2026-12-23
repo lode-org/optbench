@@ -1,0 +1,16 @@
+id = "gpridge/pt-heptamer-ci-neb-trace"
+code = "gpridge"
+code_version = "1.0.0"
+commit = "ffd7a79c73dd7891d3f6f038a539b22eb59960e3"
+engine = "gpridge-harness"
+tuning = "default"
+ranked = false
+counter = "harness"
+comparable = true
+algorithm = "CI-NEB trace"
+problem = "neb/Pt-heptamer"
+note = "Force stop, image count, max move and call cap come from the problem file. The seed is the start name mixed with the problem bootstrap seed. CI-NEB sets NEBMode.Standard, leaves the climbing image on, and leaves use_ocineb off. The Python session otherwise keeps its own defaults. This row uses the same settings on a build whose covariance trace is a local BLAS triangular solve. The patch is held with the run and is not the tagged commit."
+
+[gpridge]
+method = "ci-neb"
+library_build = "trace"

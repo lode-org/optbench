@@ -1,6 +1,6 @@
 {
   "develop_dimer": {
-    "source": "7095b23 eonclient Parameters::load + to_json, plus fields to_json omits read through ParametersLoadAccess. Binary /tmp/eon/.pixi/envs/default/bin/eonclient, library libeonclib.so from that prefix. Ini is the harness ini: template eon/develop-ts-lj38-dimer, Main.parallel false, potential ext_pot.",
+    "source": "7095b23 eonclient Parameters::load + to_json, plus fields to_json omits read through ParametersLoadAccess. Binary <eonclient>, library libeonclib.so from that prefix. Ini is the harness ini: template eon/develop-ts-lj38-dimer, Main.parallel false, potential ext_pot.",
     "to_json": {
       "Davidson": {
         "diagonal_preconditioner": false,
@@ -166,7 +166,7 @@
       },
       "Potential": {
         "emt_rasmussen": false,
-        "ext_pot_path": "/tmp/extpot-bridge",
+        "ext_pot_path": "<extpot>",
         "lammps_logging": false,
         "lammps_threads": 0,
         "log_potential": false,
@@ -451,7 +451,7 @@
       },
       "Potential": {
         "emt_rasmussen": false,
-        "ext_pot_path": "/tmp/extpot-bridge",
+        "ext_pot_path": "<extpot>",
         "lammps_logging": false,
         "lammps_threads": 0,
         "log_potential": false,

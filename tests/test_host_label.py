@@ -10,6 +10,7 @@ from optbench.__main__ import main
 from optbench.asv_machine import FIELDS, machine_dir, machine_record, write_machine_file
 from optbench.asv_score import load_quadratic_result, statistics_from_asv
 from optbench.ase_sella import run_template
+from optbench.check import stored_host_label_errors
 from optbench.v2 import HOST_LABEL_ENV, collect_provenance, host_label, relabel_machine
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -184,12 +185,44 @@ def test_documented_asv_commands_name_the_label():
     lines.extend(
         (snakefile.relative_to(ROOT), line.strip())
         for line in folded.splitlines()
-        if "uv run asv" in line
+        if "uv run asv" in line or "optbench.asv_launch" in line
     )
     assert [hit for hit in lines if "asv machine" in hit[1]] == []
-    writers = [hit for hit in lines if re.search(r"asv (run|compare)\b", hit[1])]
+    writers = [hit for hit in lines if re.search(r"asv(_launch)? (run|compare)\b", hit[1])]
     assert writers
+    assert [hit for hit in writers if hit[0] == snakefile.relative_to(ROOT)]
     assert [hit for hit in writers if "--machine" not in hit[1]] == []
     workflow = (ROOT / ".github" / "workflows" / "asv.yml").read_text(encoding="utf-8")
     assert "uv run optbench asv-machine" in workflow
     assert "OPTBENCH_ASV_MACHINE: unspecified" in workflow
+
+
+def test_stored_host_labels_are_neutral_or_allowlisted(tmp_path: Path):
+    assert stored_host_label_errors(ROOT) == []
+    results = tmp_path / "results"
+    results.mkdir()
+    (results / "kept.json").write_text(
+        json.dumps(
+            [
+                {"node": "unspecified", "host": "localhost"},
+                {"node": "xeon-8c", "host": "xeon-8c"},
+                {"provenance": {"machine": {"machine": "x86_64", "node": "unspecified"}}},
+            ]
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    (results / "planted.json").write_text(
+        json.dumps([{"host": "vmhost"}]) + "\n",
+        encoding="utf-8",
+    )
+    (results / "asv" / "unspecified").mkdir(parents=True)
+    (results / "asv" / "unspecified" / "planted.json").write_text(
+        json.dumps({"params": {"arch": "x86_64", "machine": "vmhost"}}) + "\n",
+        encoding="utf-8",
+    )
+    errors = stored_host_label_errors(tmp_path)
+    assert errors == [
+        "results/asv/unspecified/planted.json machine is 'vmhost'",
+        "results/planted.json host is 'vmhost'",
+    ]

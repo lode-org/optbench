@@ -37,6 +37,7 @@ import sys
 import time
 from pathlib import Path
 
+# The asv server loads NumPy first. Launch with python -m optbench.asv_launch.
 os.environ.setdefault("OMP_NUM_THREADS", "1")
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 os.environ.setdefault("MKL_NUM_THREADS", "1")
@@ -339,7 +340,9 @@ for _problem_prefix, _problem_name in PROBLEMS:
         _class_name = f"{_problem_prefix}Rgsaddle{_template_prefix}"
         globals()[_class_name] = _bind(_class_name, _problem_name, _template_name, _selected, _cap)
 
-CACHE = Path(os.environ.get("OPTBENCH_RGSADDLE_CACHE", "/tmp/optbench-asv-rgsaddle"))
+CACHE = Path(
+    os.environ.get("OPTBENCH_RGSADDLE_CACHE", str(ROOT / "build" / "optbench-asv-rgsaddle"))
+)
 RUNNER_REVISION = "harness-rgpot-1"
 
 

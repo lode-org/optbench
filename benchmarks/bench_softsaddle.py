@@ -14,6 +14,7 @@ import json
 import os
 from pathlib import Path
 
+# The asv server loads NumPy first. Launch with python -m optbench.asv_launch.
 os.environ.setdefault("OMP_NUM_THREADS", "1")
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 os.environ.setdefault("MKL_NUM_THREADS", "1")
@@ -22,7 +23,9 @@ os.environ.setdefault("NUMEXPR_NUM_THREADS", "1")
 from optbench.asv_tracks import TrackedSearch as _TrackedSearch
 
 ROOT = Path(__file__).resolve().parents[1]
-CACHE = Path(os.environ.get("OPTBENCH_SOFTSADDLE_CACHE", "/tmp/optbench-asv-softsaddle"))
+CACHE = Path(
+    os.environ.get("OPTBENCH_SOFTSADDLE_CACHE", str(ROOT / "build" / "optbench-asv-softsaddle"))
+)
 
 
 def lj38_start_names() -> list[str]:

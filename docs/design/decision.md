@@ -16,7 +16,7 @@ These pieces are shared with the designs that were not selected, and they are pa
 - median and interquartile range of the penalised costs, with a percentile bootstrap of 2000 resamples, seed `20261015`
 - Hessian index 1 for a saddle and index 0 for a minimum, plus an energy tolerance and a Kabsch RMSD tolerance
 - Pt-island cost in force calls per search
-- `tuning` of `default` or `adjusted`
+- `tuning` of `default`, `adjusted`, or `ablation`. Adjusted settings stay on the ranked table
 - provenance of code, version, commit, parameters, and machine
 
 The harness counts a force call by wrapping the potential. A compiled client uses the same `HarnessCounter`, through the socket or through `RgpotCounter.calculate`. A code's own counter is not the v2 cost. The half-even mean stays in `benchmark.dat`. An archived row uses that published number and sits in the same tables as the harness rows. `docs/v2.md` is the spec for that counter, the seed sample, the failure classes, and the noise rule. Those per-start counts are asv tracks under `results/asv`, keyed to the commit asv ran. `docs/asv.md` is how to add one. `docs/asv-gaps.md` is the upstream work that file does not paper over.

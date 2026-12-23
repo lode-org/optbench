@@ -15,7 +15,7 @@ The harness is this repository. `uv run pytest` and `uv run optbench check` are 
 | `~/.asv-machine.json` from `optbench asv-machine` | the entry named by the label |
 | `results/asv/<label>/` | `machine.json` and the result files of `asv run --machine` |
 
-asv's machine fields `os`, `arch`, `cpu`, `num_cpu`, and `ram` are `unspecified` in that entry and in `machine.json`. `optbench.pele_asv`, `optbench.noise_asv`, `optbench.eon_svn`, and `optbench.sella_loweig` write their asv results with the same record into the same directory. Files written before the label keep the machine name they were written with. The archived asv directory is `results/asv/xeon-8c`.
+asv's machine fields `os`, `arch`, `cpu`, `num_cpu`, and `ram` are `unspecified` in that entry and in `machine.json`. `optbench.pele_asv`, `optbench.noise_asv`, `optbench.geometric_asv`, `optbench.eon_svn`, and `optbench.sella_loweig` write their asv results with the same record into the same directory. Stored `node` and `host` values that named a machine now read `unspecified`, and so does `machine` in two older asv results. `uv run optbench check` rejects a stored `node` or `host`, or a `machine` under `results/asv`, unless it is `unspecified`, `localhost`, `xeon-8c`, or `workstation-a`. The archived asv directory is `results/asv/xeon-8c`. The two older results are in `results/asv/unspecified` with no `machine.json`, so asv skips them. A run with the label unset writes that `machine.json`, and asv then reads those two files as well.
 
 ## Where the files are
 
@@ -70,7 +70,7 @@ One point uses the Cartesian distance, because centering a single point would re
 
 If the problem states no cap and every record is a success, `par_applied` is false and the mean is the mean of the recorded costs. That is how the ten Pt-island repetitions are summarised: each cost is `force_calls / total_searches` from the `# rep` line. The recorded `force_calls` value remains the mean of the campaign totals.
 
-Each record, campaign or repetition, has a `tuning` of `default` or `adjusted`. The previous spelling of an adjusted row names the same class and is still rejected from the ranked table. `optbench check` rejects `tuning = "tuned"`, a template file named `*-tuned`, and a template that sets `tuned = true`. Provenance is the code, version, commit, parameters, and machine. `collect_provenance` takes the machine label from `BENCH_HOST_LABEL` when the caller does not pass one, and the system, architecture, and Python version from the process. Given the params of an asv result, it keeps their fields and replaces the asv machine name with the label.
+Each record, campaign or repetition, has a `tuning` of `default`, `adjusted`, or `ablation`. Adjusted settings stay on the ranked table, and the tuning column shows the value. The token `tuned` stays off the ranked table. `optbench check` rejects `tuning = "tuned"`, a template file named `*-tuned`, and a template that sets `tuned = true`. Provenance is the code, version, commit, parameters, and machine. `collect_provenance` takes the machine label from `BENCH_HOST_LABEL` when the caller does not pass one, and the system, architecture, and Python version from the process. Given the params of an asv result, it keeps their fields and replaces the asv machine name with the label.
 
 ## Quadratic sample
 

@@ -19,7 +19,7 @@
     "machine": {
       "fortran": "gfortran 13.3.0",
       "machine": "x86_64",
-      "node": "cursor",
+      "node": "unspecified",
       "python": "3.10.22",
       "system": "Linux",
       "torch": "1.13.1+cpu"

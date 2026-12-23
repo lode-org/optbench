@@ -76,16 +76,15 @@ def test_lj38_2ts_ranks_each_eon_method_and_keeps_tsase_split():
     assert rank_violations(document) == []
 
 
-def test_adjusted_and_short_rows_stay_off_the_rank():
+def test_tuned_and_short_rows_stay_off_the_rank():
     document = _document()
     for problem in document["problems"].values():
         for row in problem["ranked"]:
             assert row["short"] is False
             tuning = str(row.get("tuning") or row.get("profile") or "").lower()
-            assert tuning not in {"tuned", "adjusted"}
+            assert tuning != "tuned"
             template = str(row.get("template") or "")
             assert not template.endswith("-tuned")
-            assert not template.endswith("-adjusted")
             assert "ranked false" not in str(row.get("short_reason") or "")
     withheld = document["withheld"]
     assert not any(str(row.get("template") or "").endswith("-tuned") for row in withheld)

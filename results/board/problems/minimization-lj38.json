@@ -578,7 +578,7 @@
       "median_low": null,
       "median_per_image": null,
       "method": "Newtons Method maxstep=0.25",
-      "min_calls": null,
+      "min_calls": 46.0,
       "n": 1000,
       "nfailed": 0,
       "note": "archived score",
@@ -595,7 +595,7 @@
       "source": "archive",
       "success_rate": null,
       "template": "",
-      "tuning": "",
+      "tuning": "maxstep=0.25",
       "unit": "force calls"
     },
     {
@@ -729,7 +729,7 @@
       "median_low": null,
       "median_per_image": null,
       "method": "tsase-SDLBFGS maxstep=0.1 optimizer='maxatom'",
-      "min_calls": null,
+      "min_calls": 86.0,
       "n": 1000,
       "nfailed": 0,
       "note": "archived score",
@@ -746,7 +746,7 @@
       "source": "archive",
       "success_rate": null,
       "template": "",
-      "tuning": "",
+      "tuning": "maxstep=0.1 optimizer='maxatom'",
       "unit": "force calls"
     },
     {
@@ -880,7 +880,7 @@
       "median_low": null,
       "median_per_image": null,
       "method": "L-BFGS",
-      "min_calls": null,
+      "min_calls": 90.0,
       "n": 1000,
       "nfailed": 0,
       "note": "archived score",
@@ -897,7 +897,7 @@
       "source": "archive",
       "success_rate": null,
       "template": "",
-      "tuning": "",
+      "tuning": "memory 100, max move 0.2",
       "unit": "force calls"
     },
     {
@@ -927,7 +927,7 @@
       "median_low": null,
       "median_per_image": null,
       "method": "pele-lbfgs-M100-maxstep0.2",
-      "min_calls": null,
+      "min_calls": 90.0,
       "n": 1000,
       "nfailed": 0,
       "note": "archived score",
@@ -944,7 +944,7 @@
       "source": "archive",
       "success_rate": null,
       "template": "",
-      "tuning": "",
+      "tuning": "M=100 maxstep=0.2",
       "unit": "force calls"
     },
     {
@@ -996,7 +996,7 @@
       "source": "campaign",
       "success_rate": 1.0,
       "template": "eon/lj38-lbfgs-m100",
-      "tuning": "",
+      "tuning": "memory 100",
       "unit": "force calls"
     },
     {
@@ -1026,7 +1026,7 @@
       "median_low": null,
       "median_per_image": null,
       "method": "eon-lbfgs",
-      "min_calls": null,
+      "min_calls": 90.0,
       "n": 1000,
       "nfailed": 0,
       "note": "archived score",
@@ -1043,7 +1043,7 @@
       "source": "archive",
       "success_rate": null,
       "template": "",
-      "tuning": "",
+      "tuning": "memory 100, max move 0.2, initial diagonal inverse hessian 0.004 distance squared per energy",
       "unit": "force calls"
     },
     {
@@ -1177,7 +1177,7 @@
       "median_low": null,
       "median_per_image": null,
       "method": "lbfgs_scipy",
-      "min_calls": null,
+      "min_calls": 105.0,
       "n": 1000,
       "nfailed": 0,
       "note": "archived score",
@@ -1536,7 +1536,7 @@
       "median_low": null,
       "median_per_image": null,
       "method": "L-BFGS M=5 maxstep=0.2",
-      "min_calls": null,
+      "min_calls": 166.0,
       "n": 1000,
       "nfailed": 1,
       "note": "archived score",
@@ -1553,7 +1553,7 @@
       "source": "archive",
       "success_rate": null,
       "template": "",
-      "tuning": "",
+      "tuning": "M=5 maxstep=0.2",
       "unit": "force calls"
     },
     {
@@ -1583,7 +1583,7 @@
       "median_low": null,
       "median_per_image": null,
       "method": "L-BFGS Line Search M=5 maxstep=0.2",
-      "min_calls": null,
+      "min_calls": 239.0,
       "n": 1000,
       "nfailed": 0,
       "note": "archived score",
@@ -1600,7 +1600,7 @@
       "source": "archive",
       "success_rate": null,
       "template": "",
-      "tuning": "",
+      "tuning": "M=5 maxstep=0.2",
       "unit": "force calls"
     },
     {
@@ -1630,7 +1630,7 @@
       "median_low": null,
       "median_per_image": null,
       "method": "Conjugate Gradients",
-      "min_calls": null,
+      "min_calls": 207.0,
       "n": 1000,
       "nfailed": 0,
       "note": "archived score",
@@ -1677,7 +1677,7 @@
       "median_low": null,
       "median_per_image": null,
       "method": "ase-BFGS maxstep=0.1",
-      "min_calls": null,
+      "min_calls": 243.0,
       "n": 1000,
       "nfailed": 1,
       "note": "archived score",
@@ -1694,7 +1694,7 @@
       "source": "archive",
       "success_rate": null,
       "template": "",
-      "tuning": "",
+      "tuning": "maxstep=0.1",
       "unit": "force calls"
     },
     {
@@ -1828,7 +1828,7 @@
       "median_low": null,
       "median_per_image": null,
       "method": "eon-sd-twopoint",
-      "min_calls": null,
+      "min_calls": 182.0,
       "n": 1000,
       "nfailed": 0,
       "note": "archived score",
@@ -1845,7 +1845,7 @@
       "source": "archive",
       "success_rate": null,
       "template": "",
-      "tuning": "",
+      "tuning": "alpha_0=0.001",
       "unit": "force calls"
     },
     {
@@ -2135,7 +2135,7 @@
       "median_low": null,
       "median_per_image": null,
       "method": "FIRE",
-      "min_calls": null,
+      "min_calls": 208.0,
       "n": 1000,
       "nfailed": 0,
       "note": "archived score",
@@ -2338,7 +2338,7 @@
       "median_low": null,
       "median_per_image": null,
       "method": "pele-fire",
-      "min_calls": null,
+      "min_calls": 199.0,
       "n": 1000,
       "nfailed": 0,
       "note": "archived score",
@@ -2490,7 +2490,7 @@
       "median_low": null,
       "median_per_image": null,
       "method": "FIRE",
-      "min_calls": null,
+      "min_calls": 227.0,
       "n": 1000,
       "nfailed": 0,
       "note": "archived score",
@@ -3369,7 +3369,7 @@
       "median_low": null,
       "median_per_image": null,
       "method": "ase-Precon-LBFGS maxstep=0.1",
-      "min_calls": null,
+      "min_calls": 1194.0,
       "n": 1000,
       "nfailed": 0,
       "note": "archived score",
@@ -3386,7 +3386,7 @@
       "source": "archive",
       "success_rate": null,
       "template": "",
-      "tuning": "",
+      "tuning": "maxstep=0.1",
       "unit": "force calls"
     },
     {
@@ -3572,7 +3572,7 @@
       "median_low": null,
       "median_per_image": null,
       "method": "QuickMin",
-      "min_calls": null,
+      "min_calls": 667.0,
       "n": 1000,
       "nfailed": 23,
       "note": "archived score",
@@ -3723,7 +3723,7 @@
       "median_low": null,
       "median_per_image": null,
       "method": "eon-sd",
-      "min_calls": null,
+      "min_calls": 1355.0,
       "n": 1000,
       "nfailed": 96,
       "note": "archived score",
@@ -3740,7 +3740,7 @@
       "source": "archive",
       "success_rate": null,
       "template": "",
-      "tuning": "",
+      "tuning": "alpha=0.001",
       "unit": "force calls"
     },
     {

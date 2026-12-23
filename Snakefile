@@ -47,7 +47,7 @@ rule asv_measure:
         base=$(git rev-parse "{params.base}")
         head=$(git rev-parse "{params.head}")
         if [ "$base" = "$head" ]; then
-          uv run asv run "$head^!" \\
+          uv run python -m optbench.asv_launch run "$head^!" \\
             --config asv.ci.conf.json \\
             --machine {params.machine} \\
             --bench quadratic
@@ -55,7 +55,7 @@ rule asv_measure:
           printf '%s\\n' '{{"same_commit": true, "regression": false}}' > {output.decision}
         else
           printf '%s\\n%s\\n' "$base" "$head" > results/asv-ci/commits.txt
-          uv run asv run "HASHFILE:results/asv-ci/commits.txt" \\
+          uv run python -m optbench.asv_launch run "HASHFILE:results/asv-ci/commits.txt" \\
             --config asv.ci.conf.json \\
             --machine {params.machine} \\
             --interleave-rounds \\
@@ -64,7 +64,7 @@ rule asv_measure:
             -a repeat={params.repeat} \\
             --record-samples \\
             > results/asv-ci/asv-time.txt
-          uv run asv run "HASHFILE:results/asv-ci/commits.txt" \\
+          uv run python -m optbench.asv_launch run "HASHFILE:results/asv-ci/commits.txt" \\
             --config asv.ci.conf.json \\
             --machine {params.machine} \\
             --interleave-rounds \\
@@ -108,7 +108,7 @@ rule asv_memory:
         set -eu
         mkdir -p results/asv-memray
         uv run python -c 'from optbench.asv_gate import ensure_machine; ensure_machine("{params.machine}")'
-        uv run asv run HEAD^! \\
+        uv run python -m optbench.asv_launch run HEAD^! \\
           --config asv.memray.conf.json \\
           --machine {params.machine} \\
           --bench ray_kept

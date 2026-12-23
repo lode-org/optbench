@@ -5,7 +5,9 @@
 ``uv run optbench board render`` reads the saved rows in
 ``results/board/index.json`` and writes the PNG and WebP thumbnails.
 Those thumbnails are not stored in git.
-A ranked row is one code, one version, and one stock method or preset.
+A ranked row is one code, one version, and one method or preset.
+Adjusted settings stay on the ranked table. The tuning column names
+the settings that row used.
 Harness rows use the v2 PAR-2 mean. An archived row uses its published
 primary number and sits in the same tables.
 
@@ -18,7 +20,8 @@ An asv result that covers one start is short.
 The full set is the problem file's sample, or the Morse archive when
 that file gives no sample count. It is not the largest campaign file.
 A result that sets ``ranked false``, or the previous short token, stays
-off the ranked table. A row that is not the stock method stays off too.
+off the ranked table. An adjusted configuration stays on the ranked
+table as its own row. A row whose tuning is tuned stays off.
 A campaign file and an asv track for the same run are one row. Two full
 versions of one method are two rows.
 """
@@ -42,7 +45,7 @@ from .corrections import corrected, load_corrections
 from .differences import difference_note, load_differences
 from .counts import entry_count, load_counts
 from .dat import DatError, parse_lenient
-from .failures import ALL_FAILURES, CATALOG_FAILURES, FAILURES, classify_failure, failure_of
+from .failures import CLASSES, FAILURES, classify_failure, failure_of
 from .families import (
     FAMILIES,
     coordinate_count,
@@ -53,6 +56,11 @@ from .families import (
     is_adjusted,
     method_name,
     row_label,
+    settings_from_comments,
+    settings_from_entry,
+    stated_assignments,
+    tuning_from_note,
+    tuning_text,
     version_text,
 )
 from .pins import pin_gap, same_commit
@@ -455,7 +463,7 @@ def _record_from_raw(raw: dict, cap: int | None, force_tol: float | None) -> dic
         if label is not None:
             record["failure"] = label
             return record
-    if failure in ALL_FAILURES:
+    if failure in CLASSES:
         record["failure"] = failure
         return record
     record["failure_inferred"] = True
@@ -505,6 +513,11 @@ def _recorded_summary(fields: dict[str, str]) -> dict | None:
     }
     for name in FAILURES:
         summary[f"n_{name}"] = int(float(fields.get(f"board_n_{name}") or 0))
+    raw_wall = fields.get("board_n_wall")
+    if raw_wall not in (None, ""):
+        wall = int(float(raw_wall))
+        if wall:
+            summary["n_wall"] = wall
     return summary
 
 
@@ -711,11 +724,12 @@ def _apply_summary(row: dict, summary: dict, records: list[dict]) -> None:
     row["call_unit"] = summary.get("call_unit") or "total"
     row["mean_per_image"] = summary.get("mean_per_image")
     row["median_per_image"] = summary.get("median_per_image")
-    row["failures"] = {name: summary.get(f"n_{name}", 0) for name in FAILURES}
-    for name in CATALOG_FAILURES:
-        count = summary.get(f"n_{name}", 0)
+    failures = {name: int(summary.get(f"n_{name}") or 0) for name in FAILURES}
+    for name in CLASSES:
+        count = int(summary.get(f"n_{name}") or 0)
         if count:
-            row["failures"][name] = count
+            failures[name] = count
+    row["failures"] = failures
     inferred: dict[str, int] = defaultdict(int)
     for record in records:
         if record.get("failure_inferred"):
@@ -723,7 +737,7 @@ def _apply_summary(row: dict, summary: dict, records: list[dict]) -> None:
             if label is not None:
                 inferred[label] += 1
     if inferred:
-        row["failures_inferred"] = {name: inferred[name] for name in FAILURES if inferred[name]}
+        row["failures_inferred"] = {name: inferred[name] for name in CLASSES if inferred[name]}
     hessians = [
         float(record["hessian_calls"])
         for record in records
@@ -915,6 +929,7 @@ def _campaign_rows(root: Path, problems: dict[str, dict], templates: dict[str, d
             or fields.get("profile")
             or str(probe.get("tuning") or "")
             or str((template or {}).get("tuning") or (template or {}).get("profile") or "")
+            or tuning_from_note(str((template or {}).get("note") or ""))
         )
         row = _blank_row(
             problem=problem_id,
@@ -1148,7 +1163,10 @@ def _asv_rows(root: Path, problems: dict[str, dict], templates: dict[str, dict])
                 code=str((source_template or {}).get("code") or ""),
                 code_version=str((source_template or {}).get("code_version") or ""),
                 commit=code_commit,
-                tuning=str((source_template or {}).get("tuning") or (source_template or {}).get("profile") or ""),
+                tuning=(
+                    str((source_template or {}).get("tuning") or (source_template or {}).get("profile") or "")
+                    or tuning_from_note(str((source_template or {}).get("note") or ""))
+                ),
                 entry=f"{module_name}.{class_name}",
                 source="asv",
                 path=f"results/asv/{result.commit_hash}",
@@ -1348,7 +1366,11 @@ def _prefer_row(group: list[dict]) -> dict:
 
 
 def _collapse_methods(rows: list[dict]) -> list[dict]:
-    """One ranked row per code, version, and method. Short rows stay as they are."""
+    """One stock row per code, version, and method.
+
+    An adjusted configuration stays its own row, so a changed parameter
+    set is not folded into the stock method. Short rows stay as they are.
+    """
     other: list[dict] = []
     groups: dict[tuple, list[dict]] = defaultdict(list)
     for row in rows:
@@ -1357,6 +1379,40 @@ def _collapse_methods(rows: list[dict]) -> list[dict]:
             continue
         groups[_method_key(row)].append(row)
     return other + [_prefer_row(group) for group in groups.values()]
+
+
+def _archive_comments(root: Path, item: dict) -> str:
+    """comments.txt stored beside an archived benchmark.dat."""
+    rel = Path(str(item.get("path") or ""))
+    if not rel.parts or rel.parts[0] != "website" or rel.name != "benchmark.dat":
+        return ""
+    comments = root / "archive" / "entries" / Path(*rel.parts[1:-1]) / "comments.txt"
+    if not comments.is_file():
+        return ""
+    return comments.read_text(encoding="utf-8")
+
+
+def _archive_tuning(root: Path, item: dict, method: str) -> str:
+    """Settings the archived record itself states.
+
+    An algorithm line with assignments wins. An entry name that encodes
+    memory or a max step is next. A comments file supplies the words or
+    numbers it says were set. A comment that names L-BFGS does not fill
+    a method that does not. A config file, a driver script, or a paper
+    flag does not fill a cell the record leaves blank.
+    """
+    named = stated_assignments(method)
+    if named:
+        return named
+    named = settings_from_entry(str(item.get("entry") or ""))
+    if named:
+        return named
+    comments = _archive_comments(root, item)
+    if re.search(r"\bL-?BFGS\b", comments, re.IGNORECASE) and not re.search(
+        r"\bL-?BFGS\b", str(method or ""), re.IGNORECASE
+    ):
+        return ""
+    return settings_from_comments(comments)
 
 
 def _archive_rows(root: Path, problems: dict[str, dict], registry: list[dict], full_n: dict[str, int | None]) -> list[dict]:
@@ -1382,6 +1438,7 @@ def _archive_rows(root: Path, problems: dict[str, dict], registry: list[dict], f
         primary = _primary(problem)
         published = _float(fields.get(primary, "")) if primary else None
         method = str(fields.get("algorithm") or fields.get("preset") or fields.get("method") or item.get("entry") or "")
+        tuning = _archive_tuning(root, item, method)
         nfailed_raw = fields.get("nfailed")
         try:
             nfailed = int(float(nfailed_raw)) if nfailed_raw not in (None, "") else None
@@ -1404,10 +1461,12 @@ def _archive_rows(root: Path, problems: dict[str, dict], registry: list[dict], f
             comparable=True,
             origin="archive",
             method=method,
+            tuning=tuning,
             scored=True,
             published=published,
             mean_calls=mean_calls,
             median_calls=_float(fields.get("force_calls_median", "")),
+            min_calls=_float(fields.get("force_calls_min", "")),
             nfailed=nfailed,
             n=stated or 0,
             hessian_calls=0.0,
@@ -1460,8 +1519,8 @@ def rank_violations(document: dict) -> list[str]:
             label = str(row.get("label") or row.get("template") or row.get("entry") or "")
             if row.get("short"):
                 errors.append(f"short row {ident} {label}")
-            if is_adjusted(row):
-                errors.append(f"adjusted row {ident} {label}")
+            if _row_is_tuned(row):
+                errors.append(f"tuned row {ident} {label}")
             reason = str(row.get("short_reason") or "")
             if "ranked false" in reason:
                 errors.append(f"unranked row {ident} {label}")
@@ -1469,9 +1528,13 @@ def rank_violations(document: dict) -> list[str]:
 
 
 def _row_is_tuned(row: dict) -> bool:
-    """A tuned template or a ``tuning = "tuned"`` row stays off the board."""
+    """A tuned template or ``tuning`` ``tuned`` stays off the ranked table.
+
+    Adjusted settings rank. The tuning column shows which settings a row used.
+    """
+    tuning = str(row.get("tuning") or row.get("profile") or "").strip().lower()
     template = str(row.get("template") or "")
-    return template.endswith("-tuned") or row.get("tuned") is True or row.get("tuning") == "tuned"
+    return tuning == "tuned" or template.endswith("-tuned") or row.get("tuned") is True
 
 
 def build_board(root: Path) -> dict:
@@ -1535,7 +1598,7 @@ def build_board(root: Path) -> dict:
                 held_short.append(row)
             elif not row.get("comparable"):
                 held_client.append(row)
-            elif is_adjusted(row):
+            elif _row_is_tuned(row):
                 held_adjusted.append(row)
             elif row.get("_over_budget"):
                 held_budget.append(row)
@@ -1657,14 +1720,39 @@ def profile_gap(rows: list[dict]) -> str:
     try:
         performance_profile(costs)
     except ValueError as exc:
-        return f"No performance profile. {_profile_reason(exc)}"
+        return f"No performance profile. {_profile_reason(exc, costs, rows)}"
     return ""
 
 
-def _profile_reason(exc: ValueError) -> str:
+def _starts_without_finite_cost(costs: dict[str, list[float]]) -> int:
+    labels = list(costs)
+    if not labels:
+        return 0
+    width = len(costs[labels[0]])
+    missing = 0
+    for index in range(width):
+        if not any(math.isfinite(float(costs[label][index])) for label in labels):
+            missing += 1
+    return missing
+
+
+def _finite_cost_sentence(count: int, rows: list[dict] | None = None) -> str:
+    """Use the counted gap on tip4p20. Other profiles keep the published sentence."""
+    problems = {str(row.get("problem") or "") for row in rows or []}
+    if problems == {"globalopt/tip4p20"} and count != 1:
+        return f"{count} starts have no finite cost."
+    return "One start has no finite cost."
+
+
+def _profile_reason(
+    exc: ValueError,
+    costs: dict[str, list[float]] | None = None,
+    rows: list[dict] | None = None,
+) -> str:
     text = str(exc)
     if text.startswith("problem ") and text.endswith(" has no finite cost"):
-        return "One start has no finite cost."
+        count = _starts_without_finite_cost(costs) if costs else 1
+        return _finite_cost_sentence(count, rows)
     if not text:
         return "The profile could not be built."
     if text[-1] not in ".!?":
@@ -1783,15 +1871,12 @@ def _format_number(value) -> str:
 
 def _failure_text(failures: dict, inferred: dict | None = None) -> str:
     parts = []
-    for name in FAILURES:
+    names = [name for name in CLASSES if name in FAILURES or failures.get(name)]
+    for name in names:
         part = f"{name} {failures.get(name, 0)}"
         if (inferred or {}).get(name):
             part += f" ({inferred[name]} inferred)"
         parts.append(part)
-    for name in CATALOG_FAILURES:
-        count = failures.get(name, 0)
-        if count:
-            parts.append(f"{name} {count}")
     return ", ".join(parts)
 
 
@@ -1819,6 +1904,7 @@ def _show_per_image(problem: dict) -> bool:
 def _headers(problem: dict) -> list[str]:
     headers = [
         "Row",
+        "Tuning",
         "Family",
         "Family rank",
         "Unit",
@@ -1841,6 +1927,7 @@ def ranked_cells(row: dict, per_image: bool) -> list[tuple[str, str]]:
     """
     cells = [
         ("label", str(row.get("label") or "")),
+        ("tuning", tuning_text(row)),
         ("family", family_title(str(row.get("family") or ""))),
         ("family_rank", "" if row.get("family_rank") is None else str(row.get("family_rank"))),
         ("unit", str(row.get("unit") or "")),
@@ -1864,6 +1951,7 @@ def family_cells(row: dict) -> list[tuple[str, str]]:
     return [
         ("family_rank", "" if row.get("family_rank") is None else str(row.get("family_rank"))),
         ("label", str(row.get("label") or "")),
+        ("tuning", tuning_text(row)),
         ("rank_cost", _format_number(row.get("rank_cost"))),
         ("cap", "" if _rank_cap(row) is None else str(_rank_cap(row))),
         ("unit", str(row.get("unit") or "")),
@@ -1918,8 +2006,10 @@ def gap_paragraph(problem: dict, unparsed: list[dict] | None = None) -> str:
         bits.append(f"{_joined_names(missing)} {kind} are not yet on the harness counter")
     if other:
         bits.append(f"{_joined_names(other)} {kind} are off the ranked table")
-    if problem.get("short") or problem.get("withheld"):
-        bits.append("A run short of the full set, or a run that is not the stock method, stays off the ranked table")
+    if problem.get("short"):
+        bits.append("A run short of the full set stays off the ranked table")
+    if problem.get("withheld"):
+        bits.append("A row whose tuning is tuned stays off the ranked table")
     if unparsed:
         bits.append("Files with no per-start harness record stay off the ranked table")
     if not bits and not problem.get("ranked"):
@@ -2181,7 +2271,7 @@ def _caption(per_image: bool) -> str:
 
 
 def _family_table(problem: dict, family_id: str, rows: list[dict]) -> str:
-    headers = ["Rank", "Row", "Cost", "Cap", "Unit", "Hessians", "FD calls", "Runs"]
+    headers = ["Rank", "Row", "Tuning", "Cost", "Cap", "Unit", "Hessians", "FD calls", "Runs"]
     lines = [
         '<div class="bench-scroll">',
         (

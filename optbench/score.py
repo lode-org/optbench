@@ -364,6 +364,7 @@ def score_v2(
             "includes_failures": True,
             "success_only_mean": (sum(finished) / len(finished)) if finished else None,
             **{f"n_{name}": tally[name] for name in ALL_FAILURES},
+            **({"n_wall": tally["wall"]} if tally["wall"] else {}),
         }
     )
     return summary

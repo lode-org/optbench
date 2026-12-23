@@ -31,6 +31,9 @@ jobs:
           version: "0.13.9"
           enable-cache: true
 
+      - name: uv lock --check
+        run: uv lock --check
+
       - name: Install locked dependencies
         run: uv sync --locked
 

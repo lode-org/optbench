@@ -9,7 +9,10 @@ eigenvector search, with the transverse-screen calls left out.
 
 from __future__ import annotations
 
+import difflib
 import json
+import os
+import signal
 import subprocess
 from pathlib import Path
 
@@ -107,6 +110,7 @@ SHA = {
     "cells/optim/saddle-pt-repro": "b60e4596c60931ce37347442b3bcc59c8877c4e7",
     "cells/pele/min": "5bb7c3801f52b697c48ada5811c5f766dd81a23d",
     "cells/pele/go": "0528a37b8ff6e54805b9fa75345ee3c40b756a5d",
+    "cells/pele/ts": "158d27812f76160469f6134a14eda16e4ab151e1",
     "cells/pele/ts-repro": "54ac7e7a1aa6581c261c17fc2c52a20e77121911",
     "cells/softsaddle/ts-reps": "bd1a5c9fc2685f5876266d53715accb31a049e73",
     "entries/eon-svn-htst": "715bc521c827f1f18102c1c027d99d0d8624b0fb",
@@ -239,9 +243,9 @@ CAUSE_TEXT = {
         "Dimer and climbing-image on that kernel match the archive counts. Lanczos does not, and the failure count is 0 against 5 or 8."
     ),
     "ase_morse_script": (
-        "ASE 3.29 with the archived Morse script (L-BFGS memory 20, maxstep 0.2, alpha 25; FIRE maxstep 0.2; PreconLBFGS Exp A 3) "
-        "scores 32, 113, and 29 against 53.8, 147.47, and 34. "
-        "Constructor-default L-BFGS scores 53, next to 53.8, but that is not the archived alpha and memory. "
+        "The findings rows are ASE 3.29 constructor defaults on the Morse bulk file. "
+        "L-BFGS scores 53 against the archive 53.8, and FIRE scores 113 against 147.47. "
+        "PreconLBFGS scores 60 against 34. "
         "eOn Morse L-BFGS and FIRE on the same bulk file match the archive, so the geometry set is not the split."
     ),
     "optim_pt_units": (
@@ -265,7 +269,14 @@ CAUSE_TEXT = {
     "pele_morse": "pele Morse L-BFGS scores 92. The archive is 51. eOn Morse L-BFGS on the same bulk file matches the archive at 52, so the gap is the pele memory and step, not the shared Morse parameters.",
     "morse_sd": "eOn Morse steepest descent scores 7038 with 19 failures. The archive is 196 with 0. Morse L-BFGS, CG, and FIRE on the same client match the archive, so the kernel is not the split.",
     "improved_unset": "The r2549 template turns improved on. The 2014 ini left that key unset. The means differ.",
-    "sella_trust": "Sella 2.6.0 with the archived trust-region numbers (eta, gamma, delta0, rho, sigma) is the parameter_source=archive row. The mean differs from the 2014 row. The constructor-default row is a different setup.",
+    "sella_trust": (
+        "The LJ38 findings row is the Sella 2.6.0 constructor default, with order 1 and v0 unset. "
+        "The Pt-island row uses those defaults and takes the initial mode from reactant.con. "
+        "parameter_source is default. "
+        "LJ38 scores 69 against the archive 69.55, with no failures. "
+        "Pt-island scores 74 against the archive 53. "
+        "The archived trust-region run is a different setup."
+    ),
     "heptamer_cg": "The 3.5.0 file already stores the per-image mean, 142 against the archive 120. L-BFGS, FIRE, and QM on the same 8-image spring-5 climb match the archive, so the image count is not the split.",
     "de_exclusion": "The 3.5.0 doubly-nudged file is the per-band mean under the 2500-call exclusion (708, 5 failures). The archive mean is 861. The client total is a different counter and differs as well.",
     "eon_saddle_count": (
@@ -428,26 +439,69 @@ def screen_fields(text: str) -> dict[str, str]:
     }
 
 
+PINNED_FETCH_TIMEOUT_SECONDS = 120
+
+
+def _commit_present(root: Path, sha: str) -> bool:
+    try:
+        subprocess.check_output(
+            ["git", "cat-file", "-e", f"{sha}^{{commit}}"],
+            cwd=root,
+            stderr=subprocess.DEVNULL,
+        )
+    except subprocess.CalledProcessError:
+        return False
+    return True
+
+
+def _fetch_pinned(root: Path, sha: str) -> None:
+    # git fetch hands the transfer to a git-remote-* child. Killing only git on
+    # a timeout leaves that child holding the stalled connection.
+    process = subprocess.Popen(
+        ["git", "fetch", "--no-tags", "origin", sha],
+        cwd=root,
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        env={**os.environ, "GIT_TERMINAL_PROMPT": "0"},
+        start_new_session=True,
+    )
+    try:
+        process.wait(timeout=PINNED_FETCH_TIMEOUT_SECONDS)
+    except subprocess.TimeoutExpired:
+        try:
+            if hasattr(os, "killpg"):
+                os.killpg(process.pid, signal.SIGKILL)
+            else:
+                process.kill()
+        except ProcessLookupError:
+            pass
+        process.wait()
+
+
 def read_campaign(root: Path, branch: str, path: str) -> str:
     local = root / path
     if branch in LOCAL_BRANCHES and local.is_file():
         return local.read_text(encoding="utf-8")
     if branch == "main":
         return local.read_text(encoding="utf-8")
+    sha = _sha(branch)
+    if not _commit_present(root, sha):
+        _fetch_pinned(root, sha)
+        if not _commit_present(root, sha):
+            raise RuntimeError(f"pinned commit for {branch} is missing: {sha}")
     return subprocess.check_output(
-        ["git", "show", f"origin/{branch}:{path}"],
+        ["git", "show", f"{sha}:{path}"],
         cwd=root,
         text=True,
     )
 
 
 def _sha(branch: str) -> str:
-    if branch == "cells/pele/ts" and "cells/pele/ts" not in SHA:
-        SHA[branch] = subprocess.check_output(
-            ["git", "rev-parse", "origin/cells/pele/ts"],
-            text=True,
-        ).strip()
-    return SHA[branch]
+    pinned = SHA.get(branch)
+    if pinned is None:
+        raise KeyError(f"no pinned commit for {branch}")
+    return pinned
 
 
 def load_ledger(path: Path) -> list[dict]:
@@ -552,6 +606,76 @@ def _forbidden(text: str) -> list[str]:
     return found
 
 
+def _quoted_row_list(text: str) -> list[tuple[str, str]]:
+    suite = ""
+    found: list[tuple[str, str]] = []
+    for line in text.splitlines():
+        if line.startswith("## "):
+            title = line[3:].strip()
+            suite = "" if title == "Notes" else title
+            continue
+        if not suite or not line.startswith("| "):
+            continue
+        cells = [part.strip() for part in line.strip().strip("|").split("|")]
+        if len(cells) < 4 or cells[0] == "Row" or cells[0].startswith("-"):
+            continue
+        found.append((f"{suite}/{cells[0]}", " | ".join(cells[1:])))
+    return found
+
+
+def _row_mismatch(ident: str, doc_value: str | None, ledger_value: str | None) -> str:
+    if doc_value is None:
+        return f"docs/findings.md {ident} has no row and the ledger has {ledger_value}"
+    if ledger_value is None:
+        return f"docs/findings.md {ident} has {doc_value} and the ledger has no row"
+    return f"docs/findings.md {ident} has {doc_value} and the ledger has {ledger_value}"
+
+
+def _sequence_errors(
+    ledger: list[tuple[str, str]],
+    documented: list[tuple[str, str]],
+) -> list[str]:
+    errors = []
+    matcher = difflib.SequenceMatcher(a=ledger, b=documented, autojunk=False)
+    for tag, i1, i2, j1, j2 in matcher.get_opcodes():
+        if tag == "equal":
+            continue
+        left = ledger[i1:i2]
+        right = documented[j1:j2]
+        if tag == "delete":
+            for ident, ledger_value in left:
+                errors.append(_row_mismatch(ident, None, ledger_value))
+            continue
+        if tag == "insert":
+            for ident, doc_value in right:
+                errors.append(_row_mismatch(ident, doc_value, None))
+            continue
+        if len(left) == len(right):
+            for (ident, ledger_value), (doc_ident, doc_value) in zip(left, right):
+                if ident == doc_ident:
+                    errors.append(_row_mismatch(ident, doc_value, ledger_value))
+                else:
+                    errors.append(_row_mismatch(ident, None, ledger_value))
+                    errors.append(_row_mismatch(doc_ident, doc_value, None))
+            continue
+        for ident, ledger_value in left:
+            errors.append(_row_mismatch(ident, None, ledger_value))
+        for ident, doc_value in right:
+            errors.append(_row_mismatch(ident, doc_value, None))
+    return errors
+
+
+def docs_row_errors(rows: list[dict], text: str) -> list[str]:
+    """Report a findings doc that is not the ledger render."""
+    rendered = render_markdown(rows)
+    if text == rendered:
+        return []
+    errors = _sequence_errors(_quoted_row_list(rendered), _quoted_row_list(text))
+    if errors:
+        return errors
+    return ["docs/findings.md does not match the ledger render"]
+
+
 def findings_errors(root: Path) -> list[str]:
     ledger_path = root / FINDINGS_PATH
     if not ledger_path.is_file():
@@ -577,8 +701,10 @@ def findings_errors(root: Path) -> list[str]:
         errors.append(f"findings contain {phrase}")
     note = root / "docs" / "findings.md"
     if note.is_file():
-        for phrase in _forbidden(note.read_text(encoding="utf-8")):
+        note_text = note.read_text(encoding="utf-8")
+        for phrase in _forbidden(note_text):
             errors.append(f"docs/findings.md contains {phrase}")
+        errors.extend(docs_row_errors(stored, note_text))
     else:
         errors.append("docs/findings.md is missing")
     errors.extend(large_endpoint_files(root))

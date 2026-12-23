@@ -12,25 +12,26 @@
    </div>
    <h2>Charts</h2>
    <div class="lead-charts">
-   <figure class="plate-figure"><svg class="plate-chart" role="img" aria-labelledby="emt-pt-38-nanoparticle-cost-bars-title" viewBox="0 0 680 116.0"><title id="emt-pt-38-nanoparticle-cost-bars-title">Best cost for EMT Pt 38 nanoparticle</title><text class="group-label" x="0" y="18">EMT Pt 38 nanoparticle</text><line class="axis" x1="168.00" y1="80.00" x2="584.00" y2="80.00"/><line class="grid" x1="168.00" y1="32.00" x2="168.00" y2="80.00"/><line class="axis" x1="168.00" y1="76.00" x2="168.00" y2="80.00"/><text class="num" x="168.00" y="94.00" text-anchor="middle">10¹</text><line class="grid" x1="584.00" y1="32.00" x2="584.00" y2="80.00"/><line class="axis" x1="584.00" y1="76.00" x2="584.00" y2="80.00"/><text class="num" x="584.00" y="94.00" text-anchor="middle">10²</text><text class="axis-name" x="376.00" y="110.00" text-anchor="middle">cost (force calls, log scale)</text><g><title>n2p2: 25.02</title><text class="code-label" x="156" y="46.00" text-anchor="end">n2p2</text><rect class="suite-bar is-best" x="168.00" y="37.00" width="165.6875" height="10"/><text class="num" x="592.00" y="46.00">25.02</text></g><g><title>PyAMFF: 91.04</title><text class="code-label" x="156" y="68.00" text-anchor="end">PyAMFF</text><rect class="suite-bar" x="168.00" y="59.00" width="399.0406" height="10"/><text class="num" x="592.00" y="68.00">91.04</text></g></svg><figcaption>A shorter bar is a lower cost on a log scale shared by the codes of this problem.</figcaption></figure>
-   <figure class="plate-figure"><svg class="plate-chart" role="img" aria-labelledby="ethene-cost-bars-title" viewBox="0 0 680 116.0"><title id="ethene-cost-bars-title">Best cost for Ethene</title><text class="group-label" x="0" y="18">Ethene</text><line class="axis" x1="168.00" y1="80.00" x2="584.00" y2="80.00"/><line class="grid" x1="168.00" y1="32.00" x2="168.00" y2="80.00"/><line class="axis" x1="168.00" y1="76.00" x2="168.00" y2="80.00"/><text class="num" x="168.00" y="94.00" text-anchor="middle">10²</text><line class="grid" x1="306.67" y1="32.00" x2="306.67" y2="80.00"/><line class="axis" x1="306.67" y1="76.00" x2="306.67" y2="80.00"/><text class="num" x="306.67" y="94.00" text-anchor="middle">10³</text><line class="grid" x1="445.33" y1="32.00" x2="445.33" y2="80.00"/><line class="axis" x1="445.33" y1="76.00" x2="445.33" y2="80.00"/><text class="num" x="445.33" y="94.00" text-anchor="middle">10⁴</text><line class="grid" x1="584.00" y1="32.00" x2="584.00" y2="80.00"/><line class="axis" x1="584.00" y1="76.00" x2="584.00" y2="80.00"/><text class="num" x="584.00" y="94.00" text-anchor="middle">10⁵</text><text class="axis-name" x="376.00" y="110.00" text-anchor="middle">cost (force calls, log scale)</text><g><title>PyAMFF: 191.02</title><text class="code-label" x="156" y="46.00" text-anchor="end">PyAMFF</text><rect class="suite-bar is-best" x="168.00" y="37.00" width="38.9763" height="10"/><text class="num" x="592.00" y="46.00">191.02</text></g><g><title>n2p2: 17397.1</title><text class="code-label" x="156" y="68.00" text-anchor="end">n2p2</text><rect class="suite-bar" x="168.00" y="59.00" width="310.6795" height="10"/><text class="num" x="592.00" y="68.00">17397.1</text></g></svg><figcaption>A shorter bar is a lower cost on a log scale shared by the codes of this problem.</figcaption></figure>
+   <figure class="plate-figure"><svg class="plate-chart" role="img" aria-labelledby="emt-pt-38-nanoparticle-cost-bars-title" viewBox="0 0 680 116.0"><title id="emt-pt-38-nanoparticle-cost-bars-title">Ranking cost for EMT Pt 38 nanoparticle</title><text class="group-label" x="0" y="18">EMT Pt 38 nanoparticle</text><line class="axis" x1="168.00" y1="80.00" x2="584.00" y2="80.00"/><line class="grid" x1="168.00" y1="32.00" x2="168.00" y2="80.00"/><line class="axis" x1="168.00" y1="76.00" x2="168.00" y2="80.00"/><text class="num" x="168.00" y="94.00" text-anchor="middle">10¹</text><line class="grid" x1="584.00" y1="32.00" x2="584.00" y2="80.00"/><line class="axis" x1="584.00" y1="76.00" x2="584.00" y2="80.00"/><text class="num" x="584.00" y="94.00" text-anchor="middle">10²</text><text class="axis-name" x="376.00" y="110.00" text-anchor="middle">cost (force calls, log scale)</text><g><title>n2p2 (default): 25.02</title><text class="code-label" x="156" y="46.00" text-anchor="end">n2p2 (default)</text><rect class="suite-bar is-best" x="168.00" y="37.00" width="165.6875" height="10"/><text class="num" x="592.00" y="46.00">25.02</text></g><g><title>PyAMFF (default): 91.04</title><text class="code-label" x="156" y="68.00" text-anchor="end">PyAMFF (default)</text><rect class="suite-bar" x="168.00" y="59.00" width="399.0406" height="10"/><text class="num" x="592.00" y="68.00">91.04</text></g></svg><figcaption>A shorter bar is a lower cost on a log scale shared by the codes of this problem.</figcaption></figure>
+   <figure class="plate-figure"><svg class="plate-chart" role="img" aria-labelledby="ethene-cost-bars-title" viewBox="0 0 680 116.0"><title id="ethene-cost-bars-title">Ranking cost for Ethene</title><text class="group-label" x="0" y="18">Ethene</text><line class="axis" x1="168.00" y1="80.00" x2="584.00" y2="80.00"/><line class="grid" x1="168.00" y1="32.00" x2="168.00" y2="80.00"/><line class="axis" x1="168.00" y1="76.00" x2="168.00" y2="80.00"/><text class="num" x="168.00" y="94.00" text-anchor="middle">10²</text><line class="grid" x1="306.67" y1="32.00" x2="306.67" y2="80.00"/><line class="axis" x1="306.67" y1="76.00" x2="306.67" y2="80.00"/><text class="num" x="306.67" y="94.00" text-anchor="middle">10³</text><line class="grid" x1="445.33" y1="32.00" x2="445.33" y2="80.00"/><line class="axis" x1="445.33" y1="76.00" x2="445.33" y2="80.00"/><text class="num" x="445.33" y="94.00" text-anchor="middle">10⁴</text><line class="grid" x1="584.00" y1="32.00" x2="584.00" y2="80.00"/><line class="axis" x1="584.00" y1="76.00" x2="584.00" y2="80.00"/><text class="num" x="584.00" y="94.00" text-anchor="middle">10⁵</text><text class="axis-name" x="376.00" y="110.00" text-anchor="middle">cost (force calls, log scale)</text><g><title>PyAMFF (default): 191.02</title><text class="code-label" x="156" y="46.00" text-anchor="end">PyAMFF (default)</text><rect class="suite-bar is-best" x="168.00" y="37.00" width="38.9763" height="10"/><text class="num" x="592.00" y="46.00">191.02</text></g><g><title>n2p2 (default): 17397.1</title><text class="code-label" x="156" y="68.00" text-anchor="end">n2p2 (default)</text><rect class="suite-bar" x="168.00" y="59.00" width="310.6795" height="10"/><text class="num" x="592.00" y="68.00">17397.1</text></g></svg><figcaption>A shorter bar is a lower cost on a log scale shared by the codes of this problem.</figcaption></figure>
    <p class="chart-files"><a href="../../_static/board/suite-mlopt.svg">SVG file</a></p>
    <div class="bench-export">
-   <figure class="bench-plot"><a href="../../_static/board/suite-mlopt.svg"><picture><source srcset="../../_static/board/suite-mlopt.webp" type="image/webp"><img src="../../_static/board/suite-mlopt.png" alt="Machine learning optimization best ranked cost" loading="lazy" decoding="async"></picture></a><figcaption>Machine learning optimization best ranked cost. Select the plot for the full SVG.</figcaption></figure>
+   <figure class="bench-plot"><a href="../../_static/board/suite-mlopt.svg"><picture><source srcset="../../_static/board/suite-mlopt.webp" type="image/webp"><img src="../../_static/board/suite-mlopt.png" alt="Machine learning optimization ranking cost" loading="lazy" decoding="async"></picture></a><figcaption>Machine learning optimization ranking cost. Select the plot for the full SVG.</figcaption></figure>
    </div>
    </div>
    <h2>Leaderboard</h2>
-   <p>An archived row is ranked by its PAR-2 when its entry counts its failures, and otherwise by the average it published.</p>
+   <p>An archived row is ranked by the PAR-2 when its entry records a failure count the failure rule can score, and otherwise by the published value.</p>
    <div class="bench-scroll">
    <table class="bench-sortable leader" data-bench="codes">
-   <caption>A shorter bar is a lower cost on the log scale for that problem. Select a column heading to sort.</caption>
-   <thead><tr><th>Rank</th><th>Problem</th><th>Code</th><th title="Lowest cost for this code. A shorter bar is a lower cost on the shared log scale.">Best</th><th title="Median of this code&#x27;s costs on that problem.">Median</th><th title="Share of runs that finished.">Success</th><th title="Mean cost of the runs. A failure counts as twice the cap.">PAR-2</th></tr></thead><tbody>
+   <caption>The rank and the bar follow the ranking cost. Best is the fewest calls in the problem's unit on the row with the lowest ranking cost. When no minimum is stored and the unit is force calls, Best keeps the ranking cost. When no minimum is stored and the unit is a non-call unit, such as an escape rate, Best is blank. Median is the median count of calls in the problem's unit on that row. Median is blank when the row stored no call median, and when the row records failures and stores no penalised median. A shorter bar is a lower cost on the log scale for that problem. Select a column heading to sort.</caption>
+   <thead><tr><th title="Order by the ranking cost. The bar uses that cost.">Rank</th><th>Problem</th><th>Code</th><th title="Settings recorded for the best row of this code.">Tuning</th><th title="Fewest calls in the problem&#x27;s unit on the row with the lowest ranking cost. When no minimum is stored and the unit is force calls, Best keeps the ranking cost. When no minimum is stored and the unit is a non-call unit, such as an escape rate, Best is blank. The bar follows the ranking cost.">Best</th><th title="Median count of calls in the problem&#x27;s unit on that row. The cell is blank when the row stored no call median, and when the row records failures and stores no penalised median.">Median</th><th title="Share of runs that finished.">Success</th><th title="Mean cost of the runs. A failure counts as twice the cap.">PAR-2</th></tr></thead><tbody>
    <tr class="is-best group-start">
    <td class="rank-cell" data-label="Rank"><span class="rank r1">1</span></td>
    <td class="problem" data-label="Problem"><a href="mlopt/emt-pt38.html">EMT Pt 38 nanoparticle</a></td>
    <td class="code" data-label="Code"><a href="../codes/n2p2.html">n2p2</a></td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:39.8287%"><i></i></span><span class="bar-num">25.02</span></td>
-   <td class="num" data-label="Median">30012.5</td>
+   <td data-label="Tuning">default</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:39.8287%"><i></i></span><span class="bar-num">2</span></td>
+   <td class="num" data-label="Median">14</td>
    <td class="num" data-label="Success">100.0%</td>
    <td class="num" data-label="PAR-2">25.02</td>
    </tr>
@@ -38,8 +39,9 @@
    <td class="rank-cell" data-label="Rank"><span class="rank r2">2</span></td>
    <td class="problem" data-label="Problem"><a href="mlopt/emt-pt38.html">EMT Pt 38 nanoparticle</a></td>
    <td class="code" data-label="Code"><a href="../codes/pyamff.html">PyAMFF</a></td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:95.9232%"><i></i></span><span class="bar-num">91.04</span></td>
-   <td class="num" data-label="Median">1429.77</td>
+   <td data-label="Tuning">default</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:95.9232%"><i></i></span><span class="bar-num">30</span></td>
+   <td class="num" data-label="Median">75</td>
    <td class="num" data-label="Success">100.0%</td>
    <td class="num" data-label="PAR-2">91.04</td>
    </tr>
@@ -47,8 +49,9 @@
    <td class="rank-cell" data-label="Rank"><span class="rank r1">1</span></td>
    <td class="problem" data-label="Problem"><a href="mlopt/C2H4.html">Ethene</a></td>
    <td class="code" data-label="Code"><a href="../codes/pyamff.html">PyAMFF</a></td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:9.3693%"><i></i></span><span class="bar-num">191.02</span></td>
-   <td class="num" data-label="Median">10991.5</td>
+   <td data-label="Tuning">default</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:9.3693%"><i></i></span><span class="bar-num">59</span></td>
+   <td class="num" data-label="Median">188</td>
    <td class="num" data-label="Success">100.0%</td>
    <td class="num" data-label="PAR-2">191.02</td>
    </tr>
@@ -56,8 +59,9 @@
    <td class="rank-cell" data-label="Rank"><span class="rank r2">2</span></td>
    <td class="problem" data-label="Problem"><a href="mlopt/C2H4.html">Ethene</a></td>
    <td class="code" data-label="Code"><a href="../codes/n2p2.html">n2p2</a></td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:74.6826%"><i></i></span><span class="bar-num">17397.1</span></td>
-   <td class="num" data-label="Median">38698.6</td>
+   <td data-label="Tuning">default</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:74.6826%"><i></i></span><span class="bar-num">4423</span></td>
+   <td class="num" data-label="Median">10000</td>
    <td class="num" data-label="Success">20.0%</td>
    <td class="num" data-label="PAR-2">17397.1</td>
    </tr>
@@ -76,11 +80,10 @@
    <tr>
    <th scope="row" data-label="Problem"><a href="mlopt/C2H4.html">Ethene</a></th>
    <td data-label="System">Ethene (C2H4)</td>
-   <td class="num" data-label="Atoms">—</td>
+   <td class="num" data-label="Atoms">6</td>
    <td class="num" data-label="Runs">50</td>
    </tr>
    </tbody></table></div>
-   <p class="bench-note">A dash means the problem file does not state an atom count.</p>
    </section>
 #+end_export
 

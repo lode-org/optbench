@@ -1,5 +1,7 @@
 # OptBench
 
+[![kitline](https://img.shields.io/badge/kitline-project-blue)](https://github.com/leidarljos/kitline)
+
 OptBench compares geometry optimizers, saddle searches, and global optimization on a fixed set of problems. Chill, Stevenson, Ruehle, Shang, Xiao, Farrell, Wales, and Henkelman set the suite out in J. Chem. Theory Comput. 2014, 10, 5476-5482 (doi:10.1021/ct5008718). The 2014 tables are at <https://theory.cm.utexas.edu/benchmarks/>. This repository is a replay of that suite. The public board is <https://lode-org.github.io/optbench/>.
 
 A problem file under `problems/` is TOML. It states the potential, the stopping rule, and the keys a result must carry. The JSON schemas are under `contract/`, and `contract/README.md` lists them. A result is one `benchmark.dat`: the first whitespace on a line splits the key from the value. The geometries are already in this clone, under `inputs/`. A campaign reads them from `inputs/manifest.jsonl`. Nothing else has to be downloaded to run a problem that ships here.
@@ -26,7 +28,7 @@ A committed campaign or asv row keeps the label it was recorded with, so `oracle
 For a first command, `docs/orgmode/tutorial.org` runs without a compiled client: two Atomic Simulation Environment (ASE) optimizers on 100 Lennard-Jones 38 starts, scored and plotted.
 It is the Tutorial page on the site.
 
-`uv run optbench board` reads `results/campaign` and `results/asv` and writes `results/board` plus the v2 table on the Board page. It does not start a search. A band method is ranked on the harness force-call total across every image, and the per-image mean is a second column from that same total. A ranked row is one code, one version, and one stock method. Older full versions stay in the same tables. A run that is both a campaign file and an asv track is one row, with the source kept as a column. A row that used fewer starts than the problem's full set stays off the ranked table. An asv result that covers one start stays out of the ranked mean.
+`uv run optbench board` reads `results/campaign` and `results/asv` and writes `results/board` plus the v2 table on the Board page. It does not start a search. A band method is ranked on the harness force-call total across every image, and the per-image mean is a second column from that same total. A ranked row is one code, one version, and one method. Adjusted settings rank, and the tuning column shows which settings the row used. Older full versions stay in the same tables. A run that is both a campaign file and an asv track is one row, with the source kept as a column. A row that used fewer starts than the problem's full set stays off the ranked table. An asv result that covers one start stays out of the ranked mean.
 
 `uv run optbench board --output DIR` writes the JSON, the SVG plots, and the Board page include `v2-board.org` under `DIR`.
 It leaves `docs/` as it was.
@@ -149,19 +151,17 @@ uv run optbench run minimization/lj38 pele/lj38-lbfgs \
   --output results/campaign/pele-lj38-lbfgs.dat
 ```
 
-Sella 2.6.0 needs `sella==2.6.0` and ASE. The stop is the Euclidean norm of the force at 0.001, or 1000 steps, on 200 geometries, with cutoff 40 and the archived trust-region numbers:
+Sella 2.6.0 needs `sella==2.6.0` and ASE. The findings row is the constructor default, stopped at force norm 0.001 or 1000 steps. The geometry set has 200 starts and the cutoff is 40.
 
 ```bash
-uv run optbench/sella_lj38.py \
-  --coords inputs/sha256/bda818f7fd3c2ee47ad4d4fd74524881814544c1a805054656f612724d9d5ce6/coords-con.tar.gz \
-  --output sella.dat \
+uv run --group campaign optbench run tsopt/LJ38 sella/lj38-ts-default \
   --workers 4 \
-  --version 2.6.0
+  --output results/campaign/sella-2.6.0-lj38-ts-default.dat
 ```
 
-The recorded file is `results/campaign/sella-2.6.0-ts-lj38.dat`: mean 93, two starts at the step cap. Sella 0.1.1 was mean 69.55 with none failed. Those 0.1.1 rows stay in the same tables as the later rows.
+The recorded file is `results/campaign/sella-2.6.0-lj38-ts-default.dat`: mean 69, with no failed start. Sella 0.1.1 was mean 69.55 with none failed. Those 0.1.1 rows stay in the same tables as the later rows.
 
-ASE 3.29.0 and Sella 2.6.0 templates live under `templates/ase/` and `templates/sella/`. A default row is the library constructor. An adjusted row is the archived script when one exists, and it stays off the ranked table. Force calls are calculator evaluations counted by the harness, for both codes. The ranked set is:
+ASE 3.29.0 and Sella 2.6.0 templates live under `templates/ase/` and `templates/sella/`. A default row is the library constructor. An adjusted row is the archived script when one exists, and it stays on the ranked table. The tuning column shows the settings. Force calls are calculator evaluations counted by the harness, for both codes. The ranked set is:
 
 ```bash
 uv run --group campaign optbench campaign-ase --workers 4 --output-dir results/campaign
@@ -364,3 +364,53 @@ A score taken from the board also names its code, its version, and its template 
 ## Contributing
 
 [CONTRIBUTING.md](CONTRIBUTING.md) lists the checks that a pull request runs and where a newsfragment goes.
+
+## Contributing with kitline
+
+A kit is an mbox of the commits plus a bundle of those same commits.
+
+Stamp the message file, then commit the text the stamp prints.
+
+```bash
+kitline stamp -F msg > stamped
+git commit -F stamped
+```
+
+`kitline stamp -F msg` reads `msg` and prints that message with one `Kitline-Change` trailer.
+One commit carries one trailer.
+
+Each review round grades the heads against `main` and reads the trailer.
+
+```bash
+kitline triage . --trunk main --out plan.org
+kitline track
+```
+
+`kitline triage . --trunk main --out plan.org` writes `plan.org` from the checkout.
+DROP is already upstream.
+STACKS groups the heads that remain.
+ORDER lists a parent before its child.
+`kitline track` prints the `Kitline-Change` id on `HEAD`.
+A revision argument names the commit to read.
+
+A new optimizer row starts from a pin in `codes/registry.toml` and a template under `templates/`.
+`optbench/campaign.py` loads `templates/<id>.toml`.
+The template needs `id` and `engine`.
+`run` follows `engine` to a runner in that module, or to `optbench.engines.find` for a module in `optbench/engines`.
+The problem file under `problems/` states the stop and the geometries.
+The template states the client.
+A module in `optbench/engines` exposes `ENGINE`, `available`, and `run`.
+`optbench/engines/__init__.py` imports those modules and registers them in `_MODULES` and `ENGINES`.
+The pin is a separate entry in `codes/registry.toml`.
+The template is a separate file under `templates/`.
+`uv run optbench run PROBLEM TEMPLATE` writes `./benchmark.dat` on every start in the problem.
+`uv run optbench run PROBLEM TEMPLATE --output results/campaign/NAME.dat` writes that file under `results/campaign/`.
+`optbench/board.py` reads the files in `results/campaign` and the tracks in `results/asv`.
+`uv run python -m optbench.site` writes the rank tables under `docs/include/` and `docs/orgmode/generated/`.
+`uv run optbench check` compares those tables with the board.
+It fails when the template `code` and `commit` name no pin in `codes/registry.toml`.
+`docs/asv.md` lists the steps that add an asv track for the pin.
+`uv run optbench board` writes the ranked table.
+A ranked row is one code, one version, and one method or preset. Adjusted settings stay on the ranked table.
+A row with fewer starts than the problem's full set stays off the ranked table.
+`docs/design/par2.md` defines `tuning`. Adjusted settings stay on the ranked table.
