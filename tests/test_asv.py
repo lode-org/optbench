@@ -157,7 +157,7 @@ def test_asv_commands_name_the_committed_machine():
     assert checked >= 6
     steps = (ROOT / "docs" / "asv.md").read_text(encoding="utf-8")
     assert f"7. `{launch} machine --yes --machine {name}` once on the machine." in steps
-    assert f"The committed machine is `{name}`." in steps
+    assert f"The stored machine is `{name}`." in steps
     assert f"8. `{launch} run --machine {name} <commit>^! -b YourClass`." in steps
 
 
