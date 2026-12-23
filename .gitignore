@@ -21,3 +21,11 @@ results/lammpsneb-asv/
 results/campaign/*.parts/
 results/campaign/work/
 results/campaign/geometries/
+
+# Restored from Hugging Face by optbench/cell_tips.py
+/results/asv/benchmarks.json
+/results/campaign/rgsaddle-0.2.2-saddle-dimer-fire.v2.json
+/results/campaign/rgsaddle-0.2.2-saddle-dimer-lbfgs.v2.json
+/results/campaign/rgsaddle-0.2.2-saddle-dimer-rotskip.starts.jsonl
+/results/campaign/rgsaddle-0.2.2-saddle-dimer-rotskip.v2.json
+/results/campaign/rgsaddle-0.2.2-saddle-lanczos.v2.json
