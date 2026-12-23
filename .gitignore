@@ -15,3 +15,23 @@ docs/source/generated/
 results/rgsaddle-asv/
 results/campaign/work/
 results/campaign/geometries/
+
+# Restored from Hugging Face by optbench/cell_tips.py
+/results/asv/benchmarks.json
+/results/campaign/rgsaddle-0.2.2-saddle-dimer-fire-tuned.v2.json
+/results/campaign/rgsaddle-0.2.2-saddle-dimer-fire.v2.json
+/results/campaign/rgsaddle-0.2.2-saddle-dimer-lbfgs-tuned.starts.jsonl
+/results/campaign/rgsaddle-0.2.2-saddle-dimer-lbfgs-tuned.v2.json
+/results/campaign/rgsaddle-0.2.2-saddle-dimer-lbfgs.v2.json
+/results/campaign/rgsaddle-0.2.2-saddle-dimer-rotskip-tuned.starts.jsonl
+/results/campaign/rgsaddle-0.2.2-saddle-dimer-rotskip-tuned.v2.json
+/results/campaign/rgsaddle-0.2.2-saddle-dimer-rotskip.starts.jsonl
+/results/campaign/rgsaddle-0.2.2-saddle-dimer-rotskip.v2.json
+/results/campaign/rgsaddle-0.2.2-saddle-lanczos-tuned.starts.jsonl
+/results/campaign/rgsaddle-0.2.2-saddle-lanczos-tuned.v2.json
+/results/campaign/rgsaddle-0.2.2-saddle-lanczos.v2.json
+/results/campaign/saddlesearchjl-0.0.2-saddle-bb.starts.jsonl
+/results/campaign/saddlesearchjl-0.0.2-saddle-ode.starts.jsonl
+/results/campaign/saddlesearchjl-0.0.2-saddle-static.starts.jsonl
+/results/campaign/saddlesearchjl-0.0.2-saddle-superlinear-tuned.starts.jsonl
+/results/campaign/saddlesearchjl-0.0.2-saddle-superlinear.starts.jsonl
