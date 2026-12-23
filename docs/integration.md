@@ -1,19 +1,19 @@
 # Integration
 
-Branch `integration/v2-board`, started from `design/v2-hardening` `b64538628ce060894f7ccb4c41e6f353be3fa5ca`.
+Branch `integration/v2-board`, started from `design/v2-hardening` `13d1122ad853a6aec724791bbd22cf5916a240c7`.
 Merges are `git merge` with no rebase and no force-push.
 `entries/rgmin-fixes` was not on origin when `entries/rgmin` and `entries/rgsaddle-minmode` were merged.
 It was merged when it appeared, after those two, without rewriting them.
 
 | Order | Branch | Tip | Result |
 | --- | --- | --- | --- |
-| 1 | `entries/ase-sella-v2` | `ade7c5132e47bb4008b9d4c8ddb26492e9e7287d` | already in `design/v2-hardening` |
-| 2 | `cursor/eon-develop-asv-dee4` | `c4dde48c2d8171991a931ebab95fa59a68308017` | already in `design/v2-hardening` |
-| 3 | `entries/eon-full` | `f00867a5eb6a050c46e282143f8ab88f5646af9b` | already in `design/v2-hardening` |
-| 4 | `entries/rgmin` | `bddbe2ddbac6606357b9043b41612ec337539a00` | merged |
-| 5 | `entries/rgmin-fixes` | `5960e693f7d543f9498c81e62d467961b858ca0f` | merged after `entries/rgsaddle-minmode` |
-| 6 | `entries/rgsaddle-minmode` | `cd6151590c09545fc158b9f46e2317047ec4c600` | merged |
-| 7 | `entries/rgsaddle-neb` | `20a9361de70db2d444d6747431e66ae1aa7f217f` | already in `design/v2-hardening` |
+| 1 | `entries/ase-sella-v2` | `7b912376269377c63561f3579ef78b591414a707` | already in `design/v2-hardening` |
+| 2 | `cursor/eon-develop-asv-dee4` | `a1c9b57f554b336c1136e7b3158d41ad59b5d1d2` | already in `design/v2-hardening` |
+| 3 | `entries/eon-full` | `3f1734ddde739c1de4d925e7669ad58ecc112781` | already in `design/v2-hardening` |
+| 4 | `entries/rgmin` | `51c1543c0cc02c9a52f830b60103eed39d830317` | merged |
+| 5 | `entries/rgmin-fixes` | `5f9e09e82d3ff87d9d324595fed91876822c514a` | merged after `entries/rgsaddle-minmode` |
+| 6 | `entries/rgsaddle-minmode` | `1716c4afcc6e03925560c81d674d257ed367a8b6` | merged |
+| 7 | `entries/rgsaddle-neb` | `d3dbe0173d703372a1f7059eab4489e0c9e79b5d` | already in `design/v2-hardening` |
 | 8 | `entries/ase-sella-full` | absent | not on origin |
 | 9 | `entries/eon-develop-full` | absent | not on origin |
 

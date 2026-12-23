@@ -921,7 +921,7 @@ def test_the_current_ase_benchmark_records_the_band_total():
             "-C",
             str(root),
             "show",
-            "806ecaca75a456ba67e7f95621c51ab84e94adaf:benchmarks/bench_ase_sella.py",
+            "192ca24b7e1175c4caec597d75f919763e0334ce:benchmarks/bench_ase_sella.py",
         ],
         text=True,
     )

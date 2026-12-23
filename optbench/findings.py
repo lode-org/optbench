@@ -104,20 +104,20 @@ SAMPLE_N = {
 }
 
 SHA = {
-    "main": "883b4153baa013b52de36c4512f0859bea15dc35",
-    "cells/optim/min": "f3cf41d74f73fb2ffb3b5199291c90a4743a1000",
-    "cells/optim/ts": "3c03653c03cd714cd42db7e68d165c5158f40457",
-    "cells/optim/saddle-pt-repro": "b60e4596c60931ce37347442b3bcc59c8877c4e7",
-    "cells/pele/min": "5bb7c3801f52b697c48ada5811c5f766dd81a23d",
-    "cells/pele/go": "0528a37b8ff6e54805b9fa75345ee3c40b756a5d",
-    "cells/pele/ts": "158d27812f76160469f6134a14eda16e4ab151e1",
-    "cells/pele/ts-repro": "54ac7e7a1aa6581c261c17fc2c52a20e77121911",
-    "cells/softsaddle/ts-reps": "bd1a5c9fc2685f5876266d53715accb31a049e73",
-    "entries/eon-svn-htst": "715bc521c827f1f18102c1c027d99d0d8624b0fb",
-    "entries/eon-svn-lane-a": "c140d970f659ba27d6048130f0e67fa02944bd7a",
-    "cells/gmin/go-paper": "71f366d9e50b7eedcdc22c75ab0cbba0188d578c",
-    "cells/gmin/go": "7e49bdf6da152047d721dc206bd2d526cfcdd189",
-    "infra/aladatom-repro": "d3a28c98d4f544aa3f79876028f95d7e352fd17b",
+    "main": "e90bf744ea42de50bd904bb328771d96ad8d3ff6",
+    "cells/optim/min": "ef255c9adda33f7a67ebd6890bd2174c8a78fa25",
+    "cells/optim/ts": "3752e275e6f895e9632524bcb0d4300c982d0701",
+    "cells/optim/saddle-pt-repro": "f0a4a89e96a490bad5083a59b49225a83d0283b3",
+    "cells/pele/min": "8453c67183433d321b824e46f7c442ee3418e9c2",
+    "cells/pele/go": "6a72af95f9696af46f79ee8fb839d306110ef675",
+    "cells/pele/ts": "c5578f56e6217014cb54dc886c22dcd3fbe6d13e",
+    "cells/pele/ts-repro": "b3d011b700d2ec0f9044c011c692b84928b7c27a",
+    "cells/softsaddle/ts-reps": "c9a99395238b76265ba40c93a7f16b0bd07690b9",
+    "entries/eon-svn-htst": "c98b49d78d10ed5d2cf153420a5d430af2d0c511",
+    "entries/eon-svn-lane-a": "448f4bdca23f4d15a39228853646df95dc635091",
+    "cells/gmin/go-paper": "5c43b1d6dfa25629edcd8abbab132174b208ada5",
+    "cells/gmin/go": "0b754a1976e78249099a21f738b6aa1b1e9ac64a",
+    "infra/aladatom-repro": "02ee3f6b14656e8be4c9469507001af933867b40",
 }
 
 # Exact-setup campaigns. kind is dat, screen, or htst.

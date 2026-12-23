@@ -12,7 +12,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-SERIES_BASE = "9cd4ea7b3e7c11591bede7aabb1e3c1a5406f0e8"
+SERIES_BASE = "018044af9b74aca16550a9adc4fe3fcb2fc78dc5"
 
 
 def _git(repo: Path, *args: str) -> str:
