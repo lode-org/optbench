@@ -5,5 +5,5 @@
 # from optbench.project_version import cog_out
 # cog_out(cog, '__version__ = "{version}"')
 # ]]]
-__version__ = "0.0.0"
+__version__ = "0.1.0"
 # [[[end]]]

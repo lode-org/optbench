@@ -8,6 +8,8 @@ message: >-
   synopsis. The file records those extra fields without a publisher
   check. Later suites stay outside that claim.
 title: OptBench
+version: 0.1.0
+date-released: 2026-12-23
 type: software
 authors:
   - family-names: Goswami

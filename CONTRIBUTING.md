@@ -66,6 +66,15 @@ Each pull request adds one short Markdown file under `newsfragments/`.
 Name the file by date and topic, for example `newsfragments/20261105-citation.md`.
 Say what changed, in a few sentences, for a reader of the site or a user of the `optbench` command.
 
+## Releases
+
+A release has a version number and a signed tag `vX.Y.Z` on `main`.
+
+1. Set `version` in `pyproject.toml`, write the copies with the cog command above and `uv.lock` with `uv lock`.
+2. Set `version` and `date-released` in `CITATION.cff`.
+3. Move the notes under `newsfragments/` into [CHANGELOG.md](CHANGELOG.md) and delete those files.
+4. Wait for the checks on `develop`, move `main` to the same commit and tag it.
+
 ## Scores and codes
 
 A new score comes from one `benchmark.dat`.
