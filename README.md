@@ -41,7 +41,7 @@ It does not score the campaigns again.
 The default write is `results/board/plots`, and the same run writes the pages copies under `docs/source/_static/board`.
 `uv run optbench board render --output DIR` writes only under `DIR`.
 `pixi run board-render` is the same command.
-The `board plots` job in `.github/workflows/board-plots.yml` runs it on a pull request and on a push to `main`, and uploads the thumbnails as the `board-plots` artifact.
+The `board plots` job in `.github/workflows/board-plots.yml` runs it on a pull request and on a push to `main` or `develop`, and uploads the thumbnails as the `board-plots` artifact.
 The pages workflow builds the site with `pixi run -e docs html`.
 That build draws the same thumbnails into `docs/build` and publishes them with the site.
 The public copies are at <https://lode-org.github.io/optbench/_static/board/>.

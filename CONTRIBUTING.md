@@ -13,7 +13,7 @@ Offer a pull request under that same license.
 
 ## Checks
 
-The check workflow in `.github/workflows/check.yml` runs on every pull request.
+The check workflow in `.github/workflows/check.yml` runs on every pull request and on a push to `main` or `develop`.
 Run the same commands from a clone before you push.
 
 ```bash
@@ -39,7 +39,7 @@ pixi run -e docs sitesize
 ```
 
 The board plots workflow in `.github/workflows/board-plots.yml` draws the PNG and WebP thumbnails and uploads them as `board-plots`.
-It runs on a pull request and on a push to `main`.
+It runs on a pull request and on a push to `main` or `develop`.
 
 ```bash
 uv run optbench board render
