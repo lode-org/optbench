@@ -346,6 +346,7 @@ It is the one place to ask about this repository and the site.
 A report about a score helps most when it names the problem id and the template id.
 It should also attach the `benchmark.dat` that the run wrote.
 A report about a client build also needs the version line that the client prints.
+A vulnerability goes to the address in [SECURITY.md](SECURITY.md) instead.
 
 ## Citation
 
@@ -364,6 +365,7 @@ A score taken from the board also names its code, its version, and its template 
 ## Contributing
 
 [CONTRIBUTING.md](CONTRIBUTING.md) lists the checks that a pull request runs and where a newsfragment goes.
+[CHANGELOG.md](CHANGELOG.md) lists the changes of each version.
 
 ## Contributing with kitline
 
