@@ -33,6 +33,7 @@ campaign = [
     "geodesic-interpolate @ git+https://github.com/virtualzx-nad/geodesic-interpolate.git@476aa041f562d37d5fb4121b86817a52d75e4c5d",
     "optking",
 ]
+store = ["huggingface-hub==2.8.0"]
 
 [build-system]
 requires = ["hatchling"]

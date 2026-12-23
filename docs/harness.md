@@ -19,7 +19,7 @@ asv's machine fields `os`, `arch`, `cpu`, `num_cpu`, and `ram` are `unspecified`
 
 ## Where the files are
 
-Problem statements are TOML under `problems/`. JSON schemas are under `contract/`. The campaign and asv results are in the Hugging Face dataset [HaoZeke/optbench-results](https://huggingface.co/datasets/HaoZeke/optbench-results). `uv run optbench results fetch` restores them under `results/`, and `uv run optbench results push` uploads new results and records the new revision in `results/store.toml`. `contract/README.md` is the list. `optbench.result/v1` is the first board. `optbench.result/v2` is the harness score.
+Problem statements are TOML under `problems/`. JSON schemas are under `contract/`. The campaign and asv results are in the Hugging Face dataset [HaoZeke/optbench-results](https://huggingface.co/datasets/HaoZeke/optbench-results). `uv run optbench results fetch` restores them under `results/`, and `uv run --group store optbench results push` uploads new results and records the new revision in `results/store.toml`. `contract/README.md` is the list. `optbench.result/v1` is the first board. `optbench.result/v2` is the harness score.
 
 ## Force calls
 

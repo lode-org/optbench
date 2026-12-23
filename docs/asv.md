@@ -65,7 +65,7 @@ The asv result files live in the Hugging Face dataset [HaoZeke/optbench-results]
    The stored file is the run without `--quick`.
    A new label passes the same label to `asv run --machine` and writes `results/asv/<label>/`.
    It does not replace `results/asv/xeon-8c`.
-9. Upload the new files with `uv run optbench results push`. The run writes them to `results/asv/<label>/` and updates `results/asv/benchmarks.json`. The push pins the new dataset revision in `results/store.toml`, and that pin is committed.
+9. Upload the new files with `uv run --group store optbench results push`. The run writes them to `results/asv/<label>/` and updates `results/asv/benchmarks.json`. The push pins the new dataset revision in `results/store.toml`, and that pin is committed.
 10. Score with `asv.results.iter_results` and `Results.get_result_value`, then `score_v2`. `optbench.asv_score` does that for the quadratic sample. Parameter strings in the result JSON are wrapped in `repr` quotes; the reader unwraps them with `ast.literal_eval`. `uv run optbench statistics` refuses to write a document when those tracks are absent. It also refuses when `--machine` is not given and more than one machine directory has quadratic tracks, and the machine directory it reads has to hold one quadratic result.
 
 `benchmarks/pending.py` has one skipped class per registry code, named `Pending` and the code.
