@@ -86,9 +86,6 @@ def failure_of(record: dict, cap: int | None) -> str | None:
         label = classify_failure(reasons, None if result in (None, "") else str(result))
         if label is not None:
             return label
-    label = record.get("failure")
-    if label in CLASSES:
-        return str(label)
     calls = float(record["force_calls"])
     if cap is not None and calls >= cap:
         return "cap"
