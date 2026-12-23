@@ -193,30 +193,6 @@ L -3.5 0
     </g>
    </g>
    <g id="line2d_17">
-    <path d="M 67.480419 37.356079 
-L 172.270795 37.356079 
-L 172.270795 37.356079 
-L 277.061172 37.356079 
-L 277.061172 37.356079 
-L 381.851548 37.356079 
-L 381.851548 37.356079 
-L 486.641925 37.356079 
-L 486.641925 37.356079 
-" clip-path="url(#pdc0ee034fb)" style="fill: none; stroke: #0f6e6e; stroke-width: 1.5; stroke-linecap: square"/>
-   </g>
-   <g id="line2d_18">
-    <path d="M 67.480419 261.277656 
-L 172.270795 261.277656 
-L 172.270795 261.277656 
-L 277.061172 261.277656 
-L 277.061172 252.320793 
-L 381.851548 252.320793 
-L 381.851548 189.622751 
-L 486.641925 189.622751 
-L 486.641925 122.446278 
-" clip-path="url(#pdc0ee034fb)" style="fill: none; stroke: #9a3412; stroke-width: 1.5; stroke-linecap: square"/>
-   </g>
-   <g id="line2d_19">
     <path d="M 67.480419 261.277656 
 L 172.270795 261.277656 
 L 172.270795 261.277656 
@@ -226,6 +202,30 @@ L 381.851548 261.277656
 L 381.851548 261.277656 
 L 486.641925 261.277656 
 L 486.641925 212.014909 
+" clip-path="url(#pdc0ee034fb)" style="fill: none; stroke: #0f6e6e; stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_18">
+    <path d="M 67.480419 261.277656 
+L 172.270795 261.277656 
+L 172.270795 261.277656 
+L 277.061172 261.277656 
+L 277.061172 261.277656 
+L 381.851548 261.277656 
+L 381.851548 261.277656 
+L 486.641925 261.277656 
+L 486.641925 261.277656 
+" clip-path="url(#pdc0ee034fb)" style="fill: none; stroke: #9a3412; stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_19">
+    <path d="M 67.480419 261.277656 
+L 172.270795 261.277656 
+L 172.270795 261.277656 
+L 277.061172 261.277656 
+L 277.061172 252.320793 
+L 381.851548 252.320793 
+L 381.851548 189.622751 
+L 486.641925 189.622751 
+L 486.641925 122.446278 
 " clip-path="url(#pdc0ee034fb)" style="fill: none; stroke: #1e3a5f; stroke-width: 1.5; stroke-linecap: square"/>
    </g>
    <g id="line2d_20">
@@ -241,15 +241,15 @@ L 486.641925 261.277656
 " clip-path="url(#pdc0ee034fb)" style="fill: none; stroke: #3f6212; stroke-width: 1.5; stroke-linecap: square"/>
    </g>
    <g id="line2d_21">
-    <path d="M 67.480419 261.277656 
-L 172.270795 261.277656 
-L 172.270795 261.277656 
-L 277.061172 261.277656 
-L 277.061172 261.277656 
-L 381.851548 261.277656 
-L 381.851548 261.277656 
-L 486.641925 261.277656 
-L 486.641925 261.277656 
+    <path d="M 67.480419 37.356079 
+L 172.270795 37.356079 
+L 172.270795 37.356079 
+L 277.061172 37.356079 
+L 277.061172 37.356079 
+L 381.851548 37.356079 
+L 381.851548 37.356079 
+L 486.641925 37.356079 
+L 486.641925 37.356079 
 " clip-path="url(#pdc0ee034fb)" style="fill: none; stroke: #6b21a8; stroke-width: 1.5; stroke-linecap: square"/>
    </g>
    <g id="line2d_22">
@@ -321,7 +321,7 @@ L 356.6575 165.351406
 " style="fill: none; stroke: #0f6e6e; stroke-width: 1.5; stroke-linecap: square"/>
     </g>
     <g id="text_15">
-     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="363.0575" y="168.151406" transform="rotate(-0 363.0575 168.151406)">PyAMFF (0.1.0-beta) · Rprop</text>
+     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="363.0575" y="168.151406" transform="rotate(-0 363.0575 168.151406)">PyAMFF (0.1.0-beta) · Adam</text>
     </g>
     <g id="line2d_26">
      <path d="M 340.6575 177.352031 
@@ -332,7 +332,7 @@ L 356.6575 177.352031
 " style="fill: none; stroke: #9a3412; stroke-width: 1.5; stroke-linecap: square"/>
     </g>
     <g id="text_16">
-     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="363.0575" y="180.152031" transform="rotate(-0 363.0575 180.152031)">PyAMFF (0.1.0-beta) · LBFGS</text>
+     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="363.0575" y="180.152031" transform="rotate(-0 363.0575 180.152031)">PyAMFF (0.1.0-beta) · Adam force</text>
     </g>
     <g id="line2d_27">
      <path d="M 340.6575 189.352656 
@@ -343,7 +343,7 @@ L 356.6575 189.352656
 " style="fill: none; stroke: #1e3a5f; stroke-width: 1.5; stroke-linecap: square"/>
     </g>
     <g id="text_17">
-     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="363.0575" y="192.152656" transform="rotate(-0 363.0575 192.152656)">PyAMFF (0.1.0-beta) · Adam</text>
+     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="363.0575" y="192.152656" transform="rotate(-0 363.0575 192.152656)">PyAMFF (0.1.0-beta) · LBFGS</text>
     </g>
     <g id="line2d_28">
      <path d="M 340.6575 201.353281 
@@ -354,7 +354,7 @@ L 356.6575 201.353281
 " style="fill: none; stroke: #3f6212; stroke-width: 1.5; stroke-linecap: square"/>
     </g>
     <g id="text_18">
-     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="363.0575" y="204.153281" transform="rotate(-0 363.0575 204.153281)">n2p2 (2.3.0) · Kalman energy</text>
+     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="363.0575" y="204.153281" transform="rotate(-0 363.0575 204.153281)">PyAMFF (0.1.0-beta) · LBFGS force</text>
     </g>
     <g id="line2d_29">
      <path d="M 340.6575 213.353906 
@@ -365,7 +365,7 @@ L 356.6575 213.353906
 " style="fill: none; stroke: #6b21a8; stroke-width: 1.5; stroke-linecap: square"/>
     </g>
     <g id="text_19">
-     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="363.0575" y="216.153906" transform="rotate(-0 363.0575 216.153906)">PyAMFF (0.1.0-beta) · Adam force</text>
+     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="363.0575" y="216.153906" transform="rotate(-0 363.0575 216.153906)">PyAMFF (0.1.0-beta) · Rprop</text>
     </g>
     <g id="line2d_30">
      <path d="M 340.6575 225.354531 
@@ -387,7 +387,7 @@ L 356.6575 237.355156
 " style="fill: none; stroke: #0f6e6e; stroke-width: 1.5; stroke-linecap: square"/>
     </g>
     <g id="text_21">
-     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="363.0575" y="240.155156" transform="rotate(-0 363.0575 240.155156)">PyAMFF (0.1.0-beta) · LBFGS force</text>
+     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="363.0575" y="240.155156" transform="rotate(-0 363.0575 240.155156)">n2p2 (2.3.0) · Kalman energy</text>
     </g>
     <g id="line2d_32">
      <path d="M 340.6575 249.355781 

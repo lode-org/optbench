@@ -14,7 +14,7 @@ import math
 import random
 import statistics
 
-from .failures import FAILURES, failure_tally
+from .failures import CATALOG_FAILURES, FAILURES, failure_tally
 
 RATE_Z = 1.959963984540054
 PAR_FACTOR = 2
@@ -364,7 +364,8 @@ def score_v2(
             "includes_failures": True,
             "success_only_mean": (sum(finished) / len(finished)) if finished else None,
             **{f"n_{name}": tally[name] for name in FAILURES},
-            **({"n_wall": tally["wall"]} if tally["wall"] else {}),
+            **({"n_wall": tally["wall"]} if tally.get("wall") else {}),
+            **{f"n_{name}": tally[name] for name in CATALOG_FAILURES if tally.get(name)},
         }
     )
     return summary

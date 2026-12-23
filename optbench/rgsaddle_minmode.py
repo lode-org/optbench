@@ -155,7 +155,9 @@ def _load():
     lib.SellaConfig = SellaConfig
     lib.ConstraintsConfig = ConstraintsConfig
     lib.surface_fn = surface_fn
-    lib.rgsaddle_last_error.restype = ctypes.c_char_p
+    last_error = getattr(lib, "rgsaddle_last_error", None)
+    if last_error is not None:
+        last_error.restype = ctypes.c_char_p
     for name, restype, argtypes in (
         ("rgsaddle_minmode_create", ctypes.c_void_p, [ctypes.POINTER(MinModeConfig), ctypes.c_int64, ctypes.POINTER(ctypes.c_double), ctypes.POINTER(ctypes.c_double)]),
         ("rgsaddle_minmode_step", ctypes.c_int, [ctypes.c_void_p, surface_fn, ctypes.c_void_p, ctypes.POINTER(Report)]),
@@ -185,6 +187,14 @@ def _load():
 
 def _section(template: dict, name: str) -> dict:
     return ((template.get("ini") or {}).get(name) or {})
+
+
+def _last_error(lib) -> str:
+    fn = getattr(lib, "rgsaddle_last_error", None)
+    if fn is None:
+        return ""
+    text = fn()
+    return text.decode() if text else ""
 
 
 def _stored(root: Path, archive_path: str) -> Path:
@@ -266,6 +276,8 @@ def _outcome(reasons: list[str]) -> tuple[bool, str | None]:
 
 
 def _callback(lib, potential, dof: int):
+    import traceback
+
     errors: list[str] = []
 
     def surface(_user, req) -> int:
@@ -286,7 +298,7 @@ def _callback(lib, potential, dof: int):
                 gradients[sl] = np.asarray(gradient, dtype=np.float64)
             return 0
         except Exception as exc:
-            errors.append(repr(exc))
+            errors.append(f"{type(exc).__name__}: {exc}\n{traceback.format_exc()}")
             return -6
 
     wrapped = lib.surface_fn(surface)
@@ -533,6 +545,12 @@ def _potential_for(spec: dict, positions: np.ndarray, free: np.ndarray, cell: np
     return HarnessSurface(_bind(raw, positions, free, cell))
 
 
+def _raise_surface_error(name: str, errors: list[str]) -> None:
+    """Raise the first surface-callback failure before a record is returned."""
+    if errors:
+        raise RuntimeError(f"{name} surface callback failed: {errors[0]}")
+
+
 def _finite_point(point: np.ndarray) -> bool:
     return bool(np.all(np.isfinite(point)))
 
@@ -564,8 +582,7 @@ def _run_minmode(spec: dict) -> dict:
         np.ascontiguousarray(mode).ctypes.data_as(ctypes.POINTER(ctypes.c_double)),
     )
     if not session:
-        text = lib.rgsaddle_last_error()
-        detail = text.decode() if text else "null session"
+        detail = _last_error(lib) or "null session"
         raise RuntimeError(f"rgsaddle_minmode_create failed: {detail}")
     callback = _callback(lib, potential, dof)
     surface_errors: list[str] = []
@@ -652,6 +669,8 @@ def _run_minmode(spec: dict) -> dict:
                 record["verify_calls"] = int(potential.verify_calls)
             # Overlap is the mode-finder score. The Hessian index of the
             # unmoved guess is recorded and does not decide success.
+            # A surface error is raised before the record is returned.
+            _raise_surface_error(spec["name"], list(callback.errors))
             return record
         report = None
         max_steps = spec.get("max_steps")
@@ -680,6 +699,7 @@ def _run_minmode(spec: dict) -> dict:
     finally:
         lib.rgsaddle_minmode_free(session)
         del callback
+    _raise_surface_error(spec["name"], surface_errors)
     if solver_rc != OK and not _finite_point(point):
         reasons = ["solver"]
         success, failure = _outcome(reasons)
@@ -784,8 +804,7 @@ def _run_prfo(spec: dict) -> dict:
             masses.ctypes.data_as(ctypes.POINTER(ctypes.c_double)),
         )
     if not session:
-        text = lib.rgsaddle_last_error()
-        detail = text.decode() if text else "null session"
+        detail = _last_error(lib) or "null session"
         if constraints:
             lib.rgsaddle_constraints_free(constraints)
         raise RuntimeError(f"rgsaddle_sella_saddle_create failed: {detail}")
@@ -806,6 +825,7 @@ def _run_prfo(spec: dict) -> dict:
                 lib.rgsaddle_constraints_free(constraints)
             raise RuntimeError(f"rgsaddle_sella_saddle_seed_mode returned {seed_rc}")
     callback = _callback(lib, potential, dof)
+    surface_errors: list[str] = []
     converged = False
     steps = 0
     library_evals = 0
@@ -824,11 +844,14 @@ def _run_prfo(spec: dict) -> dict:
             if potential.calls == before:
                 break
         point = _position(lib, lib.rgsaddle_sella_saddle_position, session, dof)
+        surface_errors = list(callback.errors)
     finally:
         lib.rgsaddle_sella_saddle_free(session)
         if constraints:
             lib.rgsaddle_constraints_free(constraints)
         del callback
+    if surface_errors:
+        raise RuntimeError(f"{spec['name']} surface callback failed: {surface_errors[0]}")
     return _saddle_record(
         spec["name"],
         potential,
@@ -1146,6 +1169,10 @@ def _rng_restore(payload: dict):
 
 
 def _checkpoint_paths(output: Path) -> tuple[Path, Path]:
+    folder = os.environ.get("OPTBENCH_RGSADDLE_CHECKPOINT_DIR")
+    if folder:
+        path = Path(folder)
+        return path / "catalog.json", path / "searches.jsonl"
     return output.with_name(output.stem + ".header.json"), output.with_name(output.stem + ".partial.jsonl")
 
 
@@ -1328,8 +1355,9 @@ def _run_saddle_search(
             before_outer = potential.calls
             outcome = _dispatch(spec)
             climb = int(outcome.get("calls", outcome.get("force_calls", 0)))
-            if int(outcome.get("step_calls_max") or 0) > step_ceiling or climb > climb_cap:
-                raise RuntimeError(f"{spec['name']} climbed past the step ceiling {step_ceiling} or the cap {climb_cap}")
+            past_step = int(outcome.get("step_calls_max") or 0) > step_ceiling
+            if climb > climb_cap:
+                raise RuntimeError(f"{spec['name']} climbed past the cap {climb_cap}")
             record = {
                 "schema": "optbench.start/v2",
                 "start": spec["name"],
@@ -1350,7 +1378,10 @@ def _run_saddle_search(
             curvature = outcome.get("curvature")
             negative = curvature is not None and math.isfinite(float(curvature)) and float(curvature) < 0.0
             saved_point = None
-            if outcome.get("converged") and negative and _finite_point(np.asarray(outcome["x"])):
+            if past_step:
+                # A step past the ceiling is divergence. The search is kept.
+                record["reasons"] = ["divergence"]
+            elif outcome.get("converged") and negative and _finite_point(np.asarray(outcome["x"])):
                 raw_eigenvalues, vectors = _hessian_spectrum(potential, outcome["x"])
                 # Free atoms of the island are pinned by the substrate.
                 # Their Hessian is not a free-cluster null space.
@@ -1535,9 +1566,10 @@ def _run_saddle_search(
         output.with_suffix(".v2.json").write_text(
             json.dumps(document, indent=2, sort_keys=True) + "\n", encoding="utf-8"
         )
-    header_path, partial_path = _checkpoint_paths(output)
-    partial_path.unlink(missing_ok=True)
-    header_path.unlink(missing_ok=True)
+    if not os.environ.get("OPTBENCH_RGSADDLE_CHECKPOINT_DIR"):
+        header_path, partial_path = _checkpoint_paths(output)
+        partial_path.unlink(missing_ok=True)
+        header_path.unlink(missing_ok=True)
     return {
         "force_calls": statistics.fmean(totals) if totals else None,
         "nfailed": failed_reps,
