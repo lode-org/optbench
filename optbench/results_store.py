@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import http.client
 import json
 import os
 import tempfile
@@ -21,6 +22,7 @@ _USER_AGENT = "optbench-fetch"
 _WORKERS = 8
 _ATTEMPTS = 4
 _CHUNK = 1024 * 1024
+_TRANSIENT = (OSError, http.client.HTTPException)
 
 
 class FetchError(ValueError):
@@ -97,9 +99,9 @@ def _open(opener: urllib.request.OpenerDirector, url: str, label: str):
         except urllib.error.HTTPError as exc:
             if exc.code not in {429, 500, 502, 503, 504} or attempt == _ATTEMPTS - 1:
                 raise FetchError(f"{label} failed with HTTP {exc.code}") from exc
-        except urllib.error.URLError as exc:
+        except _TRANSIENT as exc:
             if attempt == _ATTEMPTS - 1:
-                raise FetchError(f"{label} failed: {exc.reason}") from exc
+                raise FetchError(f"{label} failed: {getattr(exc, 'reason', exc)}") from exc
         time.sleep(delay)
         delay *= 2
     raise FetchError(f"{label} failed")
@@ -223,6 +225,19 @@ def _download(dataset: str, revision: str, remote: RemoteFile, root: Path) -> No
             return
         raise FetchError(f"{remote.path} differs from the pinned dataset and was left unchanged")
     dest.parent.mkdir(parents=True, exist_ok=True)
+    delay = 1.0
+    for attempt in range(_ATTEMPTS):
+        try:
+            _stream(dataset, revision, remote, dest)
+            return
+        except _TRANSIENT as exc:
+            if attempt == _ATTEMPTS - 1:
+                raise FetchError(f"{remote.path} download failed: {exc}") from exc
+        time.sleep(delay)
+        delay *= 2
+
+
+def _stream(dataset: str, revision: str, remote: RemoteFile, dest: Path) -> None:
     quoted = urllib.parse.quote(remote.path, safe="/")
     url = f"{_RESOLVE}/{dataset}/resolve/{revision}/{quoted}"
     sha1 = hashlib.sha1()
@@ -242,6 +257,8 @@ def _download(dataset: str, revision: str, remote: RemoteFile, root: Path) -> No
                     sha1.update(chunk)
                     sha256.update(chunk)
                     written += len(chunk)
+        if written < remote.size:
+            raise http.client.IncompleteRead(b"", remote.size - written)
         if written != remote.size:
             raise FetchError(f"{remote.path} is {written} bytes, pinned size is {remote.size}")
         if remote.sha256 and sha256.hexdigest() != remote.sha256:
