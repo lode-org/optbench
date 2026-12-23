@@ -26,7 +26,6 @@ that used to fall through to ``divergence``, plus ``high_energy``.
 from __future__ import annotations
 
 FAILURES = ("crash", "divergence", "cap", "wrong_stationary")
-# ``wall`` is a time stop. The asv tracks store the four classes above.
 CATALOG_FAILURES = ("duplicate", "over_barrier", "disconnected", "high_energy")
 CLASSES = (*FAILURES, "wall", *CATALOG_FAILURES)
 ALL_FAILURES = CLASSES
@@ -64,7 +63,6 @@ def classify_failure(reasons: list[str], result: str | None = None) -> str | Non
 
 
 def _catalog_class(reasons: list[str], result: str | None) -> str | None:
-    """Catalog miss named by the reasons, or ``None``."""
     label = classify_failure(reasons, result)
     return label if label in CATALOG_FAILURES else None
 

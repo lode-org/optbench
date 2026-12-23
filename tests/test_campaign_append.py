@@ -1,8 +1,4 @@
-"""Record files are added once. A later commit cannot edit, delete, or rename one.
-
-The commit that moves the stored results to the Hugging Face dataset may
-delete those result files from git. ``results/store.toml`` marks that move.
-"""
+"""Record files are added once. A later commit cannot edit, delete, or rename one."""
 
 from __future__ import annotations
 
