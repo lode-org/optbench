@@ -1,0 +1,145 @@
+{
+  "repo_id": "HaoZeke/optbench-results",
+  "revision": "46158cad3481c7de189bb1f5e549a61d64fcd8fc",
+  "ref": "refs/heads/cells/rgsaddle/saddle-pt-repro",
+  "files": [
+    {
+      "path": "results/asv/benchmarks.json",
+      "stored_path": "cell-tips/cells/cp2k/band/results/asv/benchmarks.json",
+      "git_blob": "d6fbf60813ecfe2c1ac0f270ab24579aa6413a89",
+      "size": 10089417,
+      "sha256": "1fdad81774c86e5e481e69d131d11082f6c65939cb847e7a997f763fdb92823b",
+      "replaced_blob": "8a03cf590ceb91c3dd5c2f462854cbc5ab95906b"
+    },
+    {
+      "path": "results/campaign/rgsaddle-0.2.2-saddle-dimer-fire-tuned.starts.jsonl",
+      "stored_path": "cell-tips/cells/rgsaddle/saddle-pt-repro/results/campaign/rgsaddle-0.2.2-saddle-dimer-fire-tuned.starts.jsonl",
+      "git_blob": "2176289a6506784a78a9dec5c19101423d218bfe",
+      "size": 9356367,
+      "sha256": "b76e209d544c9ad2494319857433d66e9162292003235161bde4ffa869baf475",
+      "replaced_blob": "be8a3256668cb02f4a7be10611adcbcaa5d0ca3f"
+    },
+    {
+      "path": "results/campaign/rgsaddle-0.2.2-saddle-dimer-fire-tuned.v2.json",
+      "stored_path": "cell-tips/cells/rgsaddle/saddle-pt-repro/results/campaign/rgsaddle-0.2.2-saddle-dimer-fire-tuned.v2.json",
+      "git_blob": "7ae70e420f0ab820a4931f8ddc2c8e3283cc145e",
+      "size": 13851429,
+      "sha256": "48578c11ff3d39c720ea6320d376da6c5e6121edca70ea45262019b5755418ee"
+    },
+    {
+      "path": "results/campaign/rgsaddle-0.2.2-saddle-dimer-fire.starts.jsonl",
+      "stored_path": "cell-tips/cells/rgsaddle/saddle-pt-repro/results/campaign/rgsaddle-0.2.2-saddle-dimer-fire.starts.jsonl",
+      "git_blob": "6b0edab64f08818dea1c34f81ee5baa62df5b441",
+      "size": 9230997,
+      "sha256": "3f9c1fee5e299eafbdb391c94b68ff9e0c422575de61d6c6ffeac48892584ee5",
+      "replaced_blob": "bedd19948667680994c0a4e96d43cf9d778cddbd"
+    },
+    {
+      "path": "results/campaign/rgsaddle-0.2.2-saddle-dimer-fire.v2.json",
+      "stored_path": "cell-tips/cells/rgsaddle/saddle-pt-repro/results/campaign/rgsaddle-0.2.2-saddle-dimer-fire.v2.json",
+      "git_blob": "0ab23ed558650cfaf5e670f19fa7c9b2a8153559",
+      "size": 13729349,
+      "sha256": "285d7fc5a75f65afbdeec9f1119aeed8e434aeb728803f58e25dbcafbde40dc3"
+    },
+    {
+      "path": "results/campaign/rgsaddle-0.2.2-saddle-dimer-lbfgs-tuned.endpoints.npz",
+      "stored_path": "cell-tips/cells/rgsaddle/saddle-pt-repro/results/campaign/rgsaddle-0.2.2-saddle-dimer-lbfgs-tuned.endpoints.npz",
+      "git_blob": "76ca62fd2c47624835a995782ab79c1e4850c1a1",
+      "size": 22423757,
+      "sha256": "21fb1924dadf5c5690823fdadeaf9141a6ebba709318242818ca004e5da12e65"
+    },
+    {
+      "path": "results/campaign/rgsaddle-0.2.2-saddle-dimer-lbfgs-tuned.starts.jsonl",
+      "stored_path": "cell-tips/cells/rgsaddle/saddle-pt-repro/results/campaign/rgsaddle-0.2.2-saddle-dimer-lbfgs-tuned.starts.jsonl",
+      "git_blob": "65a40b48a19ca55b873e42eb90d4baa119ea272f",
+      "size": 13463301,
+      "sha256": "e955fac9af11ec9643b543c7daab9da6da71b5576b7579f98860903519e46ca8"
+    },
+    {
+      "path": "results/campaign/rgsaddle-0.2.2-saddle-dimer-lbfgs-tuned.v2.json",
+      "stored_path": "cell-tips/cells/rgsaddle/saddle-pt-repro/results/campaign/rgsaddle-0.2.2-saddle-dimer-lbfgs-tuned.v2.json",
+      "git_blob": "2626e6b380bfa6576f47aea6efbf819b8b330fca",
+      "size": 19064209,
+      "sha256": "03b7aef4c1562b9ce7ca47002352114fec4dd74c87612402e521c54ad53ba5a5"
+    },
+    {
+      "path": "results/campaign/rgsaddle-0.2.2-saddle-dimer-lbfgs.starts.jsonl",
+      "stored_path": "cell-tips/cells/rgsaddle/saddle-pt-repro/results/campaign/rgsaddle-0.2.2-saddle-dimer-lbfgs.starts.jsonl",
+      "git_blob": "c637ae8a6a09450c199a60e23aeb86ffb482ed42",
+      "size": 9261726,
+      "sha256": "0a48746b71c0f8c0f93882c64e739bdd4bba715fcfc2c2972e3ecc1dde6db25c",
+      "replaced_blob": "55583e587d175c363354886de98afc7b533e8b06"
+    },
+    {
+      "path": "results/campaign/rgsaddle-0.2.2-saddle-dimer-lbfgs.v2.json",
+      "stored_path": "cell-tips/cells/rgsaddle/saddle-pt-repro/results/campaign/rgsaddle-0.2.2-saddle-dimer-lbfgs.v2.json",
+      "git_blob": "7b9fa27c5147e84117ef5012a1504db68abc8c16",
+      "size": 13763752,
+      "sha256": "5a335fb4f1ecd99e5037b814f255286ba169a6e84e815a50fff622e1bace1734"
+    },
+    {
+      "path": "results/campaign/rgsaddle-0.2.2-saddle-dimer-rotskip-tuned.endpoints.npz",
+      "stored_path": "cell-tips/cells/rgsaddle/saddle-pt-repro/results/campaign/rgsaddle-0.2.2-saddle-dimer-rotskip-tuned.endpoints.npz",
+      "git_blob": "0684cd84da0a988214b61f3ca828073be9e9a77f",
+      "size": 14347125,
+      "sha256": "93be9befbbcb29c14cea8a380e7c20bf71d89524654958abad0e5cdbe9638403"
+    },
+    {
+      "path": "results/campaign/rgsaddle-0.2.2-saddle-dimer-rotskip-tuned.v2.json",
+      "stored_path": "cell-tips/cells/rgsaddle/saddle-pt-repro/results/campaign/rgsaddle-0.2.2-saddle-dimer-rotskip-tuned.v2.json",
+      "git_blob": "f362436cc2eaa3f83dfd10d412e6ad5adecb22cf",
+      "size": 8878284,
+      "sha256": "87d55fae3e40ee84a378efa8e26a2de30261ee8c2b12d204b6912aa024607eac"
+    },
+    {
+      "path": "results/campaign/rgsaddle-0.2.2-saddle-dimer-rotskip.endpoints.npz",
+      "stored_path": "cell-tips/cells/rgsaddle/saddle-pt-repro/results/campaign/rgsaddle-0.2.2-saddle-dimer-rotskip.endpoints.npz",
+      "git_blob": "2b22914e4928e54b3da9844217f1a9ddadae1a01",
+      "size": 14768633,
+      "sha256": "43ee318e59809af863b167f19c2c6536229f185d3868ec9bfa21f24235c092e4"
+    },
+    {
+      "path": "results/campaign/rgsaddle-0.2.2-saddle-dimer-rotskip.v2.json",
+      "stored_path": "cell-tips/cells/rgsaddle/saddle-pt-repro/results/campaign/rgsaddle-0.2.2-saddle-dimer-rotskip.v2.json",
+      "git_blob": "2bea6b1aea3bee6c962a81985f9246a597ae9266",
+      "size": 8504632,
+      "sha256": "d7b50c1064d4cae9aad26813407eb7e1f3fd9323cd09409149624f3f44b1193d"
+    },
+    {
+      "path": "results/campaign/rgsaddle-0.2.2-saddle-lanczos-tuned.endpoints.npz",
+      "stored_path": "cell-tips/cells/rgsaddle/saddle-pt-repro/results/campaign/rgsaddle-0.2.2-saddle-lanczos-tuned.endpoints.npz",
+      "git_blob": "91467a0c73ee72c85e7f78efa7ac1d7ce34340b2",
+      "size": 10989526,
+      "sha256": "ea1974d190f9631295d8c549e3738e9c3cffc8b6a136753ec8b65d3d399a63bb"
+    },
+    {
+      "path": "results/campaign/rgsaddle-0.2.2-saddle-lanczos-tuned.starts.jsonl",
+      "stored_path": "cell-tips/cells/rgsaddle/saddle-pt-repro/results/campaign/rgsaddle-0.2.2-saddle-lanczos-tuned.starts.jsonl",
+      "git_blob": "39deb798960b52fbeb5b5f3d44637ef2a9062be3",
+      "size": 11234635,
+      "sha256": "550d324b88ec0693ed581bd915d6d05ad2dbc1313dabfe7f3cdcc27781462d15"
+    },
+    {
+      "path": "results/campaign/rgsaddle-0.2.2-saddle-lanczos-tuned.v2.json",
+      "stored_path": "cell-tips/cells/rgsaddle/saddle-pt-repro/results/campaign/rgsaddle-0.2.2-saddle-lanczos-tuned.v2.json",
+      "git_blob": "51cc64ab51ef48b5c51d3f625a7ead0023abb7b5",
+      "size": 16263529,
+      "sha256": "72bbaa5423c2a278bdce423228c91e655ef010063d9714278bf34679581d33a7"
+    },
+    {
+      "path": "results/campaign/rgsaddle-0.2.2-saddle-lanczos.starts.jsonl",
+      "stored_path": "cell-tips/cells/rgsaddle/saddle-pt-repro/results/campaign/rgsaddle-0.2.2-saddle-lanczos.starts.jsonl",
+      "git_blob": "ee5b7341550335ea285d32caef783c60470ac380",
+      "size": 9806252,
+      "sha256": "be99dd1585481da299889764cb901571d6b7d04a25d86362cea46c7958b7d2e2",
+      "replaced_blob": "c7f7e183b76aee1371c293448107fbe5e9b07bca"
+    },
+    {
+      "path": "results/campaign/rgsaddle-0.2.2-saddle-lanczos.v2.json",
+      "stored_path": "cell-tips/cells/rgsaddle/saddle-pt-repro/results/campaign/rgsaddle-0.2.2-saddle-lanczos.v2.json",
+      "git_blob": "2dcfc8260bac0343ef400454473312e40e37e076",
+      "size": 14476881,
+      "sha256": "22138f98833dbe72f449bab2deef5115899e929c80d73e8c063d437288bab16d"
+    }
+  ]
+}
