@@ -1,6 +1,6 @@
 # ASE/Sella full-grid summary
 
-Commit `ade7c5132e47bb4008b9d4c8ddb26492e9e7287d`. PAR-2 is `score_v2` on tracked starts.
+Commit `7b912376269377c63561f3579ef78b591414a707`. PAR-2 is `score_v2` on tracked starts.
 
 | class | n | tracked | success | cap | divergence | wrong_stationary | crash | missing | mean | median | min | max | par2 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |

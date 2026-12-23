@@ -561,7 +561,7 @@
   },
   "ranked": [
     {
-      "asv_commit": "076234c0a46310ccd6d15d60aac0543aaee9198e",
+      "asv_commit": "a088869357763eb89bf1f49424fdd8438259cb54",
       "call_unit": "total",
       "cap": 10000,
       "code": "rgmin",
@@ -598,7 +598,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 8.35,
-      "path": "results/campaign/rgmin-f15726f1-morse-newton.dat; results/asv/076234c0a46310ccd6d15d60aac0543aaee9198e",
+      "path": "results/campaign/rgmin-f15726f1-morse-newton.dat; results/asv/a088869357763eb89bf1f49424fdd8438259cb54",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 8.35,
@@ -613,7 +613,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "9ab5db8c4bcd83bcb85d69fdc54d58fa5644ac4f",
+      "asv_commit": "36a3ba9c84c6b901b3d643aa584a2438488c1dd0",
       "call_unit": "total",
       "cap": 10000,
       "code": "rgmin",
@@ -650,7 +650,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 10.11,
-      "path": "results/campaign/rgmin-morse-dogleg.dat; results/asv/9ab5db8c4bcd83bcb85d69fdc54d58fa5644ac4f",
+      "path": "results/campaign/rgmin-morse-dogleg.dat; results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 10.11,
@@ -665,7 +665,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "076234c0a46310ccd6d15d60aac0543aaee9198e",
+      "asv_commit": "a088869357763eb89bf1f49424fdd8438259cb54",
       "call_unit": "total",
       "cap": 10000,
       "code": "rgmin",
@@ -702,7 +702,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 10.11,
-      "path": "results/campaign/rgmin-f15726f1-morse-dogleg.dat; results/asv/076234c0a46310ccd6d15d60aac0543aaee9198e",
+      "path": "results/campaign/rgmin-f15726f1-morse-dogleg.dat; results/asv/a088869357763eb89bf1f49424fdd8438259cb54",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 10.11,
@@ -764,7 +764,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "076234c0a46310ccd6d15d60aac0543aaee9198e",
+      "asv_commit": "a088869357763eb89bf1f49424fdd8438259cb54",
       "call_unit": "total",
       "cap": 10000,
       "code": "rgmin",
@@ -801,7 +801,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 26.87,
-      "path": "results/campaign/rgmin-f15726f1-morse-lbfgs-m20.dat; results/asv/076234c0a46310ccd6d15d60aac0543aaee9198e",
+      "path": "results/campaign/rgmin-f15726f1-morse-lbfgs-m20.dat; results/asv/a088869357763eb89bf1f49424fdd8438259cb54",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 26.87,
@@ -816,7 +816,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "9ab5db8c4bcd83bcb85d69fdc54d58fa5644ac4f",
+      "asv_commit": "36a3ba9c84c6b901b3d643aa584a2438488c1dd0",
       "call_unit": "total",
       "cap": 10000,
       "code": "rgmin",
@@ -853,7 +853,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 27.05,
-      "path": "results/campaign/rgmin-morse-lbfgs-m20.dat; results/asv/9ab5db8c4bcd83bcb85d69fdc54d58fa5644ac4f",
+      "path": "results/campaign/rgmin-morse-lbfgs-m20.dat; results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 27.05,
@@ -868,7 +868,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "076234c0a46310ccd6d15d60aac0543aaee9198e",
+      "asv_commit": "a088869357763eb89bf1f49424fdd8438259cb54",
       "call_unit": "total",
       "cap": 10000,
       "code": "rgmin",
@@ -905,7 +905,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 27.44,
-      "path": "results/campaign/rgmin-f15726f1-morse-diis.dat; results/asv/076234c0a46310ccd6d15d60aac0543aaee9198e",
+      "path": "results/campaign/rgmin-f15726f1-morse-diis.dat; results/asv/a088869357763eb89bf1f49424fdd8438259cb54",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 27.44,
@@ -920,7 +920,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "ade7c5132e47bb4008b9d4c8ddb26492e9e7287d",
+      "asv_commit": "7b912376269377c63561f3579ef78b591414a707",
       "call_unit": "total",
       "cap": 10000,
       "code": "Sella",
@@ -957,7 +957,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 28.89,
-      "path": "results/campaign/sella-2.6.0-morse-min-default.dat; results/asv/ade7c5132e47bb4008b9d4c8ddb26492e9e7287d",
+      "path": "results/campaign/sella-2.6.0-morse-min-default.dat; results/asv/7b912376269377c63561f3579ef78b591414a707",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 28.89,
@@ -972,7 +972,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "ade7c5132e47bb4008b9d4c8ddb26492e9e7287d",
+      "asv_commit": "7b912376269377c63561f3579ef78b591414a707",
       "call_unit": "total",
       "cap": 10000,
       "code": "ASE",
@@ -1009,7 +1009,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 28.91,
-      "path": "results/campaign/ase-3.29.0-morse-bfgslinesearch-default.dat; results/asv/ade7c5132e47bb4008b9d4c8ddb26492e9e7287d",
+      "path": "results/campaign/ase-3.29.0-morse-bfgslinesearch-default.dat; results/asv/7b912376269377c63561f3579ef78b591414a707",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 28.91,
@@ -1024,7 +1024,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "076234c0a46310ccd6d15d60aac0543aaee9198e",
+      "asv_commit": "a088869357763eb89bf1f49424fdd8438259cb54",
       "call_unit": "total",
       "cap": 10000,
       "code": "rgmin",
@@ -1061,7 +1061,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 33.22,
-      "path": "results/campaign/rgmin-f15726f1-morse-bb.dat; results/asv/076234c0a46310ccd6d15d60aac0543aaee9198e",
+      "path": "results/campaign/rgmin-f15726f1-morse-bb.dat; results/asv/a088869357763eb89bf1f49424fdd8438259cb54",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 33.22,
@@ -1123,7 +1123,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "1999eab667e0b9e0e4108c2d59c0fb9d9a6fadec",
+      "asv_commit": "8440383e5e8ca1581d443a11f58194c7fc4d9b3c",
       "call_unit": "total",
       "cap": 10000,
       "code": "GMIN",
@@ -1160,7 +1160,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 34.4,
-      "path": "results/campaign/gmin-df8da5992675-morse-lbfgs.dat; results/asv/1999eab667e0b9e0e4108c2d59c0fb9d9a6fadec",
+      "path": "results/campaign/gmin-df8da5992675-morse-lbfgs.dat; results/asv/8440383e5e8ca1581d443a11f58194c7fc4d9b3c",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 34.4,
@@ -1175,7 +1175,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "739fce9b10553193c9e8d49c56a7226020617bf5",
+      "asv_commit": "a81cccb63d314820fa4334dbff59c196154c92cf",
       "call_unit": "total",
       "cap": 10000,
       "code": "vc-SQNM",
@@ -1212,7 +1212,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 40.51,
-      "path": "results/campaign/vcsqnm-42416921-morse-ase.dat; results/asv/739fce9b10553193c9e8d49c56a7226020617bf5",
+      "path": "results/campaign/vcsqnm-42416921-morse-ase.dat; results/asv/a81cccb63d314820fa4334dbff59c196154c92cf",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 40.51,
@@ -1227,7 +1227,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "739fce9b10553193c9e8d49c56a7226020617bf5",
+      "asv_commit": "a81cccb63d314820fa4334dbff59c196154c92cf",
       "call_unit": "total",
       "cap": 10000,
       "code": "vc-SQNM",
@@ -1264,7 +1264,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 40.51,
-      "path": "results/campaign/vcsqnm-42416921-morse-sqnm.dat; results/asv/739fce9b10553193c9e8d49c56a7226020617bf5",
+      "path": "results/campaign/vcsqnm-42416921-morse-sqnm.dat; results/asv/a81cccb63d314820fa4334dbff59c196154c92cf",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 40.51,
@@ -1279,7 +1279,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "ade7c5132e47bb4008b9d4c8ddb26492e9e7287d",
+      "asv_commit": "7b912376269377c63561f3579ef78b591414a707",
       "call_unit": "total",
       "cap": 10000,
       "code": "ASE",
@@ -1316,7 +1316,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 41.78,
-      "path": "results/campaign/ase-3.29.0-morse-preconode12r-default.dat; results/asv/ade7c5132e47bb4008b9d4c8ddb26492e9e7287d",
+      "path": "results/campaign/ase-3.29.0-morse-preconode12r-default.dat; results/asv/7b912376269377c63561f3579ef78b591414a707",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 41.78,
@@ -1430,7 +1430,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "739fce9b10553193c9e8d49c56a7226020617bf5",
+      "asv_commit": "a81cccb63d314820fa4334dbff59c196154c92cf",
       "call_unit": "total",
       "cap": 10000,
       "code": "vc-SQNM",
@@ -1467,7 +1467,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 48.73,
-      "path": "results/campaign/vcsqnm-42416921-morse-vc.dat; results/asv/739fce9b10553193c9e8d49c56a7226020617bf5",
+      "path": "results/campaign/vcsqnm-42416921-morse-vc.dat; results/asv/a81cccb63d314820fa4334dbff59c196154c92cf",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 48.73,
@@ -1482,7 +1482,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "739fce9b10553193c9e8d49c56a7226020617bf5",
+      "asv_commit": "a81cccb63d314820fa4334dbff59c196154c92cf",
       "call_unit": "total",
       "cap": 10000,
       "code": "vc-SQNM",
@@ -1519,7 +1519,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 49.37,
-      "path": "results/campaign/vcsqnm-42416921-morse-ase-vc.dat; results/asv/739fce9b10553193c9e8d49c56a7226020617bf5",
+      "path": "results/campaign/vcsqnm-42416921-morse-ase-vc.dat; results/asv/a81cccb63d314820fa4334dbff59c196154c92cf",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 49.37,
@@ -1534,7 +1534,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "076234c0a46310ccd6d15d60aac0543aaee9198e",
+      "asv_commit": "a088869357763eb89bf1f49424fdd8438259cb54",
       "call_unit": "total",
       "cap": 10000,
       "code": "rgmin",
@@ -1571,7 +1571,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 50.49,
-      "path": "results/campaign/rgmin-f15726f1-morse-cg.dat; results/asv/076234c0a46310ccd6d15d60aac0543aaee9198e",
+      "path": "results/campaign/rgmin-f15726f1-morse-cg.dat; results/asv/a088869357763eb89bf1f49424fdd8438259cb54",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 50.49,
@@ -1680,7 +1680,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "ade7c5132e47bb4008b9d4c8ddb26492e9e7287d",
+      "asv_commit": "7b912376269377c63561f3579ef78b591414a707",
       "call_unit": "total",
       "cap": 10000,
       "code": "ASE",
@@ -1717,7 +1717,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 53.36,
-      "path": "results/campaign/ase-3.29.0-morse-bfgs-default.dat; results/asv/ade7c5132e47bb4008b9d4c8ddb26492e9e7287d",
+      "path": "results/campaign/ase-3.29.0-morse-bfgs-default.dat; results/asv/7b912376269377c63561f3579ef78b591414a707",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 53.36,
@@ -1732,7 +1732,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "ade7c5132e47bb4008b9d4c8ddb26492e9e7287d",
+      "asv_commit": "7b912376269377c63561f3579ef78b591414a707",
       "call_unit": "total",
       "cap": 10000,
       "code": "ASE",
@@ -1769,7 +1769,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 53.36,
-      "path": "results/campaign/ase-3.29.0-morse-lbfgs-default.dat; results/asv/ade7c5132e47bb4008b9d4c8ddb26492e9e7287d",
+      "path": "results/campaign/ase-3.29.0-morse-lbfgs-default.dat; results/asv/7b912376269377c63561f3579ef78b591414a707",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 53.36,
@@ -1831,7 +1831,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "9ab5db8c4bcd83bcb85d69fdc54d58fa5644ac4f",
+      "asv_commit": "36a3ba9c84c6b901b3d643aa584a2438488c1dd0",
       "call_unit": "total",
       "cap": 10000,
       "code": "rgmin",
@@ -1868,7 +1868,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 54.04,
-      "path": "results/campaign/rgmin-morse-bfgs.dat; results/asv/9ab5db8c4bcd83bcb85d69fdc54d58fa5644ac4f",
+      "path": "results/campaign/rgmin-morse-bfgs.dat; results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 54.04,
@@ -1883,7 +1883,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "076234c0a46310ccd6d15d60aac0543aaee9198e",
+      "asv_commit": "a088869357763eb89bf1f49424fdd8438259cb54",
       "call_unit": "total",
       "cap": 10000,
       "code": "rgmin",
@@ -1920,7 +1920,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 54.04,
-      "path": "results/campaign/rgmin-f15726f1-morse-bfgs.dat; results/asv/076234c0a46310ccd6d15d60aac0543aaee9198e",
+      "path": "results/campaign/rgmin-f15726f1-morse-bfgs.dat; results/asv/a088869357763eb89bf1f49424fdd8438259cb54",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 54.04,
@@ -1987,7 +1987,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "9ab5db8c4bcd83bcb85d69fdc54d58fa5644ac4f",
+      "asv_commit": "36a3ba9c84c6b901b3d643aa584a2438488c1dd0",
       "call_unit": "total",
       "cap": 10000,
       "code": "rgmin",
@@ -2024,7 +2024,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 54.72,
-      "path": "results/campaign/rgmin-morse-cg.dat; results/asv/9ab5db8c4bcd83bcb85d69fdc54d58fa5644ac4f",
+      "path": "results/campaign/rgmin-morse-cg.dat; results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 54.72,
@@ -2039,7 +2039,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "076234c0a46310ccd6d15d60aac0543aaee9198e",
+      "asv_commit": "a088869357763eb89bf1f49424fdd8438259cb54",
       "call_unit": "total",
       "cap": 10000,
       "code": "rgmin",
@@ -2076,7 +2076,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 59.53,
-      "path": "results/campaign/rgmin-f15726f1-morse-sr2.dat; results/asv/076234c0a46310ccd6d15d60aac0543aaee9198e",
+      "path": "results/campaign/rgmin-f15726f1-morse-sr2.dat; results/asv/a088869357763eb89bf1f49424fdd8438259cb54",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 59.53,
@@ -2091,7 +2091,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "ade7c5132e47bb4008b9d4c8ddb26492e9e7287d",
+      "asv_commit": "7b912376269377c63561f3579ef78b591414a707",
       "call_unit": "total",
       "cap": 10000,
       "code": "ASE",
@@ -2128,7 +2128,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 59.83,
-      "path": "results/campaign/ase-3.29.0-morse-preconlbfgs-default.dat; results/asv/ade7c5132e47bb4008b9d4c8ddb26492e9e7287d",
+      "path": "results/campaign/ase-3.29.0-morse-preconlbfgs-default.dat; results/asv/7b912376269377c63561f3579ef78b591414a707",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 59.83,
@@ -2143,7 +2143,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "076234c0a46310ccd6d15d60aac0543aaee9198e",
+      "asv_commit": "a088869357763eb89bf1f49424fdd8438259cb54",
       "call_unit": "total",
       "cap": 10000,
       "code": "rgmin",
@@ -2180,7 +2180,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 61.53,
-      "path": "results/campaign/rgmin-f15726f1-morse-sr1.dat; results/asv/076234c0a46310ccd6d15d60aac0543aaee9198e",
+      "path": "results/campaign/rgmin-f15726f1-morse-sr1.dat; results/asv/a088869357763eb89bf1f49424fdd8438259cb54",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 61.53,
@@ -2195,7 +2195,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "076234c0a46310ccd6d15d60aac0543aaee9198e",
+      "asv_commit": "a088869357763eb89bf1f49424fdd8438259cb54",
       "call_unit": "total",
       "cap": 10000,
       "code": "rgmin",
@@ -2232,7 +2232,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 61.75,
-      "path": "results/campaign/rgmin-f15726f1-morse-quickmin.dat; results/asv/076234c0a46310ccd6d15d60aac0543aaee9198e",
+      "path": "results/campaign/rgmin-f15726f1-morse-quickmin.dat; results/asv/a088869357763eb89bf1f49424fdd8438259cb54",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 61.75,
@@ -2247,7 +2247,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "9ab5db8c4bcd83bcb85d69fdc54d58fa5644ac4f",
+      "asv_commit": "36a3ba9c84c6b901b3d643aa584a2438488c1dd0",
       "call_unit": "total",
       "cap": 10000,
       "code": "rgmin",
@@ -2284,7 +2284,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 62.03,
-      "path": "results/campaign/rgmin-morse-quickmin.dat; results/asv/9ab5db8c4bcd83bcb85d69fdc54d58fa5644ac4f",
+      "path": "results/campaign/rgmin-morse-quickmin.dat; results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 62.03,
@@ -2346,7 +2346,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "076234c0a46310ccd6d15d60aac0543aaee9198e",
+      "asv_commit": "a088869357763eb89bf1f49424fdd8438259cb54",
       "call_unit": "total",
       "cap": 10000,
       "code": "rgmin",
@@ -2383,7 +2383,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 90.48,
-      "path": "results/campaign/rgmin-f15726f1-morse-sd.dat; results/asv/076234c0a46310ccd6d15d60aac0543aaee9198e",
+      "path": "results/campaign/rgmin-f15726f1-morse-sd.dat; results/asv/a088869357763eb89bf1f49424fdd8438259cb54",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 90.48,
@@ -2398,7 +2398,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "52ce661f309ef267b070534a1e52e4a15fed6d11",
+      "asv_commit": "c5eb21e6dfbd676fb1379ba478c4ebd1366595d4",
       "call_unit": "total",
       "cap": 10000,
       "code": "pele",
@@ -2435,7 +2435,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 92.06,
-      "path": "results/campaign/pele-b7081b93-morse-lbfgs.dat; results/asv/52ce661f309ef267b070534a1e52e4a15fed6d11",
+      "path": "results/campaign/pele-b7081b93-morse-lbfgs.dat; results/asv/c5eb21e6dfbd676fb1379ba478c4ebd1366595d4",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 92.06,
@@ -2450,7 +2450,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "52ce661f309ef267b070534a1e52e4a15fed6d11",
+      "asv_commit": "c5eb21e6dfbd676fb1379ba478c4ebd1366595d4",
       "call_unit": "total",
       "cap": 10000,
       "code": "pele",
@@ -2487,7 +2487,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 92.06,
-      "path": "results/campaign/pele-b7081b93-morse-mylbfgs.dat; results/asv/52ce661f309ef267b070534a1e52e4a15fed6d11",
+      "path": "results/campaign/pele-b7081b93-morse-mylbfgs.dat; results/asv/c5eb21e6dfbd676fb1379ba478c4ebd1366595d4",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 92.06,
@@ -2502,7 +2502,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "9ab5db8c4bcd83bcb85d69fdc54d58fa5644ac4f",
+      "asv_commit": "36a3ba9c84c6b901b3d643aa584a2438488c1dd0",
       "call_unit": "total",
       "cap": 10000,
       "code": "rgmin",
@@ -2539,7 +2539,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 96.59,
-      "path": "results/campaign/rgmin-morse-sd.dat; results/asv/9ab5db8c4bcd83bcb85d69fdc54d58fa5644ac4f",
+      "path": "results/campaign/rgmin-morse-sd.dat; results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 96.59,
@@ -2601,7 +2601,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "076234c0a46310ccd6d15d60aac0543aaee9198e",
+      "asv_commit": "a088869357763eb89bf1f49424fdd8438259cb54",
       "call_unit": "total",
       "cap": 10000,
       "code": "rgmin",
@@ -2638,7 +2638,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 113.19,
-      "path": "results/campaign/rgmin-f15726f1-morse-fire.dat; results/asv/076234c0a46310ccd6d15d60aac0543aaee9198e",
+      "path": "results/campaign/rgmin-f15726f1-morse-fire.dat; results/asv/a088869357763eb89bf1f49424fdd8438259cb54",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 113.19,
@@ -2653,7 +2653,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "ade7c5132e47bb4008b9d4c8ddb26492e9e7287d",
+      "asv_commit": "7b912376269377c63561f3579ef78b591414a707",
       "call_unit": "total",
       "cap": 10000,
       "code": "ASE",
@@ -2690,7 +2690,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 113.36,
-      "path": "results/campaign/ase-3.29.0-morse-fire-default.dat; results/asv/ade7c5132e47bb4008b9d4c8ddb26492e9e7287d",
+      "path": "results/campaign/ase-3.29.0-morse-fire-default.dat; results/asv/7b912376269377c63561f3579ef78b591414a707",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 113.36,
@@ -2705,7 +2705,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "9ab5db8c4bcd83bcb85d69fdc54d58fa5644ac4f",
+      "asv_commit": "36a3ba9c84c6b901b3d643aa584a2438488c1dd0",
       "call_unit": "total",
       "cap": 10000,
       "code": "rgmin",
@@ -2742,7 +2742,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 116.19,
-      "path": "results/campaign/rgmin-morse-fire.dat; results/asv/9ab5db8c4bcd83bcb85d69fdc54d58fa5644ac4f",
+      "path": "results/campaign/rgmin-morse-fire.dat; results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 116.19,
@@ -2757,7 +2757,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "52ce661f309ef267b070534a1e52e4a15fed6d11",
+      "asv_commit": "c5eb21e6dfbd676fb1379ba478c4ebd1366595d4",
       "call_unit": "total",
       "cap": 10000,
       "code": "pele",
@@ -2794,7 +2794,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 118.84,
-      "path": "results/campaign/pele-b7081b93-morse-fire.dat; results/asv/52ce661f309ef267b070534a1e52e4a15fed6d11",
+      "path": "results/campaign/pele-b7081b93-morse-fire.dat; results/asv/c5eb21e6dfbd676fb1379ba478c4ebd1366595d4",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 118.84,
@@ -2809,7 +2809,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "9ab5db8c4bcd83bcb85d69fdc54d58fa5644ac4f",
+      "asv_commit": "36a3ba9c84c6b901b3d643aa584a2438488c1dd0",
       "call_unit": "total",
       "cap": 10000,
       "code": "rgmin",
@@ -2846,7 +2846,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 121.85,
-      "path": "results/campaign/rgmin-morse-fire2.dat; results/asv/9ab5db8c4bcd83bcb85d69fdc54d58fa5644ac4f",
+      "path": "results/campaign/rgmin-morse-fire2.dat; results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 121.85,
@@ -2861,7 +2861,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "076234c0a46310ccd6d15d60aac0543aaee9198e",
+      "asv_commit": "a088869357763eb89bf1f49424fdd8438259cb54",
       "call_unit": "total",
       "cap": 10000,
       "code": "rgmin",
@@ -2898,7 +2898,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 121.85,
-      "path": "results/campaign/rgmin-f15726f1-morse-fire2.dat; results/asv/076234c0a46310ccd6d15d60aac0543aaee9198e",
+      "path": "results/campaign/rgmin-f15726f1-morse-fire2.dat; results/asv/a088869357763eb89bf1f49424fdd8438259cb54",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 121.85,
@@ -3158,7 +3158,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "076234c0a46310ccd6d15d60aac0543aaee9198e",
+      "asv_commit": "a088869357763eb89bf1f49424fdd8438259cb54",
       "call_unit": "total",
       "cap": 10000,
       "code": "rgmin",
@@ -3195,7 +3195,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 219.34,
-      "path": "results/campaign/rgmin-f15726f1-morse-adam.dat; results/asv/076234c0a46310ccd6d15d60aac0543aaee9198e",
+      "path": "results/campaign/rgmin-f15726f1-morse-adam.dat; results/asv/a088869357763eb89bf1f49424fdd8438259cb54",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 219.34,
@@ -3210,7 +3210,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "9ab5db8c4bcd83bcb85d69fdc54d58fa5644ac4f",
+      "asv_commit": "36a3ba9c84c6b901b3d643aa584a2438488c1dd0",
       "call_unit": "total",
       "cap": 10000,
       "code": "rgmin",
@@ -3247,7 +3247,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 285.73,
-      "path": "results/campaign/rgmin-morse-adam.dat; results/asv/9ab5db8c4bcd83bcb85d69fdc54d58fa5644ac4f",
+      "path": "results/campaign/rgmin-morse-adam.dat; results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 285.73,
@@ -3262,7 +3262,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "9ab5db8c4bcd83bcb85d69fdc54d58fa5644ac4f",
+      "asv_commit": "36a3ba9c84c6b901b3d643aa584a2438488c1dd0",
       "call_unit": "total",
       "cap": 10000,
       "code": "rgmin",
@@ -3299,7 +3299,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 341.13,
-      "path": "results/campaign/rgmin-morse-sr2.dat; results/asv/9ab5db8c4bcd83bcb85d69fdc54d58fa5644ac4f",
+      "path": "results/campaign/rgmin-morse-sr2.dat; results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 341.13,
@@ -3314,7 +3314,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "ade7c5132e47bb4008b9d4c8ddb26492e9e7287d",
+      "asv_commit": "7b912376269377c63561f3579ef78b591414a707",
       "call_unit": "total",
       "cap": 10000,
       "code": "ASE",
@@ -3351,7 +3351,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 363.32,
-      "path": "results/campaign/ase-3.29.0-morse-preconfire-default.dat; results/asv/ade7c5132e47bb4008b9d4c8ddb26492e9e7287d",
+      "path": "results/campaign/ase-3.29.0-morse-preconfire-default.dat; results/asv/7b912376269377c63561f3579ef78b591414a707",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 363.32,
@@ -3366,7 +3366,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "9ab5db8c4bcd83bcb85d69fdc54d58fa5644ac4f",
+      "asv_commit": "36a3ba9c84c6b901b3d643aa584a2438488c1dd0",
       "call_unit": "total",
       "cap": 10000,
       "code": "rgmin",
@@ -3403,7 +3403,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 396.69,
-      "path": "results/campaign/rgmin-morse-newton.dat; results/asv/9ab5db8c4bcd83bcb85d69fdc54d58fa5644ac4f",
+      "path": "results/campaign/rgmin-morse-newton.dat; results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 396.69,
@@ -3418,7 +3418,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "9ab5db8c4bcd83bcb85d69fdc54d58fa5644ac4f",
+      "asv_commit": "36a3ba9c84c6b901b3d643aa584a2438488c1dd0",
       "call_unit": "total",
       "cap": 10000,
       "code": "rgmin",
@@ -3455,7 +3455,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 566.31,
-      "path": "results/campaign/rgmin-morse-sr1.dat; results/asv/9ab5db8c4bcd83bcb85d69fdc54d58fa5644ac4f",
+      "path": "results/campaign/rgmin-morse-sr1.dat; results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 566.31,
@@ -3574,7 +3574,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "9ab5db8c4bcd83bcb85d69fdc54d58fa5644ac4f",
+      "asv_commit": "36a3ba9c84c6b901b3d643aa584a2438488c1dd0",
       "call_unit": "total",
       "cap": 10000,
       "code": "rgmin",
@@ -3611,7 +3611,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 15606.64,
-      "path": "results/campaign/rgmin-morse-bb.dat; results/asv/9ab5db8c4bcd83bcb85d69fdc54d58fa5644ac4f",
+      "path": "results/campaign/rgmin-morse-bb.dat; results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 15606.64,
@@ -3626,7 +3626,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "9ab5db8c4bcd83bcb85d69fdc54d58fa5644ac4f",
+      "asv_commit": "36a3ba9c84c6b901b3d643aa584a2438488c1dd0",
       "call_unit": "total",
       "cap": 10000,
       "code": "rgmin",
@@ -3663,7 +3663,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 16153.43,
-      "path": "results/campaign/rgmin-morse-diis.dat; results/asv/9ab5db8c4bcd83bcb85d69fdc54d58fa5644ac4f",
+      "path": "results/campaign/rgmin-morse-diis.dat; results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 16153.43,
@@ -4146,7 +4146,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "52ce661f309ef267b070534a1e52e4a15fed6d11",
+      "asv_commit": "c5eb21e6dfbd676fb1379ba478c4ebd1366595d4",
       "call_unit": "total",
       "cap": 10000,
       "code": "pele",
@@ -4183,7 +4183,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 20000.0,
-      "path": "results/campaign/pele-b7081b93-morse-sd.dat; results/asv/52ce661f309ef267b070534a1e52e4a15fed6d11",
+      "path": "results/campaign/pele-b7081b93-morse-sd.dat; results/asv/c5eb21e6dfbd676fb1379ba478c4ebd1366595d4",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 20000.0,
@@ -4200,7 +4200,7 @@
   ],
   "short": [
     {
-      "asv_commit": "806ecaca75a456ba67e7f95621c51ab84e94adaf",
+      "asv_commit": "192ca24b7e1175c4caec597d75f919763e0334ce",
       "call_unit": "total",
       "cap": 10000,
       "code": "ASE",
@@ -4237,7 +4237,7 @@
       "note": "asv track_force_calls",
       "origin": "harness",
       "par2_mean": 16.0,
-      "path": "results/asv/806ecaca75a456ba67e7f95621c51ab84e94adaf",
+      "path": "results/asv/192ca24b7e1175c4caec597d75f919763e0334ce",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 16.0,
@@ -4252,7 +4252,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "806ecaca75a456ba67e7f95621c51ab84e94adaf",
+      "asv_commit": "192ca24b7e1175c4caec597d75f919763e0334ce",
       "call_unit": "total",
       "cap": 10000,
       "code": "Sella",
@@ -4289,7 +4289,7 @@
       "note": "asv track_force_calls",
       "origin": "harness",
       "par2_mean": 20.0,
-      "path": "results/asv/806ecaca75a456ba67e7f95621c51ab84e94adaf",
+      "path": "results/asv/192ca24b7e1175c4caec597d75f919763e0334ce",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 20.0,
@@ -4304,7 +4304,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "806ecaca75a456ba67e7f95621c51ab84e94adaf",
+      "asv_commit": "192ca24b7e1175c4caec597d75f919763e0334ce",
       "call_unit": "total",
       "cap": 10000,
       "code": "ASE",
@@ -4341,7 +4341,7 @@
       "note": "asv track_force_calls",
       "origin": "harness",
       "par2_mean": 21.0,
-      "path": "results/asv/806ecaca75a456ba67e7f95621c51ab84e94adaf",
+      "path": "results/asv/192ca24b7e1175c4caec597d75f919763e0334ce",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 21.0,
@@ -4356,7 +4356,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "806ecaca75a456ba67e7f95621c51ab84e94adaf",
+      "asv_commit": "192ca24b7e1175c4caec597d75f919763e0334ce",
       "call_unit": "total",
       "cap": 10000,
       "code": "ASE",
@@ -4393,7 +4393,7 @@
       "note": "asv track_force_calls",
       "origin": "harness",
       "par2_mean": 21.0,
-      "path": "results/asv/806ecaca75a456ba67e7f95621c51ab84e94adaf",
+      "path": "results/asv/192ca24b7e1175c4caec597d75f919763e0334ce",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 21.0,
@@ -4408,7 +4408,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "806ecaca75a456ba67e7f95621c51ab84e94adaf",
+      "asv_commit": "192ca24b7e1175c4caec597d75f919763e0334ce",
       "call_unit": "total",
       "cap": 10000,
       "code": "ASE",
@@ -4445,7 +4445,7 @@
       "note": "asv track_force_calls",
       "origin": "harness",
       "par2_mean": 44.0,
-      "path": "results/asv/806ecaca75a456ba67e7f95621c51ab84e94adaf",
+      "path": "results/asv/192ca24b7e1175c4caec597d75f919763e0334ce",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 44.0,
@@ -4460,7 +4460,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "806ecaca75a456ba67e7f95621c51ab84e94adaf",
+      "asv_commit": "192ca24b7e1175c4caec597d75f919763e0334ce",
       "call_unit": "total",
       "cap": 10000,
       "code": "ASE",
@@ -4497,7 +4497,7 @@
       "note": "asv track_force_calls",
       "origin": "harness",
       "par2_mean": 44.0,
-      "path": "results/asv/806ecaca75a456ba67e7f95621c51ab84e94adaf",
+      "path": "results/asv/192ca24b7e1175c4caec597d75f919763e0334ce",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 44.0,
@@ -4512,7 +4512,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "806ecaca75a456ba67e7f95621c51ab84e94adaf",
+      "asv_commit": "192ca24b7e1175c4caec597d75f919763e0334ce",
       "call_unit": "total",
       "cap": 10000,
       "code": "ASE",
@@ -4549,7 +4549,7 @@
       "note": "asv track_force_calls",
       "origin": "harness",
       "par2_mean": 98.0,
-      "path": "results/asv/806ecaca75a456ba67e7f95621c51ab84e94adaf",
+      "path": "results/asv/192ca24b7e1175c4caec597d75f919763e0334ce",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 98.0,
@@ -4564,7 +4564,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "806ecaca75a456ba67e7f95621c51ab84e94adaf",
+      "asv_commit": "192ca24b7e1175c4caec597d75f919763e0334ce",
       "call_unit": "total",
       "cap": 10000,
       "code": "ASE",
@@ -4601,7 +4601,7 @@
       "note": "asv track_force_calls",
       "origin": "harness",
       "par2_mean": 272.0,
-      "path": "results/asv/806ecaca75a456ba67e7f95621c51ab84e94adaf",
+      "path": "results/asv/192ca24b7e1175c4caec597d75f919763e0334ce",
       "problem": "minimization/morse-bulk",
       "published": null,
       "rank_cost": 272.0,

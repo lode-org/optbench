@@ -8,7 +8,7 @@ from optbench.asv_score import track_rows
 ROOT = Path(__file__).resolve().parents[1]
 PROBLEM = "double-ended-saddle-search/pt-island"
 STEM = "ase-3.29.0-de-pt-island-default"
-TRACK = ("ade7c5132e47bb4008b9d4c8ddb26492e9e7287d", "AseDePtIslandDefault")
+TRACK = ("7b912376269377c63561f3579ef78b591414a707", "AseDePtIslandDefault")
 
 
 def _problem() -> dict:

@@ -1034,7 +1034,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "ade7c5132e47bb4008b9d4c8ddb26492e9e7287d",
+      "asv_commit": "7b912376269377c63561f3579ef78b591414a707",
       "call_unit": "total",
       "cap": 250000,
       "code": "Sella",
@@ -1071,7 +1071,7 @@
       "note": "asv track_force_calls",
       "origin": "harness",
       "par2_mean": 31447.33333,
-      "path": "results/asv/ade7c5132e47bb4008b9d4c8ddb26492e9e7287d",
+      "path": "results/asv/7b912376269377c63561f3579ef78b591414a707",
       "problem": "double-ended-saddle-search/lj38_2ts_separation",
       "published": null,
       "rank_cost": 31447.33333,
@@ -1445,7 +1445,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "19e5e5f275cc59e67893ae3e761f1fb0097841f2",
+      "asv_commit": "0d9fc5e9767e34ed416d44b71b1966e6f13a8437",
       "call_unit": "total",
       "cap": 250000,
       "code": "rgsaddle",
@@ -1482,7 +1482,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 266215.7059,
-      "path": "results/campaign/rgsaddle-0.2.2-double-ended-saddle-search-lj38_2ts_separation--rgsaddle-ew-ci-neb.dat; results/asv/19e5e5f275cc59e67893ae3e761f1fb0097841f2",
+      "path": "results/campaign/rgsaddle-0.2.2-double-ended-saddle-search-lj38_2ts_separation--rgsaddle-ew-ci-neb.dat; results/asv/0d9fc5e9767e34ed416d44b71b1966e6f13a8437",
       "problem": "double-ended-saddle-search/lj38_2ts_separation",
       "published": null,
       "rank_cost": 266215.7059,
@@ -1497,7 +1497,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "06efc6dd8ad69a707789c55bfe2f012e8503f05c",
+      "asv_commit": "b68cb01637a80883cfffd90c22b355eab4523ffb",
       "call_unit": "total",
       "cap": 250000,
       "code": "eOn",
@@ -1534,7 +1534,7 @@
       "note": "asv track_force_calls",
       "origin": "harness",
       "par2_mean": 343643.5098,
-      "path": "results/asv/06efc6dd8ad69a707789c55bfe2f012e8503f05c",
+      "path": "results/asv/b68cb01637a80883cfffd90c22b355eab4523ffb",
       "problem": "double-ended-saddle-search/lj38_2ts_separation",
       "published": null,
       "rank_cost": 343643.5098,
@@ -1757,7 +1757,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "19e5e5f275cc59e67893ae3e761f1fb0097841f2",
+      "asv_commit": "0d9fc5e9767e34ed416d44b71b1966e6f13a8437",
       "call_unit": "total",
       "cap": 250000,
       "code": "rgsaddle",
@@ -1794,7 +1794,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 402545.098,
-      "path": "results/campaign/rgsaddle-0.2.2-double-ended-saddle-search-lj38_2ts_separation--rgsaddle-ci-neb.dat; results/asv/19e5e5f275cc59e67893ae3e761f1fb0097841f2",
+      "path": "results/campaign/rgsaddle-0.2.2-double-ended-saddle-search-lj38_2ts_separation--rgsaddle-ci-neb.dat; results/asv/0d9fc5e9767e34ed416d44b71b1966e6f13a8437",
       "problem": "double-ended-saddle-search/lj38_2ts_separation",
       "published": null,
       "rank_cost": 402545.098,
@@ -1809,7 +1809,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "19e5e5f275cc59e67893ae3e761f1fb0097841f2",
+      "asv_commit": "0d9fc5e9767e34ed416d44b71b1966e6f13a8437",
       "call_unit": "total",
       "cap": 250000,
       "code": "rgsaddle",
@@ -1846,7 +1846,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 402564.4902,
-      "path": "results/campaign/rgsaddle-0.2.2-double-ended-saddle-search-lj38_2ts_separation--rgsaddle-oci-neb.dat; results/asv/19e5e5f275cc59e67893ae3e761f1fb0097841f2",
+      "path": "results/campaign/rgsaddle-0.2.2-double-ended-saddle-search-lj38_2ts_separation--rgsaddle-oci-neb.dat; results/asv/0d9fc5e9767e34ed416d44b71b1966e6f13a8437",
       "problem": "double-ended-saddle-search/lj38_2ts_separation",
       "published": null,
       "rank_cost": 402564.4902,
@@ -1861,7 +1861,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "21ca7a8cdb95342b07929c946488380ef3d90bfb",
+      "asv_commit": "87eeda44e47ab8018430c019be5ecf303ae8f664",
       "call_unit": "total",
       "cap": 250000,
       "code": "geodesic",
@@ -1898,7 +1898,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 412101.5294,
-      "path": "results/campaign/geodesic-1.0.0-de-2ts-ci-neb-lbfgs.dat; results/asv/21ca7a8cdb95342b07929c946488380ef3d90bfb",
+      "path": "results/campaign/geodesic-1.0.0-de-2ts-ci-neb-lbfgs.dat; results/asv/87eeda44e47ab8018430c019be5ecf303ae8f664",
       "problem": "double-ended-saddle-search/lj38_2ts_separation",
       "published": null,
       "rank_cost": 412101.5294,
@@ -1913,7 +1913,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "21ca7a8cdb95342b07929c946488380ef3d90bfb",
+      "asv_commit": "87eeda44e47ab8018430c019be5ecf303ae8f664",
       "call_unit": "total",
       "cap": 250000,
       "code": "geodesic",
@@ -1950,7 +1950,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 412455.451,
-      "path": "results/campaign/geodesic-1.0.0-de-2ts-ci-neb.dat; results/asv/21ca7a8cdb95342b07929c946488380ef3d90bfb",
+      "path": "results/campaign/geodesic-1.0.0-de-2ts-ci-neb.dat; results/asv/87eeda44e47ab8018430c019be5ecf303ae8f664",
       "problem": "double-ended-saddle-search/lj38_2ts_separation",
       "published": null,
       "rank_cost": 412455.451,
@@ -1965,7 +1965,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "19e5e5f275cc59e67893ae3e761f1fb0097841f2",
+      "asv_commit": "0d9fc5e9767e34ed416d44b71b1966e6f13a8437",
       "call_unit": "total",
       "cap": 250000,
       "code": "rgsaddle",
@@ -2002,7 +2002,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 431763.5098,
-      "path": "results/campaign/rgsaddle-0.2.2-double-ended-saddle-search-lj38_2ts_separation--rgsaddle-idpp-ci-neb.dat; results/asv/19e5e5f275cc59e67893ae3e761f1fb0097841f2",
+      "path": "results/campaign/rgsaddle-0.2.2-double-ended-saddle-search-lj38_2ts_separation--rgsaddle-idpp-ci-neb.dat; results/asv/0d9fc5e9767e34ed416d44b71b1966e6f13a8437",
       "problem": "double-ended-saddle-search/lj38_2ts_separation",
       "published": null,
       "rank_cost": 431763.5098,
@@ -2017,7 +2017,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "19e5e5f275cc59e67893ae3e761f1fb0097841f2",
+      "asv_commit": "0d9fc5e9767e34ed416d44b71b1966e6f13a8437",
       "call_unit": "total",
       "cap": 250000,
       "code": "rgsaddle",
@@ -2054,7 +2054,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 441454.9412,
-      "path": "results/campaign/rgsaddle-0.2.2-double-ended-saddle-search-lj38_2ts_separation--rgsaddle-sidpp-ci-neb.dat; results/asv/19e5e5f275cc59e67893ae3e761f1fb0097841f2",
+      "path": "results/campaign/rgsaddle-0.2.2-double-ended-saddle-search-lj38_2ts_separation--rgsaddle-sidpp-ci-neb.dat; results/asv/0d9fc5e9767e34ed416d44b71b1966e6f13a8437",
       "problem": "double-ended-saddle-search/lj38_2ts_separation",
       "published": null,
       "rank_cost": 441454.9412,
@@ -2069,7 +2069,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "ade7c5132e47bb4008b9d4c8ddb26492e9e7287d",
+      "asv_commit": "7b912376269377c63561f3579ef78b591414a707",
       "call_unit": "total",
       "cap": 250000,
       "code": "ASE",
@@ -2106,7 +2106,7 @@
       "note": "asv track_force_calls",
       "origin": "harness",
       "par2_mean": 444244.2549,
-      "path": "results/asv/ade7c5132e47bb4008b9d4c8ddb26492e9e7287d",
+      "path": "results/asv/7b912376269377c63561f3579ef78b591414a707",
       "problem": "double-ended-saddle-search/lj38_2ts_separation",
       "published": null,
       "rank_cost": 444244.2549,
@@ -2173,7 +2173,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "de7400eba879167cc6caa0b22c8c8a4313e04981",
+      "asv_commit": "3f6ee1db44d6ed7d939a1cdc999b30a3c88a0eea",
       "call_unit": "total",
       "cap": 250000,
       "code": "LAMMPS",
@@ -2210,7 +2210,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 451959.0196,
-      "path": "results/campaign/lammps-30Sep2026-double-ended-saddle-search-lj38_2ts_separation-ci-quickmin.dat; results/asv/de7400eba879167cc6caa0b22c8c8a4313e04981",
+      "path": "results/campaign/lammps-30Sep2026-double-ended-saddle-search-lj38_2ts_separation-ci-quickmin.dat; results/asv/3f6ee1db44d6ed7d939a1cdc999b30a3c88a0eea",
       "problem": "double-ended-saddle-search/lj38_2ts_separation",
       "published": null,
       "rank_cost": 451959.0196,
@@ -2225,7 +2225,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "de7400eba879167cc6caa0b22c8c8a4313e04981",
+      "asv_commit": "3f6ee1db44d6ed7d939a1cdc999b30a3c88a0eea",
       "call_unit": "total",
       "cap": 250000,
       "code": "LAMMPS",
@@ -2262,7 +2262,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 500000.0,
-      "path": "results/campaign/lammps-30Sep2026-double-ended-saddle-search-lj38_2ts_separation-ci-fire.dat; results/asv/de7400eba879167cc6caa0b22c8c8a4313e04981",
+      "path": "results/campaign/lammps-30Sep2026-double-ended-saddle-search-lj38_2ts_separation-ci-fire.dat; results/asv/3f6ee1db44d6ed7d939a1cdc999b30a3c88a0eea",
       "problem": "double-ended-saddle-search/lj38_2ts_separation",
       "published": null,
       "rank_cost": 500000.0,
@@ -2329,7 +2329,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "21ca7a8cdb95342b07929c946488380ef3d90bfb",
+      "asv_commit": "87eeda44e47ab8018430c019be5ecf303ae8f664",
       "call_unit": "total",
       "cap": 250000,
       "code": "geodesic",
@@ -2366,7 +2366,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 500000.0,
-      "path": "results/campaign/geodesic-1.0.0-ase-de-2ts-default.dat; results/asv/21ca7a8cdb95342b07929c946488380ef3d90bfb",
+      "path": "results/campaign/geodesic-1.0.0-ase-de-2ts-default.dat; results/asv/87eeda44e47ab8018430c019be5ecf303ae8f664",
       "problem": "double-ended-saddle-search/lj38_2ts_separation",
       "published": null,
       "rank_cost": 500000.0,
@@ -2381,7 +2381,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "19e5e5f275cc59e67893ae3e761f1fb0097841f2",
+      "asv_commit": "0d9fc5e9767e34ed416d44b71b1966e6f13a8437",
       "call_unit": "total",
       "cap": 250000,
       "code": "rgsaddle",
@@ -2418,7 +2418,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 500000.0,
-      "path": "results/campaign/rgsaddle-0.2.2-double-ended-saddle-search-lj38_2ts_separation--rgsaddle-neb.dat; results/asv/19e5e5f275cc59e67893ae3e761f1fb0097841f2",
+      "path": "results/campaign/rgsaddle-0.2.2-double-ended-saddle-search-lj38_2ts_separation--rgsaddle-neb.dat; results/asv/0d9fc5e9767e34ed416d44b71b1966e6f13a8437",
       "problem": "double-ended-saddle-search/lj38_2ts_separation",
       "published": null,
       "rank_cost": 500000.0,
@@ -2435,7 +2435,7 @@
   ],
   "short": [
     {
-      "asv_commit": "773f8e16a8c96df68d7a05af605491f9b7272596",
+      "asv_commit": "1672a9c75f8a04313fb936086a830b4577755f97",
       "call_unit": "total",
       "cap": 250000,
       "code": "eOn",
@@ -2472,7 +2472,7 @@
       "note": "asv track_force_calls; code pin is the working-tree template",
       "origin": "harness",
       "par2_mean": 19267.0,
-      "path": "results/asv/773f8e16a8c96df68d7a05af605491f9b7272596; results/asv/e172a4b674067643a20f44d30d9ca4a93025acac",
+      "path": "results/asv/1672a9c75f8a04313fb936086a830b4577755f97; results/asv/8798ab7451a39374bf10ced026c1ca68cdbe603b",
       "problem": "double-ended-saddle-search/lj38_2ts_separation",
       "published": null,
       "rank_cost": 19267.0,
@@ -2487,7 +2487,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "773f8e16a8c96df68d7a05af605491f9b7272596",
+      "asv_commit": "1672a9c75f8a04313fb936086a830b4577755f97",
       "call_unit": "total",
       "cap": 250000,
       "code": "eOn",
@@ -2524,7 +2524,7 @@
       "note": "asv track_force_calls",
       "origin": "harness",
       "par2_mean": 19267.0,
-      "path": "results/asv/773f8e16a8c96df68d7a05af605491f9b7272596; results/asv/e172a4b674067643a20f44d30d9ca4a93025acac",
+      "path": "results/asv/1672a9c75f8a04313fb936086a830b4577755f97; results/asv/8798ab7451a39374bf10ced026c1ca68cdbe603b",
       "problem": "double-ended-saddle-search/lj38_2ts_separation",
       "published": null,
       "rank_cost": 19267.0,
@@ -2539,7 +2539,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "806ecaca75a456ba67e7f95621c51ab84e94adaf",
+      "asv_commit": "192ca24b7e1175c4caec597d75f919763e0334ce",
       "call_unit": "total",
       "cap": 250000,
       "code": "Sella",
@@ -2576,7 +2576,7 @@
       "note": "asv track_force_calls",
       "origin": "harness",
       "par2_mean": 32113.0,
-      "path": "results/asv/806ecaca75a456ba67e7f95621c51ab84e94adaf",
+      "path": "results/asv/192ca24b7e1175c4caec597d75f919763e0334ce",
       "problem": "double-ended-saddle-search/lj38_2ts_separation",
       "published": null,
       "rank_cost": 32113.0,
@@ -2591,7 +2591,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "773f8e16a8c96df68d7a05af605491f9b7272596",
+      "asv_commit": "1672a9c75f8a04313fb936086a830b4577755f97",
       "call_unit": "total",
       "cap": 250000,
       "code": "eOn",
@@ -2628,7 +2628,7 @@
       "note": "asv track_force_calls",
       "origin": "harness",
       "par2_mean": 51397.0,
-      "path": "results/asv/773f8e16a8c96df68d7a05af605491f9b7272596; results/asv/e172a4b674067643a20f44d30d9ca4a93025acac",
+      "path": "results/asv/1672a9c75f8a04313fb936086a830b4577755f97; results/asv/8798ab7451a39374bf10ced026c1ca68cdbe603b",
       "problem": "double-ended-saddle-search/lj38_2ts_separation",
       "published": null,
       "rank_cost": 51397.0,
@@ -2643,7 +2643,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "c1ecf607a10f7ab78d1615e4cbf9af030bebcdbf",
+      "asv_commit": "d626d947f1bda73332f5743b17c1edbf19e46502",
       "call_unit": "total",
       "cap": 250000,
       "code": "Eon svn",
@@ -2680,7 +2680,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 287016.2549,
-      "path": "results/campaign/eon-svn-r2549-de-2ts-neb.dat; results/asv/c1ecf607a10f7ab78d1615e4cbf9af030bebcdbf",
+      "path": "results/campaign/eon-svn-r2549-de-2ts-neb.dat; results/asv/d626d947f1bda73332f5743b17c1edbf19e46502",
       "problem": "double-ended-saddle-search/lj38_2ts_separation",
       "published": null,
       "rank_cost": 287016.2549,
@@ -2695,7 +2695,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "c1ecf607a10f7ab78d1615e4cbf9af030bebcdbf",
+      "asv_commit": "d626d947f1bda73332f5743b17c1edbf19e46502",
       "call_unit": "total",
       "cap": 250000,
       "code": "Eon svn",
@@ -2732,7 +2732,7 @@
       "note": "starts.jsonl",
       "origin": "harness",
       "par2_mean": 295737.8824,
-      "path": "results/campaign/eon-svn-r2549-de-2ts-ci.dat; results/asv/c1ecf607a10f7ab78d1615e4cbf9af030bebcdbf",
+      "path": "results/campaign/eon-svn-r2549-de-2ts-ci.dat; results/asv/d626d947f1bda73332f5743b17c1edbf19e46502",
       "problem": "double-ended-saddle-search/lj38_2ts_separation",
       "published": null,
       "rank_cost": 295737.8824,
@@ -2799,7 +2799,7 @@
       "unit": "force calls"
     },
     {
-      "asv_commit": "806ecaca75a456ba67e7f95621c51ab84e94adaf",
+      "asv_commit": "192ca24b7e1175c4caec597d75f919763e0334ce",
       "call_unit": "total",
       "cap": 250000,
       "code": "ASE",
@@ -2836,7 +2836,7 @@
       "note": "asv track_force_calls",
       "origin": "harness",
       "par2_mean": 500000.0,
-      "path": "results/asv/806ecaca75a456ba67e7f95621c51ab84e94adaf",
+      "path": "results/asv/192ca24b7e1175c4caec597d75f919763e0334ce",
       "problem": "double-ended-saddle-search/lj38_2ts_separation",
       "published": null,
       "rank_cost": 500000.0,
