@@ -2668,7 +2668,7 @@ def _render_page_plots(root: Path, document: dict, plot_dir: Path, score_stems: 
         return []
     from .problems import load_all
     from .site import SUITE_ORDER, _by_slug, _problem_titles, _registry_pins
-    from .site_pages import restyle_problem_plots, suite_tables, write_suite_plot
+    from .site_pages import human_title, restyle_problem_plots, suite_tables, write_suite_plot
 
     directory = root / "docs" / "source" / "_static" / "board"
     directory.mkdir(parents=True, exist_ok=True)
