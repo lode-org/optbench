@@ -15,8 +15,13 @@ Offer a pull request under that same license.
 
 The check workflow in `.github/workflows/check.yml` runs on every pull request.
 Run the same commands from a clone before you push.
+The stored campaign and asv measurements are in the Hugging Face dataset
+[HaoZeke/optbench-results](https://huggingface.co/datasets/HaoZeke/optbench-results).
+`uv run optbench results fetch` restores the revision pinned in
+`results/store.toml`.
 
 ```bash
+uv run optbench results fetch
 uv run pytest
 uv run optbench check
 uv run cog --check --diff docs/source/conf.py optbench/__init__.py pixi.toml
@@ -34,6 +39,7 @@ uv run cog -r docs/source/conf.py optbench/__init__.py pixi.toml
 The same workflow builds the site and measures page weight.
 
 ```bash
+uv run optbench results fetch
 pixi run -e docs html
 pixi run -e docs sitesize
 ```

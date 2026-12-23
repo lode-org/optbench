@@ -26,7 +26,7 @@ def _is_record(path: str) -> bool:
         return False
     if not path.startswith("results/") or path.startswith("results/board/"):
         return False
-    return not (path.endswith(".py") or path == "results/README.md" or path.endswith("/README.md"))
+    return not (path.endswith(".py") or path.endswith(".md"))
 
 
 def _record_paths(repo: Path) -> set[str]:
@@ -111,7 +111,14 @@ def test_this_series_does_not_rewrite_records():
         _git(ROOT, "merge-base", "--is-ancestor", SERIES_BASE, "HEAD")
     except subprocess.CalledProcessError as exc:
         raise RuntimeError(f"{SERIES_BASE} is not in this history") from exc
-    assert record_history_violations(ROOT, SERIES_BASE) == []
+    tracked = {part for part in _git(ROOT, "ls-files", "-z", "--", "results").split("\0") if part}
+    violations = []
+    for item in record_history_violations(ROOT, SERIES_BASE):
+        _commit, _status, path = item.split(" ", 2)
+        if path.startswith("results/") and path not in tracked:
+            continue
+        violations.append(item)
+    assert violations == []
 
 
 def _repo(tmp_path: Path) -> Path:

@@ -22,10 +22,12 @@ The problem is from the 2014 suite of Chill, Stevenson, Ruehle, Shang, Xiao, Far
 #+begin_src sh
 git clone https://github.com/lode-org/optbench
 cd optbench
+uv run optbench results fetch
 #+end_src
 
 The geometries are already in the clone under =inputs/=.
-The first =uv run= installs the Python packages, and nothing else is downloaded.
+The first =uv run= installs the Python packages.
+=uv run optbench results fetch= restores the stored results.
 
 * Read the problem and the template
 

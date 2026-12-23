@@ -11,6 +11,7 @@ runs the command. The geometries are already in the clone.
 
     git clone https://github.com/lode-org/optbench
     cd optbench
+    uv run optbench results fetch
     uv run pytest
     uv run optbench check
     uv run optbench templates
