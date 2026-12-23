@@ -13,6 +13,13 @@ from __future__ import annotations
 
 
 class TrackedSearch:
+    """Base of the search benchmarks, not a benchmark itself.
+
+    A subclass writes ``measure`` or replaces every method that calls it.
+    A benchmark module imports the base as ``_TrackedSearch``: asv lists
+    every public class it finds in the module, imported ones too.
+    """
+
     repeat = 1
     rounds = 1
     number = 1
