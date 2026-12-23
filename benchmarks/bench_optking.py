@@ -195,15 +195,15 @@ def _load(spec: dict, seed: str, start: str) -> dict:
         return json.loads(path.read_text(encoding="utf-8"))
     started = path.with_suffix(".started")
     if started.is_file():
-        from optbench.failures import classify_failure
-
+        # A time stop is ``wall`` in a stored record. asv has four failure
+        # tracks and none for a time limit, so the search counts as divergence.
         record = {
             "schema": "optbench.start/v2",
             "start": str(start),
             "seed": SEED,
             "force_calls": None,
             "success": False,
-            "failure": classify_failure(["timeout"]),
+            "failure": "divergence",
             "reasons": ["timeout"],
             "error": "the search was killed before it wrote a record",
         }

@@ -40,7 +40,8 @@ Archived rows that spell the same code are on that page.
    <a class="code-card" href="generated/codes/pyamff.html">PyAMFF</a>
    <a class="code-card" href="generated/codes/geometric.html">geomeTRIC</a>
    <a class="code-card" href="generated/codes/gpridge.html">GPRidge</a>
-   <a class="code-card" href="generated/codes/unknown.html">unknown</a>
+   <a class="code-card" href="generated/codes/anneal.html">anneal</a>
+   <a class="code-card" href="generated/codes/not-recorded.html">not recorded</a>
    <a class="code-card" href="generated/codes/gman.html">Gman</a>
    </div></section>
 
@@ -74,5 +75,6 @@ Archived rows that spell the same code are on that page.
    generated/codes/pyamff
    generated/codes/geometric
    generated/codes/gpridge
-   generated/codes/unknown
+   generated/codes/anneal
+   generated/codes/not-recorded
    generated/codes/gman

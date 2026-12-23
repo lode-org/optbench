@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import os
 
-from optbench.asv_tracks import TrackedSearch
+from optbench.asv_tracks import TrackedSearch as _TrackedSearch
 
 
 def _starts() -> list[str]:
@@ -18,7 +18,7 @@ def _starts() -> list[str]:
     return ["1"]
 
 
-class AseLj75BasinHopping(TrackedSearch):
+class AseLj75BasinHopping(_TrackedSearch):
     template_id = "ase-globalopt/lj75-basinhopping"
     problem_id = "globalopt/lj75"
     cap = 1000000

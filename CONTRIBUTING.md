@@ -13,7 +13,7 @@ Offer a pull request under that same license.
 
 ## Checks
 
-The check workflow in `.github/workflows/check.yml` runs on every pull request.
+The check workflow in `.github/workflows/check.yml` runs on every pull request and on a push to `main` or `develop`.
 Run the same commands from a clone before you push.
 The stored campaign and asv measurements are in the Hugging Face dataset
 [HaoZeke/optbench-results](https://huggingface.co/datasets/HaoZeke/optbench-results).
@@ -45,7 +45,7 @@ pixi run -e docs sitesize
 ```
 
 The board plots workflow in `.github/workflows/board-plots.yml` draws the PNG and WebP thumbnails and uploads them as `board-plots`.
-It runs on a pull request and on a push to `main`.
+It runs on a pull request and on a push to `main` or `develop`.
 
 ```bash
 uv run optbench board render
@@ -71,6 +71,15 @@ Leave the generated files untouched.
 Each pull request adds one short Markdown file under `newsfragments/`.
 Name the file by date and topic, for example `newsfragments/20261105-citation.md`.
 Say what changed, in a few sentences, for a reader of the site or a user of the `optbench` command.
+
+## Releases
+
+A release has a version number and a signed tag `vX.Y.Z` on `main`.
+
+1. Set `version` in `pyproject.toml`, write the copies with the cog command above and `uv.lock` with `uv lock`.
+2. Set `version` and `date-released` in `CITATION.cff`.
+3. Move the notes under `newsfragments/` into [CHANGELOG.md](CHANGELOG.md) and delete those files.
+4. Wait for the checks on `develop`, move `main` to the same commit and tag it.
 
 ## Scores and codes
 

@@ -3866,8 +3866,8 @@
           "failures": {
             "cap": 17,
             "crash": 0,
-            "divergence": 7,
-            "wrong_stationary": 0
+            "divergence": 0,
+            "wrong_stationary": 7
           },
           "family": "band",
           "family_rank": 15,
@@ -4126,8 +4126,8 @@
           "failures": {
             "cap": 14,
             "crash": 0,
-            "divergence": 36,
-            "wrong_stationary": 0
+            "divergence": 0,
+            "wrong_stationary": 36
           },
           "family": "band",
           "family_rank": 20,
@@ -4388,8 +4388,8 @@
           "failures": {
             "cap": 0,
             "crash": 0,
-            "divergence": 50,
-            "wrong_stationary": 0
+            "divergence": 0,
+            "wrong_stationary": 50
           },
           "family": "band",
           "family_rank": null,
@@ -6883,8 +6883,8 @@
           "failures": {
             "cap": 43,
             "crash": 0,
-            "divergence": 1,
-            "wrong_stationary": 2
+            "divergence": 0,
+            "wrong_stationary": 3
           },
           "family": "band",
           "family_rank": 19,
@@ -7039,8 +7039,8 @@
           "failures": {
             "cap": 44,
             "crash": 0,
-            "divergence": 3,
-            "wrong_stationary": 4
+            "divergence": 0,
+            "wrong_stationary": 7
           },
           "family": "band",
           "family_rank": 22,
@@ -9500,8 +9500,8 @@
           "failures": {
             "cap": 1,
             "crash": 0,
-            "divergence": 20,
-            "wrong_stationary": 0
+            "divergence": 0,
+            "wrong_stationary": 20
           },
           "family": "band",
           "family_rank": 19,
@@ -9708,8 +9708,8 @@
           "failures": {
             "cap": 3,
             "crash": 0,
-            "divergence": 56,
-            "wrong_stationary": 0
+            "divergence": 0,
+            "wrong_stationary": 56
           },
           "family": "band",
           "family_rank": 22,
@@ -10178,8 +10178,8 @@
           "failures": {
             "cap": 0,
             "crash": 0,
-            "divergence": 1,
-            "wrong_stationary": 0
+            "divergence": 0,
+            "wrong_stationary": 1
           },
           "family": "band",
           "family_rank": null,
@@ -10230,8 +10230,8 @@
           "failures": {
             "cap": 0,
             "crash": 0,
-            "divergence": 1,
-            "wrong_stationary": 0
+            "divergence": 0,
+            "wrong_stationary": 1
           },
           "family": "band",
           "family_rank": null,
@@ -16121,8 +16121,8 @@
           "failures": {
             "cap": 0,
             "crash": 0,
-            "divergence": 22,
-            "wrong_stationary": 0
+            "divergence": 0,
+            "wrong_stationary": 22
           },
           "family": "min-mode",
           "family_rank": 21,
@@ -16173,8 +16173,8 @@
           "failures": {
             "cap": 0,
             "crash": 0,
-            "divergence": 26,
-            "wrong_stationary": 0
+            "divergence": 0,
+            "wrong_stationary": 26
           },
           "family": "min-mode",
           "family_rank": 22,
@@ -16225,8 +16225,8 @@
           "failures": {
             "cap": 0,
             "crash": 0,
-            "divergence": 40,
-            "wrong_stationary": 0
+            "divergence": 0,
+            "wrong_stationary": 40
           },
           "family": "min-mode",
           "family_rank": 23,
@@ -20144,8 +20144,8 @@
           "failures": {
             "cap": 0,
             "crash": 0,
-            "divergence": 5,
-            "wrong_stationary": 4
+            "divergence": 0,
+            "wrong_stationary": 9
           },
           "family": "minimize",
           "family_rank": 59,
@@ -20243,8 +20243,8 @@
           "failures": {
             "cap": 148,
             "crash": 0,
-            "divergence": 1,
-            "wrong_stationary": 3
+            "divergence": 0,
+            "wrong_stationary": 4
           },
           "family": "minimize",
           "family_rank": 61,
@@ -22279,8 +22279,8 @@
           "failures": {
             "cap": 0,
             "crash": 0,
-            "divergence": 2,
-            "wrong_stationary": 3
+            "divergence": 0,
+            "wrong_stationary": 5
           },
           "family": "minimize",
           "family_rank": 10,
@@ -22851,8 +22851,8 @@
           "failures": {
             "cap": 0,
             "crash": 0,
-            "divergence": 3,
-            "wrong_stationary": 0
+            "divergence": 0,
+            "wrong_stationary": 3
           },
           "family": "minimize",
           "family_rank": 21,
@@ -23007,8 +23007,8 @@
           "failures": {
             "cap": 0,
             "crash": 0,
-            "divergence": 5,
-            "wrong_stationary": 4
+            "divergence": 0,
+            "wrong_stationary": 9
           },
           "family": "minimize",
           "family_rank": 24,
@@ -31964,8 +31964,8 @@
           "failures": {
             "cap": 0,
             "crash": 0,
-            "divergence": 13,
-            "wrong_stationary": 0
+            "divergence": 0,
+            "wrong_stationary": 13
           },
           "family": "band",
           "family_rank": 14,
@@ -32174,8 +32174,8 @@
           "failures": {
             "cap": 0,
             "crash": 0,
-            "divergence": 13,
-            "wrong_stationary": 0
+            "divergence": 0,
+            "wrong_stationary": 13
           },
           "family": "band",
           "family_rank": null,
@@ -32226,8 +32226,8 @@
           "failures": {
             "cap": 0,
             "crash": 0,
-            "divergence": 13,
-            "wrong_stationary": 0
+            "divergence": 0,
+            "wrong_stationary": 13
           },
           "family": "band",
           "family_rank": null,
@@ -33990,10 +33990,10 @@
             "cap": 108,
             "crash": 0,
             "disconnected": 1,
-            "divergence": 682,
+            "divergence": 0,
             "duplicate": 4101,
             "over_barrier": 100,
-            "wrong_stationary": 6
+            "wrong_stationary": 688
           },
           "family": "min-mode",
           "family_rank": null,
@@ -34097,10 +34097,10 @@
             "cap": 0,
             "crash": 0,
             "disconnected": 1,
-            "divergence": 1,
+            "divergence": 0,
             "duplicate": 4977,
             "over_barrier": 20,
-            "wrong_stationary": 1
+            "wrong_stationary": 2
           },
           "family": "min-mode",
           "family_rank": null,
@@ -36967,8 +36967,8 @@
           "failures": {
             "cap": 0,
             "crash": 0,
-            "divergence": 200,
-            "wrong_stationary": 0
+            "divergence": 0,
+            "wrong_stationary": 200
           },
           "family": "min-mode",
           "family_rank": null,
@@ -37033,8 +37033,8 @@
           "failures": {
             "cap": 0,
             "crash": 0,
-            "divergence": 3,
-            "wrong_stationary": 0
+            "divergence": 0,
+            "wrong_stationary": 3
           },
           "family": "min-mode",
           "family_rank": null,
@@ -39156,8 +39156,8 @@
           "failures": {
             "cap": 0,
             "crash": 0,
-            "divergence": 19,
-            "wrong_stationary": 0
+            "divergence": 0,
+            "wrong_stationary": 19
           },
           "family": "min-mode",
           "family_rank": null,
@@ -39687,8 +39687,8 @@
       "failures": {
         "cap": 0,
         "crash": 0,
-        "divergence": 50,
-        "wrong_stationary": 0
+        "divergence": 0,
+        "wrong_stationary": 50
       },
       "family": "band",
       "family_rank": null,
@@ -40834,8 +40834,8 @@
       "failures": {
         "cap": 0,
         "crash": 0,
-        "divergence": 1,
-        "wrong_stationary": 0
+        "divergence": 0,
+        "wrong_stationary": 1
       },
       "family": "band",
       "family_rank": null,
@@ -40886,8 +40886,8 @@
       "failures": {
         "cap": 0,
         "crash": 0,
-        "divergence": 1,
-        "wrong_stationary": 0
+        "divergence": 0,
+        "wrong_stationary": 1
       },
       "family": "band",
       "family_rank": null,
@@ -43382,8 +43382,8 @@
       "failures": {
         "cap": 0,
         "crash": 0,
-        "divergence": 13,
-        "wrong_stationary": 0
+        "divergence": 0,
+        "wrong_stationary": 13
       },
       "family": "band",
       "family_rank": null,
@@ -43434,8 +43434,8 @@
       "failures": {
         "cap": 0,
         "crash": 0,
-        "divergence": 13,
-        "wrong_stationary": 0
+        "divergence": 0,
+        "wrong_stationary": 13
       },
       "family": "band",
       "family_rank": null,
@@ -43487,10 +43487,10 @@
         "cap": 108,
         "crash": 0,
         "disconnected": 1,
-        "divergence": 682,
+        "divergence": 0,
         "duplicate": 4101,
         "over_barrier": 100,
-        "wrong_stationary": 6
+        "wrong_stationary": 688
       },
       "family": "min-mode",
       "family_rank": null,
@@ -43594,10 +43594,10 @@
         "cap": 0,
         "crash": 0,
         "disconnected": 1,
-        "divergence": 1,
+        "divergence": 0,
         "duplicate": 4977,
         "over_barrier": 20,
-        "wrong_stationary": 1
+        "wrong_stationary": 2
       },
       "family": "min-mode",
       "family_rank": null,
@@ -44636,8 +44636,8 @@
       "failures": {
         "cap": 0,
         "crash": 0,
-        "divergence": 200,
-        "wrong_stationary": 0
+        "divergence": 0,
+        "wrong_stationary": 200
       },
       "family": "min-mode",
       "family_rank": null,
@@ -44688,8 +44688,8 @@
       "failures": {
         "cap": 0,
         "crash": 0,
-        "divergence": 3,
-        "wrong_stationary": 0
+        "divergence": 0,
+        "wrong_stationary": 3
       },
       "family": "min-mode",
       "family_rank": null,
@@ -45052,8 +45052,8 @@
       "failures": {
         "cap": 0,
         "crash": 0,
-        "divergence": 19,
-        "wrong_stationary": 0
+        "divergence": 0,
+        "wrong_stationary": 19
       },
       "family": "min-mode",
       "family_rank": null,

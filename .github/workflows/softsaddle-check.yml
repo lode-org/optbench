@@ -3,9 +3,14 @@ name: softsaddle check
 on:
   workflow_dispatch:
   push:
+    # GitHub does not apply the paths to a tag, so a tag would start this.
+    branches: ["**"]
     paths:
       - "softsaddle/**"
       - ".github/workflows/softsaddle-check.yml"
+
+permissions:
+  contents: read
 
 jobs:
   batch:

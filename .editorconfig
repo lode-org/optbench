@@ -1,0 +1,29 @@
+# Editor settings of this repository.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+[*.{py,c,h,cpp,hpp,java}]
+indent_size = 4
+
+[{pyproject.toml,cog.toml,asv*.json}]
+indent_size = 4
+
+[*.{md,org,rst}]
+trim_trailing_whitespace = false
+
+# Recorded results, archived inputs, generated pages and the sources of other
+# projects stay as they were written.
+[{archive,inputs,oracle,paper-figures,results,softsaddle,codes/gmin,docs/include,docs/orgmode/generated}/**]
+charset = unset
+end_of_line = unset
+insert_final_newline = unset
+trim_trailing_whitespace = unset
+indent_style = unset
+indent_size = unset

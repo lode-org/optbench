@@ -49,18 +49,50 @@ def _moved_to_store(repo: Path, commit: str) -> bool:
     return True
 
 
-def _tree_entry(repo: Path, commit: str, path: str) -> str:
-    return _git(repo, "ls-tree", "-z", commit, "--", path)
+def _record_versions(repo: Path, commit: str) -> dict[str, str]:
+    """Mode and object id of every record in ``commit``."""
+    versions: dict[str, str] = {}
+    listing = _git(repo, "ls-tree", "-r", "-z", commit, "--", "results", "archive/entries")
+    for line in listing.split("\0"):
+        entry, _, path = line.partition("\t")
+        if path and _is_record(path):
+            versions[path] = entry
+    return versions
 
 
-def _kept_from_a_parent(repo: Path, commit: str, path: str) -> bool:
-    parents = _git(repo, "rev-list", "--parents", "-n", "1", commit).split()[1:]
-    entry = _tree_entry(repo, commit, path)
-    return any(_tree_entry(repo, parent, path) == entry for parent in parents)
+def _merge_violations(repo: Path, commit: str, parents: list[str]) -> list[str]:
+    """Records of a parent that the merge changes without a reason in another parent.
+
+    A merge may give a parent another version of a record when a second parent
+    has that version and the first one kept the record as it was where the two
+    lines parted. A version that no parent has, and an old version that wins
+    over a newer one, rewrite the record.
+    """
+    merged = _record_versions(repo, commit)
+    sides = {parent: _record_versions(repo, parent) for parent in parents}
+    bases: dict[frozenset[str], dict[str, str]] = {}
+    violations: list[str] = []
+    for parent, records in sides.items():
+        for path, entry in records.items():
+            if merged.get(path) == entry:
+                continue
+            if path not in merged and path.startswith("results/") and _moved_to_store(repo, commit):
+                continue
+            inherited = False
+            for other, others in sides.items():
+                if other == parent or others.get(path) != merged.get(path):
+                    continue
+                pair = frozenset((parent, other))
+                if pair not in bases:
+                    bases[pair] = _record_versions(repo, _git(repo, "merge-base", parent, other).strip())
+                inherited = inherited or bases[pair].get(path) == entry
+            if not inherited:
+                violations.append(f"{commit} merge {path}")
+    return violations
 
 
 def record_history_violations(repo: Path, *bases: str) -> list[str]:
-    """Any non-add of a record after ``bases``, including symlinks and each merge parent."""
+    """Any non-add of a record after ``bases``, including symlinks and each merge."""
     if _git(repo, "rev-parse", "--is-shallow-repository").strip() == "true":
         raise RuntimeError(f"{repo} history is shallow; record history cannot be checked")
     for base in bases:
@@ -68,22 +100,17 @@ def record_history_violations(repo: Path, *bases: str) -> list[str]:
             _git(repo, "cat-file", "-e", f"{base}^{{commit}}")
         except subprocess.CalledProcessError as exc:
             raise RuntimeError(f"{repo} does not contain {base}; history is incomplete") from exc
+    revisions = ["HEAD", *(f"^{base}" for base in bases)]
     try:
-        out = _git(
-            repo,
-            "log",
-            "-m",
-            "-z",
-            "--name-status",
-            "--pretty=format:commit %H",
-            "HEAD",
-            "--not",
-            *bases,
-        )
+        out = _git(repo, "log", "--no-merges", "-z", "--name-status", "--pretty=format:commit %H", *revisions)
+        merges = _git(repo, "rev-list", "--merges", "--parents", *revisions).splitlines()
     except subprocess.CalledProcessError as exc:
         raise RuntimeError(exc.output) from exc
     records = _record_paths(repo)
     violations: list[str] = []
+    for line in merges:
+        commit, *parents = line.split()
+        violations.extend(_merge_violations(repo, commit, parents))
     # Each commit is "commit <sha>\n<status>\0<path>\0[<path>\0]..." with -z.
     fields: list[str] = []
     for field in out.split("\0"):
@@ -116,19 +143,18 @@ def record_history_violations(repo: Path, *bases: str) -> list[str]:
                 continue
             if status[0] == "D" and path.startswith("results/") and _moved_to_store(repo, commit):
                 continue
-            if _kept_from_a_parent(repo, commit, path):
-                continue
             violations.append(f"{commit} {status} {path}")
     return violations
 
 
 def test_this_series_does_not_rewrite_records():
-    for base in (SERIES_BASE, MAIN_BEFORE_MERGE):
+    bases = (SERIES_BASE, MAIN_BEFORE_MERGE)
+    for base in bases:
         try:
             _git(ROOT, "merge-base", "--is-ancestor", base, "HEAD")
         except subprocess.CalledProcessError as exc:
             raise RuntimeError(f"{base} is not in this history") from exc
-    assert record_history_violations(ROOT, SERIES_BASE, MAIN_BEFORE_MERGE) == []
+    assert record_history_violations(ROOT, *bases) == []
 
 
 def _repo(tmp_path: Path) -> Path:
@@ -321,18 +347,39 @@ def test_a_merge_that_rewrites_a_record_is_a_violation(tmp_path: Path):
     assert record_history_violations(repo)
 
 
-def test_a_merge_that_keeps_an_excluded_line_s_record_is_not_a_violation(tmp_path: Path):
+def _rewritten_and_branched(tmp_path: Path) -> tuple[Path, str]:
+    """A repository whose trunk replaced a label after ``side`` left it, and the trunk's tip."""
     repo = _repo(tmp_path)
-    branch = _git(repo, "rev-parse", "--abbrev-ref", "HEAD").strip()
+    trunk = _git(repo, "rev-parse", "--abbrev-ref", "HEAD").strip()
     _git(repo, "checkout", "-q", "-b", "side")
-    (repo / "results" / "campaign" / "row.dat").write_text("force_calls 2\n", encoding="utf-8")
-    _commit(repo, "side relabels the record")
-    side = _git(repo, "rev-parse", "HEAD").strip()
-    _git(repo, "checkout", "-q", branch)
-    (repo / "main.txt").write_text("main\n", encoding="utf-8")
-    _commit(repo, "main")
-    _git(repo, "merge", "--no-ff", "-q", "-m", "merge", "side")
-    assert record_history_violations(repo, side) == []
+    _add_record(repo, "results/campaign/side.dat", "force_calls 7\n")
+    _git(repo, "checkout", "-q", trunk)
+    (repo / "results" / "campaign" / "row.dat").write_text("force_calls 1\nhost unspecified\n", encoding="utf-8")
+    _commit(repo, "replace the machine name")
+    return repo, _git(repo, "rev-parse", "HEAD").strip()
+
+
+def test_merging_a_branch_that_never_touched_a_record_is_no_violation(tmp_path: Path):
+    repo, trunk = _rewritten_and_branched(tmp_path)
+    _git(repo, "merge", "-q", "--no-ff", "-m", "merge the side", "side")
+    assert record_history_violations(repo, trunk) == []
+
+
+def test_updating_an_older_branch_from_the_trunk_is_no_violation(tmp_path: Path):
+    repo, trunk = _rewritten_and_branched(tmp_path)
+    _git(repo, "checkout", "-q", "side")
+    _git(repo, "merge", "-q", "--no-ff", "-m", "merge the trunk", trunk)
+    assert record_history_violations(repo, trunk) == []
+
+
+def test_a_merge_that_brings_an_older_record_back_is_a_violation(tmp_path: Path):
+    repo, trunk = _rewritten_and_branched(tmp_path)
+    _git(repo, "merge", "-q", "--no-ff", "--no-commit", "side")
+    _git(repo, "checkout", "-q", "side", "--", "results/campaign/row.dat")
+    _commit(repo, "merge the side with its older record")
+    violations = record_history_violations(repo, trunk)
+    assert len(violations) == 1
+    assert violations[0].endswith(" merge results/campaign/row.dat")
 
 
 def test_shallow_history_fails_loudly(tmp_path: Path):

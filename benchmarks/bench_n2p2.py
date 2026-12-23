@@ -21,7 +21,7 @@ SEED = "20261015"
 
 
 def _cache_dir() -> Path:
-    return Path(os.environ.get("OPTBENCH_ASV_CACHE", str(ROOT / "build" / "optbench-asv-n2p2")))
+    return Path(os.environ.get("OPTBENCH_ASV_CACHE", str(ROOT / "build" / "optbench-asv" / "n2p2")))
 
 
 def _ready() -> bool:

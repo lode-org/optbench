@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.0, 2026-12-23
+
+The first numbered version joins `main` and `develop`.
+[CHANGELOG.md](../CHANGELOG.md) lists the changes of the harness, the problems and the site.
+
+eOn develop `4c1b814f` on `hTST/Pt`, 13 shifted-Morse barrier windows on the harness counter, cap 20000000:
+
+- Lanczos PAR-2 607392.5384615385
+- dimer PAR-2 671526.4615384615
+
+TSASE 1.0 confirms one start of `hTST/Pt` with quenches. Its total is 1712105 force calls, below the cap, so its PAR-2 is 1712105. One start is not the sample of 13 windows.
+
 ## 2026-10-21
 
 `integrate/batch-3` ranks the stock rows from the finished board branches.

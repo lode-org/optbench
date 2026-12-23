@@ -42,7 +42,7 @@ The asv result files live in the Hugging Face dataset [HaoZeke/optbench-results]
    The result row carries no cap.
    The board scores the track with the problem's `max_force_calls`, as it scores a campaign file.
    For a problem that states no cap, the class `cap` scores the track.
-4. Inherit `optbench.asv_tracks.TrackedSearch`, or copy its methods. `track_*` returns a float. Set `.unit` on the function (`force calls`, `fraction`, `count`). A dict with `samples` and `number` is a timing result, and asv replaces the value. `time_search` is the wall clock.
+4. Inherit `optbench.asv_tracks.TrackedSearch`, or copy its methods. Import it as `_TrackedSearch`, since asv lists every public class of the module, imported ones too. `track_*` returns a float. Set `.unit` on the function (`force calls`, `fraction`, `count`). A dict with `samples` and `number` is a timing result, and asv replaces the value. `time_search` is the wall clock.
 5. Set `repeat = 1`, `rounds = 1`, `number = 1`, `sample_time = 0`, `warmup_time = 0`. `repeat == 0` means up to ten repeats.
 6. Commit the benchmark. `asv run` installs that commit. Uncommitted edits are not the run.
 7. `uv run python -m optbench.asv_launch machine --yes --machine xeon-8c` once on the machine.

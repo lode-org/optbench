@@ -1717,10 +1717,10 @@
         "cap": 108,
         "crash": 0,
         "disconnected": 1,
-        "divergence": 682,
+        "divergence": 0,
         "duplicate": 4101,
         "over_barrier": 100,
-        "wrong_stationary": 6
+        "wrong_stationary": 688
       },
       "family": "min-mode",
       "family_rank": null,
@@ -1824,10 +1824,10 @@
         "cap": 0,
         "crash": 0,
         "disconnected": 1,
-        "divergence": 1,
+        "divergence": 0,
         "duplicate": 4977,
         "over_barrier": 20,
-        "wrong_stationary": 1
+        "wrong_stationary": 2
       },
       "family": "min-mode",
       "family_rank": null,

@@ -46,11 +46,9 @@ from .differences import difference_note, load_differences
 from .counts import entry_count, load_counts
 from .dat import DatError, parse_lenient
 from .failures import (
-    ALL_FAILURES,
     CATALOG_FAILURES,
     CLASSES,
     FAILURES,
-    _catalog_class,
     classify_failure,
     failure_of,
 )
@@ -461,18 +459,6 @@ def _record_from_raw(raw: dict, cap: int | None, force_tol: float | None) -> dic
         record["result"] = str(raw["result"])
     if success:
         return record
-    catalog = _catalog_class(
-        [str(item) for item in raw.get("reasons") or []] if isinstance(raw.get("reasons"), list) else [],
-        record.get("result"),
-    )
-    if catalog is not None and failure in (None, "", "none", "divergence"):
-        if isinstance(raw.get("reasons"), list) and raw.get("reasons"):
-            record["reasons"] = [str(item) for item in raw["reasons"]]
-        record["failure"] = catalog
-        return record
-    if failure in CLASSES:
-        record["failure"] = failure
-        return record
     reasons = raw.get("reasons")
     if isinstance(reasons, list) and reasons:
         record["reasons"] = [str(item) for item in reasons]
@@ -483,7 +469,7 @@ def _record_from_raw(raw: dict, cap: int | None, force_tol: float | None) -> dic
         if label is not None:
             record["failure"] = label
             return record
-    if failure in ALL_FAILURES:
+    if failure in CLASSES:
         record["failure"] = failure
         return record
     record["failure_inferred"] = True

@@ -6,7 +6,7 @@ name = "optbench"
 # from optbench.project_version import cog_out
 # cog_out(cog, 'version = "{version}"')
 # ]]]
-version = "0.0.0"
+version = "0.1.0"
 # [[[end]]]
 channels = ["conda-forge"]
 platforms = ["linux-64"]

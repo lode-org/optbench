@@ -19,8 +19,8 @@
       "failures": {
         "cap": 0,
         "crash": 0,
-        "divergence": 3,
-        "wrong_stationary": 0
+        "divergence": 0,
+        "wrong_stationary": 3
       },
       "family": "min-mode",
       "family_rank": null,

@@ -45,7 +45,7 @@ It does not score the campaigns again.
 The default write is `results/board/plots`, and the same run writes the pages copies under `docs/source/_static/board`.
 `uv run optbench board render --output DIR` writes only under `DIR`.
 `pixi run board-render` is the same command.
-The `board plots` job in `.github/workflows/board-plots.yml` runs it on a pull request and on a push to `main`, and uploads the thumbnails as the `board-plots` artifact.
+The `board plots` job in `.github/workflows/board-plots.yml` runs it on a pull request and on a push to `main` or `develop`, and uploads the thumbnails as the `board-plots` artifact.
 The pages workflow builds the site with `pixi run -e docs html`.
 That build draws the same thumbnails into `docs/build` and publishes them with the site.
 The public copies are at <https://lode-org.github.io/optbench/_static/board/>.
@@ -351,6 +351,7 @@ It is the one place to ask about this repository and the site.
 A report about a score helps most when it names the problem id and the template id.
 It should also attach the `benchmark.dat` that the run wrote.
 A report about a client build also needs the version line that the client prints.
+A vulnerability goes to the address in [SECURITY.md](SECURITY.md) instead.
 
 ## Citation
 
@@ -369,6 +370,7 @@ A score taken from the board also names its code, its version, and its template 
 ## Contributing
 
 [CONTRIBUTING.md](CONTRIBUTING.md) lists the checks that a pull request runs and where a newsfragment goes.
+[CHANGELOG.md](CHANGELOG.md) lists the changes of each version.
 
 ## Contributing with kitline
 

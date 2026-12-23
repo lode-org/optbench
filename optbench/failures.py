@@ -3,8 +3,8 @@
 The order is fixed, so a start lands in one bin:
 
 1. ``crash``: the optimizer raised, or the record says so.
-2. ``divergence``: a non-finite result, an explicit blow-up, a timeout,
-   or a return that is still above the force stop and under the cap.
+2. ``divergence``: the record says so, or a coordinate, an energy or a
+   force is not finite.
 3. ``cap``: the search used the whole force-call budget and did not
    blow up.
 4. ``wall``: the search stopped at a time limit while calls remained
@@ -14,13 +14,16 @@ The order is fixed, so a start lands in one bin:
 7. ``disconnected``: the minimized endpoints are not the reactant.
 8. ``high_energy``: eOn stopped the saddle search with
    ``Saddle Search Terminated High Energy``.
-9. ``wrong_stationary``: the force is at the stop, and the Hessian
-   index, the energy, or the Kabsch RMSD rejects the point.
+9. ``wrong_stationary``: the force stop, the Hessian index, the
+   energy, or the Kabsch RMSD rejects the point.
+
+A record with no reason and no class is ``cap`` at the budget and
+``divergence`` under it.
 
 A success has no class. Every failure stays in the PAR-2 mean. The
-class says why it is there. ``FAILURES`` is the four bins an asv
-track records. ``CATALOG_FAILURES`` are the saddle-catalog misses
-that used to fall through to ``divergence``, plus ``high_energy``.
+class says why it is there. ``FAILURES`` is the four bins an asv track
+records; an asv benchmark stores a time stop as ``divergence``.
+``CATALOG_FAILURES`` are the misses of a saddle catalog.
 """
 
 from __future__ import annotations
@@ -41,11 +44,9 @@ def classify_failure(reasons: list[str], result: str | None = None) -> str | Non
         return "crash"
     if "divergence" in reasons:
         return "divergence"
-    if "timeout" in reasons:
-        return "divergence"
     if "cap" in reasons:
         return "cap"
-    if "wall" in reasons:
+    if "wall" in reasons or "timeout" in reasons:
         return "wall"
     if "duplicate" in reasons:
         return "duplicate"
@@ -55,16 +56,7 @@ def classify_failure(reasons: list[str], result: str | None = None) -> str | Non
         return "disconnected"
     if high:
         return "high_energy"
-    if "force_norm" in reasons:
-        return "divergence"
-    if any(name in reasons for name in ("hessian_index", "energy", "rmsd")):
-        return "wrong_stationary"
-    return "divergence"
-
-
-def _catalog_class(reasons: list[str], result: str | None) -> str | None:
-    label = classify_failure(reasons, result)
-    return label if label in CATALOG_FAILURES else None
+    return "wrong_stationary"
 
 
 def failure_of(record: dict, cap: int | None) -> str | None:
@@ -74,18 +66,15 @@ def failure_of(record: dict, cap: int | None) -> str | None:
         if label not in (None, "", "none"):
             raise ValueError("a success cannot carry a failure class")
         return None
-    label = record.get("failure")
     reasons = [str(reason) for reason in record.get("reasons") or []]
     result = record.get("result")
-    catalog = _catalog_class(reasons, None if result in (None, "") else str(result))
-    if catalog is not None and label in (None, "", "none", "divergence"):
-        return catalog
-    if label in CLASSES:
-        return str(label)
     if reasons or result not in (None, ""):
         label = classify_failure(reasons, None if result in (None, "") else str(result))
         if label is not None:
             return label
+    label = record.get("failure")
+    if label in CLASSES:
+        return str(label)
     calls = float(record["force_calls"])
     if cap is not None and calls >= cap:
         return "cap"

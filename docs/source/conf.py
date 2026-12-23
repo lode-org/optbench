@@ -18,8 +18,8 @@ html_title = "OptBench"
 # cog_out(cog, 'version = "{version}"')
 # cog_out(cog, 'release = "{version}"')
 # ]]]
-version = "0.0.0"
-release = "0.0.0"
+version = "0.1.0"
+release = "0.1.0"
 # [[[end]]]
 
 extensions = ["sphinx_sitemap", "optbench_seo"]
@@ -40,11 +40,9 @@ html_theme_options = {
     "dark_code": True,
     "globaltoc_expand_depth": 0,
     "page_layout": "default",
-    # The copy-page menu adds ChatGPT and Claude links, and the theme
-    # default mounts a Read the Docs ad slot. Neither is part of the rank.
+    # The copy-page menu links to chat services, and the theme default
+    # mounts a Read the Docs ad slot. Neither is part of the rank.
     "show_ai_links": False,
-    "open_in_chatgpt": False,
-    "open_in_claude": False,
     "ethical_ads_publisher": "",
     "nav_links": [
         {"title": "Tutorial", "url": "tutorial"},
