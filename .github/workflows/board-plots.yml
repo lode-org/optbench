@@ -21,6 +21,7 @@ jobs:
 
       - uses: astral-sh/setup-uv@v6
         with:
+          version: "0.13.9"
           enable-cache: true
 
       - name: Fetch stored results
