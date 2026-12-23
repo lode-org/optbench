@@ -1106,7 +1106,7 @@ def restyle_problem_plots(document: dict, directory: Path, titles: dict[str, str
             if profile_worth_showing(problem):
                 figure, axis = plt.subplots(figsize=(7.2, 4.2))
                 ink_cycle = ("#0f6e6e", "#9a3412", "#1e3a5f", "#3f6212", "#6b21a8", "#9f1239")
-                for index, (label, values) in enumerate(curves.items()):
+                for index, (label, values) in enumerate(sorted(curves.items())):
                     axis.step(
                         profile.get("taus") or [],
                         values,

@@ -1842,7 +1842,7 @@ def _write_plots(problem_id: str, ranked: list[dict], profile: dict | None, dire
     plain = FuncFormatter(_plain_tick)
     if profile is not None:
         figure, axis = plt.subplots(figsize=(7.2, 4.2))
-        for label, values in profile["rho"].items():
+        for label, values in sorted(profile["rho"].items()):
             axis.step(profile["taus"], values, where="post", label=label)
         axis.set_xscale("log", base=2)
         axis.xaxis.set_major_formatter(plain)
@@ -2689,7 +2689,8 @@ def _render_page_plots(root: Path, document: dict, plot_dir: Path, score_stems: 
         group = by_suite.get(suite)
         if not group:
             continue
-        _leaderboard, _problems_html, series = suite_tables(group, document, pins, root, by_slug, suite)
+        ordered = sorted(group, key=lambda item: human_title(item, by_slug).lower())
+        _leaderboard, _problems_html, series = suite_tables(ordered, document, pins, root, by_slug, suite)
         name = write_suite_plot(suite, series, directory)
         if name:
             stems.add(Path(name).stem)
