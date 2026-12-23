@@ -1,0 +1,115 @@
+{
+  "repo_id": "HaoZeke/optbench-results",
+  "revision": "46158cad3481c7de189bb1f5e549a61d64fcd8fc",
+  "ref": "refs/heads/cells/rgsaddle/main-fd8fb3d1-minmode",
+  "files": [
+    {
+      "path": "results/campaign/rgsaddle-0.2.2-saddle-dimer-fire-tuned.v2.json",
+      "stored_path": "cell-tips/cells/agox/go/results/campaign/rgsaddle-0.2.2-saddle-dimer-fire-tuned.v2.json",
+      "git_blob": "16c3248b62a3e5ffd4c4cfa7406724214cf92d3a",
+      "size": 10671946,
+      "sha256": "09249d8413530f212e6c74d91f99f71aee6c73bffef351add6ef03268c57699f"
+    },
+    {
+      "path": "results/campaign/rgsaddle-0.2.2-saddle-dimer-fire.starts.jsonl",
+      "stored_path": "cell-tips/cells/rgsaddle/main-fd8fb3d1-minmode/results/campaign/rgsaddle-0.2.2-saddle-dimer-fire.starts.jsonl",
+      "git_blob": "45b507788aa81dade8371d0f63325aeae2acdc50",
+      "size": 8977301,
+      "sha256": "4b86a77c267884c38aa67521e1cb100b6d507e1ed1369ca7cca60e55bcc94d45",
+      "replaced_blob": "bedd19948667680994c0a4e96d43cf9d778cddbd"
+    },
+    {
+      "path": "results/campaign/rgsaddle-0.2.2-saddle-dimer-fire.v2.json",
+      "stored_path": "cell-tips/cells/rgsaddle/main-fd8fb3d1-minmode/results/campaign/rgsaddle-0.2.2-saddle-dimer-fire.v2.json",
+      "git_blob": "2efbbc4713cec9aaf75bdc2ba60269434ec99ef2",
+      "size": 13577439,
+      "sha256": "f747f79fd3349f617cd6209c64dde47752a29f22972ecbb8df14d7cf2c1d3792"
+    },
+    {
+      "path": "results/campaign/rgsaddle-0.2.2-saddle-dimer-lbfgs-tuned.starts.jsonl",
+      "stored_path": "cell-tips/cells/aenet/ml/results/campaign/rgsaddle-0.2.2-saddle-dimer-lbfgs-tuned.starts.jsonl",
+      "git_blob": "5d533f7375c571b652978699199b0a04afa1888a",
+      "size": 11323616,
+      "sha256": "bae2720d36e83713957d1b0b0cb63b0b7e6e9658740a1ef12e3275e54a6e1ccf"
+    },
+    {
+      "path": "results/campaign/rgsaddle-0.2.2-saddle-dimer-lbfgs-tuned.v2.json",
+      "stored_path": "cell-tips/cells/agox/go/results/campaign/rgsaddle-0.2.2-saddle-dimer-lbfgs-tuned.v2.json",
+      "git_blob": "f7a10cfd60c31e28a7fb8a7cc5829562229cb781",
+      "size": 16622616,
+      "sha256": "9a21cf831941dc4093b5201f9b54deef776c15affd5c84a2d66d0f467df1e391"
+    },
+    {
+      "path": "results/campaign/rgsaddle-0.2.2-saddle-dimer-lbfgs.starts.jsonl",
+      "stored_path": "cell-tips/cells/rgsaddle/main-fd8fb3d1-minmode/results/campaign/rgsaddle-0.2.2-saddle-dimer-lbfgs.starts.jsonl",
+      "git_blob": "01665ff0bda64fb052d3a3f20505acafe83eb9e4",
+      "size": 11345342,
+      "sha256": "ec75c0ec27b09dae785eae54a047a83bb871e876fa0193f97eb329f0ceba3b3a",
+      "replaced_blob": "55583e587d175c363354886de98afc7b533e8b06"
+    },
+    {
+      "path": "results/campaign/rgsaddle-0.2.2-saddle-dimer-lbfgs.v2.json",
+      "stored_path": "cell-tips/cells/rgsaddle/main-fd8fb3d1-minmode/results/campaign/rgsaddle-0.2.2-saddle-dimer-lbfgs.v2.json",
+      "git_blob": "c869d2b41a7675478834e84c53d5dc32279dc111",
+      "size": 16726337,
+      "sha256": "4738a2ef6a3085439fe4a2edb743319fce04d682139cf1c3a815436116b7c775"
+    },
+    {
+      "path": "results/campaign/rgsaddle-0.2.2-saddle-dimer-rotskip-tuned.starts.jsonl",
+      "stored_path": "cell-tips/cells/aenet/ml/results/campaign/rgsaddle-0.2.2-saddle-dimer-rotskip-tuned.starts.jsonl",
+      "git_blob": "27f01a1b8643edb58573f4e035deec676a38f4ff",
+      "size": 10779662,
+      "sha256": "d289748ce6b1125ed4465793c7db00a4ec2b6c680c4b89bc3c108e0f724f3cfb"
+    },
+    {
+      "path": "results/campaign/rgsaddle-0.2.2-saddle-dimer-rotskip-tuned.v2.json",
+      "stored_path": "cell-tips/cells/agox/go/results/campaign/rgsaddle-0.2.2-saddle-dimer-rotskip-tuned.v2.json",
+      "git_blob": "6c182bc5fd7cedbeba9fa49b0b05d073d3208354",
+      "size": 15956729,
+      "sha256": "97a419518281ac1d57a407c702fb982e63297741d0adfc22ff0404fc3b10cd3e"
+    },
+    {
+      "path": "results/campaign/rgsaddle-0.2.2-saddle-dimer-rotskip.starts.jsonl",
+      "stored_path": "cell-tips/cells/rgsaddle/main-fd8fb3d1-minmode/results/campaign/rgsaddle-0.2.2-saddle-dimer-rotskip.starts.jsonl",
+      "git_blob": "88bd9a30acd30b4df5710a216841b9d9c5833c99",
+      "size": 11351958,
+      "sha256": "1ed4279e2b9257f239d20d0dc88cbe7f643afaf45f3c62d4b69b574962ca672c"
+    },
+    {
+      "path": "results/campaign/rgsaddle-0.2.2-saddle-dimer-rotskip.v2.json",
+      "stored_path": "cell-tips/cells/rgsaddle/main-fd8fb3d1-minmode/results/campaign/rgsaddle-0.2.2-saddle-dimer-rotskip.v2.json",
+      "git_blob": "2d9ac708c9b2311ef2c3ad7cdbee89875f723938",
+      "size": 16736339,
+      "sha256": "e45f9752d33b35407561cd3e7d92c7caa2e079de2fac2f234e3b96f70c61082f"
+    },
+    {
+      "path": "results/campaign/rgsaddle-0.2.2-saddle-lanczos-tuned.starts.jsonl",
+      "stored_path": "cell-tips/cells/aenet/ml/results/campaign/rgsaddle-0.2.2-saddle-lanczos-tuned.starts.jsonl",
+      "git_blob": "d3b42ee5ef5faa67c8bc54e80935e355cacf6411",
+      "size": 9902184,
+      "sha256": "43989f34b2e4d1d1dbd1f1134d78835bfd4ff6f23431c77df6724b8ab3ed4222"
+    },
+    {
+      "path": "results/campaign/rgsaddle-0.2.2-saddle-lanczos-tuned.v2.json",
+      "stored_path": "cell-tips/cells/agox/go/results/campaign/rgsaddle-0.2.2-saddle-lanczos-tuned.v2.json",
+      "git_blob": "21cf5b9c5848458160839387b7189ce32391a226",
+      "size": 14766212,
+      "sha256": "7cb5407211b29bb78d63d005e15b400415ac179ed0e034368145c052b019dfa1"
+    },
+    {
+      "path": "results/campaign/rgsaddle-0.2.2-saddle-lanczos.starts.jsonl",
+      "stored_path": "cell-tips/cells/rgsaddle/main-fd8fb3d1-minmode/results/campaign/rgsaddle-0.2.2-saddle-lanczos.starts.jsonl",
+      "git_blob": "315fc2b1987c8a2db89bfe4b0ae690de2770dec2",
+      "size": 11330757,
+      "sha256": "bd3acbc8a46a69ff74c5e642fbc317f9796d377e13bef97cdf55427ecccbeb07",
+      "replaced_blob": "c7f7e183b76aee1371c293448107fbe5e9b07bca"
+    },
+    {
+      "path": "results/campaign/rgsaddle-0.2.2-saddle-lanczos.v2.json",
+      "stored_path": "cell-tips/cells/rgsaddle/main-fd8fb3d1-minmode/results/campaign/rgsaddle-0.2.2-saddle-lanczos.v2.json",
+      "git_blob": "f0d9ccac3055527e106f141fa963c807fef3e380",
+      "size": 16633061,
+      "sha256": "ba0dda6833135864d4fb52e8e7586b912ae8ae5afe5270902f74db4229221144"
+    }
+  ]
+}
