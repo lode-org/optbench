@@ -7,10 +7,10 @@
   "profile": {
     "area_log10": {
       "ASE (3.29.0) \u00b7 BasinHopping": 0.0,
-      "GMIN (df8da599) \u00b7 basin-hopping": 0.0007525749891599532,
-      "GMIN (df8da599) \u00b7 parallel tempering basin-hopping": 0.0060205999132796235,
-      "anneal (0.12.0 (communicating)) \u00b7 communicating": 0.9264198116559021,
-      "anneal (0.12.0 (recommended)) \u00b7 recommended": 1.0204916853008963
+      "GMIN (df8da599) \u00b7 basin-hopping": 0.0007525749892,
+      "GMIN (df8da599) \u00b7 parallel tempering basin-hopping": 0.006020599913,
+      "anneal (0.12.0 (communicating)) \u00b7 communicating": 0.9264198117,
+      "anneal (0.12.0 (recommended)) \u00b7 recommended": 1.020491685
     },
     "rho": {
       "ASE (3.29.0) \u00b7 BasinHopping": [
