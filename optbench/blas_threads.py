@@ -29,7 +29,7 @@ VARIABLES = (
     "VECLIB_MAXIMUM_THREADS",
 )
 
-# One thread per process is what the committed campaign and asv rows ran with.
+# One thread per process is what the stored campaign and asv rows ran with.
 PINNED = dict.fromkeys(VARIABLES, "1")
 
 _THREADS = (

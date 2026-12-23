@@ -10,7 +10,7 @@ The asv result files live in the Hugging Face dataset [HaoZeke/optbench-results]
 `uv run optbench results fetch` writes them back under `results/asv`.
 `results/store.toml` names the dataset and the revision.
 
-## What is committed
+## Where each file is kept
 
 | Path | Role |
 | --- | --- |
@@ -122,7 +122,7 @@ uv run asv compare --machine xeon-8c COMMIT COMMIT
 machine=workstation-a os=unspecified arch=unspecified cpu=unspecified num_cpu=unspecified ram=unspecified
 ```
 
-`asv run --quick` is the gate before the saved run. Run it before the saved `asv run`, because asv 0.6.6 rewrites the result file. `asv compare` on one commit compares that commit with itself. With two machine directories, `asv compare` stops and asks for `--machine`. The compare above names `xeon-8c`, the committed archive. A new run passes `BENCH_HOST_LABEL` to `--machine` instead, and that directory is not `results/asv/xeon-8c`.
+`asv run --quick` is the gate before the saved run. Run it before the saved `asv run`, because asv 0.6.6 rewrites the result file. `asv compare` on one commit compares that commit with itself. With two machine directories, `asv compare` stops and asks for `--machine`. The compare above names `xeon-8c`, the stored archive. A new run passes `BENCH_HOST_LABEL` to `--machine` instead, and that directory is not `results/asv/xeon-8c`.
 
 For asv params, `collect_provenance` takes the label from `BENCH_HOST_LABEL`, so a statistics run records the label of the machine that scored it. The record leaves out the name of an older directory. The `params` of a result written by `optbench asv-machine` are the label, `unspecified` for the five machine fields, and `python` `3.12`.
 

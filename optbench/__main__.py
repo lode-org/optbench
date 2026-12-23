@@ -345,7 +345,7 @@ def board(
     root: Path = Path("."),
     output: Path = Path("results/board"),
 ) -> None:
-    """Score committed results and write the v2 leaderboard.
+    """Score the stored results and write the v2 leaderboard.
 
     ``render`` writes the PNG and WebP thumbnails from the saved rows.
     """

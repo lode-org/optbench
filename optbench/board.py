@@ -1,4 +1,4 @@
-"""Leaderboard from committed campaign files, asv tracks, and archived scores.
+"""Leaderboard from stored campaign files, asv tracks, and archived scores.
 
 ``uv run optbench board`` reads
 ``results/campaign``, ``results/asv``, and ``oracle/entries.jsonl``.
@@ -1561,7 +1561,7 @@ def _row_is_tuned(row: dict) -> bool:
 
 
 def build_board(root: Path) -> dict:
-    """Score every committed campaign file, asv track, and archived row under ``root``."""
+    """Score every stored campaign file, asv track, and archived row under ``root``."""
     root = Path(root)
     problems = load_all(root / "problems") if (root / "problems").is_dir() else {}
     templates = {item["id"]: item for item in list_templates(root)} if (root / "templates").is_dir() else {}
@@ -2891,6 +2891,6 @@ def write_board(root: Path, output: Path, *, site: bool | None = None) -> dict:
         )
     include = root / "docs" / "include" / "v2-board.org" if site else output / "v2-board.org"
     include.parent.mkdir(parents=True, exist_ok=True)
-    html = "\n".join(sections) if sections else "<p>No committed results.</p>"
+    html = "\n".join(sections) if sections else "<p>No stored results.</p>"
     include.write_text(_org_html(html), encoding="utf-8")
     return public
