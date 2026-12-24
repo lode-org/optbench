@@ -166,7 +166,7 @@
    <td data-label="Suite">Minimization</td>
    <td data-label="Problem"><a href="../suites/minimization/lj38.html">Lennard-Jones 38 clusters</a></td>
    <td data-label="Row" data-field="label">ASE (3.29.0) · LBFGS</td>
-   <td data-label="Tuning" data-field="tuning">default</td>
+   <td data-label="Tuning" data-field="tuning">maxstep=0.1</td>
    <td data-label="Family" data-field="family">Minimizers</td>
    <td data-label="Family rank" data-field="family_rank">25</td>
    <td data-label="Unit" data-field="unit">force calls</td>
@@ -220,15 +220,15 @@
    <td data-label="Suite">Minimization</td>
    <td data-label="Problem"><a href="../suites/minimization/lj38.html">Lennard-Jones 38 clusters</a></td>
    <td data-label="Row" data-field="label">ASE (3.29.0) · BFGS</td>
-   <td data-label="Tuning" data-field="tuning">default</td>
+   <td data-label="Tuning" data-field="tuning">maxstep=0.1</td>
    <td data-label="Family" data-field="family">Minimizers</td>
    <td data-label="Family rank" data-field="family_rank">35</td>
    <td data-label="Unit" data-field="unit">force calls</td>
-   <td data-label="PAR-2" data-field="par2_mean">706.622</td>
+   <td data-label="PAR-2" data-field="par2_mean">703.902</td>
    <td data-label="Cap" data-field="cap">10000</td>
    <td data-label="Published" data-field="published"></td>
-   <td data-label="Median calls" data-field="median_calls">414.5</td>
-   <td data-label="Mean calls" data-field="mean_calls">489.938</td>
+   <td data-label="Median calls" data-field="median_calls">416</td>
+   <td data-label="Mean calls" data-field="mean_calls">485.781</td>
    <td data-label="Hessians" data-field="hessian_calls">0</td>
    <td data-label="FD calls" data-field="fd_calls">0</td>
    <td data-label="Failures" data-field="failures">crash 0, divergence 0, cap 3, wrong_stationary 11</td>

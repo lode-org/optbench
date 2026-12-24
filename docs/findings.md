@@ -110,15 +110,15 @@ The 2014 GMIN CSM binary wales-27058 is not published. GMIN df8da599 has SYMMETR
 
 | Row | Archive | Campaign | Gap |
 | --- | --- | --- | --- |
-| lj38/ase-BFGS | force_calls 463 | 656 | force_calls 656 vs 463 (41.7%); nfailed 18 vs 1 |
+| lj38/ase-BFGS | force_calls 463 | 430 | force_calls 430 vs 463 (7.1%); nfailed 14 vs 1 |
 | lj38/ase-bfgslinesearch | force_calls 500 | 561 | force_calls 561 vs 500 (12.2%) |
 | lj38/ase-fire | force_calls 656 | 706 | force_calls 706 vs 656 (7.6%) |
-| lj38/ase-lbfgs | force_calls 355 | 365 | force_calls 365 vs 355 (2.8%); nfailed 42 vs 1 |
+| lj38/ase-lbfgs | force_calls 355 | 276 | force_calls 276 vs 355 (22.3%); nfailed 13 vs 1 |
 | lj38/ase-lbfgslinesearch | — | — |  |
 | lj38/ase-preconlbfgs | — | — |  |
 | lj38/eon-cg | force_calls 453 | 454 | force_calls 454 vs 453 (0.2%) |
 | lj38/eon-fire | force_calls 731 | 731 |  |
-| lj38/eon-lbfgs | force_calls 181 | 201 | force_calls 201 vs 181 (11.0%) |
+| lj38/eon-lbfgs | force_calls 181 | 181 |  |
 | lj38/eon-qm | force_calls 3523 | 3514 | force_calls 3514 vs 3523 (0.3%); nfailed 25 vs 23 |
 | lj38/eon-sd | force_calls 4901 | 4901 |  |
 | lj38/eon-sd-twopoint | force_calls 539 | 532 | force_calls 532 vs 539 (1.3%) |

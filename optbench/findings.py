@@ -124,7 +124,7 @@ SHA = {
 # value_from renames a file field onto the archived metric name.
 MATCHES: list[dict] = [
     # minimization / lj38
-    {"key": "minimization/lj38/eon-lbfgs", "template": "eon-client/lbfgs-m20", "branch": "main", "path": "results/campaign/eon-client-lbfgs-m20.dat"},
+    {"key": "minimization/lj38/eon-lbfgs", "template": "eon-svn/lbfgs-m100", "branch": "main", "path": "results/campaign/eon-svn-lbfgs-m100.dat"},
     {"key": "minimization/lj38/eon-cg", "template": "eon-client/cg", "branch": "main", "path": "results/campaign/eon-client-cg.dat"},
     {"key": "minimization/lj38/eon-fire", "template": "eon-client/fire", "branch": "main", "path": "results/campaign/eon-client-fire.dat"},
     {"key": "minimization/lj38/eon-qm", "template": "eon-client/qm", "branch": "main", "path": "results/campaign/eon-client-qm.dat"},

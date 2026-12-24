@@ -1173,7 +1173,9 @@ def _asv_rows(root: Path, problems: dict[str, dict], templates: dict[str, dict])
                 code_version=str((source_template or {}).get("code_version") or ""),
                 commit=code_commit,
                 tuning=(
-                    str((source_template or {}).get("tuning") or (source_template or {}).get("profile") or "")
+                    str((source_template or {}).get("tuning") or "")
+                    or str((template or {}).get("tuning") or "")
+                    or str((source_template or {}).get("profile") or "")
                     or tuning_from_note(str((source_template or {}).get("note") or ""))
                 ),
                 entry=f"{module_name}.{class_name}",

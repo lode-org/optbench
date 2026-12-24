@@ -7,10 +7,11 @@ algorithm = "LBFGS"
 problem = "minimization/lj38"
 task = "minimize"
 profile = "default"
+tuning = "maxstep=0.1"
 reducer = "capped"
 ranked = true
 parameter_source = "repaired"
-note = "ASE 3.29.0 LBFGS constructor maxstep is 0.2. On LJ38 starts that begin inside the repulsive core that step increases the force. This default row uses maxstep 0.1. Morse defaults stay at the constructor value."
+note = "ASE 3.29.0 LBFGS constructor maxstep is 0.2. On LJ38 starts that begin inside the repulsive core that step increases the force. This row sets maxstep 0.1. Morse rows stay at the constructor value."
 
 [optimizer]
 name = "LBFGS"

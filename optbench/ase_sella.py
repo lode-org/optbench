@@ -1411,6 +1411,7 @@ def _write_dat(
     host: str,
     scored: dict | None = None,
 ) -> None:
+    tuning = str(template.get("tuning") or "")
     method = {
         "profile": template["profile"],
         "parameter_source": template.get("parameter_source", ""),
@@ -1452,6 +1453,7 @@ def _write_dat(
         ("commit", template.get("commit", "")),
         ("algorithm", template["algorithm"]),
         ("profile", template["profile"]),
+        ("tuning", tuning),
         ("template", template["id"]),
         ("problem", template["problem"]),
         ("counter", "harness"),

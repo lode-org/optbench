@@ -262,15 +262,17 @@ def _minimization_specs() -> list[dict]:
         for name in OPTIMIZERS:
             profile = "default"
             params = {}
+            tuning = ""
             source = "default"
             note = f"ASE {ASE_VERSION} {name} constructor defaults."
             if problem == "minimization/lj38" and name in {"BFGS", "LBFGS"}:
                 params = {"maxstep": 0.1}
+                tuning = "maxstep=0.1"
                 source = "repaired"
                 note = (
                     f"ASE {ASE_VERSION} {name} constructor maxstep is 0.2. "
                     "On LJ38 starts that begin inside the repulsive core that step increases the force. "
-                    "This default row uses maxstep 0.1. Morse defaults stay at the constructor value."
+                    "This row sets maxstep 0.1. Morse rows stay at the constructor value."
                 )
             row_stop = stop
             specs.append(
@@ -284,6 +286,7 @@ def _minimization_specs() -> list[dict]:
                         "problem": problem,
                         "task": "minimize",
                         "profile": profile,
+                        **({"tuning": tuning} if tuning else {}),
                         "reducer": "capped",
                         "ranked": True,
                         "parameter_source": source,
@@ -772,6 +775,8 @@ def render_toml(spec: dict) -> str:
     )
     for key in scalars:
         lines.append(f"{key} = {_toml_scalar(spec[key])}")
+        if key == "profile" and spec.get("tuning"):
+            lines.append(f"tuning = {_toml_scalar(spec['tuning'])}")
     lines.append("")
     _write_table(lines, "optimizer", spec["optimizer"])
     _write_table(lines, "potential", spec["potential"])

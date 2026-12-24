@@ -16644,7 +16644,7 @@
       "over_budget": [],
       "profile": {
         "area_log10": {
-          "ASE (3.29.0) \u00b7 BFGS": 0.3740297696,
+          "ASE (3.29.0) \u00b7 BFGS": 0.3743307996,
           "ASE (3.29.0) \u00b7 BFGSLineSearch": 0.2557249813,
           "ASE (3.29.0) \u00b7 FIRE": 0.2281807367,
           "ASE (3.29.0) \u00b7 LBFGS": 0.5751178067,
@@ -16708,7 +16708,7 @@
           "ASE (3.29.0) \u00b7 BFGS": [
             0.0,
             0.0,
-            0.032,
+            0.033,
             0.719,
             0.983
           ],
@@ -18395,7 +18395,7 @@
           "code_version": "3.29.0",
           "commit": "f27c0005ae6a67ea419f996e728668865bfc1f86",
           "counter": "harness",
-          "entry": "bench_ase_sella.AseLj38LbfgsDefault",
+          "entry": "ase-3.29.0-lj38-lbfgs-default",
           "failure_note": "",
           "failures": {
             "cap": 7,
@@ -18422,10 +18422,10 @@
           "min_calls": 162.0,
           "n": 1000,
           "nfailed": 13,
-          "note": "asv track_force_calls",
+          "note": "starts.jsonl",
           "origin": "harness",
           "par2_mean": 532.882,
-          "path": "results/asv/7b912376269377c63561f3579ef78b591414a707",
+          "path": "results/campaign/ase-3.29.0-lj38-lbfgs-default.dat; results/asv/7b912376269377c63561f3579ef78b591414a707",
           "problem": "minimization/lj38",
           "published": null,
           "rank_cost": 532.882,
@@ -18433,10 +18433,10 @@
           "scored": true,
           "short": false,
           "short_reason": "",
-          "source": "asv",
+          "source": "campaign, asv",
           "success_rate": 0.987,
           "template": "ase/lj38-lbfgs-default",
-          "tuning": "default",
+          "tuning": "maxstep=0.1",
           "unit": "force calls"
         },
         {
@@ -18898,14 +18898,14 @@
           "unit": "force calls"
         },
         {
-          "asv_commit": "7b912376269377c63561f3579ef78b591414a707",
+          "asv_commit": "",
           "call_unit": "total",
           "cap": 10000,
           "code": "ASE",
           "code_version": "3.29.0",
           "commit": "f27c0005ae6a67ea419f996e728668865bfc1f86",
           "counter": "harness",
-          "entry": "bench_ase_sella.AseLj38BfgsDefault",
+          "entry": "ase-3.29.0-lj38-bfgs-default",
           "failure_note": "",
           "failures": {
             "cap": 3,
@@ -18921,32 +18921,32 @@
           "kind": "",
           "label": "ASE (3.29.0) \u00b7 BFGS",
           "max_calls": 10000.0,
-          "mean_calls": 489.938,
+          "mean_calls": 485.781,
           "mean_per_image": null,
-          "median": 414.5,
-          "median_calls": 414.5,
-          "median_high": 424.0,
-          "median_low": 408.0,
+          "median": 416.0,
+          "median_calls": 416.0,
+          "median_high": 423.0,
+          "median_low": 410.0,
           "median_per_image": null,
           "method": "BFGS",
           "min_calls": 244.0,
           "n": 1000,
           "nfailed": 14,
-          "note": "asv track_force_calls",
+          "note": "starts.jsonl",
           "origin": "harness",
-          "par2_mean": 706.622,
-          "path": "results/asv/7b912376269377c63561f3579ef78b591414a707",
+          "par2_mean": 703.902,
+          "path": "results/campaign/ase-3.29.0-lj38-bfgs-default.dat",
           "problem": "minimization/lj38",
           "published": null,
-          "rank_cost": 706.622,
+          "rank_cost": 703.902,
           "registry_match": true,
           "scored": true,
           "short": false,
           "short_reason": "",
-          "source": "asv",
+          "source": "campaign",
           "success_rate": 0.986,
           "template": "ase/lj38-bfgs-default",
-          "tuning": "default",
+          "tuning": "maxstep=0.1",
           "unit": "force calls"
         },
         {
@@ -21108,7 +21108,7 @@
           "source": "asv",
           "success_rate": 1.0,
           "template": "ase/lj38-lbfgs-default",
-          "tuning": "default",
+          "tuning": "maxstep=0.1",
           "unit": "force calls"
         },
         {
@@ -21160,7 +21160,7 @@
           "source": "asv",
           "success_rate": 1.0,
           "template": "ase/lj38-bfgs-default",
-          "tuning": "default",
+          "tuning": "maxstep=0.1",
           "unit": "force calls"
         },
         {
@@ -42430,7 +42430,7 @@
       "source": "asv",
       "success_rate": 1.0,
       "template": "ase/lj38-lbfgs-default",
-      "tuning": "default",
+      "tuning": "maxstep=0.1",
       "unit": "force calls"
     },
     {
@@ -42482,7 +42482,7 @@
       "source": "asv",
       "success_rate": 1.0,
       "template": "ase/lj38-bfgs-default",
-      "tuning": "default",
+      "tuning": "maxstep=0.1",
       "unit": "force calls"
     },
     {
