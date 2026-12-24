@@ -1,9 +1,11 @@
 """Free-atom float32 endpoint deltas stay small enough to store."""
 
+import subprocess
 from pathlib import Path
 
 import numpy as np
 
+from optbench import findings
 from optbench.endpoints import FORMAT, large_endpoint_files, load_endpoints, save_endpoints
 
 
@@ -77,3 +79,52 @@ def test_a_full_cartesian_endpoint_blob_fails_the_size_gate(tmp_path: Path):
     errors = large_endpoint_files(tmp_path)
     assert errors
     assert "island.endpoints.npz" in errors[0]
+
+
+def _git(root: Path, *args: str) -> None:
+    subprocess.run(
+        [
+            "git",
+            "-C",
+            str(root),
+            "-c",
+            "user.name=OptBench Test",
+            "-c",
+            "user.email=test@example.invalid",
+            "-c",
+            "commit.gpgsign=false",
+            *args,
+        ],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+
+
+def _fat_archive(path: Path) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    payload = np.random.default_rng(0).normal(size=(400, 525))
+    np.savez_compressed(path, endpoint_plus=payload, minimum=payload)
+    assert path.stat().st_size > 1_000_000
+
+
+def test_an_ignored_endpoint_archive_is_left_alone(tmp_path: Path):
+    _git(tmp_path, "init", "-q")
+    (tmp_path / ".gitignore").write_text("results/campaign/fetched.endpoints.npz\n", encoding="utf-8")
+    _git(tmp_path, "add", ".gitignore")
+    _git(tmp_path, "commit", "-q", "-m", "ignore the fetched archive")
+    fetched = tmp_path / "results" / "campaign" / "fetched.endpoints.npz"
+    loose = tmp_path / "results" / "campaign" / "loose.endpoints.npz"
+    _fat_archive(fetched)
+    assert large_endpoint_files(tmp_path) == []
+    assert findings.large_endpoint_files(tmp_path) == []
+    _fat_archive(loose)
+    errors = large_endpoint_files(tmp_path)
+    assert len(errors) == 1
+    assert "loose.endpoints.npz" in errors[0]
+    loose.unlink()
+    _git(tmp_path, "add", "-f", "results/campaign/fetched.endpoints.npz")
+    _git(tmp_path, "commit", "-q", "-m", "store the archive blob")
+    errors = large_endpoint_files(tmp_path)
+    assert len(errors) == 1
+    assert "fetched.endpoints.npz" in errors[0]

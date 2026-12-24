@@ -12,7 +12,7 @@ EON FIRE in JCTC Table 1 is 645. The archive file and the later run are both 731
 
 Table 10 prints EON Lanczos 165. The archive file is 325. CI-NEB(3) prints 3 failures; the archive file has 0.
 
-Endpoint minima are free-atom float32 deltas against the reactant, compressed. A file over 1 MB is a git-LFS pointer, not a loose blob.
+Endpoint minima are free-atom float32 deltas against the reactant, compressed. These archives live in the Hugging Face dataset HaoZeke/optbench-results.
 
 The 2014 GMIN CSM binary wales-27058 is not published. GMIN df8da599 has SYMMETRISECSM, so that row runs on df8da599.
 

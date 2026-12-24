@@ -544,58 +544,11 @@ def campaign_mismatch(root: Path) -> list[str]:
     return errors
 
 
-def _git_blob_size(root: Path, path: Path) -> int | None:
-    rel = path.relative_to(root).as_posix()
-    try:
-        out = subprocess.check_output(
-            ["git", "cat-file", "-s", f":{rel}"],
-            cwd=root,
-            stderr=subprocess.DEVNULL,
-            text=True,
-        )
-    except (subprocess.CalledProcessError, FileNotFoundError):
-        return None
-    return int(out.strip())
-
-
-def _lfs_tracked(root: Path, path: Path) -> bool:
-    rel = path.relative_to(root).as_posix()
-    try:
-        out = subprocess.check_output(
-            ["git", "check-attr", "filter", "--", rel],
-            cwd=root,
-            stderr=subprocess.DEVNULL,
-            text=True,
-        )
-    except (subprocess.CalledProcessError, FileNotFoundError):
-        return False
-    return out.strip().endswith("filter: lfs")
-
-
 def large_endpoint_files(root: Path, limit: int = 1_000_000) -> list[str]:
-    """Endpoint archives stored as git blobs instead of an LFS pointer.
+    """Endpoint archives that git would store as large blobs."""
+    from optbench.endpoints import large_endpoint_files as gate
 
-    The committed size is the blob in the index. A path matched by
-    git-LFS is allowed while it is still untracked, because ``git add``
-    stores the pointer. A loose blob over ``limit`` fails.
-    """
-    errors = []
-    campaign = root / "results" / "campaign"
-    if not campaign.is_dir():
-        return errors
-    for path in sorted(campaign.rglob("*.npz")):
-        if "endpoint" not in path.name:
-            continue
-        committed = _git_blob_size(root, path)
-        if committed is not None:
-            size = committed
-        elif _lfs_tracked(root, path):
-            continue
-        else:
-            size = path.stat().st_size
-        if size > limit:
-            errors.append(f"{path.relative_to(root)} is {size} bytes")
-    return errors
+    return gate(root, limit)
 
 
 def _forbidden(text: str) -> list[str]:
@@ -894,7 +847,7 @@ def render_markdown(rows: list[dict]) -> str:
         "",
         "Table 10 prints EON Lanczos 165. The archive file is 325. CI-NEB(3) prints 3 failures; the archive file has 0.",
         "",
-        "Endpoint minima are free-atom float32 deltas against the reactant, compressed. A file over 1 MB is a git-LFS pointer, not a loose blob.",
+        "Endpoint minima are free-atom float32 deltas against the reactant, compressed. These archives live in the Hugging Face dataset HaoZeke/optbench-results.",
         "",
         "The 2014 GMIN CSM binary wales-27058 is not published. GMIN df8da599 has SYMMETRISECSM, so that row runs on df8da599.",
         "",

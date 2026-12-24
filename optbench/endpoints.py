@@ -7,9 +7,9 @@ A search that stopped before the two minimizations has NaN deltas.
 
 When every finite row shares one reactant, that geometry is stored
 once. A 20_000-search Pt-island log is still tens of megabytes,
-because the deltas themselves are the bulk, so those files are
-git-LFS pointers rather than loose blobs. The npz is the rescoring
-geometry. It is not copied into the site.
+because the deltas themselves are the bulk, so those files live in
+the Hugging Face dataset HaoZeke/optbench-results. The npz is the
+rescoring geometry. It is not copied into the site.
 """
 
 from __future__ import annotations
@@ -139,28 +139,28 @@ def _git_blob_size(root: Path, path: Path) -> int | None:
     return int(out.strip())
 
 
-def _lfs_tracked(root: Path, path: Path) -> bool:
+def _git_ignored(root: Path, path: Path) -> bool:
     rel = path.relative_to(root).as_posix()
     import subprocess
 
     try:
-        out = subprocess.check_output(
-            ["git", "check-attr", "filter", "--", rel],
+        subprocess.check_output(
+            ["git", "check-ignore", "-q", "--", rel],
             cwd=root,
             stderr=subprocess.DEVNULL,
             text=True,
         )
     except (subprocess.CalledProcessError, FileNotFoundError):
         return False
-    return out.strip().endswith("filter: lfs")
+    return True
 
 
 def large_endpoint_files(root: Path, limit: int = 1_000_000) -> list[str]:
-    """Endpoint archives stored as git blobs instead of an LFS pointer.
+    """Endpoint archives that git would store as large blobs.
 
-    The committed size is the blob in the index. A path matched by
-    git-LFS is allowed while it is still untracked, because ``git add``
-    stores the pointer. A loose blob over ``limit`` fails.
+    The committed size is the blob in the index. An untracked path that
+    git ignores is a local copy of the Hugging Face results dataset and
+    is skipped. A loose blob over ``limit`` fails.
     """
     errors = []
     campaign = root / "results" / "campaign"
@@ -172,7 +172,7 @@ def large_endpoint_files(root: Path, limit: int = 1_000_000) -> list[str]:
         committed = _git_blob_size(root, path)
         if committed is not None:
             size = committed
-        elif _lfs_tracked(root, path):
+        elif _git_ignored(root, path):
             continue
         else:
             size = path.stat().st_size
