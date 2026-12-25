@@ -7,7 +7,7 @@
    <section class="bench" id="small-molecules-doublets" data-problem="tsopt/small-molecules-doublets">
    <div class="stat-row">
    <div class="stat"><span class="k">System</span><span class="v">Hartree-Fock/3-21G</span></div>
-   <div class="stat"><span class="k">Atoms</span><span class="v num">8</span></div>
+   <div class="stat"><span class="k">Atoms</span><span class="v num">7-25</span></div>
    <div class="stat"><span class="k">Runs</span><span class="v num">235</span></div>
    <div class="stat"><span class="k">Cap</span><span class="v">10000 force calls</span></div>
    </div>

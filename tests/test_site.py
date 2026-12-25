@@ -16,6 +16,15 @@ from optbench.site_check import check_site
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def test_small_molecule_atom_counts_span_the_stored_set():
+    from optbench.problems import load_all
+    from optbench.site_pages import atom_text
+
+    problems = load_all(ROOT / "problems")
+    assert atom_text(problems["tsopt/small-molecules-singlets"], ROOT) == "8-24"
+    assert atom_text(problems["tsopt/small-molecules-doublets"], ROOT) == "7-25"
+
+
 def test_a_verification_link_is_rendered_only_when_set():
     from optbench.site_pages import success_note
 

@@ -6,9 +6,11 @@ to one ``benchmark.dat`` per code, version, and method, and writes the
 ledger ``oracle/published.jsonl``. The board reads that ledger beside
 ``oracle/entries.jsonl``. The 2014 oracle stays as it is.
 
-Each row keeps the source flag for success. The mean, median, minimum
-and maximum cover the successful runs only. A failed run is counted in
-``nfailed`` and the board charges it twice the problem cap.
+Each row keeps the source flag for success. A small-molecule start
+whose recorded saddle force is above the problem stop is a failure
+even when that flag is set. The mean, median, minimum and maximum
+cover the successful runs only. A failed run is counted in ``nfailed``
+and the board charges it twice its cap.
 """
 
 from __future__ import annotations
@@ -18,6 +20,7 @@ import hashlib
 import json
 import statistics
 import sys
+import tomllib
 from collections import defaultdict
 from pathlib import Path
 
@@ -199,23 +202,49 @@ SMALL_MOLECULES = (
 )
 
 
+def _force_stop(root: Path, problem: str) -> float:
+    """Force stop stated by a small-molecule problem, in eV/Angstrom."""
+    path = root / "problems" / "tsopt" / f"{problem}.toml"
+    record = tomllib.loads(path.read_text(encoding="utf-8"))
+    return float(record["convergence"]["force_norm"])
+
+
+def _above_stop(row: dict[str, str], stop: float) -> bool:
+    """True when the recorded saddle force is above the problem stop.
+
+    A blank force does not override the source flag. The improved-dimer
+    column is a log field, and a missing Sella force is a missing run.
+    """
+    raw = str(row.get("saddle_fmax") or "").strip()
+    if not raw or raw.lower() in {"nan", "none"}:
+        return False
+    try:
+        force = float(raw)
+    except ValueError:
+        return False
+    return force > stop
+
+
 def _small_molecules(root: Path) -> list[_Entry]:
     out: list[_Entry] = []
     for name, entry, code, version, method in SMALL_MOLECULES:
         rel = f"tsopt/small-molecules/{name}"
         rows = _csv(root / PUBLISHED / rel)
         for spin in ("singlets", "doublets"):
+            problem = f"small-molecules-{spin}"
+            stop = _force_stop(root, problem)
             src = _source(
                 root,
                 GPR_SELLA,
                 GPR_SELLA_REV,
                 rel,
                 "Goswami et al. 2025, arXiv:2505.12519, Materials Cloud Archive 2025.87. "
-                "NWChem Hartree-Fock/3-21G. Success is the source flag.",
+                "NWChem Hartree-Fock/3-21G. Success is the source flag, "
+                f"and a recorded saddle force above {stop:g} eV/Angstrom is a failure.",
             )
             item = _Entry(
                 "tsopt",
-                f"small-molecules-{spin}",
+                problem,
                 entry,
                 _fields(code, version, method, "18 May 2025"),
                 src,
@@ -223,7 +252,8 @@ def _small_molecules(root: Path) -> list[_Entry]:
             for row in rows:
                 if row["spin"] != spin:
                     continue
-                item.add(int(float(row["pes_calls"])), _true(row["success"]))
+                ok = _true(row["success"]) and not _above_stop(row, stop)
+                item.add(int(float(row["pes_calls"])), ok)
             out.append(item)
     return out
 
@@ -360,10 +390,7 @@ def _anneal(root: Path) -> list[_Entry]:
             arm = row[arm_key]
             revision = row.get("code_revision") or ""
             budget = row.get("budget") or row.get("ceiling") or "100000"
-            # One ASE 3.29 basin-hopping campaign is split across two harness revisions.
-            # The seeds do not overlap, so the row is the whole campaign.
-            group_revision = "" if tag == "ase-lj55" and arm == "ase_bh" else revision
-            groups[(system, arm, group_revision, budget)].append(row)
+            groups[(system, arm, revision, budget)].append(row)
         for (system, arm, revision, budget), group in sorted(groups.items()):
             problem = _anneal_problem(system)
             if problem is None or arm not in ANNEAL_CODES:
@@ -374,7 +401,9 @@ def _anneal(root: Path) -> list[_Entry]:
             if code == "GMIN" and not revision and tag != "jctc-lj55":
                 version = "aac1548a8aec"
             if code == "ASE" and tag == "ase-lj55":
-                version = "3.29"
+                # The panel states ASE 3.29 constructor defaults.
+                # The revision stays in the version so the two rows do not collapse.
+                version = f"3.29 {revision[:12]}" if revision else "3.29"
             src = _source(
                 root,
                 ANNEAL,
@@ -395,12 +424,22 @@ def _anneal(root: Path) -> list[_Entry]:
                 item.cap = int(float(budget))
             except ValueError:
                 item.cap = None
+            # A panel copies a finished seed and does not run it again.
+            # The same seed and the same call count are one start.
+            seen: set[tuple] = set()
             for row in group:
                 hit = _true(row["hit"])
                 calls = row.get("evals_to_hit") or row.get("hit_call") or ""
                 if not hit or not calls:
                     calls = row.get("charged") or row.get("calls") or budget
-                item.add(int(float(calls)), hit)
+                counted = int(float(calls))
+                seed = row.get("seed") or ""
+                mark = (seed, hit, counted)
+                if seed and mark in seen:
+                    continue
+                if seed:
+                    seen.add(mark)
+                item.add(counted, hit)
             out.append(item)
     return out
 

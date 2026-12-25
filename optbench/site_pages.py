@@ -8,6 +8,7 @@ or a title already stored on the problem.
 from __future__ import annotations
 
 import html
+import json
 import re
 from collections import defaultdict
 from pathlib import Path
@@ -332,14 +333,60 @@ def atom_text(problem: dict, root: Path | None = None) -> str:
     return ""
 
 
+def _loose_sample_atoms(root: Path, problem: dict) -> str | None:
+    """Atom count, or a range, for a sample of loose geometry files.
+
+    ``None`` means the sample does not name one stored file per start.
+    A single shared count is that count. Several counts are the low and
+    high ends. A stored file with no count is blank.
+    """
+    sample = problem.get("sample") or {}
+    geometry = str(sample.get("geometry") or "")
+    starts = sample.get("starts")
+    if "%" not in geometry or not isinstance(starts, int) or starts < 1:
+        return None
+    try:
+        wanted = [geometry % index for index in range(starts)]
+    except (TypeError, ValueError):
+        return None
+    manifest = root / "inputs" / "manifest.jsonl"
+    if not manifest.is_file():
+        return None
+    stored: dict[str, str] = {}
+    for line in manifest.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        row = json.loads(line)
+        path = row.get("path")
+        place = row.get("stored")
+        if isinstance(path, str) and isinstance(place, str):
+            stored[path] = place
+    counts: set[int] = set()
+    for rel in wanted:
+        place = stored.get(rel)
+        if not place:
+            return None
+        count = _file_atom_count(root / place)
+        if not count:
+            return ""
+        counts.add(count)
+    if len(counts) == 1:
+        return str(next(iter(counts)))
+    return f"{min(counts)}-{max(counts)}"
+
+
 def structure_atom_count(root: Path, problem: dict) -> str:
     """Atom count a structure file states in its header.
 
     The count is used only when every geometry that states one agrees, or
     when a single initial file states a count its own records match.
-    A coordinate list with no header is left blank. Finite-difference
+    A sample of loose files with several counts states the low and high
+    ends. A coordinate list with no header is left blank. Finite-difference
     calls stay on the coordinate count already stored for the problem.
     """
+    loose = _loose_sample_atoms(root, problem)
+    if loose is not None:
+        return loose
     path = _geometry_path(root, problem)
     if path is None:
         return ""
