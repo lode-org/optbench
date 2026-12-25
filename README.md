@@ -46,7 +46,7 @@ The default write is `results/board/plots`, and the same run writes the pages co
 `uv run optbench board render --output DIR` writes only under `DIR`.
 `pixi run board-render` is the same command.
 The `board plots` job in `.github/workflows/board-plots.yml` runs it on a pull request and on a push to `main` or `develop`, and uploads the thumbnails as the `board-plots` artifact.
-The pages workflow builds the site with `pixi run -e docs html`.
+The docs workflow builds the site with `pixi run -e docs docbld`.
 That build draws the same thumbnails into `docs/build` and publishes them with the site.
 The public copies are at <https://lode-org.github.io/optbench/_static/board/>.
 
@@ -320,11 +320,12 @@ CI runs `uv run optbench asv-machine` and `asv run --machine unspecified` on one
 
 ## Build the site
 
-Org-mode under `docs/orgmode` is the prose. `uv run python -m optbench.site` writes the rank tables. Emacs exports the org to reStructuredText, and Sphinx builds the HTML. Emacs is not a Python package, so the site build stays on pixi:
+The pages are Org files under `docs/orgmode`.
+One command fetches the stored results, writes the rank tables, builds the site and checks the weight of its pages.
+It needs [pixi](https://pixi.sh), because Emacs is not a Python package.
 
 ```bash
-uv run optbench results fetch
-pixi run -e docs html
+pixi run -e docs docbld
 ```
 
 Open `docs/build/index.html`.

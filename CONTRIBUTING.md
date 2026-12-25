@@ -24,24 +24,14 @@ The stored campaign and asv measurements are in the Hugging Face dataset
 uv run optbench results fetch
 uv run pytest
 uv run optbench check
-uv run cog --check --diff docs/source/conf.py optbench/__init__.py pixi.toml
 ```
 
 `optbench check` scans the docs, the site text, and the board files.
 The scan rejects words that the site leaves unused.
-`pyproject.toml` records the version.
-Refresh the generated copies after a version change.
+The docs workflow builds the site and measures the weight of its pages.
 
 ```bash
-uv run cog -r docs/source/conf.py optbench/__init__.py pixi.toml
-```
-
-The same workflow builds the site and measures page weight.
-
-```bash
-uv run optbench results fetch
-pixi run -e docs html
-pixi run -e docs sitesize
+pixi run -e docs docbld
 ```
 
 The board plots workflow in `.github/workflows/board-plots.yml` draws the PNG and WebP thumbnails and uploads them as `board-plots`.
@@ -51,15 +41,14 @@ It runs on a pull request and on a push to `main` or `develop`.
 uv run optbench board render
 ```
 
-The pages build publishes those thumbnails with the site.
+The docs workflow publishes those thumbnails with the site.
 They are not files in git.
 The published paths are under `_static/board/` on <https://lode-org.github.io/optbench/>.
 
 ## Docs
 
 Site prose lives in Org under `docs/orgmode`.
-`pixi run -e docs rst` exports that Org to reStructuredText under `docs/source`.
-`pixi run -e docs html` runs the export before Sphinx.
+`pixi run -e docs docbld` writes them as reStructuredText under `docs/source` and builds the site.
 `uv run python -m optbench.site` writes the rank tables.
 Those tables go into `docs/include/` and into `docs/orgmode/generated/`.
 The same command also writes `docs/orgmode/codes.org`.
@@ -76,10 +65,8 @@ Say what changed, in a few sentences, for a reader of the site or a user of the 
 
 A release has a version number and a signed tag `vX.Y.Z` on `main`.
 
-1. Set `version` in `pyproject.toml`, write the copies with the cog command above and `uv.lock` with `uv lock`.
-2. Set `version` and `date-released` in `CITATION.cff`.
-3. Move the notes under `newsfragments/` into [CHANGELOG.md](CHANGELOG.md) and delete those files.
-4. Wait for the checks on `develop`, move `main` to the same commit and tag it.
+Move the notes under `newsfragments/` into [CHANGELOG.md](CHANGELOG.md) and delete those files.
+The [shared guide](https://github.com/stackhands/.github/blob/main/RELEASING.md) describes the other steps, and its command sets the version in every file.
 
 ## Scores and codes
 

@@ -6,7 +6,7 @@ The first numbered version. It joins `main` and `develop`, which had grown
 apart since 12 November. The suite has 26 problems in ten groups, 583
 templates, pins for 47 builds of the optimization codes and a board with 531
 ranked rows. The costs of single campaigns are in
-[docs/changelog.md](docs/changelog.md).
+[docs/orgmode/campaigns.org](docs/orgmode/campaigns.org).
 
 ### Board and scores
 
