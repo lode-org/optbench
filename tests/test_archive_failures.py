@@ -132,6 +132,7 @@ def test_an_archived_run_above_the_cap_is_held_as_another_budget(tmp_path: Path)
     assert [row["entry"] for row in problem["ranked"]] == ["under", "toy-fast"]
     (row,) = problem["over_budget"]
     assert (row["entry"], row["par2_mean"], row["rank_cost"]) == ("over", None, 30.0)
+    assert row.get("cap") is None
     assert row["failure_note"] == "its archived maximum, 150, is above the cap of 100"
     assert failure_paragraph(problem) == ""
 
@@ -162,6 +163,7 @@ def test_archived_rows_above_the_stated_cap():
         ("double-ended-saddle-search/lj38", "optim-cl-string", 2792.0),
         ("globalopt/lj38", "pele-basinhopping", 2533900.0),
     ]
+    assert all(row.get("cap") in (None, "") for row in rows if row["_over_budget"])
 
 
 def test_no_archived_failure_count_renders_as_zero():

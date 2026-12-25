@@ -11,3 +11,10 @@ The published mean stays the half-even mean of the finished starts.
 A row whose every start failed keeps that mean blank.
 The rank averages every start.
 An unfinished start counts as twice the cap.
+Two singlet Sella records sit above the 0.01 eV/Angstrom stop.
+The source flag still marks both successful.
+Those starts count as failures.
+A copied cluster seed with the same call count is one start.
+The two ASE basin-hopping revisions on LJ55 stay separate.
+The gmin panel stays its own GMIN row on morse-m55r6 and morse-m80r6.
+An archive row that ran past its problem cap leaves that cap blank.

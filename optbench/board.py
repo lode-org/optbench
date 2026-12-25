@@ -1340,12 +1340,13 @@ def _annotate_row(row: dict, problem: dict | None, registry: list[dict]) -> None
     row["unit"] = row_unit(problem, str(row.get("origin") or "harness"))
     if row.get("origin") == "archive":
         harness = harness_unit(problem)
-        if row.get("cap") in (None, "") and row.get("unit") == harness:
+        row["_over_budget"] = _over_budget(row, problem)
+        # An over-budget row ran under a larger cap than the problem states.
+        if row.get("cap") in (None, "") and row.get("unit") == harness and not row["_over_budget"]:
             stated = _cap_of(problem, None, {})
             if stated is not None:
                 row["cap"] = stated
         par2, row["failure_note"] = _archive_par2(row, problem)
-        row["_over_budget"] = _over_budget(row, problem)
         row["par2_mean"] = par2
         row["rank_cost"] = par2 if par2 is not None else row.get("published")
     else:
@@ -1354,12 +1355,17 @@ def _annotate_row(row: dict, problem: dict | None, registry: list[dict]) -> None
 
 
 def _method_key(row: dict) -> tuple:
+    """Collapse key for one code, version, and method.
+
+    A tuning the ledger states is a separate measurement.
+    """
     return (
         row.get("problem"),
         str(row.get("code") or "").casefold(),
         version_text(str(row.get("code_version") or ""), str(row.get("commit") or "")).casefold(),
         str(row.get("method") or "").casefold(),
         row.get("origin") or "harness",
+        str(row.get("_stated_tuning") or "").casefold(),
     )
 
 
@@ -1517,6 +1523,8 @@ def _archive_rows(root: Path, problems: dict[str, dict], registry: list[dict], f
         )
         if item.get("cap") not in (None, ""):
             row["cap"] = int(item["cap"])
+        if item.get("tuning"):
+            row["_stated_tuning"] = str(item["tuning"])
         if "runs" in item and published is None and nfailed:
             row["_all_failed"] = True
         difference = difference_note(row["path"], fields, differences)

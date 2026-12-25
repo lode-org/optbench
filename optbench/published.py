@@ -448,7 +448,32 @@ def _anneal(root: Path) -> list[_Entry]:
                     seen.add(mark)
                 item.add(counted, hit)
             out.append(item)
+    _mark_distinct_gmin_panel(out)
     return out
+
+
+def _mark_distinct_gmin_panel(items: list[_Entry]) -> None:
+    """Name a gmin-panel GMIN row when another panel recorded different starts.
+
+    Identical starts stay one row.
+    """
+
+    def same_method(item: _Entry) -> tuple:
+        return (
+            item.problem,
+            item.fields.get("code"),
+            item.fields.get("code_version"),
+            item.fields.get("algorithm"),
+            item.cap,
+        )
+
+    for item in items:
+        if item.fields.get("code") != "GMIN" or not item.entry.startswith("gmin-panel-"):
+            continue
+        key = same_method(item)
+        siblings = [other for other in items if other is not item and same_method(other) == key]
+        if any(sorted(other.runs) != sorted(item.runs) for other in siblings):
+            item.tuning = "gmin panel"
 
 
 def build(root: Path) -> list[dict]:

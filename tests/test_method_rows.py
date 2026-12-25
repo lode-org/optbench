@@ -95,3 +95,28 @@ def test_band_and_dimer_in_the_double_ended_suite_is_connect():
     method = "band and dimer linalg_mode=default"
     assert family_of(method, suite="double-ended-saddle-search") == "connect"
     assert family_of("dimer", suite="double-ended-saddle-search") == "min-mode"
+
+
+def test_distinct_gmin_panel_rows_stay_apart():
+    from optbench import board
+
+    problems = board.load_all(ROOT / "problems")
+    registry = board._registry(ROOT)
+    kept: dict[str, list[tuple[str, float | None]]] = {}
+    for ident in ("globalopt/morse-m55r6", "globalopt/morse-m80r6", "globalopt/morse-m55r14"):
+        full_n = {ident: board.stated_full_n(ROOT, problems[ident])}
+        rows = [
+            row
+            for row in board._archive_rows(ROOT, problems, registry, full_n)
+            if row["problem"] == ident
+        ]
+        for row in rows:
+            board._annotate_row(row, problems[ident], registry)
+        kept[ident] = sorted(
+            (row["tuning"], row["published"])
+            for row in board._collapse_methods(rows)
+            if row["code"] == "GMIN"
+        )
+    assert kept["globalopt/morse-m55r6"] == [("", 33521.0), ("gmin panel", 40697.0)]
+    assert kept["globalopt/morse-m80r6"] == [("", 405411.0), ("gmin panel", 402871.0)]
+    assert len(kept["globalopt/morse-m55r14"]) == 1
