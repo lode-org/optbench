@@ -1,7 +1,7 @@
 """Leaderboard from stored campaign files, asv tracks, and archived scores.
 
 ``uv run optbench board`` reads
-``results/campaign``, ``results/asv``, and ``oracle/entries.jsonl``.
+``results/campaign``, ``results/asv``, ``oracle/entries.jsonl``, and ``oracle/published.jsonl``.
 ``uv run optbench board render`` reads the saved rows in
 ``results/board/index.json`` and writes the PNG and WebP thumbnails.
 Those thumbnails are not stored in git.
@@ -1437,7 +1437,9 @@ def _archive_rows(root: Path, problems: dict[str, dict], registry: list[dict], f
     differences = load_differences(root)
     counts = load_counts(root)
     rows: list[dict] = []
-    for item in load_oracle(path):
+    from .published import load_published
+
+    for item in load_oracle(path) + load_published(root):
         ident = f"{item['suite']}/{item['problem']}"
         problem = problems.get(ident)
         if problem is None:
@@ -1457,10 +1459,17 @@ def _archive_rows(root: Path, problems: dict[str, dict], registry: list[dict], f
             nfailed = None
         own = entry_count(item, primary, counts) if primary else None
         stated = own if own is not None else full_n.get(ident)
+        if "runs" in item:
+            stated = int(item["runs"])
         if fields.get("force_calls"):
             mean_calls = _float(fields.get("force_calls", ""))
         else:
             mean_calls = published if primary in FORCE_CALL_FIELDS else None
+        if "runs" in item and published is None and nfailed:
+            cap = _cap_of(problem, None, {})
+            if cap is not None:
+                published = float(PAR_FACTOR * cap)
+                mean_calls = published
         row = _blank_row(
             problem=ident,
             entry=str(item.get("entry") or ""),

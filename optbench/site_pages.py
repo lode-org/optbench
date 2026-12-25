@@ -25,6 +25,8 @@ _KIND = {
     "eam": "EAM",
     "eam_al": "EAM Al",
     "cuh2": "CuH2",
+    "hartree-fock": "Hartree-Fock/3-21G",
+    "uma": "UMA-S-1.1",
 }
 
 

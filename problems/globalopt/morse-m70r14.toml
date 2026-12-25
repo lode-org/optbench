@@ -1,0 +1,68 @@
+id = "globalopt/morse-m70r14"
+title = "Morse 70 rho 14"
+suite = "globalopt"
+problem = "morse-m70r14"
+contract = "stated"
+remark = "Success is an energy at or below the Cambridge Cluster Database Morse N=70 rho=14 minimum plus 0.001. The archived rows are anneal paper runs from seeded starts. The cap of 1000000 force calls is the budget of those runs."
+
+[potential]
+kind = "morse"
+D = 1.0
+alpha = 14.0
+r0 = 1.0
+rho = 14.0
+pbc = [false, false, false]
+
+[reference]
+energy = -292.462856
+label = "70F"
+page = "https://doye.chem.ox.ac.uk/jon/structures/Morse/tables.html"
+
+[sample]
+starts = 12
+starts_basis = "Seeded starts. The archived rows use seeds 2000-2011 or seeds 12000-12015."
+
+[input]
+source = "https://github.com/HaoZeke/anneal"
+
+[convergence]
+energy_above_minimum = 0.001
+max_force_calls = 1000000
+
+[metrics]
+required = ["force_calls", "force_calls_max", "force_calls_median", "force_calls_min", "nfailed"]
+
+[scoring.half_even]
+label = "half-even"
+rule = "2014 half-even mean of the starts under the cap. Failures are left out of that mean. The row keeps that mean as its published number."
+
+[scoring.v2]
+version = "par2-bootstrap"
+par_factor = 2
+bootstrap_resamples = 2000
+bootstrap_seed = 20261015
+counter = "harness"
+required = [
+  "schema",
+  "counter",
+  "force_calls",
+  "success",
+  "failure",
+  "comparable",
+  "code",
+  "code_version",
+  "commit",
+  "tuning",
+  "par2_mean",
+  "median",
+  "median_low",
+  "median_high",
+  "rate_low",
+  "rate_high",
+  "n",
+  "nfailed",
+  "n_cap",
+  "n_wrong_stationary",
+  "n_divergence",
+  "n_crash",
+]

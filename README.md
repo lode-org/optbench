@@ -266,6 +266,8 @@ The LJ38 minimization templates name `ljcluster` or `lj_cluster`. They do not pa
 
 ## The two boards
 
+`oracle/published.jsonl` holds the published molecular rows for the small-molecule saddles, the Baker-Chan and Birkholz-Schlegel reactions, LJ55 and the Cambridge Morse clusters. `python -m optbench.published` rebuilds it from `archive/published`. The board ranks those rows as archived scores.
+
 `oracle/entries.jsonl` holds every `benchmark.dat` from branch `main` of <https://gitlab.com/optbench/optbench> at commit `0f26b796`. The archived LJ38 minimization mean counts every run under 10000 force calls as a success. A new run is a success only when the force norm is at or below the problem value and the call count is under the cap. Both rules are in `problems/minimization/lj38.toml`. The reference entry is `archive/entries/minimization/lj38/eon-cg`.
 
 An archive row's run count is the entry's own.

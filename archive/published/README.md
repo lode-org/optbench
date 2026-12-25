@@ -1,0 +1,14 @@
+# Published molecular records
+
+These are the per-run records behind `oracle/published.jsonl`.
+`python -m optbench.published` rebuilds that ledger from these files.
+
+- `tsopt/small-molecules/` holds the per-molecule records of Goswami et
+  al. 2025, arXiv:2505.12519, on NWChem Hartree-Fock/3-21G.
+- `double-ended-saddle-search/uma/` holds the UMA-S-1.1 omol records of
+  the GPRidge paper arXiv:2611.20591.
+- `globalopt/anneal/` holds the LJ55 and Cambridge Morse records of
+  anneal.
+
+Host and machine columns in these copies are `unspecified`.
+Each ledger row names its source repository and revision.

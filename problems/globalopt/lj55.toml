@@ -1,0 +1,67 @@
+id = "globalopt/lj55"
+title = "lj55"
+suite = "globalopt"
+problem = "lj55"
+contract = "stated"
+remark = "Success is an energy at or below the Cambridge Cluster Database N=55 minimum plus 0.001. The archived rows are anneal paper runs from seeded starts. The cap of 2000000 force calls is above the largest archived count of 1313503."
+
+[potential]
+kind = "lennard-jones"
+epsilon = 1.0
+sigma = 1.0
+cutoff = 40.0
+pbc = [false, false, false]
+
+[reference]
+energy = -279.248470
+page = "https://www-wales.ch.cam.ac.uk/~jon/structures/LJ/tables.150.html"
+points = "https://www-wales.ch.cam.ac.uk/~jon/structures/LJ/points/55"
+
+[sample]
+starts = 12
+starts_basis = "Seeded starts. The archived rows use seeds 2000-2011 or seeds 0-63."
+
+[input]
+source = "https://github.com/HaoZeke/anneal"
+
+[convergence]
+energy_above_minimum = 0.001
+max_force_calls = 2000000
+
+[metrics]
+required = ["force_calls", "force_calls_max", "force_calls_median", "force_calls_min", "nfailed"]
+
+[scoring.half_even]
+label = "half-even"
+rule = "2014 half-even mean of the starts under the cap. Failures are left out of that mean. The row keeps that mean as its published number."
+
+[scoring.v2]
+version = "par2-bootstrap"
+par_factor = 2
+bootstrap_resamples = 2000
+bootstrap_seed = 20261015
+counter = "harness"
+required = [
+  "schema",
+  "counter",
+  "force_calls",
+  "success",
+  "failure",
+  "comparable",
+  "code",
+  "code_version",
+  "commit",
+  "tuning",
+  "par2_mean",
+  "median",
+  "median_low",
+  "median_high",
+  "rate_low",
+  "rate_high",
+  "n",
+  "nfailed",
+  "n_cap",
+  "n_wrong_stationary",
+  "n_divergence",
+  "n_crash",
+]

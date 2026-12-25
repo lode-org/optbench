@@ -1,0 +1,1097 @@
+{
+ "release_tag": "v1.5.1",
+ "module_search": {
+  "baker-default": {
+   "linalg_mode": "default",
+   "repetitions": 1,
+   "panels": [
+    "baker"
+   ],
+   "cases": {
+    "01_hcn": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 24,
+     "calls": [
+      24
+     ],
+     "median_search_wall_s": 3.56,
+     "median_pipeline_wall_s": 6.129,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "02_hcch": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 26,
+     "calls": [
+      26
+     ],
+     "median_search_wall_s": 3.805,
+     "median_pipeline_wall_s": 7.035,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "03_h2co": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 57,
+     "calls": [
+      57
+     ],
+     "median_search_wall_s": 8.17,
+     "median_pipeline_wall_s": 11.148,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "04_ch3o": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 28,
+     "calls": [
+      28
+     ],
+     "median_search_wall_s": 4.772,
+     "median_pipeline_wall_s": 8.451,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "05_cyclopropyl": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 67,
+     "calls": [
+      67
+     ],
+     "median_search_wall_s": 14.267,
+     "median_pipeline_wall_s": 18.733,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "06_bicyclobutane": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 46,
+     "calls": [
+      46
+     ],
+     "median_search_wall_s": 12.061,
+     "median_pipeline_wall_s": 18.352,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "08_formyloxyethyl": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 34,
+     "calls": [
+      34
+     ],
+     "median_search_wall_s": 9.249,
+     "median_pipeline_wall_s": 15.529,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "09_parentdielsalder": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 50,
+     "calls": [
+      50
+     ],
+     "median_search_wall_s": 21.886,
+     "median_pipeline_wall_s": 33.418,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "10_tetrazine": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 33,
+     "calls": [
+      33
+     ],
+     "median_search_wall_s": 7.549,
+     "median_pipeline_wall_s": 12.141,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "11_trans_butadiene": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 23,
+     "calls": [
+      23
+     ],
+     "median_search_wall_s": 5.712,
+     "median_pipeline_wall_s": 11.359,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "12_ethane_h2_abstraction": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 69,
+     "calls": [
+      69
+     ],
+     "median_search_wall_s": 17.09,
+     "median_pipeline_wall_s": 21.516,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "13_hf_abstraction": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 35,
+     "calls": [
+      35
+     ],
+     "median_search_wall_s": 6.883,
+     "median_pipeline_wall_s": 11.351,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "14_vinyl_alcohol": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 31,
+     "calls": [
+      31
+     ],
+     "median_search_wall_s": 6.049,
+     "median_pipeline_wall_s": 9.951,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "15_hocl": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 25,
+     "calls": [
+      25
+     ],
+     "median_search_wall_s": 3.89,
+     "median_pipeline_wall_s": 7.11,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "16_h2po4_anion": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 30,
+     "calls": [
+      30
+     ],
+     "median_search_wall_s": 5.6,
+     "median_pipeline_wall_s": 9.561,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "17_claisen": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 38,
+     "calls": [
+      38
+     ],
+     "median_search_wall_s": 14.459,
+     "median_pipeline_wall_s": 24.476,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "18_silylene_insertion": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 34,
+     "calls": [
+      34
+     ],
+     "median_search_wall_s": 10.786,
+     "median_pipeline_wall_s": 19.224,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "19_hnccs": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 28,
+     "calls": [
+      28
+     ],
+     "median_search_wall_s": 4.698,
+     "median_pipeline_wall_s": 7.991,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "20_hconh3_cation": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 87,
+     "calls": [
+      87
+     ],
+     "median_search_wall_s": 16.199,
+     "median_pipeline_wall_s": 21.358,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "21_acrolein_rot": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 34,
+     "calls": [
+      34
+     ],
+     "median_search_wall_s": 7.067,
+     "median_pipeline_wall_s": 12.334,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "22_hconhoh": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 29,
+     "calls": [
+      29
+     ],
+     "median_search_wall_s": 6.054,
+     "median_pipeline_wall_s": 10.622,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "23_hcn_h2": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 53,
+     "calls": [
+      53
+     ],
+     "median_search_wall_s": 7.603,
+     "median_pipeline_wall_s": 10.83,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "24_h2cnh": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 38,
+     "calls": [
+      38
+     ],
+     "median_search_wall_s": 6.111,
+     "median_pipeline_wall_s": 9.558,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "25_hcnh2": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 73,
+     "calls": [
+      73
+     ],
+     "median_search_wall_s": 11.185,
+     "median_pipeline_wall_s": 14.329,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    }
+   }
+  },
+  "baker-library": {
+   "linalg_mode": "library",
+   "repetitions": 1,
+   "panels": [
+    "baker"
+   ],
+   "cases": {
+    "01_hcn": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 24,
+     "calls": [
+      24
+     ],
+     "median_search_wall_s": 2.954,
+     "median_pipeline_wall_s": 5.281,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "02_hcch": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 26,
+     "calls": [
+      26
+     ],
+     "median_search_wall_s": 3.514,
+     "median_pipeline_wall_s": 6.183,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "03_h2co": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 50,
+     "calls": [
+      50
+     ],
+     "median_search_wall_s": 7.742,
+     "median_pipeline_wall_s": 10.665,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "04_ch3o": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 28,
+     "calls": [
+      28
+     ],
+     "median_search_wall_s": 4.455,
+     "median_pipeline_wall_s": 7.894,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "05_cyclopropyl": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 64,
+     "calls": [
+      64
+     ],
+     "median_search_wall_s": 16.389,
+     "median_pipeline_wall_s": 21.234,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "06_bicyclobutane": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 44,
+     "calls": [
+      44
+     ],
+     "median_search_wall_s": 14.719,
+     "median_pipeline_wall_s": 23.533,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "08_formyloxyethyl": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 35,
+     "calls": [
+      35
+     ],
+     "median_search_wall_s": 9.453,
+     "median_pipeline_wall_s": 16.8,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "09_parentdielsalder": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 46,
+     "calls": [
+      46
+     ],
+     "median_search_wall_s": 20.402,
+     "median_pipeline_wall_s": 31.879,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "10_tetrazine": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 32,
+     "calls": [
+      32
+     ],
+     "median_search_wall_s": 6.747,
+     "median_pipeline_wall_s": 11.475,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "11_trans_butadiene": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 23,
+     "calls": [
+      23
+     ],
+     "median_search_wall_s": 5.776,
+     "median_pipeline_wall_s": 12.853,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "12_ethane_h2_abstraction": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 141,
+     "calls": [
+      141
+     ],
+     "median_search_wall_s": 55.312,
+     "median_pipeline_wall_s": 62.132,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "13_hf_abstraction": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 35,
+     "calls": [
+      35
+     ],
+     "median_search_wall_s": 7.318,
+     "median_pipeline_wall_s": 12.818,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "14_vinyl_alcohol": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 31,
+     "calls": [
+      31
+     ],
+     "median_search_wall_s": 5.43,
+     "median_pipeline_wall_s": 9.93,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "15_hocl": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 25,
+     "calls": [
+      25
+     ],
+     "median_search_wall_s": 3.277,
+     "median_pipeline_wall_s": 5.813,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "16_h2po4_anion": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 30,
+     "calls": [
+      30
+     ],
+     "median_search_wall_s": 5.298,
+     "median_pipeline_wall_s": 9.237,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "17_claisen": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 38,
+     "calls": [
+      38
+     ],
+     "median_search_wall_s": 15.886,
+     "median_pipeline_wall_s": 26.832,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "18_silylene_insertion": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 35,
+     "calls": [
+      35
+     ],
+     "median_search_wall_s": 12.401,
+     "median_pipeline_wall_s": 20.777,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "19_hnccs": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 28,
+     "calls": [
+      28
+     ],
+     "median_search_wall_s": 4.619,
+     "median_pipeline_wall_s": 7.611,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "20_hconh3_cation": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 123,
+     "calls": [
+      123
+     ],
+     "median_search_wall_s": 24.941,
+     "median_pipeline_wall_s": 30.341,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "21_acrolein_rot": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 34,
+     "calls": [
+      34
+     ],
+     "median_search_wall_s": 8.219,
+     "median_pipeline_wall_s": 13.244,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "22_hconhoh": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 35,
+     "calls": [
+      35
+     ],
+     "median_search_wall_s": 6.13,
+     "median_pipeline_wall_s": 10.297,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "23_hcn_h2": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 53,
+     "calls": [
+      53
+     ],
+     "median_search_wall_s": 7.012,
+     "median_pipeline_wall_s": 10.329,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "24_h2cnh": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 37,
+     "calls": [
+      37
+     ],
+     "median_search_wall_s": 5.556,
+     "median_pipeline_wall_s": 8.734,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "25_hcnh2": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 97,
+     "calls": [
+      97
+     ],
+     "median_search_wall_s": 19.876,
+     "median_pipeline_wall_s": 24.564,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    }
+   }
+  },
+  "birkholz-default": {
+   "linalg_mode": "default",
+   "repetitions": 1,
+   "panels": [
+    "birkholz"
+   ],
+   "cases": {
+    "01_c2no2": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 37,
+     "calls": [
+      37
+     ],
+     "median_search_wall_s": 9.898,
+     "median_pipeline_wall_s": 17.546,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "02_c5ht": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 40,
+     "calls": [
+      40
+     ],
+     "median_search_wall_s": 14.841,
+     "median_pipeline_wall_s": 26.682,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "03_hcn": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 25,
+     "calls": [
+      25
+     ],
+     "median_search_wall_s": 4.447,
+     "median_pipeline_wall_s": 7.692,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "04_cope": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 43,
+     "calls": [
+      43
+     ],
+     "median_search_wall_s": 18.69,
+     "median_pipeline_wall_s": 31.897,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "05_cpht": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 31,
+     "calls": [
+      31
+     ],
+     "median_search_wall_s": 10.906,
+     "median_pipeline_wall_s": 18.36,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "06_cycbut": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 33,
+     "calls": [
+      33
+     ],
+     "median_search_wall_s": 9.744,
+     "median_pipeline_wall_s": 17.649,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "07_dacp2": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 66,
+     "calls": [
+      66
+     ],
+     "median_search_wall_s": 62.534,
+     "median_pipeline_wall_s": 81.357,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "08_dacp_eth": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 40,
+     "calls": [
+      40
+     ],
+     "median_search_wall_s": 20.529,
+     "median_pipeline_wall_s": 33.764,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "09_dfcp": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 49,
+     "calls": [
+      49
+     ],
+     "median_search_wall_s": 13.011,
+     "median_pipeline_wall_s": 21.18,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "10_ene": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 48,
+     "calls": [
+      48
+     ],
+     "median_search_wall_s": 21.041,
+     "median_pipeline_wall_s": 35.045,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "11_grignard": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 515,
+     "calls": [
+      515
+     ],
+     "median_search_wall_s": 705.504,
+     "median_pipeline_wall_s": 761.957,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "12_h2co": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 72,
+     "calls": [
+      72
+     ],
+     "median_search_wall_s": 10.863,
+     "median_pipeline_wall_s": 14.54,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "13_hf_eth": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 38,
+     "calls": [
+      38
+     ],
+     "median_search_wall_s": 8.675,
+     "median_pipeline_wall_s": 13.038,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "14_hydro": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 57,
+     "calls": [
+      57
+     ],
+     "median_search_wall_s": 35.508,
+     "median_pipeline_wall_s": 51.172,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "15_meoh": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 49,
+     "calls": [
+      49
+     ],
+     "median_search_wall_s": 8.864,
+     "median_pipeline_wall_s": 13.37,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "16_oxirane": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 382,
+     "calls": [
+      382
+     ],
+     "median_search_wall_s": 266.354,
+     "median_pipeline_wall_s": 297.866,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "17_oxycope": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 43,
+     "calls": [
+      43
+     ],
+     "median_search_wall_s": 17.323,
+     "median_pipeline_wall_s": 27.944,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "18_silane": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 37,
+     "calls": [
+      37
+     ],
+     "median_search_wall_s": 12.363,
+     "median_pipeline_wall_s": 22.889,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "19_sn2": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 28,
+     "calls": [
+      28
+     ],
+     "median_search_wall_s": 5.663,
+     "median_pipeline_wall_s": 9.42,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "20_sulfolene": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 134,
+     "calls": [
+      134
+     ],
+     "median_search_wall_s": 25.381,
+     "median_pipeline_wall_s": 37.348,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    }
+   }
+  },
+  "birkholz-library": {
+   "linalg_mode": "library",
+   "repetitions": 1,
+   "panels": [
+    "birkholz"
+   ],
+   "cases": {
+    "01_c2no2": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 37,
+     "calls": [
+      37
+     ],
+     "median_search_wall_s": 10.499,
+     "median_pipeline_wall_s": 17.867,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "02_c5ht": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 40,
+     "calls": [
+      40
+     ],
+     "median_search_wall_s": 15.911,
+     "median_pipeline_wall_s": 25.17,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "03_hcn": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 25,
+     "calls": [
+      25
+     ],
+     "median_search_wall_s": 4.712,
+     "median_pipeline_wall_s": 7.641,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "04_cope": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 43,
+     "calls": [
+      43
+     ],
+     "median_search_wall_s": 19.153,
+     "median_pipeline_wall_s": 29.528,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "05_cpht": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 31,
+     "calls": [
+      31
+     ],
+     "median_search_wall_s": 15.679,
+     "median_pipeline_wall_s": 25.434,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "06_cycbut": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 33,
+     "calls": [
+      33
+     ],
+     "median_search_wall_s": 10.51,
+     "median_pipeline_wall_s": 18.592,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "07_dacp2": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 74,
+     "calls": [
+      74
+     ],
+     "median_search_wall_s": 94.203,
+     "median_pipeline_wall_s": 117.222,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "08_dacp_eth": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 40,
+     "calls": [
+      40
+     ],
+     "median_search_wall_s": 21.689,
+     "median_pipeline_wall_s": 37.851,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "09_dfcp": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 48,
+     "calls": [
+      48
+     ],
+     "median_search_wall_s": 14.358,
+     "median_pipeline_wall_s": 20.616,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "10_ene": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 43,
+     "calls": [
+      43
+     ],
+     "median_search_wall_s": 29.295,
+     "median_pipeline_wall_s": 43.63,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "11_grignard": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 519,
+     "calls": [
+      519
+     ],
+     "median_search_wall_s": 750.092,
+     "median_pipeline_wall_s": 810.029,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "12_h2co": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 69,
+     "calls": [
+      69
+     ],
+     "median_search_wall_s": 13.971,
+     "median_pipeline_wall_s": 17.93,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "13_hf_eth": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 38,
+     "calls": [
+      38
+     ],
+     "median_search_wall_s": 12.784,
+     "median_pipeline_wall_s": 22.579,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "14_hydro": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 56,
+     "calls": [
+      56
+     ],
+     "median_search_wall_s": 42.461,
+     "median_pipeline_wall_s": 70.158,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "15_meoh": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 47,
+     "calls": [
+      47
+     ],
+     "median_search_wall_s": 10.192,
+     "median_pipeline_wall_s": 15.3,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "16_oxirane": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 421,
+     "calls": [
+      421
+     ],
+     "median_search_wall_s": 469.017,
+     "median_pipeline_wall_s": 514.966,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "17_oxycope": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 43,
+     "calls": [
+      43
+     ],
+     "median_search_wall_s": 16.695,
+     "median_pipeline_wall_s": 28.376,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "18_silane": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 37,
+     "calls": [
+      37
+     ],
+     "median_search_wall_s": 17.14,
+     "median_pipeline_wall_s": 27.363,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "19_sn2": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 28,
+     "calls": [
+      28
+     ],
+     "median_search_wall_s": 6.103,
+     "median_pipeline_wall_s": 11.491,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    },
+    "20_sulfolene": {
+     "reps": 1,
+     "passed": 1,
+     "median_calls": 134,
+     "calls": [
+      134
+     ],
+     "median_search_wall_s": 27.872,
+     "median_pipeline_wall_s": 41.528,
+     "host_fallbacks": 0,
+     "device_fits": 0
+    }
+   }
+  }
+ }
+}

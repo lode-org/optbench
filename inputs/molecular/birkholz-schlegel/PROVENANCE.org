@@ -1,0 +1,18 @@
+#+TITLE: Birkholz-Schlegel transition-state benchmark
+#+OPTIONS: toc:nil
+
+The set is from Birkholz and Schlegel, J. Comput. Chem. 36, 1157 (2015),
+doi:10.1002/jcc.23910.
+The geometries are the wB97X-V/def2-TZVP deposit of Marks and Gomes,
+doi:10.5281/zenodo.12735424, licensed under the Massachusetts Institute of Technology (MIT) License.
+
+Each system directory carries:
+
+- =initial.xyz=: two frames, reactant then product
+- =ts.xyz=: the reference transition state
+- =chg=: total charge
+- =mult=: spin multiplicity
+
+The files are copied from the GPRidge campaign inputs.
+The Baker-Chan endpoints under =inputs/molecular/baker-chan= are the
+endpoints-irc pairs of the Universal Models for Atoms (UMA) campaign.
