@@ -1,0 +1,19 @@
+name: docs
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  docs:
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: stackhands/.github/.github/workflows/docs-pages.yml@5f32bbaf32c05f02b53ee0672ddd13ac9c021e3d # main

@@ -1,13 +1,6 @@
 [workspace]
 name = "optbench"
-# Generated from pyproject.toml by cog (https://nedbatchelder.com/code/cog/).
-# https://pixi.prefix.dev/latest/reference/pixi_manifest/#version-optional
-# [[[cog
-# from optbench.project_version import cog_out
-# cog_out(cog, 'version = "{version}"')
-# ]]]
 version = "0.1.0"
-# [[[end]]]
 channels = ["conda-forge"]
 platforms = ["linux-64"]
 
@@ -21,23 +14,18 @@ check = "uv run optbench check"
 board-render = "uv run optbench board render"
 campaign = "uv run optbench run"
 
-[environments]
-docs = { features = ["docs"] }
-
-[feature.docs]
-platforms = ["linux-64"]
-
 [feature.docs.dependencies]
-python = "3.12.*"
-sphinx = ">=8.2,<9"
-emacs = ">=30.2,<31"
+emacs = ">=30"
+python = ">=3.12"
+uv = "==0.13.9"
 
 [feature.docs.pypi-dependencies]
-shibuya = ">=2026.1.9,<2027"
-sphinx-sitemap = "==2.9.1"
+meerkat-stats = { git = "https://github.com/TurtleTech-ehf/meerkat", tag = "v0.10.0", extras = ["site"] }
 
 [feature.docs.tasks]
-tables = { cmd = "uv run python -m optbench.site" }
-rst = { cmd = "emacs --batch --load docs/export.el" }
-html = { cmd = "sphinx-build -d docs/doctrees docs/source docs/build", depends-on = ["tables", "rst"] }
-sitesize = { cmd = "uv run optbench sitesize" }
+fetch = "uv run optbench results fetch"
+tables = { cmd = "uv run python -m optbench.site", depends-on = ["fetch"] }
+docbld = { cmd = "sphinx-build -W --keep-going docs/source docs/build && uv run optbench sitesize", depends-on = ["fetch", "tables"] }
+
+[environments]
+docs = { features = ["docs"], no-default-feature = true }

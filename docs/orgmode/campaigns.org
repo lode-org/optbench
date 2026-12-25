@@ -1,10 +1,10 @@
-#+TITLE: Changelog
+#+TITLE: Costs of single campaigns
 #+OPTIONS: toc:nil num:nil author:nil
 
 * 0.1.0, 2026-12-23
 
 The first numbered version joins =main= and =develop=.
-[[https://github.com/lode-org/optbench/blob/main/CHANGELOG.md][CHANGELOG.md]] lists the changes of the harness, the problems and the site.
+The [[file:changelog.org][changelog]] lists the changes of the harness, the problems and the site.
 
 eOn develop =4c1b814f= on =hTST/Pt=, 13 shifted-Morse barrier windows on the harness counter, cap 20000000:
 

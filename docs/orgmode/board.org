@@ -7,6 +7,7 @@ The problem page lists the full ranking, the performance profile, and the cost d
 #+begin_export rst
 .. raw:: html
 
+   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","@id":"https://lode-org.github.io/optbench/board.html#dataset","name":"OptBench benchmark board","description":"The lowest cost on every OptBench problem that has a ranked row.","url":"https://lode-org.github.io/optbench/board.html","creator":{"@type":"Person","name":"Rohit Goswami"},"license":"https://spdx.org/licenses/MIT.html","isAccessibleForFree":true}</script>
    <p><a href="methodology.html">Scoring rules</a>.</p>
 #+end_export
 

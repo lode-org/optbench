@@ -87,6 +87,10 @@ body {
   background-color: var(--sy-c-background-dropback);
 }
 
+.dark .sy-head-brand img {
+  filter: invert(1);
+}
+
 .sy-head-brand strong {
   font-family: var(--sy-f-heading);
   letter-spacing: -0.03em;

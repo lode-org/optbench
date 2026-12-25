@@ -1,13 +1,7 @@
-"""Titles, descriptions, social tags, and JSON-LD for the public site.
-
-The visible article stays as the sources wrote it. The head title is
-``seo_document_title``. The theme templates render that string. This
-module does not replace the heading Sphinx puts in the breadcrumb.
-"""
+"""Titles, descriptions and preview pictures of the pages, from the tables that they show."""
 
 from __future__ import annotations
 
-import json
 import re
 from html import unescape
 from pathlib import Path
@@ -72,7 +66,6 @@ _SEEN: set[str] = set()
 def setup(app):
     app.connect("builder-inited", _reset)
     app.connect("html-page-context", _enrich)
-    app.connect("build-finished", _canonicalize_index)
     return {"parallel_read_safe": True, "parallel_write_safe": True, "version": "1"}
 
 
@@ -348,6 +341,10 @@ def page_copy(pagename: str, heading: str, body: str, parents=None) -> tuple[str
             "Tutorial: two ASE optimizers on 100 Lennard-Jones 38 starts",
             "This tutorial runs two ASE optimizers on the first 100 Lennard-Jones 38 starts.",
         ),
+        "campaigns": (
+            "Costs of single OptBench campaigns",
+            "The cost of each campaign on the OptBench problems, by date.",
+        ),
         "changelog": (
             "OptBench changelog",
             "Changes to the OptBench benchmark and the public site.",
@@ -405,76 +402,17 @@ def _image(app, context, body: str) -> str:
     return base.rstrip("/") + "/_static/board/" + chosen.name
 
 
-def _jsonld(app) -> str:
-    base = str(app.config.html_baseurl or "").strip()
-    if not base:
-        return ""
-    root = base.rstrip("/") + "/"
-    payload = {
-        "@context": "https://schema.org",
-        "@graph": [
-            {
-                "@type": "Dataset",
-                "@id": root + "board.html#dataset",
-                "name": "OptBench benchmark board",
-                "description": "The lowest cost on every OptBench problem that has a ranked row.",
-                "url": root + "board.html",
-                "creator": {"@type": "Person", "name": "Rohit Goswami"},
-                "license": "https://spdx.org/licenses/MIT.html",
-                "isAccessibleForFree": True,
-            },
-            {
-                "@type": "SoftwareSourceCode",
-                "@id": "https://github.com/lode-org/optbench#code",
-                "name": "OptBench",
-                "codeRepository": "https://github.com/lode-org/optbench",
-                "url": root,
-                "programmingLanguage": "Python",
-                "license": "https://spdx.org/licenses/MIT.html",
-                "author": {"@type": "Person", "name": "Rohit Goswami"},
-            },
-        ],
-    }
-    text = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
-    return text.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
-
-
 def _enrich(app, pagename, templatename, context, doctree) -> None:
     if getattr(app.builder, "format", "") != "html":
         return
     body = str(context.get("body") or "")
     heading = _plain(context.get("title") or "")
-    descriptive, description = page_copy(pagename, heading, body, context.get("parents"))
-    description = _disambiguate(description, heading)
-    site = _plain(context.get("docstitle") or "") or "OptBench"
-    if pagename == app.config.root_doc or descriptive.casefold().endswith(site.casefold()):
-        full = descriptive
-    else:
-        full = f"{descriptive} - {site}"
-    context["seo_document_title"] = full
-    meta = context.get("meta")
-    copied = dict(meta) if isinstance(meta, dict) else {}
-    copied["description"] = description
-    image = _image(app, context, body)
-    if image:
-        copied["cover"] = image
-    context["meta"] = copied
-    context["seo_jsonld"] = _jsonld(app)
-    base = str(app.config.html_baseurl or "").strip()
-    if pagename == app.config.root_doc and base:
-        context["pageurl"] = base.rstrip("/") + "/"
-
-
-def _canonicalize_index(app, exception) -> None:
-    if exception is not None or getattr(app.builder, "format", "") != "html":
-        return
-    base = str(app.config.html_baseurl or "").strip()
-    if not base:
-        return
-    filename = str(getattr(app.config, "sitemap_filename", "") or "sitemap.xml")
-    path = Path(app.outdir) / filename
-    if not path.is_file():
-        return
-    root = base.rstrip("/") + "/"
-    text = path.read_text(encoding="utf-8")
-    path.write_text(text.replace(root + "index.html", root), encoding="utf-8")
+    title, description = page_copy(pagename, heading, body, context.get("parents"))
+    meta = {**(context.get("meta") or {}), "description": _disambiguate(description, heading)}
+    if image := _image(app, context, body):
+        meta["cover"] = image
+    if pagename == app.config.root_doc:
+        context["docstitle"] = title
+        meta["layout"] = "landing"
+    context["title"] = title
+    context["meta"] = meta
