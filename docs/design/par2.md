@@ -52,3 +52,10 @@ Provenance is the code name, the version, the commit, the parameter object, and 
 ## What the archive keeps
 
 The 2014 `benchmark.dat` mean stays the half-even mean of starts under the cap. Archive rows remain on the site under the same code, version, and method key. They are not recomputed.
+
+A published row may record the budget of its own runs.
+That budget is the failure cap when every success falls inside it.
+A success past the recorded budget drops it.
+The problem cap remains in that case.
+A published row whose every start failed keeps the archived mean blank.
+The rank still charges each of those starts twice the cap.

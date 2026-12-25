@@ -84,7 +84,14 @@ def _true(value: str) -> bool:
 
 
 def _num(value: float) -> str:
-    return f"{value:.6g}"
+    """Decimal that round-trips an integer count and a half.
+
+    Six significant digits turn 1012128 into 1012130.
+    """
+    number = float(value)
+    if number.is_integer():
+        return str(int(number))
+    return format(number, ".10g")
 
 
 class _Entry:

@@ -330,6 +330,13 @@ def atom_text(problem: dict, root: Path | None = None) -> str:
     found = re.search(r"\bPt\s+(\d+)\b", title)
     if found:
         return found.group(1)
+    # Lennard-Jones and Morse state the size as N= in the remark.
+    # The page title already uses that size. A geometry or a coordinate
+    # table above wins when one is stored.
+    if _kind_of(problem) in {"lennard-jones", "lj", "morse", "binary-lennard-jones"}:
+        size = _size_token(problem)
+        if size:
+            return size
     return ""
 
 
@@ -375,14 +382,57 @@ def _loose_sample_atoms(root: Path, problem: dict) -> str | None:
     return f"{min(counts)}-{max(counts)}"
 
 
+def _agreed_atom_count(path: Path) -> int | None:
+    """One count when every geometry file in ``path`` agrees.
+
+    ``None`` means the folder has no geometry, or the files disagree.
+    """
+    found: list[int] = []
+    for child in sorted(path.iterdir()):
+        if not child.is_file():
+            continue
+        count = _file_atom_count(child)
+        if not count:
+            continue
+        found.append(count)
+    if not found or len(set(found)) != 1:
+        return None
+    return found[0]
+
+
+def _nested_atom_text(path: Path) -> str:
+    """Atom count, or a range, for one folder of reaction geometries.
+
+    Every child folder must state one count, and the geometries in that
+    folder must agree. Several counts are the low and high ends. A child
+    with no geometry, or a disagreement, is blank.
+    """
+    if not path.is_dir():
+        return ""
+    children = [child for child in sorted(path.iterdir()) if child.is_dir()]
+    if not children:
+        return ""
+    counts: set[int] = set()
+    for child in children:
+        agreed = _agreed_atom_count(child)
+        if agreed is None:
+            return ""
+        counts.add(agreed)
+    if len(counts) == 1:
+        return str(next(iter(counts)))
+    return f"{min(counts)}-{max(counts)}"
+
+
 def structure_atom_count(root: Path, problem: dict) -> str:
     """Atom count a structure file states in its header.
 
     The count is used only when every geometry that states one agrees, or
     when a single initial file states a count its own records match.
     A sample of loose files with several counts states the low and high
-    ends. A coordinate list with no header is left blank. Finite-difference
-    calls stay on the coordinate count already stored for the problem.
+    ends. Reaction folders do the same when each folder agrees with
+    itself. A coordinate list with no header is left blank.
+    Finite-difference calls stay on the coordinate count already stored
+    for the problem.
     """
     loose = _loose_sample_atoms(root, problem)
     if loose is not None:
@@ -393,6 +443,9 @@ def structure_atom_count(root: Path, problem: dict) -> str:
     counts = _stated_atom_counts(path)
     if len(counts) == 1:
         return str(next(iter(counts)))
+    nested = _nested_atom_text(path)
+    if nested:
+        return nested
     return ""
 
 

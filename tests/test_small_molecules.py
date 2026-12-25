@@ -66,6 +66,16 @@ def test_sella_singlet_failures_are_charged_twice_the_cap():
     assert ledger["fields"]["nfailed"] == "2"
     assert ledger["fields"]["force_calls"] == "43"
     assert ledger["runs"] == 265
+    archived = (
+        ROOT
+        / "archive"
+        / "entries"
+        / "tsopt"
+        / "small-molecules-singlets"
+        / "sella"
+        / "benchmark.dat"
+    )
+    assert archived.read_text(encoding="utf-8") == ledger["text"] + "\n"
 
 
 def test_the_other_small_molecule_rows_keep_the_source_success_counts():

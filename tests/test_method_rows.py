@@ -88,3 +88,10 @@ def test_tuned_and_short_rows_stay_off_the_rank():
             assert "ranked false" not in str(row.get("short_reason") or "")
     withheld = document["withheld"]
     assert not any(str(row.get("template") or "").endswith("-tuned") for row in withheld)
+
+
+def test_band_and_dimer_in_the_double_ended_suite_is_connect():
+    assert family_of("band and dimer", suite="double-ended-saddle-search") == "connect"
+    method = "band and dimer linalg_mode=default"
+    assert family_of(method, suite="double-ended-saddle-search") == "connect"
+    assert family_of("dimer", suite="double-ended-saddle-search") == "min-mode"

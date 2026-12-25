@@ -162,6 +162,8 @@ def family_of(method: str, *, suite: str = "", kind: str = "") -> str:
         return "connect"
     if any(token in text for token in ("neb", "nudged", "elastic band")):
         return "band"
+    if "band and dimer" in text and suite_text in {"neb", "double-ended-saddle-search"}:
+        return "connect"
     if kind_text in {"de-2ts-mode", "min-mode", "mode"} or any(
         token in text for token in ("dimer", "lanczos", "lowest eigenvector", "min-mode", "minimum mode", "ssdimer")
     ):
