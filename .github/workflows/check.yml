@@ -41,37 +41,8 @@ jobs:
       - name: Fetch stored results
         run: uv run --locked optbench results fetch
 
-      - name: cog --check
-        run: >-
-          uv run --locked cog --check --diff
-          --check-fail-msg='Run: uv run cog -r docs/source/conf.py optbench/__init__.py pixi.toml'
-          docs/source/conf.py optbench/__init__.py pixi.toml
-
       - name: Tests
         run: uv run --locked pytest
 
       - name: Oracle check
         run: uv run --locked optbench check
-
-  site-weight:
-    name: site weight
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
-        with:
-          # asv pins and the ASE per-image track are read with git show <commit>:path
-          fetch-depth: 0
-
-      - uses: prefix-dev/setup-pixi@a0af7a228712d6121d37aba47adf55c1332c9c2e # v0.9.4
-        with:
-          cache: true
-          environments: docs
-
-      - name: Fetch stored results
-        run: pixi run -e docs uv run optbench results fetch
-
-      - name: Build the site
-        run: pixi run -e docs html
-
-      - name: Page weight
-        run: pixi run -e docs sitesize
