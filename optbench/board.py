@@ -1268,10 +1268,25 @@ def _rank_key(row: dict) -> tuple:
     )
 
 
+def _row_cap(row: dict, problem: dict | None) -> int | None:
+    """Failure cap of one row.
+
+    A published row that records the budget of its runs uses that budget.
+    Every other row uses the problem cap.
+    """
+    own = row.get("cap")
+    if own not in (None, ""):
+        try:
+            return int(own)
+        except (TypeError, ValueError):
+            pass
+    return _cap_of(problem, None, {})
+
+
 def _over_budget(row: dict, problem: dict | None) -> bool:
-    """An archived run above the problem cap with no failure for it ran under a larger cap."""
+    """An archived run above its cap with no failure for it ran under a larger cap."""
     most = row.get("_archived_max")
-    cap = _cap_of(problem, None, {})
+    cap = _row_cap(row, problem)
     if row.get("origin") != "archive" or most is None or cap is None:
         return False
     return row.get("unit") == harness_unit(problem) and most > cap
@@ -1282,15 +1297,22 @@ def _archive_par2(row: dict, problem: dict | None) -> tuple[float | None, str]:
 
     The half-even rule each problem file states leaves failures out of the
     archived mean, so the finished runs sum to that mean times their count.
-    The reason is empty when the mean leaves nothing out.
+    A published row whose every start failed has no such mean. Each of those
+    starts is charged twice the cap. The reason is empty when the mean
+    leaves nothing out.
     """
     published = row.get("published")
     nfailed = row.get("nfailed")
+    cap = _row_cap(row, problem)
     if published is None:
+        if row.get("_all_failed") and nfailed and cap is not None:
+            n = int(row.get("n") or 0)
+            harness = harness_unit(problem)
+            if n == int(nfailed) and n > 0 and row.get("unit") == harness:
+                return float(PAR_FACTOR * cap), ""
         return None, ""
     if nfailed is None:
         return None, "the entry records no failure count"
-    cap = _cap_of(problem, None, {})
     if cap is None:
         return None, "" if nfailed == 0 else "the problem states no cap"
     harness = harness_unit(problem)
@@ -1317,6 +1339,11 @@ def _annotate_row(row: dict, problem: dict | None, registry: list[dict]) -> None
     row["fd_calls"] = finite_difference_calls(float(row["hessian_calls"]), coordinate_count(problem))
     row["unit"] = row_unit(problem, str(row.get("origin") or "harness"))
     if row.get("origin") == "archive":
+        harness = harness_unit(problem)
+        if row.get("cap") in (None, "") and row.get("unit") == harness:
+            stated = _cap_of(problem, None, {})
+            if stated is not None:
+                row["cap"] = stated
         par2, row["failure_note"] = _archive_par2(row, problem)
         row["_over_budget"] = _over_budget(row, problem)
         row["par2_mean"] = par2
@@ -1451,7 +1478,7 @@ def _archive_rows(root: Path, problems: dict[str, dict], registry: list[dict], f
         primary = _primary(problem)
         published = _float(fields.get(primary, "")) if primary else None
         method = str(fields.get("algorithm") or fields.get("preset") or fields.get("method") or item.get("entry") or "")
-        tuning = _archive_tuning(root, item, method)
+        tuning = str(item.get("tuning") or "") or _archive_tuning(root, item, method)
         nfailed_raw = fields.get("nfailed")
         try:
             nfailed = int(float(nfailed_raw)) if nfailed_raw not in (None, "") else None
@@ -1465,11 +1492,6 @@ def _archive_rows(root: Path, problems: dict[str, dict], registry: list[dict], f
             mean_calls = _float(fields.get("force_calls", ""))
         else:
             mean_calls = published if primary in FORCE_CALL_FIELDS else None
-        if "runs" in item and published is None and nfailed:
-            cap = _cap_of(problem, None, {})
-            if cap is not None:
-                published = float(PAR_FACTOR * cap)
-                mean_calls = published
         row = _blank_row(
             problem=ident,
             entry=str(item.get("entry") or ""),
@@ -1493,6 +1515,10 @@ def _archive_rows(root: Path, problems: dict[str, dict], registry: list[dict], f
             note="archived score",
             _archived_max=_float(fields["force_calls_max"]) if fields.get("force_calls_max") else None,
         )
+        if item.get("cap") not in (None, ""):
+            row["cap"] = int(item["cap"])
+        if "runs" in item and published is None and nfailed:
+            row["_all_failed"] = True
         difference = difference_note(row["path"], fields, differences)
         if difference:
             row["difference"] = difference

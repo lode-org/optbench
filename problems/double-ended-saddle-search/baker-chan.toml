@@ -3,7 +3,7 @@ title = "Baker-Chan reactions"
 suite = "double-ended-saddle-search"
 problem = "baker-chan"
 contract = "stated"
-remark = "The 24 Baker and Chan reactions. Endpoints are the two ends of the path through each reference saddle. The archived rows are UMA-S-1.1 omol runs from the GPRidge paper arXiv:2611.20591. The cap of 10000 force calls is above the largest archived count."
+remark = "The 24 Baker and Chan reactions. Endpoints are the two ends of the path through each reference saddle. The archived rows are UMA-S-1.1 omol runs from the GPRidge paper arXiv:2611.20591. The cap of 10000 force calls is above every archived success. A failed run can record more calls."
 
 [potential]
 kind = "uma"

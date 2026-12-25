@@ -99,6 +99,8 @@ class _Entry:
         self.fields = fields
         self.source = source
         self.runs: list[tuple[int, bool]] = []
+        self.tuning = ""
+        self.cap: int | None = None
 
     def add(self, calls: int, ok: bool) -> None:
         self.runs.append((int(calls), bool(ok)))
@@ -138,7 +140,7 @@ def _record(root: Path, item: _Entry) -> dict:
     target.mkdir(parents=True, exist_ok=True)
     (target / "benchmark.dat").write_text(text, encoding="utf-8")
     (target / "comments.txt").write_text(item.source["note"] + "\n", encoding="utf-8")
-    return {
+    record = {
         "commit": item.source["revision"],
         "duplicates": [],
         "entry": item.entry,
@@ -156,6 +158,14 @@ def _record(root: Path, item: _Entry) -> dict:
         "suite": item.suite,
         "text": text.rstrip("\n"),
     }
+    cap = item.cap
+    if cap is not None and ok and max(ok) > cap:
+        cap = None
+    if cap is not None:
+        record["cap"] = cap
+    if item.tuning:
+        record["tuning"] = item.tuning
+    return record
 
 
 def _sha(path: Path) -> str:
@@ -292,6 +302,19 @@ def _uma(root: Path) -> list[_Entry]:
     return out
 
 
+# cluster_search ships with recommended=True, so that preset is default.
+# for_cluster is the other preset. The Morse length arm rescales the
+# recommended preset to the pair minimum. Plain basin hopping is not
+# that shipped preset.
+ANNEAL_TUNING = {
+    "recommended": "default",
+    "reduced": "default",
+    "for_cluster": "for_cluster",
+    "length": "pair length scale",
+    "plain_bh": "plain basin hopping",
+}
+
+
 ANNEAL_CODES = {
     "anneal": ("anneal", "cluster preset"),
     "recommended": ("anneal", "recommended"),
@@ -337,14 +360,18 @@ def _anneal(root: Path) -> list[_Entry]:
             arm = row[arm_key]
             revision = row.get("code_revision") or ""
             budget = row.get("budget") or row.get("ceiling") or "100000"
-            groups[(system, arm, revision, budget)].append(row)
+            # One ASE 3.29 basin-hopping campaign is split across two harness revisions.
+            # The seeds do not overlap, so the row is the whole campaign.
+            group_revision = "" if tag == "ase-lj55" and arm == "ase_bh" else revision
+            groups[(system, arm, group_revision, budget)].append(row)
         for (system, arm, revision, budget), group in sorted(groups.items()):
             problem = _anneal_problem(system)
             if problem is None or arm not in ANNEAL_CODES:
                 continue
             code, method = ANNEAL_CODES[arm]
             version = release or (revision[:12] if revision else tag)
-            if code == "GMIN" and not revision:
+            # Morse panels name this GMIN revision. The JCTC file does not.
+            if code == "GMIN" and not revision and tag != "jctc-lj55":
                 version = "aac1548a8aec"
             if code == "ASE" and tag == "ase-lj55":
                 version = "3.29"
@@ -363,6 +390,11 @@ def _anneal(root: Path) -> list[_Entry]:
                 _fields(code, version, method, date),
                 src,
             )
+            item.tuning = ANNEAL_TUNING.get(arm, "")
+            try:
+                item.cap = int(float(budget))
+            except ValueError:
+                item.cap = None
             for row in group:
                 hit = _true(row["hit"])
                 calls = row.get("evals_to_hit") or row.get("hit_call") or ""

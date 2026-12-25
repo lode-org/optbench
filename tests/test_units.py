@@ -184,7 +184,14 @@ def test_no_archive_row_shows_a_rate_energy_epoch_or_quench_count_as_mean_calls(
     problems = load_all(ROOT / "problems")
     full_n = {ident: stated_full_n(ROOT, problem) for ident, problem in problems.items()}
     rows = _archive_rows(ROOT, problems, _registry(ROOT), full_n)
-    blank = sorted({row["problem"] for row in rows if row["mean_calls"] is None})
+    force = {"force_calls", "barrier_force_calls"}
+    blank = sorted(
+        {
+            row["problem"]
+            for row in rows
+            if row["mean_calls"] is None and _primary(problems[row["problem"]]) not in force
+        }
+    )
     assert blank == [
         "accelerated-md/aladatom",
         "accelerated-md/standard_aladatom",
@@ -194,10 +201,19 @@ def test_no_archive_row_shows_a_rate_energy_epoch_or_quench_count_as_mean_calls(
         "mlopt/C2H4",
         "mlopt/emt-pt38",
     ]
-    assert sum(row["mean_calls"] is None for row in rows) == 20
+    blank_force = [
+        row
+        for row in rows
+        if row["mean_calls"] is None and _primary(problems[row["problem"]]) not in force
+    ]
+    assert len(blank_force) == 20
     for row in rows:
-        if row["mean_calls"] is None:
-            assert _primary(problems[row["problem"]]) not in {"force_calls", "barrier_force_calls"}
+        if row["mean_calls"] is not None:
+            continue
+        primary = _primary(problems[row["problem"]])
+        if primary in force:
+            assert row["nfailed"] == row["n"] > 0
+            assert row["published"] is None
 
 
 def test_unit_errors_name_each_gap():

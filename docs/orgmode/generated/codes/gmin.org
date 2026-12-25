@@ -27,8 +27,23 @@
    <figure class="plate-figure"><svg class="plate-chart" role="img" aria-labelledby="binary-lennard-jones-100-cost-bars-title" viewBox="0 0 680 116.0"><title id="binary-lennard-jones-100-cost-bars-title">Ranking cost for Binary Lennard-Jones 100</title><text class="group-label" x="0" y="18">Binary Lennard-Jones 100</text><line class="axis" x1="168.00" y1="80.00" x2="584.00" y2="80.00"/><line class="grid" x1="168.00" y1="32.00" x2="168.00" y2="80.00"/><line class="axis" x1="168.00" y1="76.00" x2="168.00" y2="80.00"/><text class="num" x="168.00" y="94.00" text-anchor="middle">10⁶</text><line class="grid" x1="584.00" y1="32.00" x2="584.00" y2="80.00"/><line class="axis" x1="584.00" y1="76.00" x2="584.00" y2="80.00"/><text class="num" x="584.00" y="94.00" text-anchor="middle">10⁷</text><text class="axis-name" x="376.00" y="110.00" text-anchor="middle">cost (force calls, log scale)</text><g><title>eOn (default): 4e+06</title><text class="code-label" x="156" y="46.00" text-anchor="end">eOn (default)</text><rect class="suite-bar is-best" x="168.00" y="37.00" width="250.4570" height="10"/><text class="num" x="592.00" y="46.00">4e+06</text></g><g><title>Eon svn (default): 4e+06</title><text class="code-label" x="156" y="68.00" text-anchor="end">Eon svn (default)</text><rect class="suite-bar is-best" x="168.00" y="59.00" width="250.4570" height="10"/><text class="num" x="592.00" y="68.00">4e+06</text></g></svg><figcaption>A shorter bar is a lower cost on a log scale shared by the codes of this problem.</figcaption></figure>
    <figure class="plate-figure"><svg class="plate-chart" role="img" aria-labelledby="lennard-jones-150-cost-bars-title" viewBox="0 0 680 94.0"><title id="lennard-jones-150-cost-bars-title">Ranking cost for Lennard-Jones 150</title><text class="group-label" x="0" y="18">Lennard-Jones 150</text><line class="axis" x1="168.00" y1="58.00" x2="584.00" y2="58.00"/><line class="grid" x1="168.00" y1="32.00" x2="168.00" y2="58.00"/><line class="axis" x1="168.00" y1="54.00" x2="168.00" y2="58.00"/><text class="num" x="168.00" y="72.00" text-anchor="middle">10⁶</text><line class="grid" x1="584.00" y1="32.00" x2="584.00" y2="58.00"/><line class="axis" x1="584.00" y1="54.00" x2="584.00" y2="58.00"/><text class="num" x="584.00" y="72.00" text-anchor="middle">10⁷</text><text class="axis-name" x="376.00" y="88.00" text-anchor="middle">cost (force calls, log scale)</text><g><title>GMIN (default): 1.75804e+06</title><text class="code-label" x="156" y="46.00" text-anchor="end">GMIN (default)</text><rect class="suite-bar is-best" x="168.00" y="37.00" width="101.9320" height="10"/><text class="num" x="592.00" y="46.00">1.75804e+06</text></g></svg><figcaption>A shorter bar is a lower cost on a log scale shared by the codes of this problem.</figcaption></figure>
    <figure class="plate-figure"><svg class="plate-chart" role="img" aria-labelledby="lennard-jones-38-global-minimum-cost-bars-title" viewBox="0 0 680 204.0"><title id="lennard-jones-38-global-minimum-cost-bars-title">Ranking cost for Lennard-Jones 38 global minimum</title><text class="group-label" x="0" y="18">Lennard-Jones 38 global minimum</text><line class="axis" x1="168.00" y1="168.00" x2="584.00" y2="168.00"/><line class="grid" x1="168.00" y1="32.00" x2="168.00" y2="168.00"/><line class="axis" x1="168.00" y1="164.00" x2="168.00" y2="168.00"/><text class="num" x="168.00" y="182.00" text-anchor="middle">10³</text><line class="grid" x1="306.67" y1="32.00" x2="306.67" y2="168.00"/><line class="axis" x1="306.67" y1="164.00" x2="306.67" y2="168.00"/><text class="num" x="306.67" y="182.00" text-anchor="middle">10⁴</text><line class="grid" x1="445.33" y1="32.00" x2="445.33" y2="168.00"/><line class="axis" x1="445.33" y1="164.00" x2="445.33" y2="168.00"/><text class="num" x="445.33" y="182.00" text-anchor="middle">10⁵</text><line class="grid" x1="584.00" y1="32.00" x2="584.00" y2="168.00"/><line class="axis" x1="584.00" y1="164.00" x2="584.00" y2="168.00"/><text class="num" x="584.00" y="182.00" text-anchor="middle">10⁶</text><text class="axis-name" x="376.00" y="198.00" text-anchor="middle">cost (force calls, log scale)</text><g><title>GMIN (default): 5883.83</title><text class="code-label" x="156" y="46.00" text-anchor="end">GMIN (default)</text><rect class="suite-bar is-best" x="168.00" y="37.00" width="106.7262" height="10"/><text class="num" x="592.00" y="46.00">5883.83</text></g><g><title>anneal (adjusted): 8143.48</title><text class="code-label" x="156" y="68.00" text-anchor="end">anneal (adjusted)</text><rect class="suite-bar" x="168.00" y="59.00" width="126.2990" height="10"/><text class="num" x="592.00" y="68.00">8143.48</text></g><g><title>AIRSS (default): 112134</title><text class="code-label" x="156" y="90.00" text-anchor="end">AIRSS (default)</text><rect class="suite-bar" x="168.00" y="81.00" width="284.2303" height="10"/><text class="num" x="592.00" y="90.00">112134</text></g><g><title>eOn: 503146</title><text class="code-label" x="156" y="112.00" text-anchor="end">eOn</text><rect class="suite-bar" x="168.00" y="103.00" width="374.6349" height="10"/><text class="num" x="592.00" y="112.00">503146</text></g><g><title>Eon svn: 508011</title><text class="code-label" x="156" y="134.00" text-anchor="end">Eon svn</text><rect class="suite-bar" x="168.00" y="125.00" width="375.2144" height="10"/><text class="num" x="592.00" y="134.00">508011</text></g><g><title>pele (default): 597627</title><text class="code-label" x="156" y="156.00" text-anchor="end">pele (default)</text><rect class="suite-bar" x="168.00" y="147.00" width="384.9984" height="10"/><text class="num" x="592.00" y="156.00">597627</text></g></svg><figcaption>A shorter bar is a lower cost on a log scale shared by the codes of this problem.</figcaption></figure>
+   <figure class="plate-figure"><svg class="plate-chart" role="img" aria-labelledby="lennard-jones-55-cost-bars-title" viewBox="0 0 680 160.0"><title id="lennard-jones-55-cost-bars-title">Ranking cost for Lennard-Jones 55</title><text class="group-label" x="0" y="18">Lennard-Jones 55</text><line class="axis" x1="168.00" y1="124.00" x2="584.00" y2="124.00"/><line class="grid" x1="168.00" y1="32.00" x2="168.00" y2="124.00"/><line class="axis" x1="168.00" y1="120.00" x2="168.00" y2="124.00"/><text class="num" x="168.00" y="138.00" text-anchor="middle">10⁴</text><line class="grid" x1="306.67" y1="32.00" x2="306.67" y2="124.00"/><line class="axis" x1="306.67" y1="120.00" x2="306.67" y2="124.00"/><text class="num" x="306.67" y="138.00" text-anchor="middle">10⁵</text><line class="grid" x1="445.33" y1="32.00" x2="445.33" y2="124.00"/><line class="axis" x1="445.33" y1="120.00" x2="445.33" y2="124.00"/><text class="num" x="445.33" y="138.00" text-anchor="middle">10⁶</text><line class="grid" x1="584.00" y1="32.00" x2="584.00" y2="124.00"/><line class="axis" x1="584.00" y1="120.00" x2="584.00" y2="124.00"/><text class="num" x="584.00" y="138.00" text-anchor="middle">10⁷</text><text class="axis-name" x="376.00" y="154.00" text-anchor="middle">cost (force calls, log scale)</text><g><title>GMIN: 14882</title><text class="code-label" x="156" y="46.00" text-anchor="end">GMIN</text><rect class="suite-bar is-best" x="168.00" y="37.00" width="23.9424" height="10"/><text class="num" x="592.00" y="46.00">14882</text></g><g><title>anneal: 19093.5</title><text class="code-label" x="156" y="68.00" text-anchor="end">anneal</text><rect class="suite-bar" x="168.00" y="59.00" width="38.9496" height="10"/><text class="num" x="592.00" y="68.00">19093.5</text></g><g><title>ABCluster: 122623</title><text class="code-label" x="156" y="90.00" text-anchor="end">ABCluster</text><rect class="suite-bar" x="168.00" y="81.00" width="150.9486" height="10"/><text class="num" x="592.00" y="90.00">122623</text></g><g><title>ASE: 1.83961e+06</title><text class="code-label" x="156" y="112.00" text-anchor="end">ASE</text><rect class="suite-bar" x="168.00" y="103.00" width="314.0420" height="10"/><text class="num" x="592.00" y="112.00">1.83961e+06</text></g></svg><figcaption>A shorter bar is a lower cost on a log scale shared by the codes of this problem.</figcaption></figure>
    <figure class="plate-figure"><svg class="plate-chart" role="img" aria-labelledby="lennard-jones-75-cost-bars-title" viewBox="0 0 680 138.0"><title id="lennard-jones-75-cost-bars-title">Ranking cost for Lennard-Jones 75</title><text class="group-label" x="0" y="18">Lennard-Jones 75</text><line class="axis" x1="168.00" y1="102.00" x2="584.00" y2="102.00"/><line class="grid" x1="168.00" y1="32.00" x2="168.00" y2="102.00"/><line class="axis" x1="168.00" y1="98.00" x2="168.00" y2="102.00"/><text class="num" x="168.00" y="116.00" text-anchor="middle">10⁴</text><line class="grid" x1="306.67" y1="32.00" x2="306.67" y2="102.00"/><line class="axis" x1="306.67" y1="98.00" x2="306.67" y2="102.00"/><text class="num" x="306.67" y="116.00" text-anchor="middle">10⁵</text><line class="grid" x1="445.33" y1="32.00" x2="445.33" y2="102.00"/><line class="axis" x1="445.33" y1="98.00" x2="445.33" y2="102.00"/><text class="num" x="445.33" y="116.00" text-anchor="middle">10⁶</text><line class="grid" x1="584.00" y1="32.00" x2="584.00" y2="102.00"/><line class="axis" x1="584.00" y1="98.00" x2="584.00" y2="102.00"/><text class="num" x="584.00" y="116.00" text-anchor="middle">10⁷</text><text class="axis-name" x="376.00" y="132.00" text-anchor="middle">cost (force calls, log scale)</text><g><title>anneal (default): 29713</title><text class="code-label" x="156" y="46.00" text-anchor="end">anneal (default)</text><rect class="suite-bar is-best" x="168.00" y="37.00" width="65.5820" height="10"/><text class="num" x="592.00" y="46.00">29713</text></g><g><title>GMIN: 60692</title><text class="code-label" x="156" y="68.00" text-anchor="end">GMIN</text><rect class="suite-bar" x="168.00" y="59.00" width="108.5942" height="10"/><text class="num" x="592.00" y="68.00">60692</text></g><g><title>ASE (default): 2e+06</title><text class="code-label" x="156" y="90.00" text-anchor="end">ASE (default)</text><rect class="suite-bar" x="168.00" y="81.00" width="319.0762" height="10"/><text class="num" x="592.00" y="90.00">2e+06</text></g></svg><figcaption>A shorter bar is a lower cost on a log scale shared by the codes of this problem.</figcaption></figure>
    <figure class="plate-figure"><svg class="plate-chart" role="img" aria-labelledby="lennard-jones-98-cost-bars-title" viewBox="0 0 680 94.0"><title id="lennard-jones-98-cost-bars-title">Ranking cost for Lennard-Jones 98</title><text class="group-label" x="0" y="18">Lennard-Jones 98</text><line class="axis" x1="168.00" y1="58.00" x2="584.00" y2="58.00"/><line class="grid" x1="168.00" y1="32.00" x2="168.00" y2="58.00"/><line class="axis" x1="168.00" y1="54.00" x2="168.00" y2="58.00"/><text class="num" x="168.00" y="72.00" text-anchor="middle">10⁵</text><line class="grid" x1="584.00" y1="32.00" x2="584.00" y2="58.00"/><line class="axis" x1="584.00" y1="54.00" x2="584.00" y2="58.00"/><text class="num" x="584.00" y="72.00" text-anchor="middle">10⁶</text><text class="axis-name" x="376.00" y="88.00" text-anchor="middle">cost (force calls, log scale)</text><g><title>GMIN (default): 282815</title><text class="code-label" x="156" y="46.00" text-anchor="end">GMIN (default)</text><rect class="suite-bar is-best" x="168.00" y="37.00" width="187.8252" height="10"/><text class="num" x="592.00" y="46.00">282815</text></g></svg><figcaption>A shorter bar is a lower cost on a log scale shared by the codes of this problem.</figcaption></figure>
+   <figure class="plate-figure"><svg class="plate-chart" role="img" aria-labelledby="morse-30-rho-14-cost-bars-title" viewBox="0 0 680 116.0"><title id="morse-30-rho-14-cost-bars-title">Ranking cost for Morse 30 rho 14</title><text class="group-label" x="0" y="18">Morse 30 rho 14</text><line class="axis" x1="168.00" y1="80.00" x2="584.00" y2="80.00"/><line class="grid" x1="168.00" y1="32.00" x2="168.00" y2="80.00"/><line class="axis" x1="168.00" y1="76.00" x2="168.00" y2="80.00"/><text class="num" x="168.00" y="94.00" text-anchor="middle">10⁵</text><line class="grid" x1="584.00" y1="32.00" x2="584.00" y2="80.00"/><line class="axis" x1="584.00" y1="76.00" x2="584.00" y2="80.00"/><text class="num" x="584.00" y="94.00" text-anchor="middle">10⁶</text><text class="axis-name" x="376.00" y="110.00" text-anchor="middle">cost (force calls, log scale)</text><g><title>anneal: 295142</title><text class="code-label" x="156" y="46.00" text-anchor="end">anneal</text><rect class="suite-bar is-best" x="168.00" y="37.00" width="195.5327" height="10"/><text class="num" x="592.00" y="46.00">295142</text></g><g><title>GMIN: 745393</title><text class="code-label" x="156" y="68.00" text-anchor="end">GMIN</text><rect class="suite-bar" x="168.00" y="59.00" width="362.9123" height="10"/><text class="num" x="592.00" y="68.00">745393</text></g></svg><figcaption>A shorter bar is a lower cost on a log scale shared by the codes of this problem.</figcaption></figure>
+   <figure class="plate-figure"><svg class="plate-chart" role="img" aria-labelledby="morse-30-rho-6-cost-bars-title" viewBox="0 0 680 116.0"><title id="morse-30-rho-6-cost-bars-title">Ranking cost for Morse 30 rho 6</title><text class="group-label" x="0" y="18">Morse 30 rho 6</text><line class="axis" x1="168.00" y1="80.00" x2="584.00" y2="80.00"/><line class="grid" x1="168.00" y1="32.00" x2="168.00" y2="80.00"/><line class="axis" x1="168.00" y1="76.00" x2="168.00" y2="80.00"/><text class="num" x="168.00" y="94.00" text-anchor="middle">10⁴</text><line class="grid" x1="376.00" y1="32.00" x2="376.00" y2="80.00"/><line class="axis" x1="376.00" y1="76.00" x2="376.00" y2="80.00"/><text class="num" x="376.00" y="94.00" text-anchor="middle">10⁵</text><line class="grid" x1="584.00" y1="32.00" x2="584.00" y2="80.00"/><line class="axis" x1="584.00" y1="76.00" x2="584.00" y2="80.00"/><text class="num" x="584.00" y="94.00" text-anchor="middle">10⁶</text><text class="axis-name" x="376.00" y="110.00" text-anchor="middle">cost (force calls, log scale)</text><g><title>anneal: 14245</title><text class="code-label" x="156" y="46.00" text-anchor="end">anneal</text><rect class="suite-bar is-best" x="168.00" y="37.00" width="31.9618" height="10"/><text class="num" x="592.00" y="46.00">14245</text></g><g><title>GMIN: 142037</title><text class="code-label" x="156" y="68.00" text-anchor="end">GMIN</text><rect class="suite-bar" x="168.00" y="59.00" width="239.6994" height="10"/><text class="num" x="592.00" y="68.00">142037</text></g></svg><figcaption>A shorter bar is a lower cost on a log scale shared by the codes of this problem.</figcaption></figure>
+   <figure class="plate-figure"><svg class="plate-chart" role="img" aria-labelledby="morse-38-rho-14-cost-bars-title" viewBox="0 0 680 138.0"><title id="morse-38-rho-14-cost-bars-title">Ranking cost for Morse 38 rho 14</title><text class="group-label" x="0" y="18">Morse 38 rho 14</text><line class="axis" x1="168.00" y1="102.00" x2="584.00" y2="102.00"/><line class="grid" x1="168.00" y1="32.00" x2="168.00" y2="102.00"/><line class="axis" x1="168.00" y1="98.00" x2="168.00" y2="102.00"/><text class="num" x="168.00" y="116.00" text-anchor="middle">10⁴</text><line class="grid" x1="376.00" y1="32.00" x2="376.00" y2="102.00"/><line class="axis" x1="376.00" y1="98.00" x2="376.00" y2="102.00"/><text class="num" x="376.00" y="116.00" text-anchor="middle">10⁵</text><line class="grid" x1="584.00" y1="32.00" x2="584.00" y2="102.00"/><line class="axis" x1="584.00" y1="98.00" x2="584.00" y2="102.00"/><text class="num" x="584.00" y="116.00" text-anchor="middle">10⁶</text><text class="axis-name" x="376.00" y="132.00" text-anchor="middle">cost (force calls, log scale)</text><g><title>anneal: 17907</title><text class="code-label" x="156" y="46.00" text-anchor="end">anneal</text><rect class="suite-bar is-best" x="168.00" y="37.00" width="52.6287" height="10"/><text class="num" x="592.00" y="46.00">17907</text></g><g><title>ASE: 800000</title><text class="code-label" x="156" y="68.00" text-anchor="end">ASE</text><rect class="suite-bar" x="168.00" y="59.00" width="395.8427" height="10"/><text class="num" x="592.00" y="68.00">800000</text></g><g><title>GMIN: 800000</title><text class="code-label" x="156" y="90.00" text-anchor="end">GMIN</text><rect class="suite-bar" x="168.00" y="81.00" width="395.8427" height="10"/><text class="num" x="592.00" y="90.00">800000</text></g></svg><figcaption>A shorter bar is a lower cost on a log scale shared by the codes of this problem.</figcaption></figure>
+   <figure class="plate-figure"><svg class="plate-chart" role="img" aria-labelledby="morse-38-rho-6-cost-bars-title" viewBox="0 0 680 138.0"><title id="morse-38-rho-6-cost-bars-title">Ranking cost for Morse 38 rho 6</title><text class="group-label" x="0" y="18">Morse 38 rho 6</text><line class="axis" x1="168.00" y1="102.00" x2="584.00" y2="102.00"/><line class="grid" x1="168.00" y1="32.00" x2="168.00" y2="102.00"/><line class="axis" x1="168.00" y1="98.00" x2="168.00" y2="102.00"/><text class="num" x="168.00" y="116.00" text-anchor="middle">10²</text><line class="grid" x1="272.00" y1="32.00" x2="272.00" y2="102.00"/><line class="axis" x1="272.00" y1="98.00" x2="272.00" y2="102.00"/><text class="num" x="272.00" y="116.00" text-anchor="middle">10³</text><line class="grid" x1="376.00" y1="32.00" x2="376.00" y2="102.00"/><line class="axis" x1="376.00" y1="98.00" x2="376.00" y2="102.00"/><text class="num" x="376.00" y="116.00" text-anchor="middle">10⁴</text><line class="grid" x1="480.00" y1="32.00" x2="480.00" y2="102.00"/><line class="axis" x1="480.00" y1="98.00" x2="480.00" y2="102.00"/><text class="num" x="480.00" y="116.00" text-anchor="middle">10⁵</text><line class="grid" x1="584.00" y1="32.00" x2="584.00" y2="102.00"/><line class="axis" x1="584.00" y1="98.00" x2="584.00" y2="102.00"/><text class="num" x="584.00" y="116.00" text-anchor="middle">10⁶</text><text class="axis-name" x="376.00" y="132.00" text-anchor="middle">cost (force calls, log scale)</text><g><title>anneal: 478</title><text class="code-label" x="156" y="46.00" text-anchor="end">anneal</text><rect class="suite-bar is-best" x="168.00" y="37.00" width="70.6605" height="10"/><text class="num" x="592.00" y="46.00">478</text></g><g><title>GMIN: 188416</title><text class="code-label" x="156" y="68.00" text-anchor="end">GMIN</text><rect class="suite-bar" x="168.00" y="59.00" width="340.6124" height="10"/><text class="num" x="592.00" y="68.00">188416</text></g><g><title>ASE: 800000</title><text class="code-label" x="156" y="90.00" text-anchor="end">ASE</text><rect class="suite-bar" x="168.00" y="81.00" width="405.9214" height="10"/><text class="num" x="592.00" y="90.00">800000</text></g></svg><figcaption>A shorter bar is a lower cost on a log scale shared by the codes of this problem.</figcaption></figure>
+   <figure class="plate-figure"><svg class="plate-chart" role="img" aria-labelledby="morse-55-rho-14-cost-bars-title" viewBox="0 0 680 138.0"><title id="morse-55-rho-14-cost-bars-title">Ranking cost for Morse 55 rho 14</title><text class="group-label" x="0" y="18">Morse 55 rho 14</text><line class="axis" x1="168.00" y1="102.00" x2="584.00" y2="102.00"/><line class="grid" x1="168.00" y1="32.00" x2="168.00" y2="102.00"/><line class="axis" x1="168.00" y1="98.00" x2="168.00" y2="102.00"/><text class="num" x="168.00" y="116.00" text-anchor="middle">10⁶</text><line class="grid" x1="584.00" y1="32.00" x2="584.00" y2="102.00"/><line class="axis" x1="584.00" y1="98.00" x2="584.00" y2="102.00"/><text class="num" x="584.00" y="116.00" text-anchor="middle">10⁷</text><text class="axis-name" x="376.00" y="132.00" text-anchor="middle">cost (force calls, log scale)</text><g><title>anneal: 1.08699e+06</title><text class="code-label" x="156" y="46.00" text-anchor="end">anneal</text><rect class="suite-bar is-best" x="168.00" y="37.00" width="15.0698" height="10"/><text class="num" x="592.00" y="46.00">1.08699e+06</text></g><g><title>ASE: 2e+06</title><text class="code-label" x="156" y="68.00" text-anchor="end">ASE</text><rect class="suite-bar" x="168.00" y="59.00" width="125.2285" height="10"/><text class="num" x="592.00" y="68.00">2e+06</text></g><g><title>GMIN: 2e+06</title><text class="code-label" x="156" y="90.00" text-anchor="end">GMIN</text><rect class="suite-bar" x="168.00" y="81.00" width="125.2285" height="10"/><text class="num" x="592.00" y="90.00">2e+06</text></g></svg><figcaption>A shorter bar is a lower cost on a log scale shared by the codes of this problem.</figcaption></figure>
+   <figure class="plate-figure"><svg class="plate-chart" role="img" aria-labelledby="morse-55-rho-6-cost-bars-title" viewBox="0 0 680 138.0"><title id="morse-55-rho-6-cost-bars-title">Ranking cost for Morse 55 rho 6</title><text class="group-label" x="0" y="18">Morse 55 rho 6</text><line class="axis" x1="168.00" y1="102.00" x2="584.00" y2="102.00"/><line class="grid" x1="168.00" y1="32.00" x2="168.00" y2="102.00"/><line class="axis" x1="168.00" y1="98.00" x2="168.00" y2="102.00"/><text class="num" x="168.00" y="116.00" text-anchor="middle">10²</text><line class="grid" x1="251.20" y1="32.00" x2="251.20" y2="102.00"/><line class="axis" x1="251.20" y1="98.00" x2="251.20" y2="102.00"/><text class="num" x="251.20" y="116.00" text-anchor="middle">10³</text><line class="grid" x1="334.40" y1="32.00" x2="334.40" y2="102.00"/><line class="axis" x1="334.40" y1="98.00" x2="334.40" y2="102.00"/><text class="num" x="334.40" y="116.00" text-anchor="middle">10⁴</text><line class="grid" x1="417.60" y1="32.00" x2="417.60" y2="102.00"/><line class="axis" x1="417.60" y1="98.00" x2="417.60" y2="102.00"/><text class="num" x="417.60" y="116.00" text-anchor="middle">10⁵</text><line class="grid" x1="500.80" y1="32.00" x2="500.80" y2="102.00"/><line class="axis" x1="500.80" y1="98.00" x2="500.80" y2="102.00"/><text class="num" x="500.80" y="116.00" text-anchor="middle">10⁶</text><line class="grid" x1="584.00" y1="32.00" x2="584.00" y2="102.00"/><line class="axis" x1="584.00" y1="98.00" x2="584.00" y2="102.00"/><text class="num" x="584.00" y="116.00" text-anchor="middle">10⁷</text><text class="axis-name" x="376.00" y="132.00" text-anchor="middle">cost (force calls, log scale)</text><g><title>anneal: 234</title><text class="code-label" x="156" y="46.00" text-anchor="end">anneal</text><rect class="suite-bar is-best" x="168.00" y="37.00" width="30.7188" height="10"/><text class="num" x="592.00" y="46.00">234</text></g><g><title>GMIN: 33521</title><text class="code-label" x="156" y="68.00" text-anchor="end">GMIN</text><rect class="suite-bar" x="168.00" y="59.00" width="210.1064" height="10"/><text class="num" x="592.00" y="68.00">33521</text></g><g><title>ASE: 2e+06</title><text class="code-label" x="156" y="90.00" text-anchor="end">ASE</text><rect class="suite-bar" x="168.00" y="81.00" width="357.8457" height="10"/><text class="num" x="592.00" y="90.00">2e+06</text></g></svg><figcaption>A shorter bar is a lower cost on a log scale shared by the codes of this problem.</figcaption></figure>
+   <figure class="plate-figure"><svg class="plate-chart" role="img" aria-labelledby="morse-70-rho-10-cost-bars-title" viewBox="0 0 680 116.0"><title id="morse-70-rho-10-cost-bars-title">Ranking cost for Morse 70 rho 10</title><text class="group-label" x="0" y="18">Morse 70 rho 10</text><line class="axis" x1="168.00" y1="80.00" x2="584.00" y2="80.00"/><line class="grid" x1="168.00" y1="32.00" x2="168.00" y2="80.00"/><line class="axis" x1="168.00" y1="76.00" x2="168.00" y2="80.00"/><text class="num" x="168.00" y="94.00" text-anchor="middle">10⁶</text><line class="grid" x1="584.00" y1="32.00" x2="584.00" y2="80.00"/><line class="axis" x1="584.00" y1="76.00" x2="584.00" y2="80.00"/><text class="num" x="584.00" y="94.00" text-anchor="middle">10⁷</text><text class="axis-name" x="376.00" y="110.00" text-anchor="middle">cost (force calls, log scale)</text><g><title>anneal: 1.7808e+06</title><text class="code-label" x="156" y="46.00" text-anchor="end">anneal</text><rect class="suite-bar is-best" x="168.00" y="37.00" width="104.2561" height="10"/><text class="num" x="592.00" y="46.00">1.7808e+06</text></g><g><title>GMIN: 2e+06</title><text class="code-label" x="156" y="68.00" text-anchor="end">GMIN</text><rect class="suite-bar" x="168.00" y="59.00" width="125.2285" height="10"/><text class="num" x="592.00" y="68.00">2e+06</text></g></svg><figcaption>A shorter bar is a lower cost on a log scale shared by the codes of this problem.</figcaption></figure>
+   <figure class="plate-figure"><svg class="plate-chart" role="img" aria-labelledby="morse-70-rho-14-cost-bars-title" viewBox="0 0 680 116.0"><title id="morse-70-rho-14-cost-bars-title">Ranking cost for Morse 70 rho 14</title><text class="group-label" x="0" y="18">Morse 70 rho 14</text><line class="axis" x1="168.00" y1="80.00" x2="584.00" y2="80.00"/><line class="grid" x1="168.00" y1="32.00" x2="168.00" y2="80.00"/><line class="axis" x1="168.00" y1="76.00" x2="168.00" y2="80.00"/><text class="num" x="168.00" y="94.00" text-anchor="middle">10⁶</text><line class="grid" x1="584.00" y1="32.00" x2="584.00" y2="80.00"/><line class="axis" x1="584.00" y1="76.00" x2="584.00" y2="80.00"/><text class="num" x="584.00" y="94.00" text-anchor="middle">10⁷</text><text class="axis-name" x="376.00" y="110.00" text-anchor="middle">cost (force calls, log scale)</text><g><title>anneal: 1.69277e+06</title><text class="code-label" x="156" y="46.00" text-anchor="end">anneal</text><rect class="suite-bar is-best" x="168.00" y="37.00" width="95.0967" height="10"/><text class="num" x="592.00" y="46.00">1.69277e+06</text></g><g><title>GMIN: 2e+06</title><text class="code-label" x="156" y="68.00" text-anchor="end">GMIN</text><rect class="suite-bar" x="168.00" y="59.00" width="125.2285" height="10"/><text class="num" x="592.00" y="68.00">2e+06</text></g></svg><figcaption>A shorter bar is a lower cost on a log scale shared by the codes of this problem.</figcaption></figure>
+   <figure class="plate-figure"><svg class="plate-chart" role="img" aria-labelledby="morse-70-rho-3-cost-bars-title" viewBox="0 0 680 116.0"><title id="morse-70-rho-3-cost-bars-title">Ranking cost for Morse 70 rho 3</title><text class="group-label" x="0" y="18">Morse 70 rho 3</text><line class="axis" x1="168.00" y1="80.00" x2="584.00" y2="80.00"/><line class="grid" x1="168.00" y1="32.00" x2="168.00" y2="80.00"/><line class="axis" x1="168.00" y1="76.00" x2="168.00" y2="80.00"/><text class="num" x="168.00" y="94.00" text-anchor="middle">10⁵</text><line class="grid" x1="584.00" y1="32.00" x2="584.00" y2="80.00"/><line class="axis" x1="584.00" y1="76.00" x2="584.00" y2="80.00"/><text class="num" x="584.00" y="94.00" text-anchor="middle">10⁶</text><text class="axis-name" x="376.00" y="110.00" text-anchor="middle">cost (force calls, log scale)</text><g><title>GMIN: 252422</title><text class="code-label" x="156" y="46.00" text-anchor="end">GMIN</text><rect class="suite-bar is-best" x="168.00" y="37.00" width="167.2849" height="10"/><text class="num" x="592.00" y="46.00">252422</text></g><g><title>anneal: 476406</title><text class="code-label" x="156" y="68.00" text-anchor="end">anneal</text><rect class="suite-bar" x="168.00" y="59.00" width="282.0384" height="10"/><text class="num" x="592.00" y="68.00">476406</text></g></svg><figcaption>A shorter bar is a lower cost on a log scale shared by the codes of this problem.</figcaption></figure>
+   <figure class="plate-figure"><svg class="plate-chart" role="img" aria-labelledby="morse-70-rho-6-cost-bars-title" viewBox="0 0 680 116.0"><title id="morse-70-rho-6-cost-bars-title">Ranking cost for Morse 70 rho 6</title><text class="group-label" x="0" y="18">Morse 70 rho 6</text><line class="axis" x1="168.00" y1="80.00" x2="584.00" y2="80.00"/><line class="grid" x1="168.00" y1="32.00" x2="168.00" y2="80.00"/><line class="axis" x1="168.00" y1="76.00" x2="168.00" y2="80.00"/><text class="num" x="168.00" y="94.00" text-anchor="middle">10⁵</text><line class="grid" x1="584.00" y1="32.00" x2="584.00" y2="80.00"/><line class="axis" x1="584.00" y1="76.00" x2="584.00" y2="80.00"/><text class="num" x="584.00" y="94.00" text-anchor="middle">10⁶</text><text class="axis-name" x="376.00" y="110.00" text-anchor="middle">cost (force calls, log scale)</text><g><title>GMIN: 412520</title><text class="code-label" x="156" y="46.00" text-anchor="end">GMIN</text><rect class="suite-bar is-best" x="168.00" y="37.00" width="256.0253" height="10"/><text class="num" x="592.00" y="46.00">412520</text></g><g><title>anneal: 790632</title><text class="code-label" x="156" y="68.00" text-anchor="end">anneal</text><rect class="suite-bar" x="168.00" y="59.00" width="373.5573" height="10"/><text class="num" x="592.00" y="68.00">790632</text></g></svg><figcaption>A shorter bar is a lower cost on a log scale shared by the codes of this problem.</figcaption></figure>
+   <figure class="plate-figure"><svg class="plate-chart" role="img" aria-labelledby="morse-80-rho-10-cost-bars-title" viewBox="0 0 680 116.0"><title id="morse-80-rho-10-cost-bars-title">Ranking cost for Morse 80 rho 10</title><text class="group-label" x="0" y="18">Morse 80 rho 10</text><line class="axis" x1="168.00" y1="80.00" x2="584.00" y2="80.00"/><line class="grid" x1="168.00" y1="32.00" x2="168.00" y2="80.00"/><line class="axis" x1="168.00" y1="76.00" x2="168.00" y2="80.00"/><text class="num" x="168.00" y="94.00" text-anchor="middle">10⁶</text><line class="grid" x1="584.00" y1="32.00" x2="584.00" y2="80.00"/><line class="axis" x1="584.00" y1="76.00" x2="584.00" y2="80.00"/><text class="num" x="584.00" y="94.00" text-anchor="middle">10⁷</text><text class="axis-name" x="376.00" y="110.00" text-anchor="middle">cost (force calls, log scale)</text><g><title>anneal: 6.97112e+06</title><text class="code-label" x="156" y="46.00" text-anchor="end">anneal</text><rect class="suite-bar is-best" x="168.00" y="37.00" width="350.8139" height="10"/><text class="num" x="592.00" y="46.00">6.97112e+06</text></g><g><title>GMIN: 8e+06</title><text class="code-label" x="156" y="68.00" text-anchor="end">GMIN</text><rect class="suite-bar" x="168.00" y="59.00" width="375.6854" height="10"/><text class="num" x="592.00" y="68.00">8e+06</text></g></svg><figcaption>A shorter bar is a lower cost on a log scale shared by the codes of this problem.</figcaption></figure>
+   <figure class="plate-figure"><svg class="plate-chart" role="img" aria-labelledby="morse-80-rho-14-cost-bars-title" viewBox="0 0 680 116.0"><title id="morse-80-rho-14-cost-bars-title">Ranking cost for Morse 80 rho 14</title><text class="group-label" x="0" y="18">Morse 80 rho 14</text><line class="axis" x1="168.00" y1="80.00" x2="584.00" y2="80.00"/><line class="grid" x1="168.00" y1="32.00" x2="168.00" y2="80.00"/><line class="axis" x1="168.00" y1="76.00" x2="168.00" y2="80.00"/><text class="num" x="168.00" y="94.00" text-anchor="middle">10⁶</text><line class="grid" x1="584.00" y1="32.00" x2="584.00" y2="80.00"/><line class="axis" x1="584.00" y1="76.00" x2="584.00" y2="80.00"/><text class="num" x="584.00" y="94.00" text-anchor="middle">10⁷</text><text class="axis-name" x="376.00" y="110.00" text-anchor="middle">cost (force calls, log scale)</text><g><title>anneal: 2.92289e+06</title><text class="code-label" x="156" y="46.00" text-anchor="end">anneal</text><rect class="suite-bar is-best" x="168.00" y="37.00" width="193.7778" height="10"/><text class="num" x="592.00" y="46.00">2.92289e+06</text></g><g><title>GMIN: 8e+06</title><text class="code-label" x="156" y="68.00" text-anchor="end">GMIN</text><rect class="suite-bar" x="168.00" y="59.00" width="375.6854" height="10"/><text class="num" x="592.00" y="68.00">8e+06</text></g></svg><figcaption>A shorter bar is a lower cost on a log scale shared by the codes of this problem.</figcaption></figure>
+   <figure class="plate-figure"><svg class="plate-chart" role="img" aria-labelledby="morse-80-rho-3-cost-bars-title" viewBox="0 0 680 116.0"><title id="morse-80-rho-3-cost-bars-title">Ranking cost for Morse 80 rho 3</title><text class="group-label" x="0" y="18">Morse 80 rho 3</text><line class="axis" x1="168.00" y1="80.00" x2="584.00" y2="80.00"/><line class="grid" x1="168.00" y1="32.00" x2="168.00" y2="80.00"/><line class="axis" x1="168.00" y1="76.00" x2="168.00" y2="80.00"/><text class="num" x="168.00" y="94.00" text-anchor="middle">10⁵</text><line class="grid" x1="584.00" y1="32.00" x2="584.00" y2="80.00"/><line class="axis" x1="584.00" y1="76.00" x2="584.00" y2="80.00"/><text class="num" x="584.00" y="94.00" text-anchor="middle">10⁶</text><text class="axis-name" x="376.00" y="110.00" text-anchor="middle">cost (force calls, log scale)</text><g><title>GMIN: 184428</title><text class="code-label" x="156" y="46.00" text-anchor="end">GMIN</text><rect class="suite-bar is-best" x="168.00" y="37.00" width="110.5840" height="10"/><text class="num" x="592.00" y="46.00">184428</text></g><g><title>anneal: 936134</title><text class="code-label" x="156" y="68.00" text-anchor="end">anneal</text><rect class="suite-bar" x="168.00" y="59.00" width="404.0766" height="10"/><text class="num" x="592.00" y="68.00">936134</text></g></svg><figcaption>A shorter bar is a lower cost on a log scale shared by the codes of this problem.</figcaption></figure>
+   <figure class="plate-figure"><svg class="plate-chart" role="img" aria-labelledby="morse-80-rho-6-cost-bars-title" viewBox="0 0 680 116.0"><title id="morse-80-rho-6-cost-bars-title">Ranking cost for Morse 80 rho 6</title><text class="group-label" x="0" y="18">Morse 80 rho 6</text><line class="axis" x1="168.00" y1="80.00" x2="584.00" y2="80.00"/><line class="grid" x1="168.00" y1="32.00" x2="168.00" y2="80.00"/><line class="axis" x1="168.00" y1="76.00" x2="168.00" y2="80.00"/><text class="num" x="168.00" y="94.00" text-anchor="middle">10⁵</text><line class="grid" x1="376.00" y1="32.00" x2="376.00" y2="80.00"/><line class="axis" x1="376.00" y1="76.00" x2="376.00" y2="80.00"/><text class="num" x="376.00" y="94.00" text-anchor="middle">10⁶</text><line class="grid" x1="584.00" y1="32.00" x2="584.00" y2="80.00"/><line class="axis" x1="584.00" y1="76.00" x2="584.00" y2="80.00"/><text class="num" x="584.00" y="94.00" text-anchor="middle">10⁷</text><text class="axis-name" x="376.00" y="110.00" text-anchor="middle">cost (force calls, log scale)</text><g><title>GMIN: 402871</title><text class="code-label" x="156" y="46.00" text-anchor="end">GMIN</text><rect class="suite-bar is-best" x="168.00" y="37.00" width="125.8745" height="10"/><text class="num" x="592.00" y="46.00">402871</text></g><g><title>anneal: 1.19799e+06</title><text class="code-label" x="156" y="68.00" text-anchor="end">anneal</text><rect class="suite-bar" x="168.00" y="59.00" width="224.3180" height="10"/><text class="num" x="592.00" y="68.00">1.19799e+06</text></g></svg><figcaption>A shorter bar is a lower cost on a log scale shared by the codes of this problem.</figcaption></figure>
    <figure class="plate-figure"><svg class="plate-chart" role="img" aria-labelledby="tip4p-10-cost-bars-title" viewBox="0 0 680 94.0"><title id="tip4p-10-cost-bars-title">Ranking cost for TIP4P 10</title><text class="group-label" x="0" y="18">TIP4P 10</text><line class="axis" x1="168.00" y1="58.00" x2="584.00" y2="58.00"/><line class="grid" x1="168.00" y1="32.00" x2="168.00" y2="58.00"/><line class="axis" x1="168.00" y1="54.00" x2="168.00" y2="58.00"/><text class="num" x="168.00" y="72.00" text-anchor="middle">10⁴</text><line class="grid" x1="584.00" y1="32.00" x2="584.00" y2="58.00"/><line class="axis" x1="584.00" y1="54.00" x2="584.00" y2="58.00"/><text class="num" x="584.00" y="72.00" text-anchor="middle">10⁵</text><text class="axis-name" x="376.00" y="88.00" text-anchor="middle">cost (force calls, log scale)</text><g><title>GMIN: 16099</title><text class="code-label" x="156" y="46.00" text-anchor="end">GMIN</text><rect class="suite-bar is-best" x="168.00" y="37.00" width="86.0283" height="10"/><text class="num" x="592.00" y="46.00">16099</text></g></svg><figcaption>A shorter bar is a lower cost on a log scale shared by the codes of this problem.</figcaption></figure>
    <figure class="plate-figure"><svg class="plate-chart" role="img" aria-labelledby="tip4p-15-cost-bars-title" viewBox="0 0 680 94.0"><title id="tip4p-15-cost-bars-title">Ranking cost for TIP4P 15</title><text class="group-label" x="0" y="18">TIP4P 15</text><line class="axis" x1="168.00" y1="58.00" x2="584.00" y2="58.00"/><line class="grid" x1="168.00" y1="32.00" x2="168.00" y2="58.00"/><line class="axis" x1="168.00" y1="54.00" x2="168.00" y2="58.00"/><text class="num" x="168.00" y="72.00" text-anchor="middle">10⁵</text><line class="grid" x1="584.00" y1="32.00" x2="584.00" y2="58.00"/><line class="axis" x1="584.00" y1="54.00" x2="584.00" y2="58.00"/><text class="num" x="584.00" y="72.00" text-anchor="middle">10⁶</text><text class="axis-name" x="376.00" y="88.00" text-anchor="middle">cost (force calls, log scale)</text><g><title>GMIN: 625362</title><text class="code-label" x="156" y="46.00" text-anchor="end">GMIN</text><rect class="suite-bar is-best" x="168.00" y="37.00" width="331.1907" height="10"/><text class="num" x="592.00" y="46.00">625362</text></g></svg><figcaption>A shorter bar is a lower cost on a log scale shared by the codes of this problem.</figcaption></figure>
    <figure class="plate-figure"><svg class="plate-chart" role="img" aria-labelledby="tip4p-20-cost-bars-title" viewBox="0 0 680 116.0"><title id="tip4p-20-cost-bars-title">Ranking cost for TIP4P 20</title><text class="group-label" x="0" y="18">TIP4P 20</text><line class="axis" x1="168.00" y1="80.00" x2="584.00" y2="80.00"/><line class="grid" x1="168.00" y1="32.00" x2="168.00" y2="80.00"/><line class="axis" x1="168.00" y1="76.00" x2="168.00" y2="80.00"/><text class="num" x="168.00" y="94.00" text-anchor="middle">10⁷</text><line class="grid" x1="584.00" y1="32.00" x2="584.00" y2="80.00"/><line class="axis" x1="584.00" y1="76.00" x2="584.00" y2="80.00"/><text class="num" x="584.00" y="94.00" text-anchor="middle">10⁸</text><text class="axis-name" x="376.00" y="110.00" text-anchor="middle">cost (force calls, log scale)</text><g><title>GMIN: 2.55667e+07</title><text class="code-label" x="156" y="46.00" text-anchor="end">GMIN</text><rect class="suite-bar is-best" x="168.00" y="37.00" width="169.5927" height="10"/><text class="num" x="592.00" y="46.00">2.55667e+07</text></g><g><title>anneal (default): 4.94217e+07</title><text class="code-label" x="156" y="68.00" text-anchor="end">anneal (default)</text><rect class="suite-bar" x="168.00" y="59.00" width="288.6698" height="10"/><text class="num" x="592.00" y="68.00">4.94217e+07</text></g></svg><figcaption>A shorter bar is a lower cost on a log scale shared by the codes of this problem.</figcaption></figure>
@@ -238,6 +253,42 @@
    <td data-label="Failures" data-field="failures">crash 0, divergence 0, cap 6, wrong_stationary 0</td>
    <td data-label="Runs" data-field="n">100</td>
    </tr>
+   <tr data-problem="globalopt/lj55" data-label="GMIN (aac1548a8aec) · basin hopping">
+   <td data-label="Suite">Global optimization</td>
+   <td data-label="Problem"><a href="../suites/globalopt/lj55.html">Lennard-Jones 55</a></td>
+   <td data-label="Row" data-field="label">GMIN (aac1548a8aec) · basin hopping</td>
+   <td data-label="Tuning" data-field="tuning">—</td>
+   <td data-label="Family" data-field="family">Basin hopping / global</td>
+   <td data-label="Family rank" data-field="family_rank">1</td>
+   <td data-label="Unit" data-field="unit">force calls</td>
+   <td data-label="PAR-2" data-field="par2_mean">14882</td>
+   <td data-label="Cap" data-field="cap">1000000</td>
+   <td data-label="Published" data-field="published">14882</td>
+   <td data-label="Median calls" data-field="median_calls">12764.5</td>
+   <td data-label="Mean calls" data-field="mean_calls">14882</td>
+   <td data-label="Hessians" data-field="hessian_calls">0</td>
+   <td data-label="FD calls" data-field="fd_calls">0</td>
+   <td data-label="Failures" data-field="failures">0 failed</td>
+   <td data-label="Runs" data-field="n">12</td>
+   </tr>
+   <tr data-problem="globalopt/lj55" data-label="GMIN (jctc-lj55) · basin hopping">
+   <td data-label="Suite">Global optimization</td>
+   <td data-label="Problem"><a href="../suites/globalopt/lj55.html">Lennard-Jones 55</a></td>
+   <td data-label="Row" data-field="label">GMIN (jctc-lj55) · basin hopping</td>
+   <td data-label="Tuning" data-field="tuning">—</td>
+   <td data-label="Family" data-field="family">Basin hopping / global</td>
+   <td data-label="Family rank" data-field="family_rank">1</td>
+   <td data-label="Unit" data-field="unit">force calls</td>
+   <td data-label="PAR-2" data-field="par2_mean">27513</td>
+   <td data-label="Cap" data-field="cap">2000000</td>
+   <td data-label="Published" data-field="published">27513</td>
+   <td data-label="Median calls" data-field="median_calls">13554.5</td>
+   <td data-label="Mean calls" data-field="mean_calls">27513</td>
+   <td data-label="Hessians" data-field="hessian_calls">0</td>
+   <td data-label="FD calls" data-field="fd_calls">0</td>
+   <td data-label="Failures" data-field="failures">0 failed</td>
+   <td data-label="Runs" data-field="n">64</td>
+   </tr>
    <tr data-problem="globalopt/lj75" data-label="GMIN · basin-hopping with symmetrise csm moves">
    <td data-label="Suite">Global optimization</td>
    <td data-label="Problem"><a href="../suites/globalopt/lj75.html">Lennard-Jones 75</a></td>
@@ -363,6 +414,258 @@
    <td data-label="FD calls" data-field="fd_calls">0</td>
    <td data-label="Failures" data-field="failures">crash 0, divergence 0, cap 0, wrong_stationary 0</td>
    <td data-label="Runs" data-field="n">100</td>
+   </tr>
+   <tr data-problem="globalopt/morse-m30r14" data-label="GMIN (aac1548a8aec) · basin hopping">
+   <td data-label="Suite">Global optimization</td>
+   <td data-label="Problem"><a href="../suites/globalopt/morse-m30r14.html">Morse 30 rho 14</a></td>
+   <td data-label="Row" data-field="label">GMIN (aac1548a8aec) · basin hopping</td>
+   <td data-label="Tuning" data-field="tuning">—</td>
+   <td data-label="Family" data-field="family">Basin hopping / global</td>
+   <td data-label="Family rank" data-field="family_rank">2</td>
+   <td data-label="Unit" data-field="unit">force calls</td>
+   <td data-label="PAR-2" data-field="par2_mean">745393</td>
+   <td data-label="Cap" data-field="cap">400000</td>
+   <td data-label="Published" data-field="published">144718</td>
+   <td data-label="Median calls" data-field="median_calls">144718</td>
+   <td data-label="Mean calls" data-field="mean_calls">144718</td>
+   <td data-label="Hessians" data-field="hessian_calls">0</td>
+   <td data-label="FD calls" data-field="fd_calls">0</td>
+   <td data-label="Failures" data-field="failures">11 failed, class not recorded</td>
+   <td data-label="Runs" data-field="n">12</td>
+   </tr>
+   <tr data-problem="globalopt/morse-m30r6" data-label="GMIN (aac1548a8aec) · basin hopping">
+   <td data-label="Suite">Global optimization</td>
+   <td data-label="Problem"><a href="../suites/globalopt/morse-m30r6.html">Morse 30 rho 6</a></td>
+   <td data-label="Row" data-field="label">GMIN (aac1548a8aec) · basin hopping</td>
+   <td data-label="Tuning" data-field="tuning">—</td>
+   <td data-label="Family" data-field="family">Basin hopping / global</td>
+   <td data-label="Family rank" data-field="family_rank">2</td>
+   <td data-label="Unit" data-field="unit">force calls</td>
+   <td data-label="PAR-2" data-field="par2_mean">142037</td>
+   <td data-label="Cap" data-field="cap">400000</td>
+   <td data-label="Published" data-field="published">82222</td>
+   <td data-label="Median calls" data-field="median_calls">48988</td>
+   <td data-label="Mean calls" data-field="mean_calls">82222</td>
+   <td data-label="Hessians" data-field="hessian_calls">0</td>
+   <td data-label="FD calls" data-field="fd_calls">0</td>
+   <td data-label="Failures" data-field="failures">1 failed, class not recorded</td>
+   <td data-label="Runs" data-field="n">12</td>
+   </tr>
+   <tr data-problem="globalopt/morse-m38r14" data-label="GMIN (aac1548a8aec) · basin hopping">
+   <td data-label="Suite">Global optimization</td>
+   <td data-label="Problem"><a href="../suites/globalopt/morse-m38r14.html">Morse 38 rho 14</a></td>
+   <td data-label="Row" data-field="label">GMIN (aac1548a8aec) · basin hopping</td>
+   <td data-label="Tuning" data-field="tuning">—</td>
+   <td data-label="Family" data-field="family">Basin hopping / global</td>
+   <td data-label="Family rank" data-field="family_rank">8</td>
+   <td data-label="Unit" data-field="unit">force calls</td>
+   <td data-label="PAR-2" data-field="par2_mean">800000</td>
+   <td data-label="Cap" data-field="cap">400000</td>
+   <td data-label="Published" data-field="published"></td>
+   <td data-label="Median calls" data-field="median_calls"></td>
+   <td data-label="Mean calls" data-field="mean_calls"></td>
+   <td data-label="Hessians" data-field="hessian_calls">0</td>
+   <td data-label="FD calls" data-field="fd_calls">0</td>
+   <td data-label="Failures" data-field="failures">12 failed, class not recorded</td>
+   <td data-label="Runs" data-field="n">12</td>
+   </tr>
+   <tr data-problem="globalopt/morse-m38r6" data-label="GMIN (aac1548a8aec) · basin hopping">
+   <td data-label="Suite">Global optimization</td>
+   <td data-label="Problem"><a href="../suites/globalopt/morse-m38r6.html">Morse 38 rho 6</a></td>
+   <td data-label="Row" data-field="label">GMIN (aac1548a8aec) · basin hopping</td>
+   <td data-label="Tuning" data-field="tuning">—</td>
+   <td data-label="Family" data-field="family">Basin hopping / global</td>
+   <td data-label="Family rank" data-field="family_rank">4</td>
+   <td data-label="Unit" data-field="unit">force calls</td>
+   <td data-label="PAR-2" data-field="par2_mean">188416</td>
+   <td data-label="Cap" data-field="cap">400000</td>
+   <td data-label="Published" data-field="published">132818</td>
+   <td data-label="Median calls" data-field="median_calls">140474</td>
+   <td data-label="Mean calls" data-field="mean_calls">132818</td>
+   <td data-label="Hessians" data-field="hessian_calls">0</td>
+   <td data-label="FD calls" data-field="fd_calls">0</td>
+   <td data-label="Failures" data-field="failures">1 failed, class not recorded</td>
+   <td data-label="Runs" data-field="n">12</td>
+   </tr>
+   <tr data-problem="globalopt/morse-m55r14" data-label="GMIN (aac1548a8aec) · basin hopping">
+   <td data-label="Suite">Global optimization</td>
+   <td data-label="Problem"><a href="../suites/globalopt/morse-m55r14.html">Morse 55 rho 14</a></td>
+   <td data-label="Row" data-field="label">GMIN (aac1548a8aec) · basin hopping</td>
+   <td data-label="Tuning" data-field="tuning">—</td>
+   <td data-label="Family" data-field="family">Basin hopping / global</td>
+   <td data-label="Family rank" data-field="family_rank">11</td>
+   <td data-label="Unit" data-field="unit">force calls</td>
+   <td data-label="PAR-2" data-field="par2_mean">2e+06</td>
+   <td data-label="Cap" data-field="cap">1000000</td>
+   <td data-label="Published" data-field="published"></td>
+   <td data-label="Median calls" data-field="median_calls"></td>
+   <td data-label="Mean calls" data-field="mean_calls"></td>
+   <td data-label="Hessians" data-field="hessian_calls">0</td>
+   <td data-label="FD calls" data-field="fd_calls">0</td>
+   <td data-label="Failures" data-field="failures">24 failed, class not recorded</td>
+   <td data-label="Runs" data-field="n">24</td>
+   </tr>
+   <tr data-problem="globalopt/morse-m55r6" data-label="GMIN (aac1548a8aec) · basin hopping">
+   <td data-label="Suite">Global optimization</td>
+   <td data-label="Problem"><a href="../suites/globalopt/morse-m55r6.html">Morse 55 rho 6</a></td>
+   <td data-label="Row" data-field="label">GMIN (aac1548a8aec) · basin hopping</td>
+   <td data-label="Tuning" data-field="tuning">—</td>
+   <td data-label="Family" data-field="family">Basin hopping / global</td>
+   <td data-label="Family rank" data-field="family_rank">6</td>
+   <td data-label="Unit" data-field="unit">force calls</td>
+   <td data-label="PAR-2" data-field="par2_mean">33521</td>
+   <td data-label="Cap" data-field="cap">1000000</td>
+   <td data-label="Published" data-field="published">33521</td>
+   <td data-label="Median calls" data-field="median_calls">27461.5</td>
+   <td data-label="Mean calls" data-field="mean_calls">33521</td>
+   <td data-label="Hessians" data-field="hessian_calls">0</td>
+   <td data-label="FD calls" data-field="fd_calls">0</td>
+   <td data-label="Failures" data-field="failures">0 failed</td>
+   <td data-label="Runs" data-field="n">12</td>
+   </tr>
+   <tr data-problem="globalopt/morse-m70r10" data-label="GMIN (aac1548a8aec) · basin hopping">
+   <td data-label="Suite">Global optimization</td>
+   <td data-label="Problem"><a href="../suites/globalopt/morse-m70r10.html">Morse 70 rho 10</a></td>
+   <td data-label="Row" data-field="label">GMIN (aac1548a8aec) · basin hopping</td>
+   <td data-label="Tuning" data-field="tuning">—</td>
+   <td data-label="Family" data-field="family">Basin hopping / global</td>
+   <td data-label="Family rank" data-field="family_rank">2</td>
+   <td data-label="Unit" data-field="unit">force calls</td>
+   <td data-label="PAR-2" data-field="par2_mean">2e+06</td>
+   <td data-label="Cap" data-field="cap">1000000</td>
+   <td data-label="Published" data-field="published"></td>
+   <td data-label="Median calls" data-field="median_calls"></td>
+   <td data-label="Mean calls" data-field="mean_calls"></td>
+   <td data-label="Hessians" data-field="hessian_calls">0</td>
+   <td data-label="FD calls" data-field="fd_calls">0</td>
+   <td data-label="Failures" data-field="failures">12 failed, class not recorded</td>
+   <td data-label="Runs" data-field="n">12</td>
+   </tr>
+   <tr data-problem="globalopt/morse-m70r14" data-label="GMIN (aac1548a8aec) · basin hopping">
+   <td data-label="Suite">Global optimization</td>
+   <td data-label="Problem"><a href="../suites/globalopt/morse-m70r14.html">Morse 70 rho 14</a></td>
+   <td data-label="Row" data-field="label">GMIN (aac1548a8aec) · basin hopping</td>
+   <td data-label="Tuning" data-field="tuning">—</td>
+   <td data-label="Family" data-field="family">Basin hopping / global</td>
+   <td data-label="Family rank" data-field="family_rank">2</td>
+   <td data-label="Unit" data-field="unit">force calls</td>
+   <td data-label="PAR-2" data-field="par2_mean">2e+06</td>
+   <td data-label="Cap" data-field="cap">1000000</td>
+   <td data-label="Published" data-field="published"></td>
+   <td data-label="Median calls" data-field="median_calls"></td>
+   <td data-label="Mean calls" data-field="mean_calls"></td>
+   <td data-label="Hessians" data-field="hessian_calls">0</td>
+   <td data-label="FD calls" data-field="fd_calls">0</td>
+   <td data-label="Failures" data-field="failures">12 failed, class not recorded</td>
+   <td data-label="Runs" data-field="n">12</td>
+   </tr>
+   <tr data-problem="globalopt/morse-m70r3" data-label="GMIN (aac1548a8aec) · basin hopping">
+   <td data-label="Suite">Global optimization</td>
+   <td data-label="Problem"><a href="../suites/globalopt/morse-m70r3.html">Morse 70 rho 3</a></td>
+   <td data-label="Row" data-field="label">GMIN (aac1548a8aec) · basin hopping</td>
+   <td data-label="Tuning" data-field="tuning">—</td>
+   <td data-label="Family" data-field="family">Basin hopping / global</td>
+   <td data-label="Family rank" data-field="family_rank">1</td>
+   <td data-label="Unit" data-field="unit">force calls</td>
+   <td data-label="PAR-2" data-field="par2_mean">252422</td>
+   <td data-label="Cap" data-field="cap">1000000</td>
+   <td data-label="Published" data-field="published">252422</td>
+   <td data-label="Median calls" data-field="median_calls">205472</td>
+   <td data-label="Mean calls" data-field="mean_calls">252422</td>
+   <td data-label="Hessians" data-field="hessian_calls">0</td>
+   <td data-label="FD calls" data-field="fd_calls">0</td>
+   <td data-label="Failures" data-field="failures">0 failed</td>
+   <td data-label="Runs" data-field="n">12</td>
+   </tr>
+   <tr data-problem="globalopt/morse-m70r6" data-label="GMIN (aac1548a8aec) · basin hopping">
+   <td data-label="Suite">Global optimization</td>
+   <td data-label="Problem"><a href="../suites/globalopt/morse-m70r6.html">Morse 70 rho 6</a></td>
+   <td data-label="Row" data-field="label">GMIN (aac1548a8aec) · basin hopping</td>
+   <td data-label="Tuning" data-field="tuning">—</td>
+   <td data-label="Family" data-field="family">Basin hopping / global</td>
+   <td data-label="Family rank" data-field="family_rank">1</td>
+   <td data-label="Unit" data-field="unit">force calls</td>
+   <td data-label="PAR-2" data-field="par2_mean">412520</td>
+   <td data-label="Cap" data-field="cap">1000000</td>
+   <td data-label="Published" data-field="published">268204</td>
+   <td data-label="Median calls" data-field="median_calls">191490</td>
+   <td data-label="Mean calls" data-field="mean_calls">268204</td>
+   <td data-label="Hessians" data-field="hessian_calls">0</td>
+   <td data-label="FD calls" data-field="fd_calls">0</td>
+   <td data-label="Failures" data-field="failures">1 failed, class not recorded</td>
+   <td data-label="Runs" data-field="n">12</td>
+   </tr>
+   <tr data-problem="globalopt/morse-m80r10" data-label="GMIN (aac1548a8aec) · basin hopping">
+   <td data-label="Suite">Global optimization</td>
+   <td data-label="Problem"><a href="../suites/globalopt/morse-m80r10.html">Morse 80 rho 10</a></td>
+   <td data-label="Row" data-field="label">GMIN (aac1548a8aec) · basin hopping</td>
+   <td data-label="Tuning" data-field="tuning">—</td>
+   <td data-label="Family" data-field="family">Basin hopping / global</td>
+   <td data-label="Family rank" data-field="family_rank">2</td>
+   <td data-label="Unit" data-field="unit">force calls</td>
+   <td data-label="PAR-2" data-field="par2_mean">8e+06</td>
+   <td data-label="Cap" data-field="cap">4000000</td>
+   <td data-label="Published" data-field="published"></td>
+   <td data-label="Median calls" data-field="median_calls"></td>
+   <td data-label="Mean calls" data-field="mean_calls"></td>
+   <td data-label="Hessians" data-field="hessian_calls">0</td>
+   <td data-label="FD calls" data-field="fd_calls">0</td>
+   <td data-label="Failures" data-field="failures">12 failed, class not recorded</td>
+   <td data-label="Runs" data-field="n">12</td>
+   </tr>
+   <tr data-problem="globalopt/morse-m80r14" data-label="GMIN (aac1548a8aec) · basin hopping">
+   <td data-label="Suite">Global optimization</td>
+   <td data-label="Problem"><a href="../suites/globalopt/morse-m80r14.html">Morse 80 rho 14</a></td>
+   <td data-label="Row" data-field="label">GMIN (aac1548a8aec) · basin hopping</td>
+   <td data-label="Tuning" data-field="tuning">—</td>
+   <td data-label="Family" data-field="family">Basin hopping / global</td>
+   <td data-label="Family rank" data-field="family_rank">6</td>
+   <td data-label="Unit" data-field="unit">force calls</td>
+   <td data-label="PAR-2" data-field="par2_mean">8e+06</td>
+   <td data-label="Cap" data-field="cap">4000000</td>
+   <td data-label="Published" data-field="published"></td>
+   <td data-label="Median calls" data-field="median_calls"></td>
+   <td data-label="Mean calls" data-field="mean_calls"></td>
+   <td data-label="Hessians" data-field="hessian_calls">0</td>
+   <td data-label="FD calls" data-field="fd_calls">0</td>
+   <td data-label="Failures" data-field="failures">24 failed, class not recorded</td>
+   <td data-label="Runs" data-field="n">24</td>
+   </tr>
+   <tr data-problem="globalopt/morse-m80r3" data-label="GMIN (aac1548a8aec) · basin hopping">
+   <td data-label="Suite">Global optimization</td>
+   <td data-label="Problem"><a href="../suites/globalopt/morse-m80r3.html">Morse 80 rho 3</a></td>
+   <td data-label="Row" data-field="label">GMIN (aac1548a8aec) · basin hopping</td>
+   <td data-label="Tuning" data-field="tuning">—</td>
+   <td data-label="Family" data-field="family">Basin hopping / global</td>
+   <td data-label="Family rank" data-field="family_rank">1</td>
+   <td data-label="Unit" data-field="unit">force calls</td>
+   <td data-label="PAR-2" data-field="par2_mean">184428</td>
+   <td data-label="Cap" data-field="cap">4000000</td>
+   <td data-label="Published" data-field="published">184428</td>
+   <td data-label="Median calls" data-field="median_calls">114618</td>
+   <td data-label="Mean calls" data-field="mean_calls">184428</td>
+   <td data-label="Hessians" data-field="hessian_calls">0</td>
+   <td data-label="FD calls" data-field="fd_calls">0</td>
+   <td data-label="Failures" data-field="failures">0 failed</td>
+   <td data-label="Runs" data-field="n">12</td>
+   </tr>
+   <tr data-problem="globalopt/morse-m80r6" data-label="GMIN (aac1548a8aec) · basin hopping">
+   <td data-label="Suite">Global optimization</td>
+   <td data-label="Problem"><a href="../suites/globalopt/morse-m80r6.html">Morse 80 rho 6</a></td>
+   <td data-label="Row" data-field="label">GMIN (aac1548a8aec) · basin hopping</td>
+   <td data-label="Tuning" data-field="tuning">—</td>
+   <td data-label="Family" data-field="family">Basin hopping / global</td>
+   <td data-label="Family rank" data-field="family_rank">1</td>
+   <td data-label="Unit" data-field="unit">force calls</td>
+   <td data-label="PAR-2" data-field="par2_mean">402871</td>
+   <td data-label="Cap" data-field="cap">4000000</td>
+   <td data-label="Published" data-field="published">402871</td>
+   <td data-label="Median calls" data-field="median_calls">268934</td>
+   <td data-label="Mean calls" data-field="mean_calls">402871</td>
+   <td data-label="Hessians" data-field="hessian_calls">0</td>
+   <td data-label="FD calls" data-field="fd_calls">0</td>
+   <td data-label="Failures" data-field="failures">0 failed</td>
+   <td data-label="Runs" data-field="n">24</td>
    </tr>
    <tr data-problem="globalopt/tip4p10" data-label="GMIN · linear temperature basin-paving">
    <td data-label="Suite">Global optimization</td>
