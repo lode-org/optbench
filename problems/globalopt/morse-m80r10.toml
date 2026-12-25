@@ -3,7 +3,7 @@ title = "Morse 80 rho 10"
 suite = "globalopt"
 problem = "morse-m80r10"
 contract = "stated"
-remark = "Success is an energy at or below the Cambridge Cluster Database Morse N=80 rho=10 minimum plus 0.001. The archived rows are anneal paper runs from seeded starts. The cap of 4000000 force calls is the budget of those runs."
+remark = "Success is an energy at or below the Cambridge Cluster Database Morse N=80 rho=10 minimum plus 0.001. The archived rows are seeded starts from the anneal collection. The cap of 4000000 force calls is the budget of those runs."
 
 [potential]
 kind = "morse"

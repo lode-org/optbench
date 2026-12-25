@@ -3,7 +3,7 @@ title = "Small-molecule saddles, singlets"
 suite = "tsopt"
 problem = "small-molecules-singlets"
 contract = "stated"
-remark = "The singlets half of the 500-molecule saddle set. Each start is one molecule. Goswami et al. 2025, arXiv:2505.12519, ran eOn GP-dimer, eOn improved dimer and Sella on NWChem Hartree-Fock/3-21G. The cap of 10000 force calls is above the largest archived count of 3249."
+remark = "The singlets half of the 500-molecule saddle set. Each start is one molecule. Goswami et al. 2025, arXiv:2505.12519, ran eOn GP-dimer, eOn improved dimer and Sella on NWChem Hartree-Fock/3-21G. The cap of 10000 force calls is above the largest archived count of 2467."
 
 [potential]
 kind = "hartree-fock"

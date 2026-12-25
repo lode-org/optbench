@@ -7,6 +7,7 @@ The saddle rows reuse Goswami et al. 2025, arXiv:2505.12519.
 The reaction rows reuse the GPRidge paper, arXiv:2611.20591.
 The cluster rows reuse the anneal records.
 `oracle/published.jsonl` holds those rows.
+The published mean stays the half-even mean of the finished starts.
+A row whose every start failed keeps that mean blank.
 The rank averages every start.
 An unfinished start counts as twice the cap.
-A row whose every start failed keeps that mean blank.

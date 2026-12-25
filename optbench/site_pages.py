@@ -331,8 +331,8 @@ def atom_text(problem: dict, root: Path | None = None) -> str:
     if found:
         return found.group(1)
     # Lennard-Jones and Morse state the size as N= in the remark.
-    # The page title already uses that size. A geometry or a coordinate
-    # table above wins when one is stored.
+    # The page title already uses that size.
+    # A geometry or a coordinate table above wins when one is stored.
     if _kind_of(problem) in {"lennard-jones", "lj", "morse", "binary-lennard-jones"}:
         size = _size_token(problem)
         if size:

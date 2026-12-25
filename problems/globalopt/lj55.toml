@@ -3,7 +3,7 @@ title = "lj55"
 suite = "globalopt"
 problem = "lj55"
 contract = "stated"
-remark = "Success is an energy at or below the Cambridge Cluster Database N=55 minimum plus 0.001. The archived rows are anneal paper runs from seeded starts. The cap of 2000000 force calls is above the largest archived count of 1313503. A row that records a smaller budget uses that budget when every success is within it."
+remark = "Success is an energy at or below the Cambridge Cluster Database N=55 minimum plus 0.001. The archived rows are seeded starts from the anneal collection. The cap of 2000000 force calls is above the largest archived count of 1313503. A row that records a smaller budget uses that budget when every success is within it."
 
 [potential]
 kind = "lennard-jones"
