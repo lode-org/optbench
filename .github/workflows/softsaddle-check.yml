@@ -19,7 +19,7 @@ jobs:
     timeout-minutes: 45
     steps:
       - name: Check out
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
       - name: Compilers and numeric libraries
         run: |
@@ -32,14 +32,14 @@ jobs:
         run: sh softsaddle/check.sh
 
       - name: Set up MATLAB
-        uses: matlab-actions/setup-matlab@v3
+        uses: matlab-actions/setup-matlab@31e8a613854930ab264642ff7484d4461689f95c # v3.2.1
         with:
           products: >
             Parallel_Computing_Toolbox
             Statistics_and_Machine_Learning_Toolbox
 
       - name: Run one batch
-        uses: matlab-actions/run-command@v3
+        uses: matlab-actions/run-command@6ae2bf9f18a9a17cac2dea4f3b7c57b15ab36fde # v3.4.1
         env:
           LD_LIBRARY_PATH: ${{ github.workspace }}/softsaddle/lib
         with:
