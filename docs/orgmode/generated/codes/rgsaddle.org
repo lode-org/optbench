@@ -55,10 +55,10 @@
    <div class="bench-scroll"><table class="bench-sortable" data-board-table="code-rows">
    <caption>Every ranked row for this code. Select a column heading to sort.</caption>
    <thead><tr><th>Suite</th><th>Problem</th><th>Row</th><th>Tuning</th><th>Family</th><th>Family rank</th><th>Unit</th><th>PAR-2</th><th>Cap</th><th>Published</th><th>Median calls</th><th>Mean calls</th><th>Hessians</th><th>FD calls</th><th>Failures</th><th>Runs</th></tr></thead><tbody>
-   <tr data-problem="double-ended-saddle-search/lj38" data-label="rgsaddle (0.2.2) · OCI-NEB">
+   <tr data-problem="double-ended-saddle-search/lj38" data-label="rgsaddle (0.2.2 2db34b42) · OCI-NEB">
    <td data-label="Suite">Double-ended saddle search</td>
    <td data-label="Problem"><a href="../suites/double-ended-saddle-search/lj38.html">LJ38 double-ended saddle</a></td>
-   <td data-label="Row" data-field="label">rgsaddle (0.2.2) · OCI-NEB</td>
+   <td data-label="Row" data-field="label">rgsaddle (0.2.2 2db34b42) · OCI-NEB</td>
    <td data-label="Tuning" data-field="tuning">tuned</td>
    <td data-label="Family" data-field="family">Band / NEB</td>
    <td data-label="Family rank" data-field="family_rank">1</td>
@@ -109,10 +109,10 @@
    <td data-label="Failures" data-field="failures">crash 0, divergence 3, cap 4, wrong_stationary 0</td>
    <td data-label="Runs" data-field="n">50</td>
    </tr>
-   <tr data-problem="double-ended-saddle-search/lj38" data-label="rgsaddle (0.2.2) · OCI-NEB">
+   <tr data-problem="double-ended-saddle-search/lj38" data-label="rgsaddle (0.2.2 c0db2b8d) · OCI-NEB">
    <td data-label="Suite">Double-ended saddle search</td>
    <td data-label="Problem"><a href="../suites/double-ended-saddle-search/lj38.html">LJ38 double-ended saddle</a></td>
-   <td data-label="Row" data-field="label">rgsaddle (0.2.2) · OCI-NEB</td>
+   <td data-label="Row" data-field="label">rgsaddle (0.2.2 c0db2b8d) · OCI-NEB</td>
    <td data-label="Tuning" data-field="tuning">tuned</td>
    <td data-label="Family" data-field="family">Band / NEB</td>
    <td data-label="Family rank" data-field="family_rank">8</td>
@@ -289,10 +289,10 @@
    <td data-label="Failures" data-field="failures">crash 0, divergence 43, cap 7, wrong_stationary 0</td>
    <td data-label="Runs" data-field="n">50</td>
    </tr>
-   <tr data-problem="double-ended-saddle-search/lj38_2ts_separation" data-label="rgsaddle (0.2.2) · OCI-NEB">
+   <tr data-problem="double-ended-saddle-search/lj38_2ts_separation" data-label="rgsaddle (0.2.2 2db34b42) · OCI-NEB">
    <td data-label="Suite">Double-ended saddle search</td>
    <td data-label="Problem"><a href="../suites/double-ended-saddle-search/lj38_2ts_separation.html">Lennard-Jones 38 transition-state separation</a></td>
-   <td data-label="Row" data-field="label">rgsaddle (0.2.2) · OCI-NEB</td>
+   <td data-label="Row" data-field="label">rgsaddle (0.2.2 2db34b42) · OCI-NEB</td>
    <td data-label="Tuning" data-field="tuning">tuned</td>
    <td data-label="Family" data-field="family">Band / NEB</td>
    <td data-label="Family rank" data-field="family_rank">2</td>
@@ -433,10 +433,10 @@
    <td data-label="Failures" data-field="failures">crash 0, divergence 0, cap 37, wrong_stationary 5</td>
    <td data-label="Runs" data-field="n">51</td>
    </tr>
-   <tr data-problem="double-ended-saddle-search/lj38_2ts_separation" data-label="rgsaddle (0.2.2) · OCI-NEB">
+   <tr data-problem="double-ended-saddle-search/lj38_2ts_separation" data-label="rgsaddle (0.2.2 c0db2b8d) · OCI-NEB">
    <td data-label="Suite">Double-ended saddle search</td>
    <td data-label="Problem"><a href="../suites/double-ended-saddle-search/lj38_2ts_separation.html">Lennard-Jones 38 transition-state separation</a></td>
-   <td data-label="Row" data-field="label">rgsaddle (0.2.2) · OCI-NEB</td>
+   <td data-label="Row" data-field="label">rgsaddle (0.2.2 c0db2b8d) · OCI-NEB</td>
    <td data-label="Tuning" data-field="tuning">tuned</td>
    <td data-label="Family" data-field="family">Band / NEB</td>
    <td data-label="Family rank" data-field="family_rank">21</td>
@@ -523,10 +523,10 @@
    <td data-label="Failures" data-field="failures">crash 0, divergence 3, cap 27, wrong_stationary 21</td>
    <td data-label="Runs" data-field="n">51</td>
    </tr>
-   <tr data-problem="double-ended-saddle-search/pt-island" data-label="rgsaddle (0.2.2) · OCI-NEB">
+   <tr data-problem="double-ended-saddle-search/pt-island" data-label="rgsaddle (0.2.2 2db34b42) · OCI-NEB">
    <td data-label="Suite">Double-ended saddle search</td>
    <td data-label="Problem"><a href="../suites/double-ended-saddle-search/pt-island.html">Pt heptamer island</a></td>
-   <td data-label="Row" data-field="label">rgsaddle (0.2.2) · OCI-NEB</td>
+   <td data-label="Row" data-field="label">rgsaddle (0.2.2 2db34b42) · OCI-NEB</td>
    <td data-label="Tuning" data-field="tuning">tuned</td>
    <td data-label="Family" data-field="family">Band / NEB</td>
    <td data-label="Family rank" data-field="family_rank">3</td>
@@ -559,10 +559,10 @@
    <td data-label="Failures" data-field="failures">crash 0, divergence 2, cap 0, wrong_stationary 0</td>
    <td data-label="Runs" data-field="n">59</td>
    </tr>
-   <tr data-problem="double-ended-saddle-search/pt-island" data-label="rgsaddle (0.2.2) · OCI-NEB">
+   <tr data-problem="double-ended-saddle-search/pt-island" data-label="rgsaddle (0.2.2 c0db2b8d) · OCI-NEB">
    <td data-label="Suite">Double-ended saddle search</td>
    <td data-label="Problem"><a href="../suites/double-ended-saddle-search/pt-island.html">Pt heptamer island</a></td>
-   <td data-label="Row" data-field="label">rgsaddle (0.2.2) · OCI-NEB</td>
+   <td data-label="Row" data-field="label">rgsaddle (0.2.2 c0db2b8d) · OCI-NEB</td>
    <td data-label="Tuning" data-field="tuning">tuned</td>
    <td data-label="Family" data-field="family">Band / NEB</td>
    <td data-label="Family rank" data-field="family_rank">12</td>
@@ -775,10 +775,10 @@
    <td data-label="Failures" data-field="failures">crash 0, divergence 0, cap 0, wrong_stationary 0</td>
    <td data-label="Runs" data-field="n">200</td>
    </tr>
-   <tr data-problem="lowest-eigenvector/lj38" data-label="rgsaddle (0.2.2) · Lanczos">
+   <tr data-problem="lowest-eigenvector/lj38" data-label="rgsaddle (0.2.2 2db34b42) · Lanczos">
    <td data-label="Suite">Lowest eigenvector</td>
    <td data-label="Problem"><a href="../suites/lowest-eigenvector/lj38.html">Lennard-Jones 38</a></td>
-   <td data-label="Row" data-field="label">rgsaddle (0.2.2) · Lanczos</td>
+   <td data-label="Row" data-field="label">rgsaddle (0.2.2 2db34b42) · Lanczos</td>
    <td data-label="Tuning" data-field="tuning">tuned</td>
    <td data-label="Family" data-field="family">Minimum mode</td>
    <td data-label="Family rank" data-field="family_rank">3</td>
@@ -811,10 +811,10 @@
    <td data-label="Failures" data-field="failures">crash 0, divergence 0, cap 0, wrong_stationary 0</td>
    <td data-label="Runs" data-field="n">200</td>
    </tr>
-   <tr data-problem="lowest-eigenvector/lj38" data-label="rgsaddle (0.2.2) · Lanczos">
+   <tr data-problem="lowest-eigenvector/lj38" data-label="rgsaddle (0.2.2 c0db2b8d) · Lanczos">
    <td data-label="Suite">Lowest eigenvector</td>
    <td data-label="Problem"><a href="../suites/lowest-eigenvector/lj38.html">Lennard-Jones 38</a></td>
-   <td data-label="Row" data-field="label">rgsaddle (0.2.2) · Lanczos</td>
+   <td data-label="Row" data-field="label">rgsaddle (0.2.2 c0db2b8d) · Lanczos</td>
    <td data-label="Tuning" data-field="tuning">tuned</td>
    <td data-label="Family" data-field="family">Minimum mode</td>
    <td data-label="Family rank" data-field="family_rank">23</td>
@@ -847,10 +847,10 @@
    <td data-label="Failures" data-field="failures">crash 0, divergence 0, cap 0, wrong_stationary 0</td>
    <td data-label="Runs" data-field="n">200</td>
    </tr>
-   <tr data-problem="neb/Pt-heptamer" data-label="rgsaddle (0.2.2) · OCI-NEB">
+   <tr data-problem="neb/Pt-heptamer" data-label="rgsaddle (0.2.2 2db34b42) · OCI-NEB">
    <td data-label="Suite">Nudged elastic band</td>
    <td data-label="Problem"><a href="../suites/neb/Pt-heptamer.html">Pt heptamer island</a></td>
-   <td data-label="Row" data-field="label">rgsaddle (0.2.2) · OCI-NEB</td>
+   <td data-label="Row" data-field="label">rgsaddle (0.2.2 2db34b42) · OCI-NEB</td>
    <td data-label="Tuning" data-field="tuning">tuned</td>
    <td data-label="Family" data-field="family">Band / NEB</td>
    <td data-label="Family rank" data-field="family_rank">2</td>
@@ -919,10 +919,10 @@
    <td data-label="Failures" data-field="failures">crash 0, divergence 0, cap 0, wrong_stationary 0</td>
    <td data-label="Runs" data-field="n">13</td>
    </tr>
-   <tr data-problem="neb/Pt-heptamer" data-label="rgsaddle (0.2.2) · OCI-NEB">
+   <tr data-problem="neb/Pt-heptamer" data-label="rgsaddle (0.2.2 c0db2b8d) · OCI-NEB">
    <td data-label="Suite">Nudged elastic band</td>
    <td data-label="Problem"><a href="../suites/neb/Pt-heptamer.html">Pt heptamer island</a></td>
-   <td data-label="Row" data-field="label">rgsaddle (0.2.2) · OCI-NEB</td>
+   <td data-label="Row" data-field="label">rgsaddle (0.2.2 c0db2b8d) · OCI-NEB</td>
    <td data-label="Tuning" data-field="tuning">tuned</td>
    <td data-label="Family" data-field="family">Band / NEB</td>
    <td data-label="Family rank" data-field="family_rank">7</td>
@@ -1351,10 +1351,10 @@
    <td data-label="Failures" data-field="failures">crash 0, divergence 0, cap 0, wrong_stationary 0</td>
    <td data-label="Runs" data-field="n">200</td>
    </tr>
-   <tr data-problem="tsopt/LJ38" data-label="rgsaddle (0.2.2) · Lanczos L-BFGS">
+   <tr data-problem="tsopt/LJ38" data-label="rgsaddle (0.2.2 2db34b42) · Lanczos L-BFGS">
    <td data-label="Suite">Transition state optimization</td>
    <td data-label="Problem"><a href="../suites/tsopt/LJ38.html">Lennard-Jones 38</a></td>
-   <td data-label="Row" data-field="label">rgsaddle (0.2.2) · Lanczos L-BFGS</td>
+   <td data-label="Row" data-field="label">rgsaddle (0.2.2 2db34b42) · Lanczos L-BFGS</td>
    <td data-label="Tuning" data-field="tuning">tuned</td>
    <td data-label="Family" data-field="family">Minimum mode</td>
    <td data-label="Family rank" data-field="family_rank">10</td>
@@ -1495,10 +1495,10 @@
    <td data-label="Failures" data-field="failures">crash 0, divergence 0, cap 96, wrong_stationary 70</td>
    <td data-label="Runs" data-field="n">200</td>
    </tr>
-   <tr data-problem="tsopt/LJ38" data-label="rgsaddle (0.2.2) · Lanczos L-BFGS">
+   <tr data-problem="tsopt/LJ38" data-label="rgsaddle (0.2.2 c0db2b8d) · Lanczos L-BFGS">
    <td data-label="Suite">Transition state optimization</td>
    <td data-label="Problem"><a href="../suites/tsopt/LJ38.html">Lennard-Jones 38</a></td>
-   <td data-label="Row" data-field="label">rgsaddle (0.2.2) · Lanczos L-BFGS</td>
+   <td data-label="Row" data-field="label">rgsaddle (0.2.2 c0db2b8d) · Lanczos L-BFGS</td>
    <td data-label="Tuning" data-field="tuning">tuned</td>
    <td data-label="Family" data-field="family">Minimum mode</td>
    <td data-label="Family rank" data-field="family_rank">22</td>
@@ -1549,10 +1549,10 @@
    <td data-label="Failures" data-field="failures">crash 0, divergence 0, cap 0, wrong_stationary 0</td>
    <td data-label="Runs" data-field="n">49</td>
    </tr>
-   <tr data-problem="tsopt/pt-island" data-label="rgsaddle (0.2.2) · Lanczos L-BFGS">
+   <tr data-problem="tsopt/pt-island" data-label="rgsaddle (0.2.2 2db34b42) · Lanczos L-BFGS">
    <td data-label="Suite">Transition state optimization</td>
    <td data-label="Problem"><a href="../suites/tsopt/pt-island.html">Pt heptamer island</a></td>
-   <td data-label="Row" data-field="label">rgsaddle (0.2.2) · Lanczos L-BFGS</td>
+   <td data-label="Row" data-field="label">rgsaddle (0.2.2 2db34b42) · Lanczos L-BFGS</td>
    <td data-label="Tuning" data-field="tuning">tuned</td>
    <td data-label="Family" data-field="family">Minimum mode</td>
    <td data-label="Family rank" data-field="family_rank">12</td>
@@ -1711,10 +1711,10 @@
    <td data-label="Failures" data-field="failures">crash 0, divergence 0, cap 18, wrong_stationary 0</td>
    <td data-label="Runs" data-field="n">49</td>
    </tr>
-   <tr data-problem="tsopt/pt-island" data-label="rgsaddle (0.2.2) · Lanczos L-BFGS">
+   <tr data-problem="tsopt/pt-island" data-label="rgsaddle (0.2.2 c0db2b8d) · Lanczos L-BFGS">
    <td data-label="Suite">Transition state optimization</td>
    <td data-label="Problem"><a href="../suites/tsopt/pt-island.html">Pt heptamer island</a></td>
-   <td data-label="Row" data-field="label">rgsaddle (0.2.2) · Lanczos L-BFGS</td>
+   <td data-label="Row" data-field="label">rgsaddle (0.2.2 c0db2b8d) · Lanczos L-BFGS</td>
    <td data-label="Tuning" data-field="tuning">tuned</td>
    <td data-label="Family" data-field="family">Minimum mode</td>
    <td data-label="Family rank" data-field="family_rank">24</td>

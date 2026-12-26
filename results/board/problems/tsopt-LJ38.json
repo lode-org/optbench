@@ -137,15 +137,15 @@
       "eOn (develop b0bd4d5a) \u00b7 Lanczos L-BFGS": 0.6487196407,
       "eOn (develop b0bd4d5a) \u00b7 Lanczos improved L-BFGS": 0.7051627648,
       "pARTn (1.1.0) \u00b7 ARTn": 0.0,
+      "rgsaddle (0.2.2 2db34b42) \u00b7 Lanczos L-BFGS": 0.5027200928,
+      "rgsaddle (0.2.2 c0db2b8d) \u00b7 Lanczos L-BFGS": 0.001505149978,
       "rgsaddle (0.2.2) \u00b7 Dimer FIRE": 0.05719569918,
       "rgsaddle (0.2.2) \u00b7 Dimer FIRE results/asv/8c831376afbc73b9be738f74ecc7a891a3f02704": 0.0,
       "rgsaddle (0.2.2) \u00b7 Dimer L-BFGS": 0.5268024924,
       "rgsaddle (0.2.2) \u00b7 Dimer L-BFGS results/asv/8c831376afbc73b9be738f74ecc7a891a3f02704": 0.0,
       "rgsaddle (0.2.2) \u00b7 Dimer rotation-skip L-BFGS": 0.5704518418,
       "rgsaddle (0.2.2) \u00b7 Dimer rotation-skip L-BFGS results/asv/8c831376afbc73b9be738f74ecc7a891a3f02704": 0.08729869874,
-      "rgsaddle (0.2.2) \u00b7 Lanczos L-BFGS": 0.5027200928,
-      "rgsaddle (0.2.2) \u00b7 Lanczos L-BFGS results/asv/8c831376afbc73b9be738f74ecc7a891a3f02704": 0.001505149978,
-      "rgsaddle (0.2.2) \u00b7 Lanczos L-BFGS results/campaign/rgsaddle-2db34b42-lanczos-ts-lj38.dat": 0.4056379192,
+      "rgsaddle (0.2.2) \u00b7 Lanczos L-BFGS": 0.4056379192,
       "rgsaddle (0.2.2) \u00b7 P-RFO": 1.186058183,
       "rgsaddle (0.2.2) \u00b7 P-RFO results/asv/8c831376afbc73b9be738f74ecc7a891a3f02704": 0.7269874395,
       "rgsaddle (main 8fa0eb15) \u00b7 Dimer FIRE": 0.06020599913
@@ -277,6 +277,20 @@
         0.0,
         0.0
       ],
+      "rgsaddle (0.2.2 2db34b42) \u00b7 Lanczos L-BFGS": [
+        0.0,
+        0.0,
+        0.365,
+        0.83,
+        0.95
+      ],
+      "rgsaddle (0.2.2 c0db2b8d) \u00b7 Lanczos L-BFGS": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.01
+      ],
       "rgsaddle (0.2.2) \u00b7 Dimer FIRE": [
         0.0,
         0.0,
@@ -320,20 +334,6 @@
         0.14
       ],
       "rgsaddle (0.2.2) \u00b7 Lanczos L-BFGS": [
-        0.0,
-        0.0,
-        0.365,
-        0.83,
-        0.95
-      ],
-      "rgsaddle (0.2.2) \u00b7 Lanczos L-BFGS results/asv/8c831376afbc73b9be738f74ecc7a891a3f02704": [
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.01
-      ],
-      "rgsaddle (0.2.2) \u00b7 Lanczos L-BFGS results/campaign/rgsaddle-2db34b42-lanczos-ts-lj38.dat": [
         0.0,
         0.0,
         0.18,
@@ -381,6 +381,8 @@
       "eOn (develop b0bd4d5a) \u00b7 Lanczos L-BFGS": 1.0,
       "eOn (develop b0bd4d5a) \u00b7 Lanczos improved L-BFGS": 1.0,
       "pARTn (1.1.0) \u00b7 ARTn": 0.0,
+      "rgsaddle (0.2.2 2db34b42) \u00b7 Lanczos L-BFGS": 0.995,
+      "rgsaddle (0.2.2 c0db2b8d) \u00b7 Lanczos L-BFGS": 0.05,
       "rgsaddle (0.2.2) \u00b7 Dimer FIRE": 0.98,
       "rgsaddle (0.2.2) \u00b7 Dimer FIRE results/asv/8c831376afbc73b9be738f74ecc7a891a3f02704": 0.235,
       "rgsaddle (0.2.2) \u00b7 Dimer L-BFGS": 0.995,
@@ -388,8 +390,6 @@
       "rgsaddle (0.2.2) \u00b7 Dimer rotation-skip L-BFGS": 0.85,
       "rgsaddle (0.2.2) \u00b7 Dimer rotation-skip L-BFGS results/asv/8c831376afbc73b9be738f74ecc7a891a3f02704": 0.17,
       "rgsaddle (0.2.2) \u00b7 Lanczos L-BFGS": 0.995,
-      "rgsaddle (0.2.2) \u00b7 Lanczos L-BFGS results/asv/8c831376afbc73b9be738f74ecc7a891a3f02704": 0.05,
-      "rgsaddle (0.2.2) \u00b7 Lanczos L-BFGS results/campaign/rgsaddle-2db34b42-lanczos-ts-lj38.dat": 0.995,
       "rgsaddle (0.2.2) \u00b7 P-RFO": 1.0,
       "rgsaddle (0.2.2) \u00b7 P-RFO results/asv/8c831376afbc73b9be738f74ecc7a891a3f02704": 1.0,
       "rgsaddle (main 8fa0eb15) \u00b7 Dimer FIRE": 0.99
@@ -1227,7 +1227,7 @@
       "full_n": 200,
       "hessian_calls": 0.0,
       "kind": "",
-      "label": "rgsaddle (0.2.2) \u00b7 Lanczos L-BFGS",
+      "label": "rgsaddle (0.2.2 2db34b42) \u00b7 Lanczos L-BFGS",
       "max_calls": 3002.0,
       "mean_calls": 442.46,
       "mean_per_image": null,
@@ -2059,7 +2059,7 @@
       "full_n": 200,
       "hessian_calls": 0.0,
       "kind": "",
-      "label": "rgsaddle (0.2.2) \u00b7 Lanczos L-BFGS",
+      "label": "rgsaddle (0.2.2 c0db2b8d) \u00b7 Lanczos L-BFGS",
       "max_calls": 10000.0,
       "mean_calls": 9646.12,
       "mean_per_image": null,

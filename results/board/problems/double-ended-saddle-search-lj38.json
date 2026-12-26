@@ -293,6 +293,8 @@
       "geodesic (1.0.0) \u00b7 CI-NEB-LBFGS geodesic": 0.5388436922,
       "geodesic (1.0.0) \u00b7 NEB-FIRE geodesic": 0.0,
       "geodesic (1.0.0) \u00b7 NEB-LBFGS geodesic": 0.1083707984,
+      "rgsaddle (0.2.2 2db34b42) \u00b7 OCI-NEB": 1.183047883,
+      "rgsaddle (0.2.2 c0db2b8d) \u00b7 OCI-NEB": 0.5117509926,
       "rgsaddle (0.2.2) \u00b7 CI-NEB": 0.5478745921,
       "rgsaddle (0.2.2) \u00b7 CI-NEB energy-weighted": 0.6050702913,
       "rgsaddle (0.2.2) \u00b7 CI-NEB energy-weighted results/campaign/rgsaddle-0.2.2-double-ended-saddle-search-lj38--rgsaddle-ew-ci-neb.dat; results/asv/0d9fc5e9767e34ed416d44b71b1966e6f13a8437": 0.1444943979,
@@ -301,9 +303,7 @@
       "rgsaddle (0.2.2) \u00b7 IDPP CI-NEB results/campaign/rgsaddle-0.2.2-double-ended-saddle-search-lj38--rgsaddle-idpp-ci-neb.dat; results/asv/0d9fc5e9767e34ed416d44b71b1966e6f13a8437": 0.1294428981,
       "rgsaddle (0.2.2) \u00b7 NEB": 0.0,
       "rgsaddle (0.2.2) \u00b7 NEB results/asv/0d9fc5e9767e34ed416d44b71b1966e6f13a8437": 0.0,
-      "rgsaddle (0.2.2) \u00b7 OCI-NEB": 1.183047883,
-      "rgsaddle (0.2.2) \u00b7 OCI-NEB results/asv/0d9fc5e9767e34ed416d44b71b1966e6f13a8437": 0.5117509926,
-      "rgsaddle (0.2.2) \u00b7 OCI-NEB results/campaign/rgsaddle-0.2.2-double-ended-saddle-search-lj38--rgsaddle-oci-neb.dat; results/asv/0d9fc5e9767e34ed416d44b71b1966e6f13a8437": 0.1505149978,
+      "rgsaddle (0.2.2) \u00b7 OCI-NEB": 0.1505149978,
       "rgsaddle (0.2.2) \u00b7 S-IDPP CI-NEB": 0.5207818925,
       "rgsaddle (0.2.2) \u00b7 S-IDPP CI-NEB results/campaign/rgsaddle-0.2.2-double-ended-saddle-search-lj38--rgsaddle-sidpp-ci-neb.dat; results/asv/0d9fc5e9767e34ed416d44b71b1966e6f13a8437": 0.138473798
     },
@@ -511,6 +511,20 @@
         0.16,
         0.32
       ],
+      "rgsaddle (0.2.2 2db34b42) \u00b7 OCI-NEB": [
+        0.9,
+        0.98,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "rgsaddle (0.2.2 c0db2b8d) \u00b7 OCI-NEB": [
+        0.0,
+        0.0,
+        0.46,
+        0.82,
+        0.84
+      ],
       "rgsaddle (0.2.2) \u00b7 CI-NEB": [
         0.0,
         0.0,
@@ -568,20 +582,6 @@
         0.0
       ],
       "rgsaddle (0.2.2) \u00b7 OCI-NEB": [
-        0.9,
-        0.98,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "rgsaddle (0.2.2) \u00b7 OCI-NEB results/asv/0d9fc5e9767e34ed416d44b71b1966e6f13a8437": [
-        0.0,
-        0.0,
-        0.46,
-        0.82,
-        0.84
-      ],
-      "rgsaddle (0.2.2) \u00b7 OCI-NEB results/campaign/rgsaddle-0.2.2-double-ended-saddle-search-lj38--rgsaddle-oci-neb.dat; results/asv/0d9fc5e9767e34ed416d44b71b1966e6f13a8437": [
         0.0,
         0.0,
         0.0,
@@ -633,6 +633,8 @@
       "geodesic (1.0.0) \u00b7 CI-NEB-LBFGS geodesic": 0.86,
       "geodesic (1.0.0) \u00b7 NEB-FIRE geodesic": 0.04,
       "geodesic (1.0.0) \u00b7 NEB-LBFGS geodesic": 0.36,
+      "rgsaddle (0.2.2 2db34b42) \u00b7 OCI-NEB": 1.0,
+      "rgsaddle (0.2.2 c0db2b8d) \u00b7 OCI-NEB": 0.86,
       "rgsaddle (0.2.2) \u00b7 CI-NEB": 0.86,
       "rgsaddle (0.2.2) \u00b7 CI-NEB energy-weighted": 0.94,
       "rgsaddle (0.2.2) \u00b7 CI-NEB energy-weighted results/campaign/rgsaddle-0.2.2-double-ended-saddle-search-lj38--rgsaddle-ew-ci-neb.dat; results/asv/0d9fc5e9767e34ed416d44b71b1966e6f13a8437": 0.78,
@@ -641,9 +643,7 @@
       "rgsaddle (0.2.2) \u00b7 IDPP CI-NEB results/campaign/rgsaddle-0.2.2-double-ended-saddle-search-lj38--rgsaddle-idpp-ci-neb.dat; results/asv/0d9fc5e9767e34ed416d44b71b1966e6f13a8437": 0.72,
       "rgsaddle (0.2.2) \u00b7 NEB": 0.0,
       "rgsaddle (0.2.2) \u00b7 NEB results/asv/0d9fc5e9767e34ed416d44b71b1966e6f13a8437": 0.0,
-      "rgsaddle (0.2.2) \u00b7 OCI-NEB": 1.0,
-      "rgsaddle (0.2.2) \u00b7 OCI-NEB results/asv/0d9fc5e9767e34ed416d44b71b1966e6f13a8437": 0.86,
-      "rgsaddle (0.2.2) \u00b7 OCI-NEB results/campaign/rgsaddle-0.2.2-double-ended-saddle-search-lj38--rgsaddle-oci-neb.dat; results/asv/0d9fc5e9767e34ed416d44b71b1966e6f13a8437": 0.74,
+      "rgsaddle (0.2.2) \u00b7 OCI-NEB": 0.74,
       "rgsaddle (0.2.2) \u00b7 S-IDPP CI-NEB": 0.84,
       "rgsaddle (0.2.2) \u00b7 S-IDPP CI-NEB results/campaign/rgsaddle-0.2.2-double-ended-saddle-search-lj38--rgsaddle-sidpp-ci-neb.dat; results/asv/0d9fc5e9767e34ed416d44b71b1966e6f13a8437": 0.68
     },
@@ -725,7 +725,7 @@
       "full_n": 50,
       "hessian_calls": 0.0,
       "kind": "",
-      "label": "rgsaddle (0.2.2) \u00b7 OCI-NEB",
+      "label": "rgsaddle (0.2.2 2db34b42) \u00b7 OCI-NEB",
       "max_calls": 1693.0,
       "mean_calls": 182.16,
       "mean_per_image": 36.432,
@@ -1802,7 +1802,7 @@
       "full_n": 50,
       "hessian_calls": 0.0,
       "kind": "",
-      "label": "rgsaddle (0.2.2) \u00b7 OCI-NEB",
+      "label": "rgsaddle (0.2.2 c0db2b8d) \u00b7 OCI-NEB",
       "max_calls": 2500.0,
       "mean_calls": 880.8,
       "mean_per_image": 176.16,

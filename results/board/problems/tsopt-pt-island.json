@@ -129,15 +129,15 @@
       "eOn (develop b0bd4d5a) \u00b7 Lanczos L-BFGS": 0.789435805,
       "eOn (develop b0bd4d5a) \u00b7 Lanczos improved L-BFGS": 1.016744169,
       "pARTn (1.1.0) \u00b7 ARTn": 0.48226234,
+      "rgsaddle (0.2.2 2db34b42) \u00b7 Lanczos L-BFGS": 0.7832923357,
+      "rgsaddle (0.2.2 c0db2b8d) \u00b7 Lanczos L-BFGS": 0.2242366294,
       "rgsaddle (0.2.2) \u00b7 Dimer FIRE": 0.3839668312,
       "rgsaddle (0.2.2) \u00b7 Dimer FIRE results/asv/8c831376afbc73b9be738f74ecc7a891a3f02704": 0.09215203949,
       "rgsaddle (0.2.2) \u00b7 Dimer L-BFGS": 0.7771488664,
       "rgsaddle (0.2.2) \u00b7 Dimer L-BFGS results/asv/8c831376afbc73b9be738f74ecc7a891a3f02704": 0.2580257106,
       "rgsaddle (0.2.2) \u00b7 Dimer rotation-skip L-BFGS": 0.7648619278,
       "rgsaddle (0.2.2) \u00b7 Dimer rotation-skip L-BFGS results/asv/8c831376afbc73b9be738f74ecc7a891a3f02704": 0.6389208071,
-      "rgsaddle (0.2.2) \u00b7 Lanczos L-BFGS": 0.7832923357,
-      "rgsaddle (0.2.2) \u00b7 Lanczos L-BFGS results/asv/8c831376afbc73b9be738f74ecc7a891a3f02704": 0.2242366294,
-      "rgsaddle (0.2.2) \u00b7 Lanczos L-BFGS results/campaign/rgsaddle-2db34b42-pt-lanczos-ts-pt.dat": 0.6972837655,
+      "rgsaddle (0.2.2) \u00b7 Lanczos L-BFGS": 0.6972837655,
       "rgsaddle (0.2.2) \u00b7 P-RFO": 1.197976513,
       "rgsaddle (main 8fa0eb15) \u00b7 Dimer FIRE": 0.3839668312
     },
@@ -268,6 +268,20 @@
         0.7551020408,
         0.8775510204
       ],
+      "rgsaddle (0.2.2 2db34b42) \u00b7 Lanczos L-BFGS": [
+        0.0,
+        0.1020408163,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "rgsaddle (0.2.2 c0db2b8d) \u00b7 Lanczos L-BFGS": [
+        0.0,
+        0.0,
+        0.02040816327,
+        0.4693877551,
+        0.5102040816
+      ],
       "rgsaddle (0.2.2) \u00b7 Dimer FIRE": [
         0.0,
         0.0,
@@ -312,20 +326,6 @@
       ],
       "rgsaddle (0.2.2) \u00b7 Lanczos L-BFGS": [
         0.0,
-        0.1020408163,
-        1.0,
-        1.0,
-        1.0
-      ],
-      "rgsaddle (0.2.2) \u00b7 Lanczos L-BFGS results/asv/8c831376afbc73b9be738f74ecc7a891a3f02704": [
-        0.0,
-        0.0,
-        0.02040816327,
-        0.4693877551,
-        0.5102040816
-      ],
-      "rgsaddle (0.2.2) \u00b7 Lanczos L-BFGS results/campaign/rgsaddle-2db34b42-pt-lanczos-ts-pt.dat": [
-        0.0,
         0.0,
         0.8163265306,
         1.0,
@@ -365,6 +365,8 @@
       "eOn (develop b0bd4d5a) \u00b7 Lanczos L-BFGS": 1.0,
       "eOn (develop b0bd4d5a) \u00b7 Lanczos improved L-BFGS": 1.0,
       "pARTn (1.1.0) \u00b7 ARTn": 0.9183673469,
+      "rgsaddle (0.2.2 2db34b42) \u00b7 Lanczos L-BFGS": 1.0,
+      "rgsaddle (0.2.2 c0db2b8d) \u00b7 Lanczos L-BFGS": 0.5102040816,
       "rgsaddle (0.2.2) \u00b7 Dimer FIRE": 1.0,
       "rgsaddle (0.2.2) \u00b7 Dimer FIRE results/asv/8c831376afbc73b9be738f74ecc7a891a3f02704": 1.0,
       "rgsaddle (0.2.2) \u00b7 Dimer L-BFGS": 1.0,
@@ -372,8 +374,6 @@
       "rgsaddle (0.2.2) \u00b7 Dimer rotation-skip L-BFGS": 1.0,
       "rgsaddle (0.2.2) \u00b7 Dimer rotation-skip L-BFGS results/asv/8c831376afbc73b9be738f74ecc7a891a3f02704": 1.0,
       "rgsaddle (0.2.2) \u00b7 Lanczos L-BFGS": 1.0,
-      "rgsaddle (0.2.2) \u00b7 Lanczos L-BFGS results/asv/8c831376afbc73b9be738f74ecc7a891a3f02704": 0.5102040816,
-      "rgsaddle (0.2.2) \u00b7 Lanczos L-BFGS results/campaign/rgsaddle-2db34b42-pt-lanczos-ts-pt.dat": 1.0,
       "rgsaddle (0.2.2) \u00b7 P-RFO": 1.0,
       "rgsaddle (main 8fa0eb15) \u00b7 Dimer FIRE": 1.0
     },
@@ -1314,7 +1314,7 @@
       "full_n": 49,
       "hessian_calls": 0.0,
       "kind": "",
-      "label": "rgsaddle (0.2.2) \u00b7 Lanczos L-BFGS",
+      "label": "rgsaddle (0.2.2 2db34b42) \u00b7 Lanczos L-BFGS",
       "max_calls": 237.0,
       "mean_calls": 147.5918367,
       "mean_per_image": null,
@@ -2146,7 +2146,7 @@
       "full_n": 49,
       "hessian_calls": 0.0,
       "kind": "",
-      "label": "rgsaddle (0.2.2) \u00b7 Lanczos L-BFGS",
+      "label": "rgsaddle (0.2.2 c0db2b8d) \u00b7 Lanczos L-BFGS",
       "max_calls": 10000.0,
       "mean_calls": 5092.367347,
       "mean_per_image": null,

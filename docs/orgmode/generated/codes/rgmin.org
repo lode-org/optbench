@@ -193,10 +193,10 @@
    <td data-label="Failures" data-field="failures">crash 0, divergence 0, cap 0, wrong_stationary 1</td>
    <td data-label="Runs" data-field="n">1000</td>
    </tr>
-   <tr data-problem="minimization/lj38" data-label="rgmin (0.4.0) · LBFGS">
+   <tr data-problem="minimization/lj38" data-label="rgmin (0.4.0) · LBFGS memory 100">
    <td data-label="Suite">Minimization</td>
    <td data-label="Problem"><a href="../suites/minimization/lj38.html">Lennard-Jones 38 clusters</a></td>
-   <td data-label="Row" data-field="label">rgmin (0.4.0) · LBFGS</td>
+   <td data-label="Row" data-field="label">rgmin (0.4.0) · LBFGS memory 100</td>
    <td data-label="Tuning" data-field="tuning">tuned</td>
    <td data-label="Family" data-field="family">Minimizers</td>
    <td data-label="Family rank" data-field="family_rank">16</td>
@@ -229,10 +229,10 @@
    <td data-label="Failures" data-field="failures">crash 0, divergence 0, cap 0, wrong_stationary 1</td>
    <td data-label="Runs" data-field="n">1000</td>
    </tr>
-   <tr data-problem="minimization/lj38" data-label="rgmin (0.4.1) · LBFGS">
+   <tr data-problem="minimization/lj38" data-label="rgmin (0.4.1) · LBFGS memory 100">
    <td data-label="Suite">Minimization</td>
    <td data-label="Problem"><a href="../suites/minimization/lj38.html">Lennard-Jones 38 clusters</a></td>
-   <td data-label="Row" data-field="label">rgmin (0.4.1) · LBFGS</td>
+   <td data-label="Row" data-field="label">rgmin (0.4.1) · LBFGS memory 100</td>
    <td data-label="Tuning" data-field="tuning">tuned</td>
    <td data-label="Family" data-field="family">Minimizers</td>
    <td data-label="Family rank" data-field="family_rank">18</td>
@@ -247,10 +247,10 @@
    <td data-label="Failures" data-field="failures">crash 0, divergence 0, cap 0, wrong_stationary 1</td>
    <td data-label="Runs" data-field="n">1000</td>
    </tr>
-   <tr data-problem="minimization/lj38" data-label="rgmin (0.4.0) · LBFGS">
+   <tr data-problem="minimization/lj38" data-label="rgmin (0.4.0) · LBFGS memory 20">
    <td data-label="Suite">Minimization</td>
    <td data-label="Problem"><a href="../suites/minimization/lj38.html">Lennard-Jones 38 clusters</a></td>
-   <td data-label="Row" data-field="label">rgmin (0.4.0) · LBFGS</td>
+   <td data-label="Row" data-field="label">rgmin (0.4.0) · LBFGS memory 20</td>
    <td data-label="Tuning" data-field="tuning">tuned</td>
    <td data-label="Family" data-field="family">Minimizers</td>
    <td data-label="Family rank" data-field="family_rank">26</td>
@@ -265,10 +265,10 @@
    <td data-label="Failures" data-field="failures">crash 0, divergence 0, cap 0, wrong_stationary 4</td>
    <td data-label="Runs" data-field="n">1000</td>
    </tr>
-   <tr data-problem="minimization/lj38" data-label="rgmin (0.4.1) · LBFGS">
+   <tr data-problem="minimization/lj38" data-label="rgmin (0.4.1) · LBFGS memory 20">
    <td data-label="Suite">Minimization</td>
    <td data-label="Problem"><a href="../suites/minimization/lj38.html">Lennard-Jones 38 clusters</a></td>
-   <td data-label="Row" data-field="label">rgmin (0.4.1) · LBFGS</td>
+   <td data-label="Row" data-field="label">rgmin (0.4.1) · LBFGS memory 20</td>
    <td data-label="Tuning" data-field="tuning">tuned</td>
    <td data-label="Family" data-field="family">Minimizers</td>
    <td data-label="Family rank" data-field="family_rank">27</td>
@@ -283,10 +283,10 @@
    <td data-label="Failures" data-field="failures">crash 0, divergence 0, cap 0, wrong_stationary 4</td>
    <td data-label="Runs" data-field="n">1000</td>
    </tr>
-   <tr data-problem="minimization/lj38" data-label="rgmin (0.4.0) · LBFGS">
+   <tr data-problem="minimization/lj38" data-label="rgmin (0.4.0) · LBFGS memory 10">
    <td data-label="Suite">Minimization</td>
    <td data-label="Problem"><a href="../suites/minimization/lj38.html">Lennard-Jones 38 clusters</a></td>
-   <td data-label="Row" data-field="label">rgmin (0.4.0) · LBFGS</td>
+   <td data-label="Row" data-field="label">rgmin (0.4.0) · LBFGS memory 10</td>
    <td data-label="Tuning" data-field="tuning">tuned</td>
    <td data-label="Family" data-field="family">Minimizers</td>
    <td data-label="Family rank" data-field="family_rank">29</td>
@@ -301,10 +301,10 @@
    <td data-label="Failures" data-field="failures">crash 0, divergence 0, cap 0, wrong_stationary 4</td>
    <td data-label="Runs" data-field="n">1000</td>
    </tr>
-   <tr data-problem="minimization/lj38" data-label="rgmin (0.4.1) · LBFGS">
+   <tr data-problem="minimization/lj38" data-label="rgmin (0.4.1) · LBFGS memory 10">
    <td data-label="Suite">Minimization</td>
    <td data-label="Problem"><a href="../suites/minimization/lj38.html">Lennard-Jones 38 clusters</a></td>
-   <td data-label="Row" data-field="label">rgmin (0.4.1) · LBFGS</td>
+   <td data-label="Row" data-field="label">rgmin (0.4.1) · LBFGS memory 10</td>
    <td data-label="Tuning" data-field="tuning">tuned</td>
    <td data-label="Family" data-field="family">Minimizers</td>
    <td data-label="Family rank" data-field="family_rank">30</td>
@@ -1291,10 +1291,10 @@
    <td data-label="Failures" data-field="failures">crash 0, divergence 0, cap 0, wrong_stationary 0</td>
    <td data-label="Runs" data-field="n">100</td>
    </tr>
-   <tr data-problem="minimization/morse-bulk" data-label="rgmin (0.4.0) · LBFGS">
+   <tr data-problem="minimization/morse-bulk" data-label="rgmin (0.4.0) · LBFGS memory 20">
    <td data-label="Suite">Minimization</td>
    <td data-label="Problem"><a href="../suites/minimization/morse-bulk.html">Morse bulk</a></td>
-   <td data-label="Row" data-field="label">rgmin (0.4.0) · LBFGS</td>
+   <td data-label="Row" data-field="label">rgmin (0.4.0) · LBFGS memory 20</td>
    <td data-label="Tuning" data-field="tuning">tuned</td>
    <td data-label="Family" data-field="family">Minimizers</td>
    <td data-label="Family rank" data-field="family_rank">7</td>
@@ -1327,10 +1327,10 @@
    <td data-label="Failures" data-field="failures">crash 0, divergence 0, cap 0, wrong_stationary 0</td>
    <td data-label="Runs" data-field="n">100</td>
    </tr>
-   <tr data-problem="minimization/morse-bulk" data-label="rgmin (0.4.1) · LBFGS">
+   <tr data-problem="minimization/morse-bulk" data-label="rgmin (0.4.1) · LBFGS memory 20">
    <td data-label="Suite">Minimization</td>
    <td data-label="Problem"><a href="../suites/minimization/morse-bulk.html">Morse bulk</a></td>
-   <td data-label="Row" data-field="label">rgmin (0.4.1) · LBFGS</td>
+   <td data-label="Row" data-field="label">rgmin (0.4.1) · LBFGS memory 20</td>
    <td data-label="Tuning" data-field="tuning">tuned</td>
    <td data-label="Family" data-field="family">Minimizers</td>
    <td data-label="Family rank" data-field="family_rank">9</td>
@@ -1345,10 +1345,10 @@
    <td data-label="Failures" data-field="failures">crash 0, divergence 0, cap 0, wrong_stationary 0</td>
    <td data-label="Runs" data-field="n">100</td>
    </tr>
-   <tr data-problem="minimization/morse-bulk" data-label="rgmin (0.4.0) · LBFGS">
+   <tr data-problem="minimization/morse-bulk" data-label="rgmin (0.4.0) · LBFGS memory 100">
    <td data-label="Suite">Minimization</td>
    <td data-label="Problem"><a href="../suites/minimization/morse-bulk.html">Morse bulk</a></td>
-   <td data-label="Row" data-field="label">rgmin (0.4.0) · LBFGS</td>
+   <td data-label="Row" data-field="label">rgmin (0.4.0) · LBFGS memory 100</td>
    <td data-label="Tuning" data-field="tuning">tuned</td>
    <td data-label="Family" data-field="family">Minimizers</td>
    <td data-label="Family rank" data-field="family_rank">10</td>
@@ -1363,10 +1363,10 @@
    <td data-label="Failures" data-field="failures">crash 0, divergence 0, cap 0, wrong_stationary 0</td>
    <td data-label="Runs" data-field="n">100</td>
    </tr>
-   <tr data-problem="minimization/morse-bulk" data-label="rgmin (0.4.1) · LBFGS">
+   <tr data-problem="minimization/morse-bulk" data-label="rgmin (0.4.1) · LBFGS memory 100">
    <td data-label="Suite">Minimization</td>
    <td data-label="Problem"><a href="../suites/minimization/morse-bulk.html">Morse bulk</a></td>
-   <td data-label="Row" data-field="label">rgmin (0.4.1) · LBFGS</td>
+   <td data-label="Row" data-field="label">rgmin (0.4.1) · LBFGS memory 100</td>
    <td data-label="Tuning" data-field="tuning">tuned</td>
    <td data-label="Family" data-field="family">Minimizers</td>
    <td data-label="Family rank" data-field="family_rank">11</td>
@@ -1381,10 +1381,10 @@
    <td data-label="Failures" data-field="failures">crash 0, divergence 0, cap 0, wrong_stationary 0</td>
    <td data-label="Runs" data-field="n">100</td>
    </tr>
-   <tr data-problem="minimization/morse-bulk" data-label="rgmin (0.4.0) · LBFGS">
+   <tr data-problem="minimization/morse-bulk" data-label="rgmin (0.4.0) · LBFGS memory 10">
    <td data-label="Suite">Minimization</td>
    <td data-label="Problem"><a href="../suites/minimization/morse-bulk.html">Morse bulk</a></td>
-   <td data-label="Row" data-field="label">rgmin (0.4.0) · LBFGS</td>
+   <td data-label="Row" data-field="label">rgmin (0.4.0) · LBFGS memory 10</td>
    <td data-label="Tuning" data-field="tuning">tuned</td>
    <td data-label="Family" data-field="family">Minimizers</td>
    <td data-label="Family rank" data-field="family_rank">12</td>
@@ -1399,10 +1399,10 @@
    <td data-label="Failures" data-field="failures">crash 0, divergence 0, cap 0, wrong_stationary 0</td>
    <td data-label="Runs" data-field="n">100</td>
    </tr>
-   <tr data-problem="minimization/morse-bulk" data-label="rgmin (0.4.1) · LBFGS">
+   <tr data-problem="minimization/morse-bulk" data-label="rgmin (0.4.1) · LBFGS memory 10">
    <td data-label="Suite">Minimization</td>
    <td data-label="Problem"><a href="../suites/minimization/morse-bulk.html">Morse bulk</a></td>
-   <td data-label="Row" data-field="label">rgmin (0.4.1) · LBFGS</td>
+   <td data-label="Row" data-field="label">rgmin (0.4.1) · LBFGS memory 10</td>
    <td data-label="Tuning" data-field="tuning">tuned</td>
    <td data-label="Family" data-field="family">Minimizers</td>
    <td data-label="Family rank" data-field="family_rank">13</td>
