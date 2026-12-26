@@ -58,6 +58,8 @@ def _code_name(row: dict, registry: list[dict]) -> str:
 
 
 def _check_code_rows(label: str, table: dict, document: dict) -> list[str]:
+    from .families import tuning_text
+
     errors: list[str] = []
     for row in table["rows"]:
         problem_id = row["attrs"].get("data-problem", "")
@@ -66,16 +68,36 @@ def _check_code_rows(label: str, table: dict, document: dict) -> list[str]:
             continue
         problem = (document.get("problems") or {}).get(problem_id)
         ranked = board_rows(problem) if problem else []
-        board_row = next((item for item in ranked if str(item.get("label") or "") == shown), None)
         got = _cell_map(row)
-        if board_row is None:
+        # Two measurements can share a label. The tuning cell tells a tuned
+        # row from the stock row. The label and the tuning cell together
+        # name one ranked row.
+        shown_tuning = got.get("tuning", "")
+        candidates = [
+            item
+            for item in ranked
+            if str(item.get("label") or "") == shown and tuning_text(item) == shown_tuning
+        ]
+        if not candidates:
             errors.append(f"{label} {problem_id} code row {shown!r} is not a ranked board row")
             continue
+        board_row = next(
+            (
+                item
+                for item in candidates
+                if all(got.get(field) == value for field, value in ranked_cells(item, False))
+            ),
+            None,
+        )
+        if board_row is not None:
+            continue
+        board_row = candidates[0]
         expected = dict(ranked_cells(board_row, False))
         for field, value in expected.items():
             if got.get(field) != value:
                 errors.append(
-                    f"{label} {problem_id} {shown} {field} is {got.get(field)!r}, board has {value!r}"
+                    f"{label} {problem_id} {shown} {field} is {got.get(field)!r}, "
+                    f"board has {value!r}"
                 )
     return errors
 
@@ -244,16 +266,18 @@ def _headline_ids(text: str) -> set[str]:
     return found
 
 
-def check_site(root: Path) -> list[str]:
+def check_site(root: Path, document: dict | None = None) -> list[str]:
     """Compare rendered v2 tables with a fresh board.
 
     ``docs/build`` is included when that directory exists.
+    A board already built for ``root`` is reused when it is given.
     """
     root = Path(root)
-    try:
-        document = build_board(root)
-    except MissingAsvCommit as exc:
-        return [str(exc)]
+    if document is None:
+        try:
+            document = build_board(root)
+        except MissingAsvCommit as exc:
+            return [str(exc)]
     from .check import tuned_row_errors
 
     problems = load_all(root / "problems") if (root / "problems").is_dir() else {}
@@ -264,7 +288,7 @@ def check_site(root: Path) -> list[str]:
         errors.append("site pages are missing")
         return errors
     texts = {label: text for label, text in pages}
-    seen_code: set[tuple[str, str]] = set()
+    seen_code: set[tuple[str, str, str]] = set()
     for label, text in pages:
         for caption in STALE_CAPTIONS:
             if caption in text:
@@ -287,7 +311,7 @@ def check_site(root: Path) -> list[str]:
                     problem_id = row["attrs"].get("data-problem", "")
                     shown = row["attrs"].get("data-label", "")
                     if problem_id and shown:
-                        seen_code.add((problem_id, shown))
+                        seen_code.add((problem_id, shown, _cell_map(row).get("tuning", "")))
 
     for problem in problems.values():
         suite_label = f"docs/orgmode/generated/suites/{problem['suite']}/{problem['problem']}.org"
@@ -366,11 +390,14 @@ def check_site(root: Path) -> list[str]:
             if problem_id not in found:
                 errors.append(f"{board_include} headline is missing {problem_id}")
 
+    from .families import tuning_text
+
     for problem_id, problem in (document.get("problems") or {}).items():
         for row in board_rows(problem):
-            key = (problem_id, str(row.get("label") or ""))
+            key = (problem_id, str(row.get("label") or ""), tuning_text(row))
             if key not in seen_code:
-                errors.append(f"code page is missing {problem_id} {key[1]}")
+                shown = key[1] if key[2] in ("", "—") else f"{key[1]} tuning {key[2]}"
+                errors.append(f"code page is missing {problem_id} {shown}")
             name = _code_name(row, registry)
             slug = "".join(ch.lower() if ch.isalnum() else "-" for ch in name).strip("-")
             page = texts.get(f"docs/orgmode/generated/codes/{slug}.org", "")

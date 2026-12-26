@@ -80,7 +80,14 @@ On lowest-eigenvector/lj38 every row succeeds. Lanczos default is 26. Archive Se
 
 ## Not in this asv suite
 
-Pt P-RFO (`rgsaddle/pt-prfo`, `rgsaddle/pt-prfo-tuned`) has no campaign file. A finished score would be a 525-degree Hessian on every force-converged start, and no asv track was saved.
+The default `rgsaddle/pt-prfo` row has a campaign file.
+That file is `results/campaign/rgsaddle-2db34b42-pt-prfo-ts-pt.dat`.
+No tuned Pt P-RFO template is registered, so there is no tuned row.
+Each converged start is checked with a Hessian of 525 coordinates.
+That check takes 1050 `verify_calls` per start.
+Those calls are outside `force_calls`.
+The P-RFO steps take no analytic Hessian, so the board shows 0 Hessians.
+This asv suite still has no Pt P-RFO track.
 
 saddle-search/pt-island has no campaign file from this session. The templates exist. The archived eOn dimer campaign is millions of Morse calls per repetition (`archive/entries/saddle-search/pt-island/eon-dimer/benchmark.dat`, `force_calls 3.77888e+06`), and this session did not execute that loop.
 

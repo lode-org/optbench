@@ -181,7 +181,7 @@ repository = "https://github.com/OmniPotentRPC/rgsaddle"
 ref = "main"
 commit = "2db34b42e6e029ebcf5b9868b94fcdf969103c9f"
 committed = "2026-10-21"
-note = "0.2.2 at main 2db34b42, the merge of pull request 23. The min-mode Lanczos rows and the OCI-NEB L-BFGS refinement were measured on this commit. Dimer, P-RFO, and the other band presets stay on the earlier campaign files, which still name c0db2b8. Campaign files scored at 38c3137f keep that commit on their row. Stencil.band presets are not built here. The campaign calls the C band and min-mode API. OCI-NEB is CI-NEB followed by a min-mode refinement. Nonlinear CG is refused by check_force_driven; the min-mode translators are L-BFGS and FIRE."
+note = "0.2.2 at main 2db34b42, the merge of pull request 23. The min-mode Lanczos rows, the OCI-NEB L-BFGS refinement, and the platinum-island P-RFO row were measured on this commit. Dimer, the other P-RFO rows, and the other band presets keep the commits they were measured on. Those commits include c0db2b8 and 38c3137f. Stencil.band presets are not built here. The campaign calls the C band and min-mode API. OCI-NEB is CI-NEB followed by a min-mode refinement. Nonlinear CG is refused by check_force_driven; the min-mode translators are L-BFGS and FIRE."
 
 [[code]]
 id = "rgsaddle-8fa0eb15"
@@ -501,10 +501,26 @@ task = "minimize"
 ranked = true
 
 [[template]]
+id = "ase/lj38-bfgs-tuned"
+code = "ase"
+problem = "minimization/lj38"
+profile = "tuned"
+task = "minimize"
+ranked = true
+
+[[template]]
 id = "ase/lj38-lbfgs-default"
 code = "ase"
 problem = "minimization/lj38"
 profile = "default"
+task = "minimize"
+ranked = true
+
+[[template]]
+id = "ase/lj38-lbfgs-tuned"
+code = "ase"
+problem = "minimization/lj38"
+profile = "tuned"
 task = "minimize"
 ranked = true
 
@@ -517,10 +533,26 @@ task = "minimize"
 ranked = true
 
 [[template]]
+id = "ase/lj38-fire-tuned"
+code = "ase"
+problem = "minimization/lj38"
+profile = "tuned"
+task = "minimize"
+ranked = true
+
+[[template]]
 id = "ase/lj38-bfgslinesearch-default"
 code = "ase"
 problem = "minimization/lj38"
 profile = "default"
+task = "minimize"
+ranked = true
+
+[[template]]
+id = "ase/lj38-bfgslinesearch-tuned"
+code = "ase"
+problem = "minimization/lj38"
+profile = "tuned"
 task = "minimize"
 ranked = true
 
@@ -533,10 +565,26 @@ task = "minimize"
 ranked = true
 
 [[template]]
+id = "ase/lj38-lbfgslinesearch-tuned"
+code = "ase"
+problem = "minimization/lj38"
+profile = "tuned"
+task = "minimize"
+ranked = true
+
+[[template]]
 id = "ase/lj38-gpmin-default"
 code = "ase"
 problem = "minimization/lj38"
 profile = "default"
+task = "minimize"
+ranked = true
+
+[[template]]
+id = "ase/lj38-gpmin-tuned"
+code = "ase"
+problem = "minimization/lj38"
+profile = "tuned"
 task = "minimize"
 ranked = true
 
@@ -549,10 +597,26 @@ task = "minimize"
 ranked = true
 
 [[template]]
+id = "ase/lj38-preconlbfgs-tuned"
+code = "ase"
+problem = "minimization/lj38"
+profile = "tuned"
+task = "minimize"
+ranked = true
+
+[[template]]
 id = "ase/lj38-preconfire-default"
 code = "ase"
 problem = "minimization/lj38"
 profile = "default"
+task = "minimize"
+ranked = true
+
+[[template]]
+id = "ase/lj38-preconfire-tuned"
+code = "ase"
+problem = "minimization/lj38"
+profile = "tuned"
 task = "minimize"
 ranked = true
 
@@ -565,10 +629,26 @@ task = "minimize"
 ranked = true
 
 [[template]]
+id = "ase/lj38-preconode12r-tuned"
+code = "ase"
+problem = "minimization/lj38"
+profile = "tuned"
+task = "minimize"
+ranked = true
+
+[[template]]
 id = "sella/lj38-min-default"
 code = "sella"
 problem = "minimization/lj38"
 profile = "default"
+task = "sella"
+ranked = true
+
+[[template]]
+id = "sella/lj38-min-tuned"
+code = "sella"
+problem = "minimization/lj38"
+profile = "tuned"
 task = "sella"
 ranked = true
 
@@ -581,10 +661,26 @@ task = "minimize"
 ranked = true
 
 [[template]]
+id = "ase/morse-bfgs-tuned"
+code = "ase"
+problem = "minimization/morse-bulk"
+profile = "tuned"
+task = "minimize"
+ranked = true
+
+[[template]]
 id = "ase/morse-lbfgs-default"
 code = "ase"
 problem = "minimization/morse-bulk"
 profile = "default"
+task = "minimize"
+ranked = true
+
+[[template]]
+id = "ase/morse-lbfgs-tuned"
+code = "ase"
+problem = "minimization/morse-bulk"
+profile = "tuned"
 task = "minimize"
 ranked = true
 
@@ -597,10 +693,26 @@ task = "minimize"
 ranked = true
 
 [[template]]
+id = "ase/morse-fire-tuned"
+code = "ase"
+problem = "minimization/morse-bulk"
+profile = "tuned"
+task = "minimize"
+ranked = true
+
+[[template]]
 id = "ase/morse-bfgslinesearch-default"
 code = "ase"
 problem = "minimization/morse-bulk"
 profile = "default"
+task = "minimize"
+ranked = true
+
+[[template]]
+id = "ase/morse-bfgslinesearch-tuned"
+code = "ase"
+problem = "minimization/morse-bulk"
+profile = "tuned"
 task = "minimize"
 ranked = true
 
@@ -613,10 +725,26 @@ task = "minimize"
 ranked = true
 
 [[template]]
+id = "ase/morse-lbfgslinesearch-tuned"
+code = "ase"
+problem = "minimization/morse-bulk"
+profile = "tuned"
+task = "minimize"
+ranked = true
+
+[[template]]
 id = "ase/morse-gpmin-default"
 code = "ase"
 problem = "minimization/morse-bulk"
 profile = "default"
+task = "minimize"
+ranked = true
+
+[[template]]
+id = "ase/morse-gpmin-tuned"
+code = "ase"
+problem = "minimization/morse-bulk"
+profile = "tuned"
 task = "minimize"
 ranked = true
 
@@ -629,10 +757,26 @@ task = "minimize"
 ranked = true
 
 [[template]]
+id = "ase/morse-preconlbfgs-tuned"
+code = "ase"
+problem = "minimization/morse-bulk"
+profile = "tuned"
+task = "minimize"
+ranked = true
+
+[[template]]
 id = "ase/morse-preconfire-default"
 code = "ase"
 problem = "minimization/morse-bulk"
 profile = "default"
+task = "minimize"
+ranked = true
+
+[[template]]
+id = "ase/morse-preconfire-tuned"
+code = "ase"
+problem = "minimization/morse-bulk"
+profile = "tuned"
 task = "minimize"
 ranked = true
 
@@ -645,10 +789,26 @@ task = "minimize"
 ranked = true
 
 [[template]]
+id = "ase/morse-preconode12r-tuned"
+code = "ase"
+problem = "minimization/morse-bulk"
+profile = "tuned"
+task = "minimize"
+ranked = true
+
+[[template]]
 id = "sella/morse-min-default"
 code = "sella"
 problem = "minimization/morse-bulk"
 profile = "default"
+task = "sella"
+ranked = true
+
+[[template]]
+id = "sella/morse-min-tuned"
+code = "sella"
+problem = "minimization/morse-bulk"
+profile = "tuned"
 task = "sella"
 ranked = true
 
@@ -661,10 +821,26 @@ task = "sella"
 ranked = true
 
 [[template]]
+id = "sella/lj38-ts-tuned"
+code = "sella"
+problem = "tsopt/LJ38"
+profile = "tuned"
+task = "sella"
+ranked = true
+
+[[template]]
 id = "sella/pt-island-ts-default"
 code = "sella"
 problem = "tsopt/pt-island"
 profile = "default"
+task = "sella"
+ranked = true
+
+[[template]]
+id = "sella/pt-island-ts-tuned"
+code = "sella"
+problem = "tsopt/pt-island"
+profile = "tuned"
 task = "sella"
 ranked = true
 
@@ -677,10 +853,26 @@ task = "neb"
 ranked = true
 
 [[template]]
+id = "ase/neb-pt-heptamer-tuned"
+code = "ase"
+problem = "neb/Pt-heptamer"
+profile = "tuned"
+task = "neb"
+ranked = true
+
+[[template]]
 id = "ase/de-lj38-default"
 code = "ase"
 problem = "double-ended-saddle-search/lj38"
 profile = "default"
+task = "neb"
+ranked = true
+
+[[template]]
+id = "ase/de-lj38-tuned"
+code = "ase"
+problem = "double-ended-saddle-search/lj38"
+profile = "tuned"
 task = "neb"
 ranked = true
 
@@ -693,10 +885,26 @@ task = "neb"
 ranked = true
 
 [[template]]
+id = "ase/de-pt-island-tuned"
+code = "ase"
+problem = "double-ended-saddle-search/pt-island"
+profile = "tuned"
+task = "neb"
+ranked = true
+
+[[template]]
 id = "ase/de-lj38-2ts-default"
 code = "ase"
 problem = "double-ended-saddle-search/lj38_2ts_separation"
 profile = "default"
+task = "neb"
+ranked = true
+
+[[template]]
+id = "ase/de-lj38-2ts-tuned"
+code = "ase"
+problem = "double-ended-saddle-search/lj38_2ts_separation"
+profile = "tuned"
 task = "neb"
 ranked = true
 
@@ -709,10 +917,26 @@ task = "sella-neb"
 ranked = true
 
 [[template]]
+id = "sella/de-lj38-tuned"
+code = "sella"
+problem = "double-ended-saddle-search/lj38"
+profile = "tuned"
+task = "sella-neb"
+ranked = true
+
+[[template]]
 id = "sella/de-pt-island-default"
 code = "sella"
 problem = "double-ended-saddle-search/pt-island"
 profile = "default"
+task = "sella-neb"
+ranked = true
+
+[[template]]
+id = "sella/de-pt-island-tuned"
+code = "sella"
+problem = "double-ended-saddle-search/pt-island"
+profile = "tuned"
 task = "sella-neb"
 ranked = true
 
@@ -725,6 +949,14 @@ task = "sella-neb"
 ranked = true
 
 [[template]]
+id = "sella/de-lj38-2ts-tuned"
+code = "sella"
+problem = "double-ended-saddle-search/lj38_2ts_separation"
+profile = "tuned"
+task = "sella-neb"
+ranked = true
+
+[[template]]
 id = "ase/dimer-pt-island-default"
 code = "ase"
 problem = "saddle-search/pt-island"
@@ -733,9 +965,25 @@ task = "dimer"
 ranked = false
 
 [[template]]
+id = "ase/dimer-pt-island-tuned"
+code = "ase"
+problem = "saddle-search/pt-island"
+profile = "tuned"
+task = "dimer"
+ranked = false
+
+[[template]]
 id = "sella/pt-island-search-default"
 code = "sella"
 problem = "saddle-search/pt-island"
 profile = "default"
+task = "sella-search"
+ranked = false
+
+[[template]]
+id = "sella/pt-island-search-tuned"
+code = "sella"
+problem = "saddle-search/pt-island"
+profile = "tuned"
 task = "sella-search"
 ranked = false

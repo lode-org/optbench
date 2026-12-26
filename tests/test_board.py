@@ -469,6 +469,33 @@ def test_one_start_asv_grid_is_partial(tmp_path: Path):
     assert ranked == []
 
 
+def test_a_shared_profile_label_names_the_tuning():
+    from optbench.board import _aligned_costs
+
+    bare = "rgmin (0.4.1) · NEWTON"
+    rows = [
+        {
+            "label": bare,
+            "tuning": "default",
+            "path": "results/asv/" + "a" * 40,
+            "_profile": [("0", 1.0), ("1", 2.0)],
+        },
+        {
+            "label": bare,
+            "tuning": "tuned",
+            "path": "results/asv/" + "b" * 40,
+            "_profile": [("0", 3.0), ("1", 4.0)],
+        },
+    ]
+    costs, reason = _aligned_costs(rows)
+    assert reason == ""
+    assert set(costs) == {f"{bare} · default", f"{bare} · tuned"}
+    assert costs[f"{bare} · tuned"] == [3.0, 4.0]
+    alone, alone_reason = _aligned_costs([rows[0]])
+    assert alone_reason == ""
+    assert set(alone) == {bare}
+
+
 def test_profile_lines_up_the_same_starts(tmp_path: Path):
     _problem(tmp_path, starts=2, cap=100)
     _template(tmp_path, "toy/cheap")
@@ -501,6 +528,29 @@ def test_profile_lines_up_the_same_starts(tmp_path: Path):
     assert "PAR-2" in include
     page = json.loads((tmp_path / "board" / "index.json").read_text(encoding="utf-8"))
     assert page["ranked_count"] == 2
+
+
+def test_svg_coordinates_agree_when_the_last_digit_moves():
+    from optbench.board import _stabilize_svg
+
+    left = '<use xlink:href="#m97dde00479" x="66.36" y="248.376426"/>'
+    right = '<use xlink:href="#m97dde00479" x="66.36" y="248.376425"/>'
+    assert _stabilize_svg(left) == _stabilize_svg(right)
+    body = '<rect x="60.6" y="26.16" width="447" height="235.44"/>'
+    first = (
+        '<g clip-path="url(#p2e9d6e0038)"></g>'
+        f'<clipPath id="p2e9d6e0038">{body}</clipPath>'
+    )
+    second = (
+        '<g clip-path="url(#pcdea5c2060)"></g>'
+        f'<clipPath id="pcdea5c2060">{body}</clipPath>'
+    )
+    assert _stabilize_svg(first) == _stabilize_svg(second)
+    assert "p2e9d6e0038" not in _stabilize_svg(first)
+    linked = f'<use xlink:href="#p2e9d6e0038"/><clipPath id="p2e9d6e0038">{body}</clipPath>'
+    assert "p2e9d6e0038" not in _stabilize_svg(linked)
+    declared = '<?xml version="1.0" encoding="utf-8" standalone="no"?>\n<svg/>'
+    assert _stabilize_svg(declared).startswith('<?xml version="1.0"')
 
 
 def test_plot_bytes_match_across_two_writes(tmp_path: Path):
@@ -1092,6 +1142,8 @@ def test_board_render_redraws_thumbnails_from_the_saved_rows(tmp_path: Path):
     saved = index.read_bytes()
     plots = tmp_path / "results" / "board" / "plots"
     site = tmp_path / "docs" / "source" / "_static" / "board"
+    assert (site / "suite-minimization.svg").is_file()
+    assert (site / "minimization-toy-cost.svg").read_bytes() != (plots / "minimization-toy-cost.svg").read_bytes()
     for directory in (plots, site):
         for path in directory.glob("*"):
             if path.suffix in {".png", ".webp"}:
@@ -1248,3 +1300,437 @@ def test_unmapped_asv_rows_follow_the_entry_name(tmp_path: Path, monkeypatch):
 
     entries = [row["entry"] for row in build_board(tmp_path)["unmapped"]]
     assert entries == ["aaa.Aye", "zzz.Zed"]
+
+
+def test_a_repeated_tuned_version_is_one_row_and_another_version_stays():
+    from optbench.board import _collapse_repeated_tuned
+
+    current = "f15726f1c7983b3656c5dbc2f812e2394e144500"
+    older = "24236559f3815847cac89ba0a7be634ce0beb4a9"
+    repeat = "9a2e7ff11fa65826f9e847856bee10d3d70b7156"
+    registry = [{"id": "rgmin", "name": "rgmin", "commit": current}]
+
+    def tuned(version: str, commit: str, path: str, hessian: float, **extra: object) -> dict:
+        row = {
+            "problem": "minimization/morse-bulk",
+            "template": "rgmin/morse-newton-tuned",
+            "code": "rgmin",
+            "code_version": version,
+            "commit": commit,
+            "tuning": "tuned",
+            "source": "asv",
+            "par2_mean": 8.35,
+            "n": 100,
+            "nfailed": 0,
+            "mean_calls": 8.35,
+            "median_calls": 9.0,
+            "min_calls": 4.0,
+            "max_calls": 13.0,
+            "cap": 10000,
+            "hessian_calls": hessian,
+            "path": path,
+        }
+        row.update(extra)
+        return row
+
+    campaign = {
+        "problem": "neb/Pt-heptamer",
+        "template": "rgsaddle/oci-neb-lbfgs",
+        "code": "rgsaddle",
+        "code_version": "0.2.2",
+        "commit": "2" * 40,
+        "tuning": "tuned",
+        "source": "campaign",
+        "par2_mean": 121.3,
+        "n": 13,
+        "nfailed": 0,
+        "mean_calls": 121.3,
+        "median_calls": 126.0,
+        "min_calls": 90.0,
+        "max_calls": 139.0,
+        "cap": 10000,
+        "hessian_calls": 0.0,
+        "path": "results/campaign/rgsaddle-oci-neb.dat",
+    }
+    tracked = {
+        **campaign,
+        "source": "asv",
+        "par2_mean": 345.5,
+        "mean_calls": 345.5,
+        "path": "results/asv/" + "c" * 40,
+    }
+    rows = [
+        tuned("0.4.1", current, "results/asv/" + "a" * 40, 0.0),
+        tuned("0.4.1", repeat, "results/asv/" + "b" * 40, 7.35),
+        tuned(
+            "0.4.0",
+            older,
+            "results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0",
+            7.35,
+        ),
+        tuned("0.4.1", current, "results/asv/" + "d" * 40, 0.0, par2_mean=9.0, mean_calls=9.0),
+        campaign,
+        tracked,
+    ]
+
+    merged = _collapse_repeated_tuned(rows, registry)
+    newton = [row for row in merged if row["template"] == "rgmin/morse-newton-tuned"]
+    found = sorted(
+        (row["code_version"], row["par2_mean"], row["hessian_calls"]) for row in newton
+    )
+    assert found == [
+        ("0.4.0", 8.35, 7.35),
+        ("0.4.1", 8.35, 7.35),
+        ("0.4.1", 9.0, 0.0),
+    ]
+    same = next(
+        row for row in newton if row["code_version"] == "0.4.1" and row["par2_mean"] == 8.35
+    )
+    assert same["tuning"] == "tuned"
+    assert "results/asv/" + "a" * 40 in same["path"]
+    assert "results/asv/" + "b" * 40 in same["path"]
+    assert "36a3ba9c84c6b901b3d643aa584a2438488c1dd0" not in same["path"]
+    kept = next(row for row in newton if row["code_version"] == "0.4.0")
+    assert kept["path"].endswith("36a3ba9c84c6b901b3d643aa584a2438488c1dd0")
+    assert kept["hessian_calls"] == 7.35
+    oci = [row for row in merged if row["template"] == "rgsaddle/oci-neb-lbfgs"]
+    assert sorted(row["par2_mean"] for row in oci) == [121.3, 345.5]
+    assert {row["source"] for row in oci} == {"campaign", "asv"}
+
+
+def test_a_tuned_fold_needs_the_same_starts_and_the_same_stored_setting(
+    tmp_path: Path, monkeypatch
+):
+    from optbench import board
+
+    def tuned(asv_commit: str, profile: list[tuple[str, float]]) -> dict:
+        return {
+            "problem": "minimization/toy",
+            "template": "toy/fast-tuned",
+            "code": "toy",
+            "code_version": "1.0",
+            "commit": PIN,
+            "tuning": "tuned",
+            "source": "asv",
+            "par2_mean": 15.0,
+            "n": 2,
+            "nfailed": 0,
+            "mean_calls": 15.0,
+            "median_calls": 15.0,
+            "min_calls": 10.0,
+            "max_calls": 20.0,
+            "cap": 100,
+            "hessian_calls": 0.0,
+            "path": f"results/asv/{asv_commit}",
+            "asv_commit": asv_commit,
+            "_profile": profile,
+        }
+
+    same = [("0", 10.0), ("1", 20.0)]
+    swapped = [("0", 20.0), ("1", 10.0)]
+    rows = [tuned("a" * 40, same), tuned("b" * 40, same), tuned("c" * 40, swapped)]
+    merged = board._collapse_repeated_tuned(rows, [])
+    assert sorted(len(row["path"].split("; ")) for row in merged) == [1, 2]
+
+    steps = {"a" * 40: 0.1, "b" * 40: 0.2}
+
+    def stored(_root, row, _templates):
+        return {"id": row["template"], "toy": {"maxstep": steps[row["asv_commit"]]}}
+
+    monkeypatch.setattr(board, "_stored_template", stored)
+    apart = board._collapse_repeated_tuned(rows[:2], [], tmp_path, {})
+    assert len(apart) == 2
+
+
+def test_build_board_keeps_a_distinct_tuned_series(tmp_path: Path, monkeypatch):
+    """Two tuned asv copies with one summary stay apart when the starts differ."""
+    from optbench import board
+
+    def layout(root: Path, calls: list[list[float]]) -> None:
+        _problem(root, starts=2, cap=100)
+        _template(root, "toy/fast-tuned")
+        path = root / "templates" / "toy" / "fast-tuned.toml"
+        text = path.read_text(encoding="utf-8").replace('tuning = "default"', 'tuning = "tuned"')
+        path.write_text(text + 'algorithm = "FAST"\n', encoding="utf-8")
+        _registry(root)
+        for commit, sample in zip(("c" * 40, "d" * 40), calls, strict=True):
+            _asv_track(root, "bench_toy.ToyFastTuned", sample, commit=commit)
+
+    monkeypatch.setattr(
+        board,
+        "_benchmark_index",
+        lambda: {
+            "bench_toy.ToyFastTuned": {
+                "template": "toy/fast-tuned",
+                "problem": "minimization/toy",
+                "cap": None,
+            }
+        },
+    )
+    swapped = tmp_path / "swapped"
+    layout(swapped, [[10.0, 20.0], [20.0, 10.0]])
+    document = board.build_board(swapped)
+    ranked = document["problems"]["minimization/toy"]["ranked"]
+    assert len(ranked) == 2
+    assert {row["tuning"] for row in ranked} == {"tuned"}
+    assert len({row["label"] for row in ranked}) == 2
+    assert board.rank_violations(document) == []
+
+    repeated = tmp_path / "repeated"
+    layout(repeated, [[10.0, 20.0], [10.0, 20.0]])
+    folded = board.build_board(repeated)["problems"]["minimization/toy"]["ranked"]
+    assert len(folded) == 1
+    assert folded[0]["tuning"] == "tuned"
+    assert "results/asv/" + "c" * 40 in folded[0]["path"]
+    assert "results/asv/" + "d" * 40 in folded[0]["path"]
+
+
+def test_build_board_keeps_a_distinct_tuned_setting(tmp_path: Path, monkeypatch):
+    """One series stays two rows when the stored template settings differ."""
+    from optbench import board
+
+    _problem(tmp_path, starts=2, cap=100)
+    _template(tmp_path, "toy/fast-tuned")
+    path = tmp_path / "templates" / "toy" / "fast-tuned.toml"
+    text = path.read_text(encoding="utf-8").replace('tuning = "default"', 'tuning = "tuned"')
+    path.write_text(text + 'algorithm = "FAST"\n', encoding="utf-8")
+    _registry(tmp_path)
+    _asv_track(tmp_path, "bench_toy.ToyFastTuned", [10.0, 20.0], commit="c" * 40)
+    _asv_track(tmp_path, "bench_toy.ToyFastTuned", [10.0, 20.0], commit="d" * 40)
+    monkeypatch.setattr(
+        board,
+        "_benchmark_index",
+        lambda: {
+            "bench_toy.ToyFastTuned": {
+                "template": "toy/fast-tuned",
+                "problem": "minimization/toy",
+                "cap": None,
+            }
+        },
+    )
+
+    def stored(_root, row, _templates):
+        step = 0.1 if str(row.get("asv_commit") or "").startswith("c") else 0.2
+        return {"id": row.get("template"), "toy": {"maxstep": step}}
+
+    monkeypatch.setattr(board, "_stored_template", stored)
+    document = board.build_board(tmp_path)
+    ranked = document["problems"]["minimization/toy"]["ranked"]
+    assert len(ranked) == 2
+    assert {row["tuning"] for row in ranked} == {"tuned"}
+    assert board.rank_violations(document) == []
+
+
+def test_an_older_tuned_asv_commit_keeps_its_stored_version(tmp_path: Path, monkeypatch):
+    import subprocess
+
+    from optbench import board
+
+    _problem(tmp_path, starts=2, cap=10000)
+    problem = tmp_path / "problems" / "minimization" / "toy.toml"
+    text = problem.read_text(encoding="utf-8")
+    text = text.replace('id = "minimization/toy"', 'id = "minimization/morse-bulk"')
+    text = text.replace('problem = "toy"', 'problem = "morse-bulk"')
+    problem.write_text(text, encoding="utf-8")
+    template = tmp_path / "templates" / "rgmin" / "morse-newton-tuned.toml"
+    template.parent.mkdir(parents=True)
+
+    def write_template(version: str) -> None:
+        template.write_text(
+            "\n".join(
+                [
+                    'id = "rgmin/morse-newton-tuned"',
+                    'engine = "rgmin"',
+                    'problem = "minimization/morse-bulk"',
+                    'code = "rgmin"',
+                    f'code_version = "{version}"',
+                    f'commit = "{PIN}"',
+                    'algorithm = "NEWTON"',
+                    'tuning = "tuned"',
+                    "",
+                ]
+            ),
+            encoding="utf-8",
+        )
+
+    git = [
+        "git",
+        "-C",
+        str(tmp_path),
+        "-c",
+        "user.name=Board Test",
+        "-c",
+        "user.email=board@example.invalid",
+    ]
+    subprocess.run([*git, "init", "-q"], check=True)
+    write_template("0.4.0")
+    subprocess.run([*git, "add", "templates"], check=True)
+    subprocess.run([*git, "commit", "-q", "-m", "pin 0.4.0"], check=True)
+    old = subprocess.run(
+        [*git, "rev-parse", "HEAD"], check=True, capture_output=True, text=True
+    ).stdout.strip()
+    write_template("0.4.1")
+    subprocess.run([*git, "add", "templates"], check=True)
+    subprocess.run([*git, "commit", "-q", "-m", "pin 0.4.1"], check=True)
+    newer = subprocess.run(
+        [*git, "rev-parse", "HEAD"], check=True, capture_output=True, text=True
+    ).stdout.strip()
+    (tmp_path / "note.txt").write_text("again\n", encoding="utf-8")
+    subprocess.run([*git, "add", "note.txt"], check=True)
+    subprocess.run([*git, "commit", "-q", "-m", "repeat 0.4.1"], check=True)
+    repeat = subprocess.run(
+        [*git, "rev-parse", "HEAD"], check=True, capture_output=True, text=True
+    ).stdout.strip()
+    monkeypatch.setattr(
+        board,
+        "_benchmark_index",
+        lambda: {
+            "bench_rgmin.RgminMorseNewtonTuned": {
+                "template": "rgmin/morse-newton-tuned",
+                "problem": "minimization/morse-bulk",
+                "cap": None,
+            }
+        },
+    )
+    _asv_track(tmp_path, "bench_rgmin.RgminMorseNewtonTuned", [4.0, 8.0], commit=old)
+    _asv_track(tmp_path, "bench_rgmin.RgminMorseNewtonTuned", [4.0, 8.0], commit=newer)
+    _asv_track(tmp_path, "bench_rgmin.RgminMorseNewtonTuned", [4.0, 8.0], commit=repeat)
+
+    ranked = build_board(tmp_path)["problems"]["minimization/morse-bulk"]["ranked"]
+    found = sorted((row["code_version"], row["tuning"]) for row in ranked)
+    assert found == [("0.4.0", "tuned"), ("0.4.1", "tuned")]
+    current = next(row for row in ranked if row["code_version"] == "0.4.1")
+    assert old not in current["path"]
+    assert newer in current["path"]
+    assert repeat in current["path"]
+    stored = next(row for row in ranked if row["code_version"] == "0.4.0")
+    assert stored["path"] == f"results/asv/{old}"
+
+
+def test_a_tuned_asv_row_ranks_like_its_default_when_both_templates_set_ranked_false(
+    tmp_path: Path, monkeypatch
+):
+    from optbench import board
+
+    _problem(tmp_path, starts=2, cap=10000)
+    _registry(tmp_path)
+    for name, tuning in (("search-default", "default"), ("search-tuned", "tuned")):
+        _template(tmp_path, f"toy/{name}")
+        path = tmp_path / "templates" / "toy" / f"{name}.toml"
+        text = path.read_text(encoding="utf-8")
+        text = text.replace('tuning = "default"', f'tuning = "{tuning}"')
+        path.write_text(text + "ranked = false\n", encoding="utf-8")
+    index = {
+        f"bench_toy.ToySearch{word}": {
+            "template": f"toy/search-{word.lower()}",
+            "problem": "minimization/toy",
+            "cap": None,
+        }
+        for word in ("Default", "Tuned")
+    }
+    monkeypatch.setattr(board, "_benchmark_index", lambda: index)
+    _asv_track(tmp_path, "bench_toy.ToySearchDefault", [10.0, 20.0], commit="d" * 40)
+    _asv_track(tmp_path, "bench_toy.ToySearchTuned", [8.0, 16.0], commit="e" * 40)
+
+    document = build_board(tmp_path)
+    ranked = document["problems"]["minimization/toy"]["ranked"]
+    assert sorted((row["template"], row["tuning"]) for row in ranked) == [
+        ("toy/search-default", "default"),
+        ("toy/search-tuned", "tuned"),
+    ]
+    assert not [row for row in document["short"] if row.get("template") == "toy/search-tuned"]
+
+
+def test_shared_tuned_labels_name_the_build_and_the_memory(tmp_path: Path):
+    from optbench.board import _distinguish_shared_labels, rank_violations
+
+    def row(template: str, commit: str, label: str, cost: float) -> dict:
+        return {
+            "problem": "minimization/lj38",
+            "template": template,
+            "code": "rgmin",
+            "code_version": "0.4.1",
+            "commit": commit,
+            "tuning": "tuned",
+            "label": label,
+            "method": "LBFGS",
+            "par2_mean": cost,
+        }
+
+    pinned = "f15726f1c7983b3656c5dbc2f812e2394e144500"
+    older = "c0db2b8d333c557251635cb8bb7b3d81f0088a71"
+    shipped = "The shipped L-BFGS memory is 10."
+    templates = {
+        "rgmin/lj38-lbfgs-m100-tuned": {
+            "id": "rgmin/lj38-lbfgs-m100-tuned",
+            "note": shipped,
+            "rgmin": {"method": "lbfgs", "memory": 100},
+        },
+        "rgmin/lj38-lbfgs-tuned": {
+            "id": "rgmin/lj38-lbfgs-tuned",
+            "note": "",
+            "rgmin": {"method": "lbfgs"},
+        },
+    }
+    memory = [
+        row("rgmin/lj38-lbfgs-m100-tuned", pinned, "rgmin (0.4.1) · LBFGS", 197.228),
+        row("rgmin/lj38-lbfgs-tuned", pinned, "rgmin (0.4.1) · LBFGS", 294.105),
+    ]
+    builds = [
+        row("rgsaddle/oci-neb-lbfgs", "2db34b42" + "0" * 32, "rgsaddle (0.2.2) · OCI-NEB", 182.16),
+        row("rgsaddle/oci-neb-lbfgs", older, "rgsaddle (0.2.2) · OCI-NEB", 1230.8),
+    ]
+    for item in builds:
+        item["code"] = "rgsaddle"
+        item["problem"] = "double-ended-saddle-search/lj38"
+        item["method"] = "OCI-NEB"
+        item["code_version"] = "0.2.2"
+    stock = row("rgmin/lj38-lbfgs", pinned, "rgmin (0.4.1) · LBFGS", 300.0)
+    stock["tuning"] = "default"
+    rows = memory + builds + [stock]
+
+    _distinguish_shared_labels(tmp_path, rows, templates)
+
+    assert [item["label"] for item in memory] == [
+        "rgmin (0.4.1) · LBFGS memory 100",
+        "rgmin (0.4.1) · LBFGS memory 10",
+    ]
+    assert [item["label"] for item in builds] == [
+        "rgsaddle (0.2.2 2db34b42) · OCI-NEB",
+        "rgsaddle (0.2.2 c0db2b8d) · OCI-NEB",
+    ]
+    assert stock["label"] == "rgmin (0.4.1) · LBFGS"
+    assert [item["tuning"] for item in memory + builds] == ["tuned"] * 4
+    assert [item["par2_mean"] for item in memory + builds] == [197.228, 294.105, 182.16, 1230.8]
+
+    document = {"problems": {"minimization/lj38": {"id": "minimization/lj38", "ranked": rows}}}
+    assert rank_violations(document) == []
+    memory[1]["label"] = memory[0]["label"]
+    assert rank_violations(document) == [
+        "shared label minimization/lj38 rgmin (0.4.1) · LBFGS memory 100 tuned"
+    ]
+
+
+def test_a_tuned_row_takes_a_stored_hessian_count_only_from_its_own_method():
+    from optbench.board import _restore_stored_hessian
+
+    profile = [("0", 4.0), ("1", 13.0)]
+
+    def row(template: str, method: str, tuning: str, hessian: float) -> dict:
+        return {
+            "problem": "minimization/morse-bulk",
+            "template": template,
+            "code": "rgmin",
+            "code_version": "0.4.1",
+            "method": method,
+            "tuning": tuning,
+            "hessian_calls": hessian,
+            "_profile": list(profile),
+        }
+
+    stock = row("rgmin/morse-newton", "NEWTON", "default", 7.35)
+    newton = row("rgmin/morse-newton-tuned", "NEWTON", "tuned", 0.0)
+    dogleg = row("rgmin/morse-dogleg-tuned", "DOGLEG", "tuned", 0.0)
+    _restore_stored_hessian([stock, newton, dogleg])
+    assert newton["hessian_calls"] == 7.35
+    assert dogleg["hessian_calls"] == 0.0

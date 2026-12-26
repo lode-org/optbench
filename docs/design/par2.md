@@ -45,10 +45,29 @@ The rgsaddle displacement rows are a different sample. Each start is one search.
 
 ## Tuning and provenance
 
-`tuning` records the settings a row used. `default` means every optimizer parameter is the value the code ships. `adjusted` means a parameter was changed, including a change that copies the 2014 archive. Adjusted settings stay on the ranked table, and the tuning column shows the value. `ablation` means the optimizer parameters match a stock row and one input is exchanged, such as the initial path. The eOn 3.5.0 client default L-BFGS memory is 20, so `eon-client/lbfgs-m20` is `default` and `eon-client/lbfgs-m100` is `adjusted`. Rows without that fact stay unlabelled. `optbench check` rejects `tuning = "tuned"`, and that token stays off the ranked table.
+`tuning` records the settings a row used.
+`default` means every optimizer parameter is the value the code ships.
+`adjusted` means a parameter was changed, including a change that copies
+the 2014 archive.
+Adjusted settings stay on the ranked table, and the tuning column shows
+the value.
+`ablation` means the optimizer parameters match a stock row and one
+input is exchanged, such as the initial path.
+The eOn 3.5.0 client default L-BFGS memory is 20, so
+`eon-client/lbfgs-m20` is `default` and `eon-client/lbfgs-m100` is
+`tuned`.
+Rows without that fact stay unlabelled.
+A row whose tuning is `tuned` ranks as its own row and keeps that word.
 
 Provenance is the code name, the version, the commit, the parameter object, and the machine. A score without those fields is not a v2 score.
 
 ## What the archive keeps
 
 The 2014 `benchmark.dat` mean stays the half-even mean of starts under the cap. Archive rows remain on the site under the same code, version, and method key. They are not recomputed.
+
+A published row may record the budget of its own runs.
+That budget is the failure cap when every success falls inside it.
+A success past the recorded budget drops it.
+The problem cap remains in that case.
+A published row whose every start failed keeps the archived mean blank.
+The rank still charges each of those starts twice the cap.

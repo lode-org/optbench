@@ -21,6 +21,18 @@ ROOT = project_root()
 SKIP_PARTS = {".git", ".venv", ".pixi", ".asv", "__pycache__", "results", "softsaddle"}
 
 
+def _generated_tree(path: Path) -> bool:
+    """True for a documentation build directory.
+
+    The path parts are separate, so a slash-joined name never matches.
+    """
+    try:
+        parts = path.relative_to(ROOT).parts
+    except ValueError:
+        return False
+    return len(parts) >= 2 and parts[0] == "docs" and parts[1] in {"build", "doctrees"}
+
+
 def _has_cog_block(text: str) -> bool:
     for line in text.splitlines():
         stripped = line.strip()
@@ -36,9 +48,7 @@ def _discover_cog_files(root: Path) -> tuple[str, ...]:
     for path in root.rglob("*"):
         if not path.is_file():
             continue
-        if any(part in SKIP_PARTS for part in path.parts):
-            continue
-        if "docs/build" in path.parts or "docs/doctrees" in path.parts:
+        if any(part in SKIP_PARTS for part in path.parts) or _generated_tree(path):
             continue
         try:
             text = path.read_text(encoding="utf-8")
@@ -118,9 +128,7 @@ def test_the_version_literal_is_only_in_allowed_copies():
     for path in ROOT.rglob("*"):
         if not path.is_file():
             continue
-        if any(part in SKIP_PARTS for part in path.parts):
-            continue
-        if "docs/build" in path.parts or "docs/doctrees" in path.parts:
+        if any(part in SKIP_PARTS for part in path.parts) or _generated_tree(path):
             continue
         relative = path.relative_to(ROOT).as_posix()
         try:

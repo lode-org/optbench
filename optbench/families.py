@@ -43,9 +43,8 @@ COORDINATES: dict[str, int] = {
     "hTST/Al": 303,
 }
 
-# ``tuned`` is the rejected spelling and stays off the ranked table.
-# ``adjusted`` is a settings class. Those rows rank, and the table
-# shows the tuning value. The set is still the pair the older gate used.
+# ``tuned`` and ``adjusted`` are settings classes. Those rows rank,
+# and the table shows the stored tuning value.
 ADJUSTED_TOKENS = frozenset({"tuned", "adjusted"})
 SHORT_TOKENS = frozenset({"partial", "short"})
 
@@ -162,6 +161,8 @@ def family_of(method: str, *, suite: str = "", kind: str = "") -> str:
         return "connect"
     if any(token in text for token in ("neb", "nudged", "elastic band")):
         return "band"
+    if "band and dimer" in text and suite_text in {"neb", "double-ended-saddle-search"}:
+        return "connect"
     if kind_text in {"de-2ts-mode", "min-mode", "mode"} or any(
         token in text for token in ("dimer", "lanczos", "lowest eigenvector", "min-mode", "minimum mode", "ssdimer")
     ):
@@ -190,8 +191,8 @@ def is_adjusted(row: dict) -> bool:
     """True when the recorded settings differ from the stock method.
 
     The row stays out of the stock-method collapse so that configuration
-    remains visible. An ``adjusted`` row then ranks. A ``tuned`` row is
-    withheld on its own.
+    remains visible. An ``adjusted`` row and a ``tuned`` row each rank
+    on their own, labelled with the stored tuning.
     """
     tuning = str(row.get("tuning") or row.get("profile") or "").strip().lower()
     if tuning in ADJUSTED_TOKENS:

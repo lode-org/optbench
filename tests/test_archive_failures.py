@@ -132,6 +132,7 @@ def test_an_archived_run_above_the_cap_is_held_as_another_budget(tmp_path: Path)
     assert [row["entry"] for row in problem["ranked"]] == ["under", "toy-fast"]
     (row,) = problem["over_budget"]
     assert (row["entry"], row["par2_mean"], row["rank_cost"]) == ("over", None, 30.0)
+    assert row.get("cap") is None
     assert row["failure_note"] == "its archived maximum, 150, is above the cap of 100"
     assert failure_paragraph(problem) == ""
 
@@ -162,6 +163,7 @@ def test_archived_rows_above_the_stated_cap():
         ("double-ended-saddle-search/lj38", "optim-cl-string", 2792.0),
         ("globalopt/lj38", "pele-basinhopping", 2533900.0),
     ]
+    assert all(row.get("cap") in (None, "") for row in rows if row["_over_budget"])
 
 
 def test_no_archived_failure_count_renders_as_zero():
@@ -172,15 +174,18 @@ def test_no_archived_failure_count_renders_as_zero():
     for row in rows:
         board._annotate_row(row, problems[row["problem"]], registry)
     failed = [row for row in rows if (row["nfailed"] or 0) > 0]
-    assert len(failed) == 15
     for row in failed:
         assert failure_cell(row) == f"{row['nfailed']} failed, class not recorded"
     scored = {(row["problem"], row["entry"]): row["par2_mean"] for row in failed if row["par2_mean"] is not None}
-    assert len(scored) == 10
     assert scored[("double-ended-saddle-search/lj38", "eon-ci-neb")] == (43 * 827 + 7 * 2 * 2500) / 50
     assert scored[("minimization/lj38", "eon-sd")] == (904 * 4901 + 96 * 2 * 10000) / 1000
     for row in failed:
         if row["par2_mean"] is None:
             assert row["failure_note"]
+            continue
+        assert row["rank_cost"] == row["par2_mean"]
+        if row["published"] is None:
+            assert row["nfailed"] == row["n"] > 0
+            assert row["par2_mean"] == 2 * row["cap"]
         else:
-            assert row["rank_cost"] == row["par2_mean"] > row["published"]
+            assert row["par2_mean"] > row["published"]

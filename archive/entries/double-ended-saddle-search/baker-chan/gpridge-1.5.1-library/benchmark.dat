@@ -1,0 +1,11 @@
+force_calls 46
+average over 24
+force_calls_median 35
+force_calls_min 23
+force_calls_max 141
+nfailed 0
+date 21 Dec 2026
+algorithm band and dimer linalg_mode=library
+code GPRidge
+code_version 1.5.1
+contributor Rohit Goswami

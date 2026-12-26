@@ -22,25 +22,41 @@
    </tbody></table></div>
    <p><a href="generated/suites/minimization/lj38-noise.html">Family tables, overall table, and performance profile</a>.</p>
    <h3>Morse bulk</h3>
-   <div class="winner"><p class="winner-name">rgmin (0.4.1) · NEWTON</p><p class="winner-score"><small>PAR-2</small>8.35</p></div>
+   <div class="winner"><p class="winner-name">rgmin (0.4.0) · NEWTON</p><p class="winner-score"><small>PAR-2</small>8.35</p></div>
    <div class="bench-scroll">
    <table data-board-table="headline" data-problem="minimization/morse-bulk">
    <thead><tr><th>Row</th><th>Tuning</th><th>Family</th><th>Family rank</th><th>Unit</th><th>PAR-2</th><th>Cap</th><th>Published</th><th>Median calls</th><th>Mean calls</th><th>Hessians</th><th>FD calls</th><th>Failures</th><th>Runs</th></tr></thead><tbody>
-   <tr><td data-label="Row" data-field="label">rgmin (0.4.1) · NEWTON</td><td data-label="Tuning" data-field="tuning">default</td><td data-label="Family" data-field="family">Minimizers</td><td data-label="Family rank" data-field="family_rank">1</td><td data-label="Unit" data-field="unit">force calls</td><td data-label="PAR-2" data-field="par2_mean">8.35</td><td data-label="Cap" data-field="cap">10000</td><td data-label="Published" data-field="published"></td><td data-label="Median calls" data-field="median_calls">9</td><td data-label="Mean calls" data-field="mean_calls">8.35</td><td data-label="Hessians" data-field="hessian_calls">7.35</td><td data-label="FD calls" data-field="fd_calls"></td><td data-label="Failures" data-field="failures">crash 0, divergence 0, cap 0, wrong_stationary 0</td><td data-label="Runs" data-field="n">100</td></tr>
+   <tr><td data-label="Row" data-field="label">rgmin (0.4.0) · NEWTON</td><td data-label="Tuning" data-field="tuning">tuned</td><td data-label="Family" data-field="family">Minimizers</td><td data-label="Family rank" data-field="family_rank">1</td><td data-label="Unit" data-field="unit">force calls</td><td data-label="PAR-2" data-field="par2_mean">8.35</td><td data-label="Cap" data-field="cap">10000</td><td data-label="Published" data-field="published"></td><td data-label="Median calls" data-field="median_calls">9</td><td data-label="Mean calls" data-field="mean_calls">8.35</td><td data-label="Hessians" data-field="hessian_calls">7.35</td><td data-label="FD calls" data-field="fd_calls"></td><td data-label="Failures" data-field="failures">crash 0, divergence 0, cap 0, wrong_stationary 0</td><td data-label="Runs" data-field="n">100</td></tr>
    </tbody></table></div>
    <p class="bench-gaps">A run short of the full set stays off the ranked table.</p><p class="bench-gaps">Files with no per-start harness record stay off the ranked table.</p>
    <p><a href="generated/suites/minimization/morse-bulk.html">Family tables, overall table, and performance profile</a>.</p>
    <h2 id="suite-saddle-search">Saddle search</h2>
    <h3>Pt heptamer island</h3>
-   <div class="winner"><p class="winner-name">Sella (2.6.0) · Sella</p><p class="winner-score"><small>PAR-2</small>5201.62</p></div>
+   <div class="winner"><p class="winner-name">ASE (3.29.0) · Dimer</p><p class="winner-score"><small>PAR-2</small>915.438</p></div>
    <div class="bench-scroll">
    <table data-board-table="headline" data-problem="saddle-search/pt-island">
    <thead><tr><th>Row</th><th>Tuning</th><th>Family</th><th>Family rank</th><th>Unit</th><th>PAR-2</th><th>Cap</th><th>Published</th><th>Median calls</th><th>Mean calls</th><th>Hessians</th><th>FD calls</th><th>Failures</th><th>Runs</th></tr></thead><tbody>
-   <tr><td data-label="Row" data-field="label">Sella (2.6.0) · Sella</td><td data-label="Tuning" data-field="tuning">default</td><td data-label="Family" data-field="family">Single-ended saddle</td><td data-label="Family rank" data-field="family_rank">1</td><td data-label="Unit" data-field="unit">force calls per search</td><td data-label="PAR-2" data-field="par2_mean">5201.62</td><td data-label="Cap" data-field="cap">10000</td><td data-label="Published" data-field="published"></td><td data-label="Median calls" data-field="median_calls">225</td><td data-label="Mean calls" data-field="mean_calls">247.812</td><td data-label="Hessians" data-field="hessian_calls">0</td><td data-label="FD calls" data-field="fd_calls">0</td><td data-label="Failures" data-field="failures">crash 0, divergence 0, cap 0, wrong_stationary 4</td><td data-label="Runs" data-field="n">16</td></tr>
+   <tr><td data-label="Row" data-field="label">ASE (3.29.0) · Dimer</td><td data-label="Tuning" data-field="tuning">tuned</td><td data-label="Family" data-field="family">Minimum mode</td><td data-label="Family rank" data-field="family_rank">1</td><td data-label="Unit" data-field="unit">force calls per search</td><td data-label="PAR-2" data-field="par2_mean">915.438</td><td data-label="Cap" data-field="cap">10000</td><td data-label="Published" data-field="published"></td><td data-label="Median calls" data-field="median_calls">810</td><td data-label="Mean calls" data-field="mean_calls">915.438</td><td data-label="Hessians" data-field="hessian_calls">0</td><td data-label="FD calls" data-field="fd_calls">0</td><td data-label="Failures" data-field="failures">crash 0, divergence 0, cap 0, wrong_stationary 0</td><td data-label="Runs" data-field="n">16</td></tr>
    </tbody></table></div>
-   <p class="bench-gaps">Eon rows are not yet on the harness counter.</p><p class="bench-gaps">eOn rows are off the ranked table.</p><p class="bench-gaps">A run short of the full set stays off the ranked table.</p>
+   <p class="bench-gaps">Eon rows are not yet on the harness counter.</p><p class="bench-gaps">eOn rows are off the ranked table.</p><p class="bench-gaps">A run short of the full set stays off the ranked table.</p><p class="bench-gaps">Files with no per-start harness record stay off the ranked table.</p>
    <p><a href="generated/suites/saddle-search/pt-island.html">Family tables, overall table, and performance profile</a>.</p>
    <h2 id="suite-double-ended-saddle-search">Double-ended saddle search</h2>
+   <h3>Baker-Chan reactions</h3>
+   <div class="winner"><p class="winner-name">GPRidge (1.5.1) · band and dimer linalg_mode=default</p><p class="winner-score"><small>PAR-2</small>41</p></div>
+   <div class="bench-scroll">
+   <table data-board-table="headline" data-problem="double-ended-saddle-search/baker-chan">
+   <thead><tr><th>Row</th><th>Tuning</th><th>Family</th><th>Family rank</th><th>Unit</th><th>PAR-2</th><th>Cap</th><th>Published</th><th>Median calls</th><th>Mean calls</th><th>Hessians</th><th>FD calls</th><th>Failures</th><th>Runs</th></tr></thead><tbody>
+   <tr><td data-label="Row" data-field="label">GPRidge (1.5.1) · band and dimer linalg_mode=default</td><td data-label="Tuning" data-field="tuning">linalg_mode=default</td><td data-label="Family" data-field="family">Connect / double-ended</td><td data-label="Family rank" data-field="family_rank">1</td><td data-label="Unit" data-field="unit">force calls</td><td data-label="PAR-2" data-field="par2_mean">41</td><td data-label="Cap" data-field="cap">10000</td><td data-label="Published" data-field="published">41</td><td data-label="Median calls" data-field="median_calls">34</td><td data-label="Mean calls" data-field="mean_calls">41</td><td data-label="Hessians" data-field="hessian_calls">0</td><td data-label="FD calls" data-field="fd_calls">0</td><td data-label="Failures" data-field="failures">0 failed</td><td data-label="Runs" data-field="n">24</td></tr>
+   </tbody></table></div>
+   <p><a href="generated/suites/double-ended-saddle-search/baker-chan.html">Family tables, overall table, and performance profile</a>.</p>
+   <h3>Birkholz-Schlegel reactions</h3>
+   <div class="winner"><p class="winner-name">GPRidge (1.5.1) · band and dimer linalg_mode=default</p><p class="winner-score"><small>PAR-2</small>88</p></div>
+   <div class="bench-scroll">
+   <table data-board-table="headline" data-problem="double-ended-saddle-search/birkholz-schlegel">
+   <thead><tr><th>Row</th><th>Tuning</th><th>Family</th><th>Family rank</th><th>Unit</th><th>PAR-2</th><th>Cap</th><th>Published</th><th>Median calls</th><th>Mean calls</th><th>Hessians</th><th>FD calls</th><th>Failures</th><th>Runs</th></tr></thead><tbody>
+   <tr><td data-label="Row" data-field="label">GPRidge (1.5.1) · band and dimer linalg_mode=default</td><td data-label="Tuning" data-field="tuning">linalg_mode=default</td><td data-label="Family" data-field="family">Connect / double-ended</td><td data-label="Family rank" data-field="family_rank">1</td><td data-label="Unit" data-field="unit">force calls</td><td data-label="PAR-2" data-field="par2_mean">88</td><td data-label="Cap" data-field="cap">10000</td><td data-label="Published" data-field="published">88</td><td data-label="Median calls" data-field="median_calls">43</td><td data-label="Mean calls" data-field="mean_calls">88</td><td data-label="Hessians" data-field="hessian_calls">0</td><td data-label="FD calls" data-field="fd_calls">0</td><td data-label="Failures" data-field="failures">0 failed</td><td data-label="Runs" data-field="n">20</td></tr>
+   </tbody></table></div>
+   <p><a href="generated/suites/double-ended-saddle-search/birkholz-schlegel.html">Family tables, overall table, and performance profile</a>.</p>
    <h3>LJ38 double-ended saddle</h3>
    <div class="winner"><p class="winner-name">OPTIM · DNEB + hybrid eigenvector following</p><p class="winner-score"><small>PAR-2</small>131</p></div>
    <div class="bench-scroll">
@@ -95,6 +111,14 @@
    </tbody></table></div>
    <p class="bench-gaps">A run short of the full set stays off the ranked table.</p>
    <p><a href="generated/suites/globalopt/lj150.html">Family tables, overall table, and performance profile</a>.</p>
+   <h3>Lennard-Jones 55</h3>
+   <div class="winner"><p class="winner-name">GMIN (aac1548a8aec) · basin hopping</p><p class="winner-score"><small>PAR-2</small>14882</p></div>
+   <div class="bench-scroll">
+   <table data-board-table="headline" data-problem="globalopt/lj55">
+   <thead><tr><th>Row</th><th>Tuning</th><th>Family</th><th>Family rank</th><th>Unit</th><th>PAR-2</th><th>Cap</th><th>Published</th><th>Median calls</th><th>Mean calls</th><th>Hessians</th><th>FD calls</th><th>Failures</th><th>Runs</th></tr></thead><tbody>
+   <tr><td data-label="Row" data-field="label">GMIN (aac1548a8aec) · basin hopping</td><td data-label="Tuning" data-field="tuning">—</td><td data-label="Family" data-field="family">Basin hopping / global</td><td data-label="Family rank" data-field="family_rank">1</td><td data-label="Unit" data-field="unit">force calls</td><td data-label="PAR-2" data-field="par2_mean">14882</td><td data-label="Cap" data-field="cap">1000000</td><td data-label="Published" data-field="published">14882</td><td data-label="Median calls" data-field="median_calls">12764.5</td><td data-label="Mean calls" data-field="mean_calls">14882</td><td data-label="Hessians" data-field="hessian_calls">0</td><td data-label="FD calls" data-field="fd_calls">0</td><td data-label="Failures" data-field="failures">0 failed</td><td data-label="Runs" data-field="n">12</td></tr>
+   </tbody></table></div>
+   <p><a href="generated/suites/globalopt/lj55.html">Family tables, overall table, and performance profile</a>.</p>
    <h3>Lennard-Jones 75</h3>
    <div class="winner"><p class="winner-name">anneal (0.12.0 (recommended)) · recommended</p><p class="winner-score"><small>PAR-2</small>29713</p></div>
    <div class="bench-scroll">
@@ -113,6 +137,158 @@
    </tbody></table></div>
    <p class="bench-gaps">A run short of the full set stays off the ranked table.</p>
    <p><a href="generated/suites/globalopt/lj98.html">Family tables, overall table, and performance profile</a>.</p>
+   <h3>Morse 30 rho 14</h3>
+   <div class="winner"><p class="winner-name">anneal (0ef6ba4e39e7) · cluster preset</p><p class="winner-score"><small>PAR-2</small>295142</p></div>
+   <div class="bench-scroll">
+   <table data-board-table="headline" data-problem="globalopt/morse-m30r14">
+   <thead><tr><th>Row</th><th>Tuning</th><th>Family</th><th>Family rank</th><th>Unit</th><th>PAR-2</th><th>Cap</th><th>Published</th><th>Median calls</th><th>Mean calls</th><th>Hessians</th><th>FD calls</th><th>Failures</th><th>Runs</th></tr></thead><tbody>
+   <tr><td data-label="Row" data-field="label">anneal (0ef6ba4e39e7) · cluster preset</td><td data-label="Tuning" data-field="tuning">—</td><td data-label="Family" data-field="family">Basin hopping / global</td><td data-label="Family rank" data-field="family_rank">1</td><td data-label="Unit" data-field="unit">force calls</td><td data-label="PAR-2" data-field="par2_mean">295142</td><td data-label="Cap" data-field="cap">400000</td><td data-label="Published" data-field="published">194170</td><td data-label="Median calls" data-field="median_calls">208678</td><td data-label="Mean calls" data-field="mean_calls">194170</td><td data-label="Hessians" data-field="hessian_calls">0</td><td data-label="FD calls" data-field="fd_calls">0</td><td data-label="Failures" data-field="failures">2 failed, class not recorded</td><td data-label="Runs" data-field="n">12</td></tr>
+   </tbody></table></div>
+   <p><a href="generated/suites/globalopt/morse-m30r14.html">Family tables, overall table, and performance profile</a>.</p>
+   <h3>Morse 30 rho 6</h3>
+   <div class="winner"><p class="winner-name">anneal (0ef6ba4e39e7) · cluster preset</p><p class="winner-score"><small>PAR-2</small>14245</p></div>
+   <div class="bench-scroll">
+   <table data-board-table="headline" data-problem="globalopt/morse-m30r6">
+   <thead><tr><th>Row</th><th>Tuning</th><th>Family</th><th>Family rank</th><th>Unit</th><th>PAR-2</th><th>Cap</th><th>Published</th><th>Median calls</th><th>Mean calls</th><th>Hessians</th><th>FD calls</th><th>Failures</th><th>Runs</th></tr></thead><tbody>
+   <tr><td data-label="Row" data-field="label">anneal (0ef6ba4e39e7) · cluster preset</td><td data-label="Tuning" data-field="tuning">—</td><td data-label="Family" data-field="family">Basin hopping / global</td><td data-label="Family rank" data-field="family_rank">1</td><td data-label="Unit" data-field="unit">force calls</td><td data-label="PAR-2" data-field="par2_mean">14245</td><td data-label="Cap" data-field="cap">400000</td><td data-label="Published" data-field="published">14245</td><td data-label="Median calls" data-field="median_calls">5616.5</td><td data-label="Mean calls" data-field="mean_calls">14245</td><td data-label="Hessians" data-field="hessian_calls">0</td><td data-label="FD calls" data-field="fd_calls">0</td><td data-label="Failures" data-field="failures">0 failed</td><td data-label="Runs" data-field="n">12</td></tr>
+   </tbody></table></div>
+   <p><a href="generated/suites/globalopt/morse-m30r6.html">Family tables, overall table, and performance profile</a>.</p>
+   <h3>Morse 35 rho 6</h3>
+   <div class="winner"><p class="winner-name">anneal (morse6) · recommended reduced units</p><p class="winner-score"><small>PAR-2</small>133076</p></div>
+   <div class="bench-scroll">
+   <table data-board-table="headline" data-problem="globalopt/morse-m35r6">
+   <thead><tr><th>Row</th><th>Tuning</th><th>Family</th><th>Family rank</th><th>Unit</th><th>PAR-2</th><th>Cap</th><th>Published</th><th>Median calls</th><th>Mean calls</th><th>Hessians</th><th>FD calls</th><th>Failures</th><th>Runs</th></tr></thead><tbody>
+   <tr><td data-label="Row" data-field="label">anneal (morse6) · recommended reduced units</td><td data-label="Tuning" data-field="tuning">default</td><td data-label="Family" data-field="family">Basin hopping / global</td><td data-label="Family rank" data-field="family_rank">1</td><td data-label="Unit" data-field="unit">force calls</td><td data-label="PAR-2" data-field="par2_mean">133076</td><td data-label="Cap" data-field="cap">100000</td><td data-label="Published" data-field="published">21537</td><td data-label="Median calls" data-field="median_calls">13425</td><td data-label="Mean calls" data-field="mean_calls">21537</td><td data-label="Hessians" data-field="hessian_calls">0</td><td data-label="FD calls" data-field="fd_calls">0</td><td data-label="Failures" data-field="failures">10 failed, class not recorded</td><td data-label="Runs" data-field="n">16</td></tr>
+   </tbody></table></div>
+   <p><a href="generated/suites/globalopt/morse-m35r6.html">Family tables, overall table, and performance profile</a>.</p>
+   <h3>Morse 37 rho 6</h3>
+   <div class="winner"><p class="winner-name">anneal (morse6) · recommended reduced units</p><p class="winner-score"><small>PAR-2</small>78786.2</p></div>
+   <div class="bench-scroll">
+   <table data-board-table="headline" data-problem="globalopt/morse-m37r6">
+   <thead><tr><th>Row</th><th>Tuning</th><th>Family</th><th>Family rank</th><th>Unit</th><th>PAR-2</th><th>Cap</th><th>Published</th><th>Median calls</th><th>Mean calls</th><th>Hessians</th><th>FD calls</th><th>Failures</th><th>Runs</th></tr></thead><tbody>
+   <tr><td data-label="Row" data-field="label">anneal (morse6) · recommended reduced units</td><td data-label="Tuning" data-field="tuning">default</td><td data-label="Family" data-field="family">Basin hopping / global</td><td data-label="Family rank" data-field="family_rank">1</td><td data-label="Unit" data-field="unit">force calls</td><td data-label="PAR-2" data-field="par2_mean">78786.2</td><td data-label="Cap" data-field="cap">100000</td><td data-label="Published" data-field="published">23689</td><td data-label="Median calls" data-field="median_calls">17784</td><td data-label="Mean calls" data-field="mean_calls">23689</td><td data-label="Hessians" data-field="hessian_calls">0</td><td data-label="FD calls" data-field="fd_calls">0</td><td data-label="Failures" data-field="failures">5 failed, class not recorded</td><td data-label="Runs" data-field="n">16</td></tr>
+   </tbody></table></div>
+   <p><a href="generated/suites/globalopt/morse-m37r6.html">Family tables, overall table, and performance profile</a>.</p>
+   <h3>Morse 38 rho 14</h3>
+   <div class="winner"><p class="winner-name">anneal (0ef6ba4e39e7) · cluster preset</p><p class="winner-score"><small>PAR-2</small>17907</p></div>
+   <div class="bench-scroll">
+   <table data-board-table="headline" data-problem="globalopt/morse-m38r14">
+   <thead><tr><th>Row</th><th>Tuning</th><th>Family</th><th>Family rank</th><th>Unit</th><th>PAR-2</th><th>Cap</th><th>Published</th><th>Median calls</th><th>Mean calls</th><th>Hessians</th><th>FD calls</th><th>Failures</th><th>Runs</th></tr></thead><tbody>
+   <tr><td data-label="Row" data-field="label">anneal (0ef6ba4e39e7) · cluster preset</td><td data-label="Tuning" data-field="tuning">—</td><td data-label="Family" data-field="family">Basin hopping / global</td><td data-label="Family rank" data-field="family_rank">1</td><td data-label="Unit" data-field="unit">force calls</td><td data-label="PAR-2" data-field="par2_mean">17907</td><td data-label="Cap" data-field="cap">400000</td><td data-label="Published" data-field="published">17907</td><td data-label="Median calls" data-field="median_calls">17762.5</td><td data-label="Mean calls" data-field="mean_calls">17907</td><td data-label="Hessians" data-field="hessian_calls">0</td><td data-label="FD calls" data-field="fd_calls">0</td><td data-label="Failures" data-field="failures">0 failed</td><td data-label="Runs" data-field="n">12</td></tr>
+   </tbody></table></div>
+   <p><a href="generated/suites/globalopt/morse-m38r14.html">Family tables, overall table, and performance profile</a>.</p>
+   <h3>Morse 38 rho 6</h3>
+   <div class="winner"><p class="winner-name">anneal (0ef6ba4e39e7) · cluster preset</p><p class="winner-score"><small>PAR-2</small>478</p></div>
+   <div class="bench-scroll">
+   <table data-board-table="headline" data-problem="globalopt/morse-m38r6">
+   <thead><tr><th>Row</th><th>Tuning</th><th>Family</th><th>Family rank</th><th>Unit</th><th>PAR-2</th><th>Cap</th><th>Published</th><th>Median calls</th><th>Mean calls</th><th>Hessians</th><th>FD calls</th><th>Failures</th><th>Runs</th></tr></thead><tbody>
+   <tr><td data-label="Row" data-field="label">anneal (0ef6ba4e39e7) · cluster preset</td><td data-label="Tuning" data-field="tuning">—</td><td data-label="Family" data-field="family">Basin hopping / global</td><td data-label="Family rank" data-field="family_rank">1</td><td data-label="Unit" data-field="unit">force calls</td><td data-label="PAR-2" data-field="par2_mean">478</td><td data-label="Cap" data-field="cap">400000</td><td data-label="Published" data-field="published">478</td><td data-label="Median calls" data-field="median_calls">432.5</td><td data-label="Mean calls" data-field="mean_calls">478</td><td data-label="Hessians" data-field="hessian_calls">0</td><td data-label="FD calls" data-field="fd_calls">0</td><td data-label="Failures" data-field="failures">0 failed</td><td data-label="Runs" data-field="n">12</td></tr>
+   </tbody></table></div>
+   <p><a href="generated/suites/globalopt/morse-m38r6.html">Family tables, overall table, and performance profile</a>.</p>
+   <h3>Morse 43 rho 6</h3>
+   <div class="winner"><p class="winner-name">anneal (morse6) · recommended reduced units</p><p class="winner-score"><small>PAR-2</small>86793.5</p></div>
+   <div class="bench-scroll">
+   <table data-board-table="headline" data-problem="globalopt/morse-m43r6">
+   <thead><tr><th>Row</th><th>Tuning</th><th>Family</th><th>Family rank</th><th>Unit</th><th>PAR-2</th><th>Cap</th><th>Published</th><th>Median calls</th><th>Mean calls</th><th>Hessians</th><th>FD calls</th><th>Failures</th><th>Runs</th></tr></thead><tbody>
+   <tr><td data-label="Row" data-field="label">anneal (morse6) · recommended reduced units</td><td data-label="Tuning" data-field="tuning">default</td><td data-label="Family" data-field="family">Basin hopping / global</td><td data-label="Family rank" data-field="family_rank">1</td><td data-label="Unit" data-field="unit">force calls</td><td data-label="PAR-2" data-field="par2_mean">86793.5</td><td data-label="Cap" data-field="cap">100000</td><td data-label="Published" data-field="published">49058</td><td data-label="Median calls" data-field="median_calls">45283</td><td data-label="Mean calls" data-field="mean_calls">49058</td><td data-label="Hessians" data-field="hessian_calls">0</td><td data-label="FD calls" data-field="fd_calls">0</td><td data-label="Failures" data-field="failures">4 failed, class not recorded</td><td data-label="Runs" data-field="n">16</td></tr>
+   </tbody></table></div>
+   <p><a href="generated/suites/globalopt/morse-m43r6.html">Family tables, overall table, and performance profile</a>.</p>
+   <h3>Morse 44 rho 6</h3>
+   <div class="winner"><p class="winner-name">anneal (morse6) · recommended_for_pair</p><p class="winner-score"><small>PAR-2</small>81251.8</p></div>
+   <div class="bench-scroll">
+   <table data-board-table="headline" data-problem="globalopt/morse-m44r6">
+   <thead><tr><th>Row</th><th>Tuning</th><th>Family</th><th>Family rank</th><th>Unit</th><th>PAR-2</th><th>Cap</th><th>Published</th><th>Median calls</th><th>Mean calls</th><th>Hessians</th><th>FD calls</th><th>Failures</th><th>Runs</th></tr></thead><tbody>
+   <tr><td data-label="Row" data-field="label">anneal (morse6) · recommended_for_pair</td><td data-label="Tuning" data-field="tuning">pair length scale</td><td data-label="Family" data-field="family">Basin hopping / global</td><td data-label="Family rank" data-field="family_rank">1</td><td data-label="Unit" data-field="unit">force calls</td><td data-label="PAR-2" data-field="par2_mean">81251.8</td><td data-label="Cap" data-field="cap">100000</td><td data-label="Published" data-field="published">41669</td><td data-label="Median calls" data-field="median_calls">42521</td><td data-label="Mean calls" data-field="mean_calls">41669</td><td data-label="Hessians" data-field="hessian_calls">0</td><td data-label="FD calls" data-field="fd_calls">0</td><td data-label="Failures" data-field="failures">4 failed, class not recorded</td><td data-label="Runs" data-field="n">16</td></tr>
+   </tbody></table></div>
+   <p><a href="generated/suites/globalopt/morse-m44r6.html">Family tables, overall table, and performance profile</a>.</p>
+   <h3>Morse 55 rho 14</h3>
+   <div class="winner"><p class="winner-name">anneal (0ef6ba4e39e7) · cluster preset</p><p class="winner-score"><small>PAR-2</small>1.08699e+06</p></div>
+   <div class="bench-scroll">
+   <table data-board-table="headline" data-problem="globalopt/morse-m55r14">
+   <thead><tr><th>Row</th><th>Tuning</th><th>Family</th><th>Family rank</th><th>Unit</th><th>PAR-2</th><th>Cap</th><th>Published</th><th>Median calls</th><th>Mean calls</th><th>Hessians</th><th>FD calls</th><th>Failures</th><th>Runs</th></tr></thead><tbody>
+   <tr><td data-label="Row" data-field="label">anneal (0ef6ba4e39e7) · cluster preset</td><td data-label="Tuning" data-field="tuning">—</td><td data-label="Family" data-field="family">Basin hopping / global</td><td data-label="Family rank" data-field="family_rank">1</td><td data-label="Unit" data-field="unit">force calls</td><td data-label="PAR-2" data-field="par2_mean">1.08699e+06</td><td data-label="Cap" data-field="cap">1000000</td><td data-label="Published" data-field="published">434840</td><td data-label="Median calls" data-field="median_calls">428228</td><td data-label="Mean calls" data-field="mean_calls">434840</td><td data-label="Hessians" data-field="hessian_calls">0</td><td data-label="FD calls" data-field="fd_calls">0</td><td data-label="Failures" data-field="failures">5 failed, class not recorded</td><td data-label="Runs" data-field="n">12</td></tr>
+   </tbody></table></div>
+   <p><a href="generated/suites/globalopt/morse-m55r14.html">Family tables, overall table, and performance profile</a>.</p>
+   <h3>Morse 55 rho 6</h3>
+   <div class="winner"><p class="winner-name">anneal (morse-panel) · cluster preset</p><p class="winner-score"><small>PAR-2</small>234</p></div>
+   <div class="bench-scroll">
+   <table data-board-table="headline" data-problem="globalopt/morse-m55r6">
+   <thead><tr><th>Row</th><th>Tuning</th><th>Family</th><th>Family rank</th><th>Unit</th><th>PAR-2</th><th>Cap</th><th>Published</th><th>Median calls</th><th>Mean calls</th><th>Hessians</th><th>FD calls</th><th>Failures</th><th>Runs</th></tr></thead><tbody>
+   <tr><td data-label="Row" data-field="label">anneal (morse-panel) · cluster preset</td><td data-label="Tuning" data-field="tuning">—</td><td data-label="Family" data-field="family">Basin hopping / global</td><td data-label="Family rank" data-field="family_rank">1</td><td data-label="Unit" data-field="unit">force calls</td><td data-label="PAR-2" data-field="par2_mean">234</td><td data-label="Cap" data-field="cap">1000000</td><td data-label="Published" data-field="published">234</td><td data-label="Median calls" data-field="median_calls">233.5</td><td data-label="Mean calls" data-field="mean_calls">234</td><td data-label="Hessians" data-field="hessian_calls">0</td><td data-label="FD calls" data-field="fd_calls">0</td><td data-label="Failures" data-field="failures">0 failed</td><td data-label="Runs" data-field="n">12</td></tr>
+   </tbody></table></div>
+   <p><a href="generated/suites/globalopt/morse-m55r6.html">Family tables, overall table, and performance profile</a>.</p>
+   <h3>Morse 60 rho 6</h3>
+   <div class="winner"><p class="winner-name">anneal (morse6) · recommended_for_pair</p><p class="winner-score"><small>PAR-2</small>58367.4</p></div>
+   <div class="bench-scroll">
+   <table data-board-table="headline" data-problem="globalopt/morse-m60r6">
+   <thead><tr><th>Row</th><th>Tuning</th><th>Family</th><th>Family rank</th><th>Unit</th><th>PAR-2</th><th>Cap</th><th>Published</th><th>Median calls</th><th>Mean calls</th><th>Hessians</th><th>FD calls</th><th>Failures</th><th>Runs</th></tr></thead><tbody>
+   <tr><td data-label="Row" data-field="label">anneal (morse6) · recommended_for_pair</td><td data-label="Tuning" data-field="tuning">pair length scale</td><td data-label="Family" data-field="family">Basin hopping / global</td><td data-label="Family rank" data-field="family_rank">1</td><td data-label="Unit" data-field="unit">force calls</td><td data-label="PAR-2" data-field="par2_mean">58367.4</td><td data-label="Cap" data-field="cap">100000</td><td data-label="Published" data-field="published">25683</td><td data-label="Median calls" data-field="median_calls">31221</td><td data-label="Mean calls" data-field="mean_calls">25683</td><td data-label="Hessians" data-field="hessian_calls">0</td><td data-label="FD calls" data-field="fd_calls">0</td><td data-label="Failures" data-field="failures">3 failed, class not recorded</td><td data-label="Runs" data-field="n">16</td></tr>
+   </tbody></table></div>
+   <p><a href="generated/suites/globalopt/morse-m60r6.html">Family tables, overall table, and performance profile</a>.</p>
+   <h3>Morse 70 rho 10</h3>
+   <div class="winner"><p class="winner-name">anneal (morse-panel) · cluster preset</p><p class="winner-score"><small>PAR-2</small>1.7808e+06</p></div>
+   <div class="bench-scroll">
+   <table data-board-table="headline" data-problem="globalopt/morse-m70r10">
+   <thead><tr><th>Row</th><th>Tuning</th><th>Family</th><th>Family rank</th><th>Unit</th><th>PAR-2</th><th>Cap</th><th>Published</th><th>Median calls</th><th>Mean calls</th><th>Hessians</th><th>FD calls</th><th>Failures</th><th>Runs</th></tr></thead><tbody>
+   <tr><td data-label="Row" data-field="label">anneal (morse-panel) · cluster preset</td><td data-label="Tuning" data-field="tuning">—</td><td data-label="Family" data-field="family">Basin hopping / global</td><td data-label="Family rank" data-field="family_rank">1</td><td data-label="Unit" data-field="unit">force calls</td><td data-label="PAR-2" data-field="par2_mean">1.7808e+06</td><td data-label="Cap" data-field="cap">1000000</td><td data-label="Published" data-field="published">684814</td><td data-label="Median calls" data-field="median_calls">684814</td><td data-label="Mean calls" data-field="mean_calls">684814</td><td data-label="Hessians" data-field="hessian_calls">0</td><td data-label="FD calls" data-field="fd_calls">0</td><td data-label="Failures" data-field="failures">10 failed, class not recorded</td><td data-label="Runs" data-field="n">12</td></tr>
+   </tbody></table></div>
+   <p><a href="generated/suites/globalopt/morse-m70r10.html">Family tables, overall table, and performance profile</a>.</p>
+   <h3>Morse 70 rho 14</h3>
+   <div class="winner"><p class="winner-name">anneal (morse-panel) · cluster preset</p><p class="winner-score"><small>PAR-2</small>1.69277e+06</p></div>
+   <div class="bench-scroll">
+   <table data-board-table="headline" data-problem="globalopt/morse-m70r14">
+   <thead><tr><th>Row</th><th>Tuning</th><th>Family</th><th>Family rank</th><th>Unit</th><th>PAR-2</th><th>Cap</th><th>Published</th><th>Median calls</th><th>Mean calls</th><th>Hessians</th><th>FD calls</th><th>Failures</th><th>Runs</th></tr></thead><tbody>
+   <tr><td data-label="Row" data-field="label">anneal (morse-panel) · cluster preset</td><td data-label="Tuning" data-field="tuning">—</td><td data-label="Family" data-field="family">Basin hopping / global</td><td data-label="Family rank" data-field="family_rank">1</td><td data-label="Unit" data-field="unit">force calls</td><td data-label="PAR-2" data-field="par2_mean">1.69277e+06</td><td data-label="Cap" data-field="cap">1000000</td><td data-label="Published" data-field="published">771080</td><td data-label="Median calls" data-field="median_calls">699262</td><td data-label="Mean calls" data-field="mean_calls">771080</td><td data-label="Hessians" data-field="hessian_calls">0</td><td data-label="FD calls" data-field="fd_calls">0</td><td data-label="Failures" data-field="failures">9 failed, class not recorded</td><td data-label="Runs" data-field="n">12</td></tr>
+   </tbody></table></div>
+   <p><a href="generated/suites/globalopt/morse-m70r14.html">Family tables, overall table, and performance profile</a>.</p>
+   <h3>Morse 70 rho 3</h3>
+   <div class="winner"><p class="winner-name">GMIN (aac1548a8aec) · basin hopping</p><p class="winner-score"><small>PAR-2</small>252422</p></div>
+   <div class="bench-scroll">
+   <table data-board-table="headline" data-problem="globalopt/morse-m70r3">
+   <thead><tr><th>Row</th><th>Tuning</th><th>Family</th><th>Family rank</th><th>Unit</th><th>PAR-2</th><th>Cap</th><th>Published</th><th>Median calls</th><th>Mean calls</th><th>Hessians</th><th>FD calls</th><th>Failures</th><th>Runs</th></tr></thead><tbody>
+   <tr><td data-label="Row" data-field="label">GMIN (aac1548a8aec) · basin hopping</td><td data-label="Tuning" data-field="tuning">—</td><td data-label="Family" data-field="family">Basin hopping / global</td><td data-label="Family rank" data-field="family_rank">1</td><td data-label="Unit" data-field="unit">force calls</td><td data-label="PAR-2" data-field="par2_mean">252422</td><td data-label="Cap" data-field="cap">1000000</td><td data-label="Published" data-field="published">252422</td><td data-label="Median calls" data-field="median_calls">205472</td><td data-label="Mean calls" data-field="mean_calls">252422</td><td data-label="Hessians" data-field="hessian_calls">0</td><td data-label="FD calls" data-field="fd_calls">0</td><td data-label="Failures" data-field="failures">0 failed</td><td data-label="Runs" data-field="n">12</td></tr>
+   </tbody></table></div>
+   <p><a href="generated/suites/globalopt/morse-m70r3.html">Family tables, overall table, and performance profile</a>.</p>
+   <h3>Morse 70 rho 6</h3>
+   <div class="winner"><p class="winner-name">GMIN (aac1548a8aec) · basin hopping</p><p class="winner-score"><small>PAR-2</small>412520</p></div>
+   <div class="bench-scroll">
+   <table data-board-table="headline" data-problem="globalopt/morse-m70r6">
+   <thead><tr><th>Row</th><th>Tuning</th><th>Family</th><th>Family rank</th><th>Unit</th><th>PAR-2</th><th>Cap</th><th>Published</th><th>Median calls</th><th>Mean calls</th><th>Hessians</th><th>FD calls</th><th>Failures</th><th>Runs</th></tr></thead><tbody>
+   <tr><td data-label="Row" data-field="label">GMIN (aac1548a8aec) · basin hopping</td><td data-label="Tuning" data-field="tuning">—</td><td data-label="Family" data-field="family">Basin hopping / global</td><td data-label="Family rank" data-field="family_rank">1</td><td data-label="Unit" data-field="unit">force calls</td><td data-label="PAR-2" data-field="par2_mean">412520</td><td data-label="Cap" data-field="cap">1000000</td><td data-label="Published" data-field="published">268204</td><td data-label="Median calls" data-field="median_calls">191490</td><td data-label="Mean calls" data-field="mean_calls">268204</td><td data-label="Hessians" data-field="hessian_calls">0</td><td data-label="FD calls" data-field="fd_calls">0</td><td data-label="Failures" data-field="failures">1 failed, class not recorded</td><td data-label="Runs" data-field="n">12</td></tr>
+   </tbody></table></div>
+   <p><a href="generated/suites/globalopt/morse-m70r6.html">Family tables, overall table, and performance profile</a>.</p>
+   <h3>Morse 80 rho 10</h3>
+   <div class="winner"><p class="winner-name">anneal (morse-panel) · cluster preset</p><p class="winner-score"><small>PAR-2</small>6.97112e+06</p></div>
+   <div class="bench-scroll">
+   <table data-board-table="headline" data-problem="globalopt/morse-m80r10">
+   <thead><tr><th>Row</th><th>Tuning</th><th>Family</th><th>Family rank</th><th>Unit</th><th>PAR-2</th><th>Cap</th><th>Published</th><th>Median calls</th><th>Mean calls</th><th>Hessians</th><th>FD calls</th><th>Failures</th><th>Runs</th></tr></thead><tbody>
+   <tr><td data-label="Row" data-field="label">anneal (morse-panel) · cluster preset</td><td data-label="Tuning" data-field="tuning">—</td><td data-label="Family" data-field="family">Basin hopping / global</td><td data-label="Family rank" data-field="family_rank">1</td><td data-label="Unit" data-field="unit">force calls</td><td data-label="PAR-2" data-field="par2_mean">6.97112e+06</td><td data-label="Cap" data-field="cap">4000000</td><td data-label="Published" data-field="published">1.82672e+06</td><td data-label="Median calls" data-field="median_calls">1.82672e+06</td><td data-label="Mean calls" data-field="mean_calls">1.82672e+06</td><td data-label="Hessians" data-field="hessian_calls">0</td><td data-label="FD calls" data-field="fd_calls">0</td><td data-label="Failures" data-field="failures">10 failed, class not recorded</td><td data-label="Runs" data-field="n">12</td></tr>
+   </tbody></table></div>
+   <p><a href="generated/suites/globalopt/morse-m80r10.html">Family tables, overall table, and performance profile</a>.</p>
+   <h3>Morse 80 rho 14</h3>
+   <div class="winner"><p class="winner-name">anneal (0.12.0) · cluster preset</p><p class="winner-score"><small>PAR-2</small>2.92289e+06</p></div>
+   <div class="bench-scroll">
+   <table data-board-table="headline" data-problem="globalopt/morse-m80r14">
+   <thead><tr><th>Row</th><th>Tuning</th><th>Family</th><th>Family rank</th><th>Unit</th><th>PAR-2</th><th>Cap</th><th>Published</th><th>Median calls</th><th>Mean calls</th><th>Hessians</th><th>FD calls</th><th>Failures</th><th>Runs</th></tr></thead><tbody>
+   <tr><td data-label="Row" data-field="label">anneal (0.12.0) · cluster preset</td><td data-label="Tuning" data-field="tuning">—</td><td data-label="Family" data-field="family">Basin hopping / global</td><td data-label="Family rank" data-field="family_rank">1</td><td data-label="Unit" data-field="unit">force calls</td><td data-label="PAR-2" data-field="par2_mean">2.92289e+06</td><td data-label="Cap" data-field="cap">4000000</td><td data-label="Published" data-field="published">1.23052e+06</td><td data-label="Median calls" data-field="median_calls">1.01213e+06</td><td data-label="Mean calls" data-field="mean_calls">1.23052e+06</td><td data-label="Hessians" data-field="hessian_calls">0</td><td data-label="FD calls" data-field="fd_calls">0</td><td data-label="Failures" data-field="failures">3 failed, class not recorded</td><td data-label="Runs" data-field="n">12</td></tr>
+   </tbody></table></div>
+   <p><a href="generated/suites/globalopt/morse-m80r14.html">Family tables, overall table, and performance profile</a>.</p>
+   <h3>Morse 80 rho 3</h3>
+   <div class="winner"><p class="winner-name">GMIN (aac1548a8aec) · basin hopping</p><p class="winner-score"><small>PAR-2</small>184428</p></div>
+   <div class="bench-scroll">
+   <table data-board-table="headline" data-problem="globalopt/morse-m80r3">
+   <thead><tr><th>Row</th><th>Tuning</th><th>Family</th><th>Family rank</th><th>Unit</th><th>PAR-2</th><th>Cap</th><th>Published</th><th>Median calls</th><th>Mean calls</th><th>Hessians</th><th>FD calls</th><th>Failures</th><th>Runs</th></tr></thead><tbody>
+   <tr><td data-label="Row" data-field="label">GMIN (aac1548a8aec) · basin hopping</td><td data-label="Tuning" data-field="tuning">—</td><td data-label="Family" data-field="family">Basin hopping / global</td><td data-label="Family rank" data-field="family_rank">1</td><td data-label="Unit" data-field="unit">force calls</td><td data-label="PAR-2" data-field="par2_mean">184428</td><td data-label="Cap" data-field="cap">4000000</td><td data-label="Published" data-field="published">184428</td><td data-label="Median calls" data-field="median_calls">114618</td><td data-label="Mean calls" data-field="mean_calls">184428</td><td data-label="Hessians" data-field="hessian_calls">0</td><td data-label="FD calls" data-field="fd_calls">0</td><td data-label="Failures" data-field="failures">0 failed</td><td data-label="Runs" data-field="n">12</td></tr>
+   </tbody></table></div>
+   <p><a href="generated/suites/globalopt/morse-m80r3.html">Family tables, overall table, and performance profile</a>.</p>
+   <h3>Morse 80 rho 6</h3>
+   <div class="winner"><p class="winner-name">GMIN (aac1548a8aec) · basin hopping</p><p class="winner-score"><small>PAR-2</small>402871</p></div>
+   <div class="bench-scroll">
+   <table data-board-table="headline" data-problem="globalopt/morse-m80r6">
+   <thead><tr><th>Row</th><th>Tuning</th><th>Family</th><th>Family rank</th><th>Unit</th><th>PAR-2</th><th>Cap</th><th>Published</th><th>Median calls</th><th>Mean calls</th><th>Hessians</th><th>FD calls</th><th>Failures</th><th>Runs</th></tr></thead><tbody>
+   <tr><td data-label="Row" data-field="label">GMIN (aac1548a8aec) · basin hopping</td><td data-label="Tuning" data-field="tuning">gmin panel</td><td data-label="Family" data-field="family">Basin hopping / global</td><td data-label="Family rank" data-field="family_rank">1</td><td data-label="Unit" data-field="unit">force calls</td><td data-label="PAR-2" data-field="par2_mean">402871</td><td data-label="Cap" data-field="cap">4000000</td><td data-label="Published" data-field="published">402871</td><td data-label="Median calls" data-field="median_calls">268934</td><td data-label="Mean calls" data-field="mean_calls">402871</td><td data-label="Hessians" data-field="hessian_calls">0</td><td data-label="FD calls" data-field="fd_calls">0</td><td data-label="Failures" data-field="failures">0 failed</td><td data-label="Runs" data-field="n">12</td></tr>
+   </tbody></table></div>
+   <p><a href="generated/suites/globalopt/morse-m80r6.html">Family tables, overall table, and performance profile</a>.</p>
    <h3>TIP4P 10</h3>
    <div class="winner"><p class="winner-name">GMIN · linear temperature basin-paving</p><p class="winner-score"><small>PAR-2</small>16099</p></div>
    <div class="bench-scroll">
@@ -147,7 +323,7 @@
    <thead><tr><th>Row</th><th>Tuning</th><th>Family</th><th>Family rank</th><th>Unit</th><th>PAR-2</th><th>Cap</th><th>Published</th><th>Median calls</th><th>Mean calls</th><th>Hessians</th><th>FD calls</th><th>Failures</th><th>Runs</th></tr></thead><tbody>
    <tr><td data-label="Row" data-field="label">rgsaddle (0.2.2) · Lanczos</td><td data-label="Tuning" data-field="tuning">default</td><td data-label="Family" data-field="family">Minimum mode</td><td data-label="Family rank" data-field="family_rank">1</td><td data-label="Unit" data-field="unit">force calls</td><td data-label="PAR-2" data-field="par2_mean">17.585</td><td data-label="Cap" data-field="cap">10000</td><td data-label="Published" data-field="published"></td><td data-label="Median calls" data-field="median_calls">17</td><td data-label="Mean calls" data-field="mean_calls">17.585</td><td data-label="Hessians" data-field="hessian_calls">0</td><td data-label="FD calls" data-field="fd_calls">0</td><td data-label="Failures" data-field="failures">crash 0, divergence 0, cap 0, wrong_stationary 0</td><td data-label="Runs" data-field="n">200</td></tr>
    </tbody></table></div>
-   <p class="bench-gaps">A run short of the full set stays off the ranked table.</p>
+   <p class="bench-gaps">A run short of the full set stays off the ranked table.</p><p class="bench-gaps">Files with no per-start harness record stay off the ranked table.</p>
    <p><a href="generated/suites/lowest-eigenvector/lj38.html">Family tables, overall table, and performance profile</a>.</p>
    <h2 id="suite-tsopt">Transition state optimization</h2>
    <h3>H2 dissociation on a fixed Cu substrate</h3>
@@ -176,6 +352,22 @@
    </tbody></table></div>
    <p class="bench-gaps">eOn rows are not yet on the harness counter.</p><p class="bench-gaps">A run short of the full set stays off the ranked table.</p><p class="bench-gaps">Files with no per-start harness record stay off the ranked table.</p>
    <p><a href="generated/suites/tsopt/pt-island.html">Family tables, overall table, and performance profile</a>.</p>
+   <h3>Small-molecule saddles, doublets</h3>
+   <div class="winner"><p class="winner-name">Sella (29e059e5230e) · sella order 1</p><p class="winner-score"><small>PAR-2</small>32</p></div>
+   <div class="bench-scroll">
+   <table data-board-table="headline" data-problem="tsopt/small-molecules-doublets">
+   <thead><tr><th>Row</th><th>Tuning</th><th>Family</th><th>Family rank</th><th>Unit</th><th>PAR-2</th><th>Cap</th><th>Published</th><th>Median calls</th><th>Mean calls</th><th>Hessians</th><th>FD calls</th><th>Failures</th><th>Runs</th></tr></thead><tbody>
+   <tr><td data-label="Row" data-field="label">Sella (29e059e5230e) · sella order 1</td><td data-label="Tuning" data-field="tuning">—</td><td data-label="Family" data-field="family">Single-ended saddle</td><td data-label="Family rank" data-field="family_rank">1</td><td data-label="Unit" data-field="unit">force calls</td><td data-label="PAR-2" data-field="par2_mean">32</td><td data-label="Cap" data-field="cap">10000</td><td data-label="Published" data-field="published">32</td><td data-label="Median calls" data-field="median_calls">27</td><td data-label="Mean calls" data-field="mean_calls">32</td><td data-label="Hessians" data-field="hessian_calls">0</td><td data-label="FD calls" data-field="fd_calls">0</td><td data-label="Failures" data-field="failures">0 failed</td><td data-label="Runs" data-field="n">235</td></tr>
+   </tbody></table></div>
+   <p><a href="generated/suites/tsopt/small-molecules-doublets.html">Family tables, overall table, and performance profile</a>.</p>
+   <h3>Small-molecule saddles, singlets</h3>
+   <div class="winner"><p class="winner-name">Sella (29e059e5230e) · sella order 1</p><p class="winner-score"><small>PAR-2</small>193.619</p></div>
+   <div class="bench-scroll">
+   <table data-board-table="headline" data-problem="tsopt/small-molecules-singlets">
+   <thead><tr><th>Row</th><th>Tuning</th><th>Family</th><th>Family rank</th><th>Unit</th><th>PAR-2</th><th>Cap</th><th>Published</th><th>Median calls</th><th>Mean calls</th><th>Hessians</th><th>FD calls</th><th>Failures</th><th>Runs</th></tr></thead><tbody>
+   <tr><td data-label="Row" data-field="label">Sella (29e059e5230e) · sella order 1</td><td data-label="Tuning" data-field="tuning">—</td><td data-label="Family" data-field="family">Single-ended saddle</td><td data-label="Family rank" data-field="family_rank">1</td><td data-label="Unit" data-field="unit">force calls</td><td data-label="PAR-2" data-field="par2_mean">193.619</td><td data-label="Cap" data-field="cap">10000</td><td data-label="Published" data-field="published">43</td><td data-label="Median calls" data-field="median_calls">39</td><td data-label="Mean calls" data-field="mean_calls">43</td><td data-label="Hessians" data-field="hessian_calls">0</td><td data-label="FD calls" data-field="fd_calls">0</td><td data-label="Failures" data-field="failures">2 failed, class not recorded</td><td data-label="Runs" data-field="n">265</td></tr>
+   </tbody></table></div>
+   <p><a href="generated/suites/tsopt/small-molecules-singlets.html">Family tables, overall table, and performance profile</a>.</p>
    <h2 id="suite-mlopt">Machine learning optimization</h2>
    <h3>Ethene</h3>
    <div class="winner"><p class="winner-name">PyAMFF (0.1.0-beta) · Rprop</p><p class="winner-score"><small>PAR-2</small>191.02</p></div>

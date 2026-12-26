@@ -1,11 +1,17 @@
 # Method families
 
 A ranked row is one code, one version, and one stock method or preset.
-The version is the recorded version string. A develop pin keeps the short
-commit in that string, so the label is `eOn (develop 500350d9) · Lanczos improved`.
-A release is `TSASE (1.0) · CI-NEB`. Two methods of one code are two rows.
-Two versions of one method are two rows. An archived score uses the same
-key and sits in the same tables.
+The version is the recorded version string.
+A develop pin keeps the short commit in that string, so the label is
+`eOn (develop 500350d9) · Lanczos improved`.
+A release is `TSASE (1.0) · CI-NEB`.
+When two ranked rows of one problem share a label and a tuning word, the
+label names the library build or the differing setting.
+A label that is still shared names the asv run.
+When that run is also shared, the rows take a series number.
+Two methods of one code are two rows.
+Two versions of one method are two rows.
+An archived score uses the same key and sits in the same tables.
 
 The third key is the method when the row names one, and the preset when
 the row names a preset. A `method` value that is a parameter record is

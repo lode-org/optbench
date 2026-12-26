@@ -23,14 +23,18 @@ def test_pele_templates_cover_the_minimization_problems():
         for row in list_templates(ROOT)
         if str(row["id"]).startswith("pele/") and str(row.get("problem", "")).startswith("minimization/")
     ]
-    assert len(found) == 8
+    assert len(found) == 9
     seen = set()
     for template in found:
         assert template["engine"] == "pele"
         assert template["commit"] == PELE_COMMIT
         assert template["code_version"] == PELE_VERSION
         assert template["code"] == "pele"
-        assert template["tuning"] == "default"
+        if template["id"] == "pele/lj38-lbfgs-m100":
+            assert template["tuning"] == "tuned"
+            assert template["pele"]["M"] == 100
+        else:
+            assert template["tuning"] == "default"
         problem = resolve_problem(ROOT, template["problem"])
         _check_stop(problem, template)
         method = template["pele"]["method"]

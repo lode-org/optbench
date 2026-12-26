@@ -76,15 +76,48 @@ def test_lj38_2ts_ranks_each_eon_method_and_keeps_tsase_split():
     assert rank_violations(document) == []
 
 
-def test_tuned_and_short_rows_stay_off_the_rank():
+def test_short_rows_stay_off_the_rank_and_tuned_rows_keep_their_tuning():
     document = _document()
+    tuned = 0
     for problem in document["problems"].values():
         for row in problem["ranked"]:
             assert row["short"] is False
-            tuning = str(row.get("tuning") or row.get("profile") or "").lower()
-            assert tuning != "tuned"
-            template = str(row.get("template") or "")
-            assert not template.endswith("-tuned")
             assert "ranked false" not in str(row.get("short_reason") or "")
-    withheld = document["withheld"]
-    assert not any(str(row.get("template") or "").endswith("-tuned") for row in withheld)
+            template = str(row.get("template") or "")
+            tuning = str(row.get("tuning") or row.get("profile") or "").lower()
+            if template.endswith("-tuned"):
+                assert tuning and tuning != "default"
+                tuned += 1
+    assert tuned > 0
+
+
+def test_band_and_dimer_in_the_double_ended_suite_is_connect():
+    assert family_of("band and dimer", suite="double-ended-saddle-search") == "connect"
+    method = "band and dimer linalg_mode=default"
+    assert family_of(method, suite="double-ended-saddle-search") == "connect"
+    assert family_of("dimer", suite="double-ended-saddle-search") == "min-mode"
+
+
+def test_distinct_gmin_panel_rows_stay_apart():
+    from optbench import board
+
+    problems = board.load_all(ROOT / "problems")
+    registry = board._registry(ROOT)
+    kept: dict[str, list[tuple[str, float | None]]] = {}
+    for ident in ("globalopt/morse-m55r6", "globalopt/morse-m80r6", "globalopt/morse-m55r14"):
+        full_n = {ident: board.stated_full_n(ROOT, problems[ident])}
+        rows = [
+            row
+            for row in board._archive_rows(ROOT, problems, registry, full_n)
+            if row["problem"] == ident
+        ]
+        for row in rows:
+            board._annotate_row(row, problems[ident], registry)
+        kept[ident] = sorted(
+            (row["tuning"], row["published"])
+            for row in board._collapse_methods(rows)
+            if row["code"] == "GMIN"
+        )
+    assert kept["globalopt/morse-m55r6"] == [("", 33521.0), ("gmin panel", 40697.0)]
+    assert kept["globalopt/morse-m80r6"] == [("", 405411.0), ("gmin panel", 402871.0)]
+    assert len(kept["globalopt/morse-m55r14"]) == 1

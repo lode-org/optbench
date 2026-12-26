@@ -146,7 +146,16 @@ def profile_svg(problem: dict) -> str:
     if hi <= lo:
         return ""
     area = profile.get("area_log10") or {}
-    labels = sorted(rho, key=lambda label: (-float(area.get(label) or 0.0), label.lower()))
+    from .board import published_number
+
+    # Ten published figures. A later bit must not swap two tied curves.
+    labels = sorted(
+        rho,
+        key=lambda label: (
+            -published_number(float(area.get(label) or 0.0)),
+            label.lower(),
+        ),
+    )
     highlight = labels[:PALETTE_SIZE]
     muted = [label for label in labels if label not in highlight]
     width, height = 640, 268

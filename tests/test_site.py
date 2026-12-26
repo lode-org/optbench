@@ -16,6 +16,15 @@ from optbench.site_check import check_site
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def test_small_molecule_atom_counts_span_the_stored_set():
+    from optbench.problems import load_all
+    from optbench.site_pages import atom_text
+
+    problems = load_all(ROOT / "problems")
+    assert atom_text(problems["tsopt/small-molecules-singlets"], ROOT) == "8-24"
+    assert atom_text(problems["tsopt/small-molecules-doublets"], ROOT) == "7-25"
+
+
 def test_a_verification_link_is_rendered_only_when_set():
     from optbench.site_pages import success_note
 
@@ -258,13 +267,17 @@ def test_rendered_pages_use_the_board_rank(site: Path):
         encoding="utf-8"
     )
     assert 'data-board-table="ranked" data-problem="saddle-search/pt-island"' in saddle
-    assert "rgsaddle/saddle-dimer-rotskip-tuned" not in saddle
+    assert 'data-field="label">rgsaddle (0.2.2) · Dimer rotation-skip L-BFGS<' in saddle
     saddle_templates = [
         str(row.get("template") or "")
         for row in document["problems"]["saddle-search/pt-island"]["ranked"]
     ]
     assert any(saddle_templates)
-    assert all(not item.endswith("-tuned") for item in saddle_templates)
+    assert all(
+        str(row.get("tuning") or "") != "default"
+        for row in document["problems"]["saddle-search/pt-island"]["ranked"]
+        if str(row.get("template") or "").endswith("-tuned")
+    )
     assert "No full harness row." not in saddle
     entries = [row.get("entry") for row in document.get("client_counter", [])]
     entries.extend(
@@ -432,3 +445,68 @@ def test_leaderboard_shows_stored_calls_and_a_blank_median():
     assert cell(rows[0], "PAR-2") == "29.0769"
     assert "Eon svn" in rows[1]
     assert cell(rows[1], "Median") == "—"
+
+
+def test_code_page_check_uses_the_tuning_cell():
+    from optbench.board import ranked_cells
+    from optbench.families import tuning_text
+    from optbench.site_check import _cell_map, _check_code_rows, _parse_tables
+
+    label = "GMIN (aac1548a8aec) · basin hopping"
+    cheaper = {
+        "label": label,
+        "tuning": "",
+        "origin": "archive",
+        "family": "global",
+        "family_rank": 6,
+        "unit": "force calls",
+        "par2_mean": 33521,
+        "cap": 1000000,
+        "published": 33521,
+        "median_calls": 27461.5,
+        "mean_calls": 33521,
+        "hessian_calls": 0,
+        "fd_calls": 0,
+        "nfailed": 0,
+        "n": 12,
+    }
+    panel = dict(cheaper)
+    panel.update(
+        tuning="gmin panel",
+        family_rank=7,
+        par2_mean=40697,
+        published=40697,
+        median_calls=37047.5,
+        mean_calls=40697,
+    )
+    document = {"problems": {"globalopt/morse-m55r6": {"ranked": [cheaper, panel]}}}
+
+    def page_row(board_row: dict) -> dict:
+        cells = [
+            {"attrs": {"data-field": field}, "text": value}
+            for field, value in ranked_cells(board_row, False)
+        ]
+        return {
+            "attrs": {"data-problem": "globalopt/morse-m55r6", "data-label": label},
+            "cells": cells,
+        }
+
+    assert _check_code_rows("page", {"rows": [page_row(panel), page_row(cheaper)]}, document) == []
+
+    text = (ROOT / "docs/orgmode/generated/codes/gmin.org").read_text(encoding="utf-8")
+    tables = [
+        item for item in _parse_tables(text) if item["attrs"].get("data-board-table") == "code-rows"
+    ]
+    found: dict[str, list[tuple[str, str]]] = {}
+    for table in tables:
+        for row in table["rows"]:
+            problem = row["attrs"].get("data-problem", "")
+            cells = _cell_map(row)
+            wanted = problem in {"globalopt/morse-m55r6", "globalopt/morse-m80r6"}
+            if wanted and cells.get("label") == label:
+                found.setdefault(problem, []).append(
+                    (cells.get("tuning", ""), cells.get("published", ""))
+                )
+    blank = tuning_text({})
+    assert sorted(found["globalopt/morse-m55r6"]) == [("gmin panel", "40697"), (blank, "33521")]
+    assert sorted(found["globalopt/morse-m80r6"]) == [("gmin panel", "402871"), (blank, "405411")]

@@ -266,6 +266,14 @@ The LJ38 minimization templates name `ljcluster` or `lj_cluster`. They do not pa
 
 ## The two boards
 
+`oracle/published.jsonl` holds the published molecular rows.
+Those rows cover the small-molecule saddles.
+They also cover the Baker-Chan and Birkholz-Schlegel reactions.
+They also cover LJ55 and the Cambridge Morse clusters.
+`python -m optbench.published` rebuilds it from `archive/published`.
+The rank averages every start.
+An unfinished start counts as twice the cap.
+
 `oracle/entries.jsonl` holds every `benchmark.dat` from branch `main` of <https://gitlab.com/optbench/optbench> at commit `0f26b796`. The archived LJ38 minimization mean counts every run under 10000 force calls as a success. A new run is a success only when the force norm is at or below the problem value and the call count is under the cap. Both rules are in `problems/minimization/lj38.toml`. The reference entry is `archive/entries/minimization/lj38/eon-cg`.
 
 An archive row's run count is the entry's own.
@@ -292,7 +300,11 @@ A force call is one entry to `HarnessCounter`. ASE, pele, and Sella are charged 
 
 A v2 success is under the cap, at the force stop, and, when a reference is supplied, at Hessian index 0 for a minimum or index 1 for a saddle, with the energy and Kabsch RMSD inside the tolerances. A failure costs `2` times the cap. The table shows that PAR-2 mean, and the median and interquartile range with a bootstrap of 2000 resamples seeded by `20261015`. The success-rate interval is computed and is not a column.
 
-Pt-island cost is force calls in a repetition divided by the searches in that repetition. `eon-client/lbfgs-m20` is `tuning` `default`. `eon-client/lbfgs-m100` is `tuning` `adjusted`. `optbench check` rejects `tuning = "tuned"`.
+Pt-island cost is force calls in a repetition divided by the searches in
+that repetition.
+`eon-client/lbfgs-m20` is `tuning` `default`.
+`eon-client/lbfgs-m100` is `tuning` `tuned`.
+A tuned row ranks on the board and keeps the stored word `tuned`.
 
 `uv run optbench quadratic` writes `results/quadratic/quadratic.json`. That file is a quadratic check of the counter and the score. It is not a Lennard-Jones campaign. Those campaigns stay on `workstation-a` and run with `BENCH_HOST_LABEL=workstation-a`, the label a new result records as its machine. Without it the label is `unspecified`. `docs/harness.md` lists where the label is written.
 

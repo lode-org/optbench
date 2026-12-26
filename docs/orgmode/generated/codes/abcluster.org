@@ -1,0 +1,37 @@
+#+TITLE: ABCluster
+#+OPTIONS: toc:nil num:nil author:nil
+
+#+begin_export rst
+.. raw:: html
+
+   <section class="bench" id="code-abcluster">
+   <p>The registry has no pin for this code string. The rows below use the spelling on the archived file.</p>
+   <p>No registry pin.</p>
+   <h3>Ranking cost</h3>
+   <figure class="plate-figure"><svg class="plate-chart" role="img" aria-labelledby="lennard-jones-55-cost-bars-title" viewBox="0 0 680 160.0"><title id="lennard-jones-55-cost-bars-title">Ranking cost for Lennard-Jones 55</title><text class="group-label" x="0" y="18">Lennard-Jones 55</text><line class="axis" x1="168.00" y1="124.00" x2="584.00" y2="124.00"/><line class="grid" x1="168.00" y1="32.00" x2="168.00" y2="124.00"/><line class="axis" x1="168.00" y1="120.00" x2="168.00" y2="124.00"/><text class="num" x="168.00" y="138.00" text-anchor="middle">10⁴</text><line class="grid" x1="306.67" y1="32.00" x2="306.67" y2="124.00"/><line class="axis" x1="306.67" y1="120.00" x2="306.67" y2="124.00"/><text class="num" x="306.67" y="138.00" text-anchor="middle">10⁵</text><line class="grid" x1="445.33" y1="32.00" x2="445.33" y2="124.00"/><line class="axis" x1="445.33" y1="120.00" x2="445.33" y2="124.00"/><text class="num" x="445.33" y="138.00" text-anchor="middle">10⁶</text><line class="grid" x1="584.00" y1="32.00" x2="584.00" y2="124.00"/><line class="axis" x1="584.00" y1="120.00" x2="584.00" y2="124.00"/><text class="num" x="584.00" y="138.00" text-anchor="middle">10⁷</text><text class="axis-name" x="376.00" y="154.00" text-anchor="middle">cost (force calls, log scale)</text><g><title>GMIN: 14882</title><text class="code-label" x="156" y="46.00" text-anchor="end">GMIN</text><rect class="suite-bar is-best" x="168.00" y="37.00" width="23.9424" height="10"/><text class="num" x="592.00" y="46.00">14882</text></g><g><title>anneal: 19093.5</title><text class="code-label" x="156" y="68.00" text-anchor="end">anneal</text><rect class="suite-bar" x="168.00" y="59.00" width="38.9496" height="10"/><text class="num" x="592.00" y="68.00">19093.5</text></g><g><title>ABCluster: 122623</title><text class="code-label" x="156" y="90.00" text-anchor="end">ABCluster</text><rect class="suite-bar" x="168.00" y="81.00" width="150.9486" height="10"/><text class="num" x="592.00" y="90.00">122623</text></g><g><title>ASE: 1.35844e+06</title><text class="code-label" x="156" y="112.00" text-anchor="end">ASE</text><rect class="suite-bar" x="168.00" y="103.00" width="295.7817" height="10"/><text class="num" x="592.00" y="112.00">1.35844e+06</text></g></svg><figcaption>A shorter bar is a lower cost on a log scale shared by the codes of this problem.</figcaption></figure>
+   <h3>Results</h3>
+   <p>Ranked rows for this code, one version and one method on each row. PAR-2 counts a finished run as the calls it used and a failed run as twice the cap. An archived row shows the average it published, and its PAR-2 applies that rule to the failures the entry records. <a href="../../methodology.html">Scoring rules</a>.</p>
+   <div class="bench-scroll"><table class="bench-sortable" data-board-table="code-rows">
+   <caption>Every ranked row for this code. Select a column heading to sort.</caption>
+   <thead><tr><th>Suite</th><th>Problem</th><th>Row</th><th>Tuning</th><th>Family</th><th>Family rank</th><th>Unit</th><th>PAR-2</th><th>Cap</th><th>Published</th><th>Median calls</th><th>Mean calls</th><th>Hessians</th><th>FD calls</th><th>Failures</th><th>Runs</th></tr></thead><tbody>
+   <tr data-problem="globalopt/lj55" data-label="ABCluster (jctc-lj55) · artificial bee colony">
+   <td data-label="Suite">Global optimization</td>
+   <td data-label="Problem"><a href="../suites/globalopt/lj55.html">Lennard-Jones 55</a></td>
+   <td data-label="Row" data-field="label">ABCluster (jctc-lj55) · artificial bee colony</td>
+   <td data-label="Tuning" data-field="tuning">—</td>
+   <td data-label="Family" data-field="family">Basin hopping / global</td>
+   <td data-label="Family rank" data-field="family_rank">2</td>
+   <td data-label="Unit" data-field="unit">force calls</td>
+   <td data-label="PAR-2" data-field="par2_mean">122623</td>
+   <td data-label="Cap" data-field="cap">2000000</td>
+   <td data-label="Published" data-field="published">122623</td>
+   <td data-label="Median calls" data-field="median_calls">17994</td>
+   <td data-label="Mean calls" data-field="mean_calls">122623</td>
+   <td data-label="Hessians" data-field="hessian_calls">0</td>
+   <td data-label="FD calls" data-field="fd_calls">0</td>
+   <td data-label="Failures" data-field="failures">0 failed</td>
+   <td data-label="Runs" data-field="n">64</td>
+   </tr>
+   </tbody></table></div>
+   </section>
+#+end_export

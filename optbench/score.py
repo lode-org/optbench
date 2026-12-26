@@ -14,6 +14,8 @@ import math
 import random
 import statistics
 
+import numpy as np
+
 from .failures import CATALOG_FAILURES, FAILURES, failure_tally
 
 RATE_Z = 1.959963984540054
@@ -255,6 +257,71 @@ def _percentile(sorted_values: list[float], fraction: float) -> float:
     return quantile(sorted_values, fraction)
 
 
+_DRAW_CACHE: dict[tuple[int, int, int], np.ndarray] = {}
+_DRAW_CACHE_LIMIT = 2_000_000
+_SUMMARY_CACHE: dict[tuple, dict] = {}
+_SUMMARY_CACHE_LIMIT = 4096
+
+
+def _draw_indices(count: int, resamples: int, seed: int) -> np.ndarray:
+    """Return the bootstrap indices drawn by ``random.Random(seed)``.
+
+    The indices are the same ``randrange(count)`` sequence that the
+    scalar bootstrap uses, in resample order.
+    """
+    key = (count, resamples, seed)
+    cached = _DRAW_CACHE.get(key)
+    if cached is not None:
+        return cached
+    rng = random.Random(seed)
+    randrange = rng.randrange
+    flat = [randrange(count) for _ in range(resamples * count)]
+    indices = np.asarray(flat, dtype=np.int32).reshape(resamples, count)
+    indices.setflags(write=False)
+    if resamples * count <= _DRAW_CACHE_LIMIT:
+        _DRAW_CACHE[key] = indices
+    return indices
+
+
+def _sorted_draws(values: list[float], resamples: int, seed: int) -> np.ndarray:
+    count = len(values)
+    array = np.asarray(values, dtype=np.float64)
+    draws = array[_draw_indices(count, resamples, seed)]
+    draws.sort(axis=1)
+    return draws
+
+
+def _median_of_sorted(draws: np.ndarray) -> np.ndarray:
+    count = draws.shape[1]
+    mid = count // 2
+    if count % 2:
+        return draws[:, mid]
+    return (draws[:, mid - 1] + draws[:, mid]) / 2.0
+
+
+def _quantile_of_sorted(draws: np.ndarray, fraction: float) -> np.ndarray:
+    count = draws.shape[1]
+    if count == 1:
+        return draws[:, 0]
+    position = (count - 1) * fraction
+    low = int(position)
+    high = min(low + 1, count - 1)
+    weight = position - low
+    return draws[:, low] * (1.0 - weight) + draws[:, high] * weight
+
+
+def _interval(samples: np.ndarray, alpha: float) -> tuple[float, float]:
+    ordered = np.sort(samples)
+    listed = ordered.tolist()
+    low = _percentile(listed, alpha / 2.0)
+    high = _percentile(listed, 1.0 - alpha / 2.0)
+    return low, high
+
+
+def _finite(values: list[float]) -> bool:
+    return all(math.isfinite(value) for value in values)
+
+
 def bootstrap_interval(
     values: list[float],
     statistic,
@@ -298,11 +365,24 @@ def distribution_summary(
     """Median, interquartile range, and bootstrap intervals of a cost sample."""
     if not values:
         raise ValueError("values is empty")
-    median, median_low, median_high = bootstrap_interval(
-        values, statistics.median, resamples=resamples, seed=seed
-    )
-    iqr, iqr_low, iqr_high = bootstrap_interval(values, _iqr, resamples=resamples, seed=seed)
-    return {
+    floats = [float(value) for value in values]
+    key = (tuple(floats), resamples, seed)
+    cached = _SUMMARY_CACHE.get(key)
+    if cached is not None:
+        return dict(cached)
+    if resamples > 0 and _finite(floats):
+        draws = _sorted_draws(floats, resamples, seed)
+        median = float(statistics.median(values))
+        median_low, median_high = _interval(_median_of_sorted(draws), 0.05)
+        iqr = float(_iqr(values))
+        iqr_samples = _quantile_of_sorted(draws, 0.75) - _quantile_of_sorted(draws, 0.25)
+        iqr_low, iqr_high = _interval(iqr_samples, 0.05)
+    else:
+        median, median_low, median_high = bootstrap_interval(
+            values, statistics.median, resamples=resamples, seed=seed
+        )
+        iqr, iqr_low, iqr_high = bootstrap_interval(values, _iqr, resamples=resamples, seed=seed)
+    summary = {
         "n": len(values),
         "mean": statistics.fmean(values),
         "median": median,
@@ -316,6 +396,10 @@ def distribution_summary(
         "bootstrap_resamples": resamples,
         "bootstrap_seed": seed,
     }
+    if len(_SUMMARY_CACHE) >= _SUMMARY_CACHE_LIMIT:
+        _SUMMARY_CACHE.clear()
+    _SUMMARY_CACHE[key] = dict(summary)
+    return summary
 
 
 def score_v2(

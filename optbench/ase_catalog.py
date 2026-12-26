@@ -232,8 +232,8 @@ def _tuned_minimizer(problem: str, name: str) -> tuple[dict, str, str]:
 
 
 def _id_suffix(profile: str) -> str:
-    """Template ids keep the previous suffix. The stored token is adjusted."""
-    if profile == "adjusted":
+    """Template ids keep the previous suffix. The stored word is tuned."""
+    if profile in {"adjusted", "tuned"}:
         return "tuned"
     return profile
 
@@ -260,22 +260,28 @@ def _minimization_specs() -> list[dict]:
     specs = []
     for slug, problem, archive, potential, stop, select in problems:
         for name in OPTIMIZERS:
-            profile = "default"
-            params = {}
-            tuning = ""
-            source = "default"
-            note = f"ASE {ASE_VERSION} {name} constructor defaults."
-            if problem == "minimization/lj38" and name in {"BFGS", "LBFGS"}:
-                params = {"maxstep": 0.1}
-                tuning = "maxstep=0.1"
-                source = "repaired"
-                note = (
-                    f"ASE {ASE_VERSION} {name} constructor maxstep is 0.2. "
-                    "On LJ38 starts that begin inside the repulsive core that step increases the force. "
-                    "This row sets maxstep 0.1. Morse rows stay at the constructor value."
-                )
-            row_stop = stop
-            specs.append(
+            for profile in ("default", "tuned"):
+                if profile == "default":
+                    params = {}
+                    tuning = ""
+                    source = "default"
+                    note = f"ASE {ASE_VERSION} {name} constructor defaults."
+                    if problem == "minimization/lj38" and name in {"BFGS", "LBFGS"}:
+                        params = {"maxstep": 0.1}
+                        tuning = "maxstep=0.1"
+                        source = "repaired"
+                        note = (
+                            f"ASE {ASE_VERSION} {name} constructor maxstep is 0.2. "
+                            "On LJ38 starts that begin inside the repulsive core that step increases the force. "
+                            "This row sets maxstep 0.1. Morse rows stay at the constructor value."
+                        )
+                else:
+                    params, source, note = _tuned_minimizer(problem, name)
+                    tuning = "tuned"
+                row_stop = stop
+                if problem == "minimization/lj38" and name == "PreconLBFGS" and profile == "tuned":
+                    row_stop = {**stop, "norm": "fmax"}
+                specs.append(
                     {
                         "id": f"ase/{slug}-{_opt_slug(name)}-{_id_suffix(profile)}",
                         "engine": "ase",
@@ -297,12 +303,23 @@ def _minimization_specs() -> list[dict]:
                         "input": {"archive_path": archive, "select": select},
                     }
                 )
-        # Sella can minimize with order 0. The adjusted minimum profiles are not stock.
-        profile = "default"
-        params = {"order": 0}
-        source = "default"
-        note = f"Sella {SELLA_VERSION} minimum defaults, order 0."
-        specs.append(
+        # Sella can minimize with order 0. The tuned minimum is not the constructor.
+        for profile in ("default", "tuned"):
+            if profile == "default":
+                params = {"order": 0}
+                tuning = ""
+                source = "default"
+                note = f"Sella {SELLA_VERSION} minimum defaults, order 0."
+            else:
+                params = {"order": 0, **SELLA_TUNED}
+                tuning = "tuned"
+                source = "transferred"
+                note = (
+                    "Sella minimization has no archived script. "
+                    + SELLA_TUNED_NOTE
+                    + " order 0."
+                )
+            specs.append(
                 {
                     "id": f"sella/{slug}-min-{_id_suffix(profile)}",
                     "engine": "sella",
@@ -313,6 +330,7 @@ def _minimization_specs() -> list[dict]:
                     "problem": problem,
                     "task": "sella",
                     "profile": profile,
+                    **({"tuning": tuning} if tuning else {}),
                     "reducer": "capped",
                     "ranked": True,
                     "parameter_source": source,
@@ -350,11 +368,18 @@ def _ts_specs() -> list[dict]:
     )
     specs = []
     for row in rows:
-        profile = "default"
-        params = {"order": 1}
-        source = "default"
-        note = f"Sella {SELLA_VERSION} saddle defaults, order 1." + row["pbc_note"]
-        specs.append(
+        for profile in ("default", "tuned"):
+            if profile == "default":
+                params = {"order": 1}
+                tuning = ""
+                source = "default"
+                note = f"Sella {SELLA_VERSION} saddle defaults, order 1." + row["pbc_note"]
+            else:
+                params = {"order": 1, **SELLA_TUNED}
+                tuning = "tuned"
+                source = "archive"
+                note = SELLA_TUNED_NOTE + row["pbc_note"]
+            specs.append(
                 {
                     "id": f"sella/{row['slug']}-{_id_suffix(profile)}",
                     "engine": "sella",
@@ -365,6 +390,7 @@ def _ts_specs() -> list[dict]:
                     "problem": row["problem"],
                     "task": "sella",
                     "profile": profile,
+                    **({"tuning": tuning} if tuning else {}),
                     "reducer": "all",
                     "ranked": True,
                     "parameter_source": source,
@@ -515,7 +541,7 @@ def _neb_specs() -> list[dict]:
     )
     specs = []
     for row in rows:
-        for profile in ("default",):
+        for profile in ("default", "tuned"):
             if profile == "default":
                 optimizer = "FIRE"
                 params: dict = {}
@@ -537,9 +563,9 @@ def _neb_specs() -> list[dict]:
                 "climb": climb,
                 "method": "improvedtangent",
             }
-            if profile == "adjusted" and row.get("tuned_interpolate"):
+            if profile == "tuned" and row.get("tuned_interpolate"):
                 neb["interpolate"] = row["tuned_interpolate"]
-            if profile == "adjusted" and row.get("tuned_climb_after") is not None:
+            if profile == "tuned" and row.get("tuned_climb_after") is not None:
                 neb["climb_after"] = float(row["tuned_climb_after"])
             if "count" in row:
                 neb["count"] = row["count"]
@@ -553,6 +579,7 @@ def _neb_specs() -> list[dict]:
                 "problem": row["problem"],
                 "task": "neb",
                 "profile": profile,
+                **({"tuning": "tuned"} if profile == "tuned" else {}),
                 "reducer": row["reducer"],
                 "ranked": True,
                 "parameter_source": source,
@@ -604,6 +631,7 @@ def _sella_neb_specs() -> list[dict]:
                 "problem": spec["problem"],
                 "task": "sella-neb",
                 "profile": profile,
+                **({"tuning": "tuned"} if profile == "tuned" else {}),
                 "reducer": spec["reducer"],
                 "ranked": True,
                 "parameter_source": source,
@@ -634,6 +662,12 @@ def _sella_search_specs() -> list[dict]:
             "default",
             f"Sella {SELLA_VERSION} saddle defaults, order 1. ",
         ),
+        (
+            "tuned",
+            {"order": 1, **SELLA_TUNED},
+            "transferred",
+            SELLA_TUNED_NOTE + " ",
+        ),
     ):
         specs.append(
             {
@@ -646,6 +680,7 @@ def _sella_search_specs() -> list[dict]:
                 "problem": "saddle-search/pt-island",
                 "task": "sella-search",
                 "profile": profile,
+                **({"tuning": "tuned"} if profile == "tuned" else {}),
                 "reducer": "capped",
                 "ranked": False,
                 "parameter_source": source,
@@ -653,8 +688,8 @@ def _sella_search_specs() -> list[dict]:
                     note
                     + "Sixteen searches, each a Gaussian displacement of standard deviation 0.1 "
                     + "on the free atoms, then Sella order 1 with v0 unset. "
-                    + "One search is not the saddle catalog, so this row is not ranked and "
-                    + "fraction_connected is not reported. The cost is the per-search harness count."
+                    + "One search is not the saddle catalog, so fraction_connected is not "
+                    + "reported. The cost is the per-search harness count."
                 ),
                 "optimizer": {"name": "Sella", "parameters": params},
                 "potential": MORSE_SLAB,
@@ -685,6 +720,14 @@ def _dimer_specs() -> list[dict]:
             "default",
             "ASE 3.29.0 DimerControl defaults. One search is not the saddle catalog.",
         ),
+        (
+            "tuned",
+            {"maximum_translation": 0.2, "max_num_rot": 4, "dimer_separation": 0.01},
+            "library",
+            "No archived ASE dimer script. "
+            "Tuned raises the translation cap to 0.2, rotations to 4, "
+            "and the separation to 0.01.",
+        ),
     ):
         specs.append(
             {
@@ -697,6 +740,7 @@ def _dimer_specs() -> list[dict]:
                 "problem": "saddle-search/pt-island",
                 "task": "dimer",
                 "profile": profile,
+                **({"tuning": "tuned"} if profile == "tuned" else {}),
                 "reducer": "capped",
                 "ranked": False,
                 "parameter_source": source,

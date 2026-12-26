@@ -1,0 +1,68 @@
+id = "tsopt/small-molecules-singlets"
+title = "Small-molecule saddles, singlets"
+suite = "tsopt"
+problem = "small-molecules-singlets"
+contract = "stated"
+remark = "The singlets half of the 500-molecule saddle set. Each start is one molecule. Goswami et al. 2025, arXiv:2505.12519, ran eOn GP-dimer, eOn improved dimer and Sella on NWChem Hartree-Fock/3-21G. The cap of 10000 force calls is above the largest archived count of 2467."
+
+[potential]
+kind = "hartree-fock"
+code = "NWChem"
+basis = "3-21G"
+scf_thresh = 1e-8
+multiplicity = 1
+pbc = [false, false, false]
+
+[sample]
+starts = 265
+geometry = "website/tsopt/small-molecules/singlets/%03d.xyz"
+starts_basis = "The 265 singlets geometries listed under website/tsopt/small-molecules/singlets in inputs/manifest.jsonl."
+
+[input]
+manifest = "inputs/manifest.jsonl"
+archive_path = "website/tsopt/small-molecules/singlets/000.xyz"
+source = "https://doi.org/10.24435/materialscloud:j6-zz"
+
+[convergence]
+norm = "l2"
+force_norm = 0.01
+force_unit = "eV/Angstrom"
+max_force_calls = 10000
+
+[metrics]
+required = ["force_calls", "force_calls_max", "force_calls_median", "force_calls_min", "nfailed"]
+
+[scoring.half_even]
+label = "half-even"
+rule = "2014 half-even mean of the starts under the cap. Failures are left out of that mean. The row keeps that mean as its published number."
+
+[scoring.v2]
+version = "par2-bootstrap"
+par_factor = 2
+bootstrap_resamples = 2000
+bootstrap_seed = 20261015
+counter = "harness"
+required = [
+  "schema",
+  "counter",
+  "force_calls",
+  "success",
+  "failure",
+  "comparable",
+  "code",
+  "code_version",
+  "commit",
+  "tuning",
+  "par2_mean",
+  "median",
+  "median_low",
+  "median_high",
+  "rate_low",
+  "rate_high",
+  "n",
+  "nfailed",
+  "n_cap",
+  "n_wrong_stationary",
+  "n_divergence",
+  "n_crash",
+]

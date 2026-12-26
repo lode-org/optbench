@@ -1,0 +1,265 @@
+panel,label,arm,seed,accepted,optimizer_stopped,wall_s,force_calls,validation_calls,fmax_eV_A,n_imaginary,n_unresolved,stop_reason,geometry_note,threshold_note,library
+baker,01_hcn,sella,1,True,True,0.633024,14,19,0.04501176710501203,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,01_hcn,sella,2,True,True,0.194055,14,19,0.04501176710501203,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,01_hcn,sella,3,True,True,0.4506,14,19,0.04501176710501203,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,01_hcn,sella,4,True,True,0.184895,14,19,0.04501176710501203,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,01_hcn,sella,5,True,True,0.164272,14,19,0.04501176710501203,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,01_hcn,sella,6,True,True,0.158127,14,19,0.04501176710501203,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,02_hcch,sella,1,True,True,2.452852,20,25,0.01797865264658447,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,02_hcch,sella,2,True,True,0.332371,20,25,0.01797865264658447,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,02_hcch,sella,3,True,True,0.337381,20,25,0.01797865264658447,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,02_hcch,sella,4,True,True,0.341293,20,25,0.01797865264658447,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,02_hcch,sella,5,True,True,0.339843,20,25,0.01797865264658447,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,02_hcch,sella,6,True,True,0.347174,20,25,0.01797865264658447,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,03_h2co,sella,1,True,True,2.391457,42,25,0.0508012651326134,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,03_h2co,sella,2,True,True,0.722928,42,25,0.0508012651326134,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,03_h2co,sella,3,True,True,0.710716,42,25,0.0508012651326134,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,03_h2co,sella,4,True,True,0.744258,42,25,0.0508012651326134,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,03_h2co,sella,5,True,True,0.748149,42,25,0.0508012651326134,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,03_h2co,sella,6,True,True,0.753515,42,25,0.0508012651326134,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,04_ch3o,sella,1,True,True,1.755162,8,31,0.037127213246311984,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,04_ch3o,sella,2,True,True,0.131743,8,31,0.037127213246311984,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,04_ch3o,sella,3,True,True,0.126895,8,31,0.037127213246311984,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,04_ch3o,sella,4,True,True,0.128398,8,31,0.037127213246311984,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,04_ch3o,sella,5,True,True,0.125504,8,31,0.037127213246311984,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,04_ch3o,sella,6,True,True,0.127578,8,31,0.037127213246311984,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,05_cyclopropyl,sella,1,True,True,2.531814,31,49,0.04338627782975455,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,05_cyclopropyl,sella,2,True,True,0.837263,31,49,0.04338627782975455,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,05_cyclopropyl,sella,3,True,True,0.88989,31,49,0.04338627782975455,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,05_cyclopropyl,sella,4,True,True,0.881811,31,49,0.04338627782975455,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,05_cyclopropyl,sella,5,True,True,0.900377,31,49,0.04338627782975455,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,05_cyclopropyl,sella,6,True,True,0.872301,31,49,0.04338627782975455,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,06_bicyclobutane,sella,1,True,True,2.880384,35,61,0.03853442459280375,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,06_bicyclobutane,sella,2,True,True,1.279175,35,61,0.03853442459280375,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,06_bicyclobutane,sella,3,True,True,1.256857,35,61,0.03853442459280375,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,06_bicyclobutane,sella,4,True,True,1.294916,35,61,0.03853442459280375,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,06_bicyclobutane,sella,5,True,True,1.299205,35,61,0.03853442459280375,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,06_bicyclobutane,sella,6,True,True,1.318965,35,61,0.03853442459280375,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,08_formyloxyethyl,sella,1,True,True,1.795751,51,61,0.027199229459834308,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,08_formyloxyethyl,sella,2,True,True,1.688668,51,61,0.027199229459834308,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,08_formyloxyethyl,sella,3,True,True,1.758618,51,61,0.027199229459834308,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,08_formyloxyethyl,sella,4,True,True,1.735357,51,61,0.027199229459834308,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,08_formyloxyethyl,sella,5,True,True,1.766145,51,61,0.027199229459834308,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,08_formyloxyethyl,sella,6,True,True,1.776019,51,61,0.027199229459834308,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,09_parentdielsalder,sella,1,True,True,3.007358,35,97,0.04501886409096286,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,09_parentdielsalder,sella,2,True,True,2.781204,35,97,0.04501886409096286,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,09_parentdielsalder,sella,3,True,True,2.795808,35,97,0.04501886409096286,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,09_parentdielsalder,sella,4,True,True,2.801649,35,97,0.04501886409096286,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,09_parentdielsalder,sella,5,True,True,2.818138,35,97,0.04501886409096286,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,09_parentdielsalder,sella,6,True,True,2.796738,35,97,0.04501886409096286,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,10_tetrazine,sella,1,False,True,1.926523,69,49,0.045688560982327195,0,6,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,10_tetrazine,sella,2,False,True,1.930606,69,49,0.045688560982327195,0,6,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,10_tetrazine,sella,3,False,True,1.890965,69,49,0.045688560982327195,0,6,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,10_tetrazine,sella,4,False,True,1.915481,69,49,0.045688560982327195,0,6,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,10_tetrazine,sella,5,False,True,1.809833,69,49,0.045688560982327195,0,6,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,10_tetrazine,sella,6,False,True,1.678231,69,49,0.045688560982327195,0,6,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,11_trans_butadiene,sella,1,True,True,0.141428,4,61,0.027333897372803916,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,11_trans_butadiene,sella,2,True,True,0.139773,4,61,0.027333897372803916,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,11_trans_butadiene,sella,3,True,True,0.137441,4,61,0.027333897372803916,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,11_trans_butadiene,sella,4,True,True,0.135135,4,61,0.027333897372803916,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,11_trans_butadiene,sella,5,True,True,0.135514,4,61,0.027333897372803916,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,11_trans_butadiene,sella,6,True,True,0.136123,4,61,0.027333897372803916,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,12_ethane_h2_abstraction,sella,1,True,True,0.642123,24,49,0.04131505421814657,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,12_ethane_h2_abstraction,sella,2,True,True,0.635686,24,49,0.04131505421814657,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,12_ethane_h2_abstraction,sella,3,True,True,0.636752,24,49,0.04131505421814657,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,12_ethane_h2_abstraction,sella,4,True,True,0.637997,24,49,0.04131505421814657,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,12_ethane_h2_abstraction,sella,5,True,True,0.644441,24,49,0.04131505421814657,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,12_ethane_h2_abstraction,sella,6,True,True,0.645576,24,49,0.04131505421814657,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,13_hf_abstraction,sella,1,True,True,0.317403,12,49,0.03473452748419055,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,13_hf_abstraction,sella,2,True,True,0.301289,12,49,0.03473452748419055,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,13_hf_abstraction,sella,3,True,True,0.293286,12,49,0.03473452748419055,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,13_hf_abstraction,sella,4,True,True,0.291745,12,49,0.03473452748419055,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,13_hf_abstraction,sella,5,True,True,0.309976,12,49,0.03473452748419055,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,13_hf_abstraction,sella,6,True,True,0.296113,12,49,0.03473452748419055,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,14_vinyl_alcohol,sella,1,True,True,0.721576,29,43,0.033871002074446724,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,14_vinyl_alcohol,sella,2,True,True,0.697619,29,43,0.033871002074446724,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,14_vinyl_alcohol,sella,3,True,True,0.692615,29,43,0.033871002074446724,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,14_vinyl_alcohol,sella,4,True,True,0.691927,29,43,0.033871002074446724,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,14_vinyl_alcohol,sella,5,True,True,0.703494,29,43,0.033871002074446724,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,14_vinyl_alcohol,sella,6,True,True,0.69166,29,43,0.033871002074446724,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,15_hocl,sella,1,False,True,0.595638,18,0,0.05327775400702665,,,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,15_hocl,sella,2,False,True,0.283926,18,0,0.05327775400702665,,,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,15_hocl,sella,3,False,True,0.283087,18,0,0.05327775400702665,,,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,15_hocl,sella,4,False,True,0.283501,18,0,0.05327775400702665,,,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,15_hocl,sella,5,False,True,0.279556,18,0,0.05327775400702665,,,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,15_hocl,sella,6,False,True,0.280424,18,0,0.05327775400702665,,,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,16_h2po4_anion,sella,1,True,True,0.586791,26,43,0.019639589179680454,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,16_h2po4_anion,sella,2,True,True,0.562627,26,43,0.019639589179680454,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,16_h2po4_anion,sella,3,True,True,0.570735,26,43,0.019639589179680454,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,16_h2po4_anion,sella,4,True,True,0.559211,26,43,0.019639589179680454,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,16_h2po4_anion,sella,5,True,True,0.566,26,43,0.019639589179680454,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,16_h2po4_anion,sella,6,True,True,0.563362,26,43,0.019639589179680454,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,17_claisen,sella,1,False,True,15.804911,233,85,0.04179661606443821,0,2,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,17_claisen,sella,2,False,True,15.76713,233,85,0.04179661606443821,0,2,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,17_claisen,sella,3,False,True,15.950986,233,85,0.04179661606443821,0,2,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,17_claisen,sella,4,False,True,15.944771,233,85,0.04179661606443821,0,2,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,17_claisen,sella,5,False,True,15.067405,233,85,0.04179661606443821,0,2,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,17_claisen,sella,6,False,True,14.303209,233,85,0.04179661606443821,0,2,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,18_silylene_insertion,sella,1,True,True,0.599511,16,67,0.024531444236892217,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,18_silylene_insertion,sella,2,True,True,0.597755,16,67,0.024531444236892217,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,18_silylene_insertion,sella,3,True,True,0.602165,16,67,0.024531444236892217,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,18_silylene_insertion,sella,4,True,True,0.603723,16,67,0.024531444236892217,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,18_silylene_insertion,sella,5,True,True,0.604405,16,67,0.024531444236892217,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,18_silylene_insertion,sella,6,True,True,0.621741,16,67,0.024531444236892217,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,19_hnccs,sella,1,False,True,1.262056,56,31,0.04265640783433254,0,3,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,19_hnccs,sella,2,False,True,0.960766,56,31,0.04265640783433254,0,3,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,19_hnccs,sella,3,False,True,0.970838,56,31,0.04265640783433254,0,3,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,19_hnccs,sella,4,False,True,0.982121,56,31,0.04265640783433254,0,3,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,19_hnccs,sella,5,False,True,1.068019,56,31,0.04265640783433254,0,3,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,19_hnccs,sella,6,False,True,0.970015,56,31,0.04265640783433254,0,3,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,20_hconh3_cation,sella,1,False,True,0.715501,18,43,0.01214611851250554,1,1,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,20_hconh3_cation,sella,2,False,True,0.419097,18,43,0.01214611851250554,1,1,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,20_hconh3_cation,sella,3,False,True,0.485567,18,43,0.01214611851250554,1,1,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,20_hconh3_cation,sella,4,False,True,0.421408,18,43,0.01214611851250554,1,1,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,20_hconh3_cation,sella,5,False,True,0.425081,18,43,0.01214611851250554,1,1,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,20_hconh3_cation,sella,6,False,True,0.425448,18,43,0.01214611851250554,1,1,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,21_acrolein_rot,sella,1,True,True,143.352912,5976,49,0.04849913607400464,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,21_acrolein_rot,sella,2,True,True,145.520997,5976,49,0.04849913607400464,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,21_acrolein_rot,sella,3,True,True,148.284231,5976,49,0.04849913607400464,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,21_acrolein_rot,sella,4,True,True,144.963467,5976,49,0.04849913607400464,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,21_acrolein_rot,sella,5,True,True,149.907078,5976,49,0.04849913607400464,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,21_acrolein_rot,sella,6,True,True,147.987028,5976,49,0.04849913607400464,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,22_hconhoh,sella,1,True,True,0.359153,17,43,0.04998807565467619,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,22_hconhoh,sella,2,True,True,0.360447,17,43,0.04998807565467619,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,22_hconhoh,sella,3,True,True,0.358472,17,43,0.04998807565467619,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,22_hconhoh,sella,4,True,True,0.355717,17,43,0.04998807565467619,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,22_hconhoh,sella,5,True,True,0.354319,17,43,0.04998807565467619,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,22_hconhoh,sella,6,True,True,0.356407,17,43,0.04998807565467619,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,23_hcn_h2,sella,1,True,True,0.485591,29,31,0.033480873161212246,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,23_hcn_h2,sella,2,True,True,0.489457,29,31,0.033480873161212246,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,23_hcn_h2,sella,3,True,True,0.489209,29,31,0.033480873161212246,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,23_hcn_h2,sella,4,True,True,0.487954,29,31,0.033480873161212246,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,23_hcn_h2,sella,5,True,True,0.485226,29,31,0.033480873161212246,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,23_hcn_h2,sella,6,True,True,0.482177,29,31,0.033480873161212246,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,24_h2cnh,sella,1,True,True,0.254443,15,31,0.03170033036625496,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,24_h2cnh,sella,2,True,True,0.249392,15,31,0.03170033036625496,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,24_h2cnh,sella,3,True,True,0.247377,15,31,0.03170033036625496,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,24_h2cnh,sella,4,True,True,0.250739,15,31,0.03170033036625496,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,24_h2cnh,sella,5,True,True,0.263214,15,31,0.03170033036625496,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,24_h2cnh,sella,6,True,True,0.244225,15,31,0.03170033036625496,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,25_hcnh2,sella,1,False,True,0.849291,49,31,0.04738407266235308,1,1,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,25_hcnh2,sella,2,False,True,0.839116,49,31,0.04738407266235308,1,1,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,25_hcnh2,sella,3,False,True,0.843456,49,31,0.04738407266235308,1,1,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,25_hcnh2,sella,4,False,True,0.841625,49,31,0.04738407266235308,1,1,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,25_hcnh2,sella,5,False,True,0.873437,49,31,0.04738407266235308,1,1,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+baker,25_hcnh2,sella,6,False,True,0.887591,49,31,0.04738407266235308,1,1,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,01_c2no2,sella,1,False,True,3.875606,104,55,0.04575962101590965,2,2,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,01_c2no2,sella,2,False,True,3.433028,104,55,0.04575962101590965,2,2,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,01_c2no2,sella,3,False,True,3.421442,104,55,0.04575962101590965,2,2,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,01_c2no2,sella,4,False,True,3.465605,104,55,0.04575962101590965,2,2,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,01_c2no2,sella,5,False,True,3.585963,104,55,0.04575962101590965,2,2,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,01_c2no2,sella,6,False,True,3.544862,104,55,0.04575962101590965,2,2,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,02_c5ht,sella,1,True,True,0.992404,22,79,0.030155875620490654,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,02_c5ht,sella,2,True,True,0.986791,22,79,0.030155875620490654,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,02_c5ht,sella,3,True,True,0.987031,22,79,0.030155875620490654,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,02_c5ht,sella,4,True,True,0.977535,22,79,0.030155875620490654,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,02_c5ht,sella,5,True,True,0.976983,22,79,0.030155875620490654,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,02_c5ht,sella,6,True,True,1.032717,22,79,0.030155875620490654,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,03_hcn,sella,1,False,True,4.41315,107,0,0.06176307879656272,,,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,03_hcn,sella,2,False,True,4.530221,107,0,0.06176307879656272,,,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,03_hcn,sella,3,False,True,4.693877,107,0,0.06176307879656272,,,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,03_hcn,sella,4,False,True,4.740821,107,0,0.06176307879656272,,,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,03_hcn,sella,5,False,True,4.621279,107,0,0.06176307879656272,,,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,03_hcn,sella,6,False,True,4.793365,107,0,0.06176307879656272,,,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,04_cope,sella,1,False,False,600.0,1561,0,,,,TimeoutError: search wall budget exhausted,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,04_cope,sella,2,False,False,600.0,1604,0,,,,TimeoutError: search wall budget exhausted,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,04_cope,sella,3,False,False,600.0,1604,0,,,,TimeoutError: search wall budget exhausted,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,04_cope,sella,4,False,False,600.0,1604,0,,,,TimeoutError: search wall budget exhausted,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,04_cope,sella,5,False,False,600.0,1561,0,,,,TimeoutError: search wall budget exhausted,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,04_cope,sella,6,False,False,600.0,1560,0,,,,TimeoutError: search wall budget exhausted,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,05_cpht,sella,1,True,True,1.997697,42,67,0.048276371425737714,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,05_cpht,sella,2,True,True,1.641068,42,67,0.048276371425737714,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,05_cpht,sella,3,True,True,1.647444,42,67,0.048276371425737714,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,05_cpht,sella,4,True,True,1.648945,42,67,0.048276371425737714,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,05_cpht,sella,5,True,True,1.688939,42,67,0.048276371425737714,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,05_cpht,sella,6,True,True,1.678007,42,67,0.048276371425737714,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,06_cycbut,sella,1,True,True,1.49739,47,61,0.03946742359538509,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,06_cycbut,sella,2,True,True,1.536853,47,61,0.03946742359538509,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,06_cycbut,sella,3,True,True,1.471151,47,61,0.03946742359538509,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,06_cycbut,sella,4,True,True,1.500965,47,61,0.03946742359538509,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,06_cycbut,sella,5,True,True,1.59609,47,61,0.03946742359538509,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,06_cycbut,sella,6,True,True,1.490303,47,61,0.03946742359538509,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,07_dacp2,sella,1,False,False,600.0,73,0,,,,TimeoutError: search wall budget exhausted,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,07_dacp2,sella,2,False,False,600.0,74,0,,,,TimeoutError: search wall budget exhausted,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,07_dacp2,sella,3,False,False,600.0,74,0,,,,TimeoutError: search wall budget exhausted,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,07_dacp2,sella,4,False,False,600.0,74,0,,,,TimeoutError: search wall budget exhausted,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,07_dacp2,sella,5,False,False,600.0,74,0,,,,TimeoutError: search wall budget exhausted,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,07_dacp2,sella,6,False,False,600.0,74,0,,,,TimeoutError: search wall budget exhausted,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,08_dacp_eth,sella,1,False,True,11.272603,143,103,0.043937414934036904,0,1,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,08_dacp_eth,sella,2,False,True,12.990934,143,103,0.043937414934036904,0,1,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,08_dacp_eth,sella,3,False,True,13.13334,143,103,0.043937414934036904,0,1,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,08_dacp_eth,sella,4,False,True,13.313621,143,103,0.043937414934036904,0,1,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,08_dacp_eth,sella,5,False,True,12.503541,143,103,0.043937414934036904,0,1,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,08_dacp_eth,sella,6,False,True,13.051516,143,103,0.043937414934036904,0,1,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,09_dfcp,sella,1,False,True,84.084578,2950,55,0.04754593611730239,3,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,09_dfcp,sella,2,False,True,83.67558,2950,55,0.04754593611730239,3,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,09_dfcp,sella,3,False,True,85.48323,2950,55,0.04754593611730239,3,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,09_dfcp,sella,4,False,True,85.179507,2950,55,0.04754593611730239,3,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,09_dfcp,sella,5,False,True,84.783797,2950,55,0.04754593611730239,3,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,09_dfcp,sella,6,False,True,84.486648,2950,55,0.04754593611730239,3,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,10_ene,sella,1,False,False,7.924941,47,0,,,,RuntimeError: Geometry update ODE is taking too long to converge!,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,10_ene,sella,2,False,False,5.959684,47,0,,,,RuntimeError: Geometry update ODE is taking too long to converge!,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,10_ene,sella,3,False,False,5.709203,47,0,,,,RuntimeError: Geometry update ODE is taking too long to converge!,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,10_ene,sella,4,False,False,5.576096,47,0,,,,RuntimeError: Geometry update ODE is taking too long to converge!,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,10_ene,sella,5,False,False,5.60798,47,0,,,,RuntimeError: Geometry update ODE is taking too long to converge!,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,10_ene,sella,6,False,False,5.790871,47,0,,,,RuntimeError: Geometry update ODE is taking too long to converge!,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,11_grignard,sella,1,False,True,79.125242,181,223,0.04761658391036803,0,7,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,11_grignard,sella,2,False,True,81.118023,181,223,0.04761658391036803,0,7,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,11_grignard,sella,3,False,True,81.315266,181,223,0.04761658391036803,0,7,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,11_grignard,sella,4,False,True,76.038716,181,223,0.04761658391036803,0,7,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,11_grignard,sella,5,False,True,77.760665,181,223,0.04761658391036803,0,7,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,11_grignard,sella,6,False,True,79.261782,181,223,0.04761658391036803,0,7,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,12_h2co,sella,1,False,True,0.307769,20,25,0.039036904568323864,1,1,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,12_h2co,sella,2,False,True,0.298112,20,25,0.039036904568323864,1,1,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,12_h2co,sella,3,False,True,0.299176,20,25,0.039036904568323864,1,1,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,12_h2co,sella,4,False,True,0.304666,20,25,0.039036904568323864,1,1,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,12_h2co,sella,5,False,True,0.303628,20,25,0.039036904568323864,1,1,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,12_h2co,sella,6,False,True,0.304233,20,25,0.039036904568323864,1,1,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,13_hf_eth,sella,1,True,True,0.773706,31,49,0.04980769780298874,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,13_hf_eth,sella,2,True,True,0.753521,31,49,0.04980769780298874,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,13_hf_eth,sella,3,True,True,0.794814,31,49,0.04980769780298874,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,13_hf_eth,sella,4,True,True,0.82875,31,49,0.04980769780298874,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,13_hf_eth,sella,5,True,True,0.751682,31,49,0.04980769780298874,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,13_hf_eth,sella,6,True,True,0.760604,31,49,0.04980769780298874,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,14_hydro,sella,1,False,False,36.007801,252,0,,,,RuntimeError: Geometry update ODE is taking too long to converge!,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,14_hydro,sella,2,False,False,35.189286,252,0,,,,RuntimeError: Geometry update ODE is taking too long to converge!,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,14_hydro,sella,3,False,False,34.968125,252,0,,,,RuntimeError: Geometry update ODE is taking too long to converge!,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,14_hydro,sella,4,False,False,34.838529,252,0,,,,RuntimeError: Geometry update ODE is taking too long to converge!,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,14_hydro,sella,5,False,False,34.919737,252,0,,,,RuntimeError: Geometry update ODE is taking too long to converge!,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,14_hydro,sella,6,False,False,34.929856,252,0,,,,RuntimeError: Geometry update ODE is taking too long to converge!,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,15_meoh,sella,1,True,True,2.334513,96,37,0.0162792668063315,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,15_meoh,sella,2,True,True,2.310669,96,37,0.0162792668063315,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,15_meoh,sella,3,True,True,2.286772,96,37,0.0162792668063315,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,15_meoh,sella,4,True,True,2.279588,96,37,0.0162792668063315,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,15_meoh,sella,5,True,True,2.231382,96,37,0.0162792668063315,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,15_meoh,sella,6,True,True,2.265249,96,37,0.0162792668063315,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,16_oxirane,sella,1,False,True,55.796057,243,163,0.03514211194293836,1,2,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,16_oxirane,sella,2,False,True,55.918701,243,163,0.03514211194293836,1,2,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,16_oxirane,sella,3,False,True,54.988562,243,163,0.03514211194293836,1,2,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,16_oxirane,sella,4,False,True,55.066616,243,163,0.03514211194293836,1,2,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,16_oxirane,sella,5,False,True,54.868876,243,163,0.03514211194293836,1,2,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,16_oxirane,sella,6,False,True,54.291185,243,163,0.03514211194293836,1,2,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,17_oxycope,sella,1,False,False,103.952575,770,0,,,,RuntimeError: Geometry update ODE is taking too long to converge!,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,17_oxycope,sella,2,False,False,90.71029,770,0,,,,RuntimeError: Geometry update ODE is taking too long to converge!,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,17_oxycope,sella,3,False,False,91.899632,770,0,,,,RuntimeError: Geometry update ODE is taking too long to converge!,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,17_oxycope,sella,4,False,False,92.762532,770,0,,,,RuntimeError: Geometry update ODE is taking too long to converge!,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,17_oxycope,sella,5,False,False,92.342677,770,0,,,,RuntimeError: Geometry update ODE is taking too long to converge!,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,17_oxycope,sella,6,False,False,93.655424,770,0,,,,RuntimeError: Geometry update ODE is taking too long to converge!,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,18_silane,sella,1,True,True,0.867424,22,67,0.03964296498845335,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,18_silane,sella,2,True,True,0.834165,22,67,0.03964296498845335,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,18_silane,sella,3,True,True,0.853241,22,67,0.03964296498845335,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,18_silane,sella,4,True,True,0.82309,22,67,0.03964296498845335,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,18_silane,sella,5,True,True,0.879916,22,67,0.03964296498845335,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,18_silane,sella,6,True,True,0.85427,22,67,0.03964296498845335,1,0,sella fmax,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,19_sn2,sella,1,False,False,7.577839,232,0,,,,RuntimeError: Geometry update ODE is taking too long to converge!,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,19_sn2,sella,2,False,False,7.024957,232,0,,,,RuntimeError: Geometry update ODE is taking too long to converge!,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,19_sn2,sella,3,False,False,6.849839,232,0,,,,RuntimeError: Geometry update ODE is taking too long to converge!,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,19_sn2,sella,4,False,False,7.056413,232,0,,,,RuntimeError: Geometry update ODE is taking too long to converge!,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,19_sn2,sella,5,False,False,7.403319,232,0,,,,RuntimeError: Geometry update ODE is taking too long to converge!,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,19_sn2,sella,6,False,False,7.477063,232,0,,,,RuntimeError: Geometry update ODE is taking too long to converge!,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,20_sulfolene,sella,1,False,False,600.0,12052,0,,,,TimeoutError: search wall budget exhausted,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,20_sulfolene,sella,2,False,False,600.0,11966,0,,,,TimeoutError: search wall budget exhausted,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,20_sulfolene,sella,3,False,False,600.0,11860,0,,,,TimeoutError: search wall budget exhausted,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,20_sulfolene,sella,4,False,False,600.0,11427,0,,,,TimeoutError: search wall budget exhausted,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,20_sulfolene,sella,5,False,False,600.0,11375,0,,,,TimeoutError: search wall budget exhausted,numpy global seed before Sella; midpoint not perturbed,,sella
+birkholz,20_sulfolene,sella,6,False,False,600.0,12540,0,,,,TimeoutError: search wall budget exhausted,numpy global seed before Sella; midpoint not perturbed,,sella

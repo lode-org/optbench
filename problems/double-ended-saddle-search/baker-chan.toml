@@ -1,0 +1,62 @@
+id = "double-ended-saddle-search/baker-chan"
+title = "Baker-Chan reactions"
+suite = "double-ended-saddle-search"
+problem = "baker-chan"
+contract = "stated"
+remark = "The 24 Baker and Chan reactions. Endpoints are the two ends of the path through each reference saddle. The archived rows are UMA-S-1.1 omol runs from the GPRidge paper arXiv:2611.20591. The cap of 10000 force calls is above every archived success. A failed run can record more calls."
+
+[potential]
+kind = "uma"
+model = "uma-s-1p1"
+task = "omol"
+pbc = [false, false, false]
+
+[sample]
+pairs = 24
+
+[input]
+directory = "inputs/molecular/baker-chan"
+
+[convergence]
+norm = "max_force_on_atom"
+force_norm = 0.0514
+force_unit = "eV/Angstrom"
+max_force_calls = 10000
+
+[metrics]
+required = ["force_calls", "force_calls_max", "force_calls_median", "force_calls_min", "nfailed"]
+
+[scoring.half_even]
+label = "half-even"
+rule = "2014 half-even mean of the starts under the cap. Failures are left out of that mean. The row keeps that mean as its published number."
+
+[scoring.v2]
+version = "par2-bootstrap"
+par_factor = 2
+bootstrap_resamples = 2000
+bootstrap_seed = 20261015
+counter = "harness"
+required = [
+  "schema",
+  "counter",
+  "force_calls",
+  "success",
+  "failure",
+  "comparable",
+  "code",
+  "code_version",
+  "commit",
+  "tuning",
+  "par2_mean",
+  "median",
+  "median_low",
+  "median_high",
+  "rate_low",
+  "rate_high",
+  "n",
+  "nfailed",
+  "n_cap",
+  "n_wrong_stationary",
+  "n_divergence",
+  "n_crash",
+]
