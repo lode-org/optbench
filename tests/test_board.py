@@ -591,148 +591,6 @@ def test_only_the_newest_full_version_is_ranked(tmp_path: Path):
     assert current.is_file()
 
 
-def test_a_repeated_tuned_version_shares_one_dedup_key():
-    from optbench.board import _dedup_key
-
-    tuned = {
-        "problem": "minimization/lj38",
-        "template": "rgmin/lj38-dogleg-tuned",
-        "code_version": "0.4.1",
-        "commit": "9a2e7ff11fa65826f9e847856bee10d3d70b7156",
-        "tuning": "tuned",
-        "n": 1000,
-        "par2_mean": 81.881,
-        "mean_calls": 81.881,
-        "median_calls": 70.0,
-        "min_calls": 12.0,
-        "max_calls": 400.0,
-        "nfailed": 0,
-    }
-    repeat = {**tuned, "commit": "f15726f1c7983b3656c5dbc2f812e2394e144500"}
-    older = {**tuned, "code_version": "0.4.0", "commit": "24236559f3815847cac89ba0a7be634ce0beb4a9"}
-    other_score = {**tuned, "par2_mean": 90.0}
-    stock = {**tuned, "template": "rgmin/lj38-dogleg", "tuning": "default"}
-    stock_repeat = {**stock, "commit": repeat["commit"]}
-    assert _dedup_key(tuned) == _dedup_key(repeat)
-    assert _dedup_key(older) != _dedup_key(tuned)
-    assert _dedup_key(other_score) != _dedup_key(tuned)
-    assert _dedup_key(stock) != _dedup_key(stock_repeat)
-
-
-def test_two_commits_of_one_tuned_version_are_one_row(tmp_path: Path):
-    _problem(tmp_path, starts=2, cap=10)
-    _template(tmp_path)
-    _registry(tmp_path)
-    starts = [_row(3, True, "0"), _row(4, True, "1")]
-    for stem, commit, version in (
-        ("tuned-a", PIN, "1.0"),
-        ("tuned-b", OTHER, "1.0"),
-        ("tuned-old", PIN, "0.9"),
-        ("tuned-other-score", "c" * 40, "1.0"),
-    ):
-        path = _dat(tmp_path, stem, commit, version=version)
-        text = path.read_text(encoding="utf-8").replace("tuning default", "tuning tuned")
-        path.write_text(text, encoding="utf-8")
-        rows = starts if stem != "tuned-other-score" else [_row(5, True, "0"), _row(6, True, "1")]
-        _starts(tmp_path, stem, rows)
-
-    ranked = build_board(tmp_path)["problems"]["minimization/toy"]["ranked"]
-    found = sorted((row["code_version"], row["par2_mean"]) for row in ranked)
-    assert found == [("0.9", 3.5), ("1.0", 3.5), ("1.0", 5.5)]
-    same = [row for row in ranked if row["code_version"] == "1.0" and row["par2_mean"] == 3.5]
-    assert len(same) == 1
-    assert "tuned-a.dat" in same[0]["path"]
-    assert "tuned-b.dat" in same[0]["path"]
-    assert same[0]["tuning"] == "tuned"
-
-
-def test_a_tuned_campaign_and_asv_with_different_scores_stay_apart(tmp_path: Path):
-    _problem(tmp_path, starts=2, cap=10000)
-    _template(tmp_path, "toy/oci-neb")
-    _registry(tmp_path)
-    campaign = _dat(tmp_path, "oci-campaign", PIN, template="toy/oci-neb", version="0.2.2")
-    tracked = _dat(tmp_path, "oci-asv", OTHER, template="toy/oci-neb", version="0.2.2")
-    for path in (campaign, tracked):
-        path.write_text(path.read_text(encoding="utf-8").replace("tuning default", "tuning tuned"), encoding="utf-8")
-    _starts(tmp_path, "oci-campaign", [_row(10, True, "0"), _row(20, True, "1")])
-    _starts(tmp_path, "oci-asv", [_row(100, True, "0"), _row(200, True, "1")])
-
-    ranked = build_board(tmp_path)["problems"]["minimization/toy"]["ranked"]
-    assert sorted(row["par2_mean"] for row in ranked) == [15, 150]
-    assert {row["template"] for row in ranked} == {"toy/oci-neb"}
-    assert {row["tuning"] for row in ranked} == {"tuned"}
-    assert len(ranked) == 2
-
-
-def test_a_merged_tuned_row_keeps_a_stored_hessian_count(tmp_path: Path):
-    _problem(tmp_path, starts=2, cap=10)
-    _template(tmp_path)
-    _registry(tmp_path)
-    for stem, commit in (("tuned-a", PIN), ("tuned-b", OTHER)):
-        path = _dat(tmp_path, stem, commit)
-        path.write_text(path.read_text(encoding="utf-8").replace("tuning default", "tuning tuned"), encoding="utf-8")
-    recorded = [_row(3, True, "0"), _row(4, True, "1")]
-    recorded[0]["hessian_calls"] = 7
-    recorded[1]["hessian_calls"] = 8
-    _starts(tmp_path, "tuned-a", recorded)
-    _starts(tmp_path, "tuned-b", [_row(3, True, "0"), _row(4, True, "1")])
-
-    ranked = build_board(tmp_path)["problems"]["minimization/toy"]["ranked"]
-    assert len(ranked) == 1
-    assert ranked[0]["hessian_calls"] == 7.5
-    assert ranked[0]["tuning"] == "tuned"
-
-
-def test_repeated_asv_copies_keep_tuned_versions_apart():
-    from optbench.board import _collapse_repeated_tuned, _measurement_key
-
-    shared = {
-        "problem": "minimization/morse-bulk",
-        "template": "rgmin/morse-newton-tuned",
-        "tuning": "tuned",
-        "source": "asv",
-        "par2_mean": 8.35,
-        "n": 100,
-        "nfailed": 0,
-        "mean_calls": 8.35,
-        "median_calls": 9.0,
-        "min_calls": 4.0,
-        "max_calls": 13.0,
-        "cap": 10000,
-        "hessian_calls": 7.35,
-        "code": "rgmin",
-    }
-    current = {
-        **shared,
-        "code_version": "0.4.1",
-        "commit": "f15726f1c7983b3656c5dbc2f812e2394e144500",
-        "path": "results/asv/a088869357763eb89bf1f49424fdd8438259cb54",
-        "asv_commit": "a088869357763eb89bf1f49424fdd8438259cb54",
-    }
-    repeat = {
-        **current,
-        "path": "results/asv/7b4145c03faea8f7a2c289a0739c46f7b07a37db",
-        "asv_commit": "7b4145c03faea8f7a2c289a0739c46f7b07a37db",
-        "hessian_calls": 0.0,
-    }
-    older = {
-        **shared,
-        "code_version": "0.4.0",
-        "commit": "24236559f3815847cac89ba0a7be634ce0beb4a9",
-        "path": "results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0",
-        "asv_commit": "36a3ba9c84c6b901b3d643aa584a2438488c1dd0",
-    }
-    assert _measurement_key(current) == _measurement_key(repeat)
-    assert _measurement_key(older) != _measurement_key(current)
-    folded = _collapse_repeated_tuned([current, repeat, older], [])
-    by_version = {row["code_version"]: row for row in folded}
-    assert set(by_version) == {"0.4.0", "0.4.1"}
-    assert by_version["0.4.0"]["hessian_calls"] == 7.35
-    assert by_version["0.4.1"]["hessian_calls"] == 7.35
-    assert "36a3ba9c84c6b901b3d643aa584a2438488c1dd0" not in by_version["0.4.1"]["path"]
-    assert "36a3ba9c84c6b901b3d643aa584a2438488c1dd0" in by_version["0.4.0"]["path"]
-
-
 def test_two_codes_on_one_band_rank_the_same_total(tmp_path: Path):
     _problem(tmp_path, starts=2, cap=10000)
     problem_path = tmp_path / "problems" / "minimization" / "toy.toml"
@@ -1415,3 +1273,185 @@ def test_unmapped_asv_rows_follow_the_entry_name(tmp_path: Path, monkeypatch):
 
     entries = [row["entry"] for row in build_board(tmp_path)["unmapped"]]
     assert entries == ["aaa.Aye", "zzz.Zed"]
+
+
+def test_a_repeated_tuned_version_is_one_row_and_another_version_stays():
+    from optbench.board import _collapse_repeated_tuned
+
+    current = "f15726f1c7983b3656c5dbc2f812e2394e144500"
+    older = "24236559f3815847cac89ba0a7be634ce0beb4a9"
+    repeat = "9a2e7ff11fa65826f9e847856bee10d3d70b7156"
+    registry = [{"id": "rgmin", "name": "rgmin", "commit": current}]
+
+    def tuned(version: str, commit: str, path: str, hessian: float, **extra: object) -> dict:
+        row = {
+            "problem": "minimization/morse-bulk",
+            "template": "rgmin/morse-newton-tuned",
+            "code": "rgmin",
+            "code_version": version,
+            "commit": commit,
+            "tuning": "tuned",
+            "source": "asv",
+            "par2_mean": 8.35,
+            "n": 100,
+            "nfailed": 0,
+            "mean_calls": 8.35,
+            "median_calls": 9.0,
+            "min_calls": 4.0,
+            "max_calls": 13.0,
+            "cap": 10000,
+            "hessian_calls": hessian,
+            "path": path,
+        }
+        row.update(extra)
+        return row
+
+    campaign = {
+        "problem": "neb/Pt-heptamer",
+        "template": "rgsaddle/oci-neb-lbfgs",
+        "code": "rgsaddle",
+        "code_version": "0.2.2",
+        "commit": "2" * 40,
+        "tuning": "tuned",
+        "source": "campaign",
+        "par2_mean": 121.3,
+        "n": 13,
+        "nfailed": 0,
+        "mean_calls": 121.3,
+        "median_calls": 126.0,
+        "min_calls": 90.0,
+        "max_calls": 139.0,
+        "cap": 10000,
+        "hessian_calls": 0.0,
+        "path": "results/campaign/rgsaddle-oci-neb.dat",
+    }
+    tracked = {
+        **campaign,
+        "source": "asv",
+        "par2_mean": 345.5,
+        "mean_calls": 345.5,
+        "path": "results/asv/" + "c" * 40,
+    }
+    rows = [
+        tuned("0.4.1", current, "results/asv/" + "a" * 40, 0.0),
+        tuned("0.4.1", repeat, "results/asv/" + "b" * 40, 7.35),
+        tuned(
+            "0.4.0",
+            older,
+            "results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0",
+            7.35,
+        ),
+        tuned("0.4.1", current, "results/asv/" + "d" * 40, 0.0, par2_mean=9.0, mean_calls=9.0),
+        campaign,
+        tracked,
+    ]
+
+    merged = _collapse_repeated_tuned(rows, registry)
+    newton = [row for row in merged if row["template"] == "rgmin/morse-newton-tuned"]
+    found = sorted(
+        (row["code_version"], row["par2_mean"], row["hessian_calls"]) for row in newton
+    )
+    assert found == [
+        ("0.4.0", 8.35, 7.35),
+        ("0.4.1", 8.35, 7.35),
+        ("0.4.1", 9.0, 0.0),
+    ]
+    same = next(
+        row for row in newton if row["code_version"] == "0.4.1" and row["par2_mean"] == 8.35
+    )
+    assert same["tuning"] == "tuned"
+    assert "results/asv/" + "a" * 40 in same["path"]
+    assert "results/asv/" + "b" * 40 in same["path"]
+    assert "36a3ba9c84c6b901b3d643aa584a2438488c1dd0" not in same["path"]
+    kept = next(row for row in newton if row["code_version"] == "0.4.0")
+    assert kept["path"].endswith("36a3ba9c84c6b901b3d643aa584a2438488c1dd0")
+    assert kept["hessian_calls"] == 7.35
+    oci = [row for row in merged if row["template"] == "rgsaddle/oci-neb-lbfgs"]
+    assert sorted(row["par2_mean"] for row in oci) == [121.3, 345.5]
+    assert {row["source"] for row in oci} == {"campaign", "asv"}
+
+
+def test_an_older_tuned_asv_commit_keeps_its_stored_version(tmp_path: Path, monkeypatch):
+    import subprocess
+
+    from optbench import board
+
+    _problem(tmp_path, starts=2, cap=10000)
+    problem = tmp_path / "problems" / "minimization" / "toy.toml"
+    text = problem.read_text(encoding="utf-8")
+    text = text.replace('id = "minimization/toy"', 'id = "minimization/morse-bulk"')
+    text = text.replace('problem = "toy"', 'problem = "morse-bulk"')
+    problem.write_text(text, encoding="utf-8")
+    template = tmp_path / "templates" / "rgmin" / "morse-newton-tuned.toml"
+    template.parent.mkdir(parents=True)
+
+    def write_template(version: str) -> None:
+        template.write_text(
+            "\n".join(
+                [
+                    'id = "rgmin/morse-newton-tuned"',
+                    'engine = "rgmin"',
+                    'problem = "minimization/morse-bulk"',
+                    'code = "rgmin"',
+                    f'code_version = "{version}"',
+                    f'commit = "{PIN}"',
+                    'algorithm = "NEWTON"',
+                    'tuning = "tuned"',
+                    "",
+                ]
+            ),
+            encoding="utf-8",
+        )
+
+    git = [
+        "git",
+        "-C",
+        str(tmp_path),
+        "-c",
+        "user.name=Board Test",
+        "-c",
+        "user.email=board@example.invalid",
+    ]
+    subprocess.run([*git, "init", "-q"], check=True)
+    write_template("0.4.0")
+    subprocess.run([*git, "add", "templates"], check=True)
+    subprocess.run([*git, "commit", "-q", "-m", "pin 0.4.0"], check=True)
+    old = subprocess.run(
+        [*git, "rev-parse", "HEAD"], check=True, capture_output=True, text=True
+    ).stdout.strip()
+    write_template("0.4.1")
+    subprocess.run([*git, "add", "templates"], check=True)
+    subprocess.run([*git, "commit", "-q", "-m", "pin 0.4.1"], check=True)
+    newer = subprocess.run(
+        [*git, "rev-parse", "HEAD"], check=True, capture_output=True, text=True
+    ).stdout.strip()
+    (tmp_path / "note.txt").write_text("again\n", encoding="utf-8")
+    subprocess.run([*git, "add", "note.txt"], check=True)
+    subprocess.run([*git, "commit", "-q", "-m", "repeat 0.4.1"], check=True)
+    repeat = subprocess.run(
+        [*git, "rev-parse", "HEAD"], check=True, capture_output=True, text=True
+    ).stdout.strip()
+    monkeypatch.setattr(
+        board,
+        "_benchmark_index",
+        lambda: {
+            "bench_rgmin.RgminMorseNewtonTuned": {
+                "template": "rgmin/morse-newton-tuned",
+                "problem": "minimization/morse-bulk",
+                "cap": None,
+            }
+        },
+    )
+    _asv_track(tmp_path, "bench_rgmin.RgminMorseNewtonTuned", [4.0, 8.0], commit=old)
+    _asv_track(tmp_path, "bench_rgmin.RgminMorseNewtonTuned", [4.0, 8.0], commit=newer)
+    _asv_track(tmp_path, "bench_rgmin.RgminMorseNewtonTuned", [4.0, 8.0], commit=repeat)
+
+    ranked = build_board(tmp_path)["problems"]["minimization/morse-bulk"]["ranked"]
+    found = sorted((row["code_version"], row["tuning"]) for row in ranked)
+    assert found == [("0.4.0", "tuned"), ("0.4.1", "tuned")]
+    current = next(row for row in ranked if row["code_version"] == "0.4.1")
+    assert old not in current["path"]
+    assert newer in current["path"]
+    assert repeat in current["path"]
+    stored = next(row for row in ranked if row["code_version"] == "0.4.0")
+    assert stored["path"] == f"results/asv/{old}"
