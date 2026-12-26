@@ -19,12 +19,14 @@ A row whose start count is below the problem's full set is short.
 An asv result that covers one start is short.
 The full set is the problem file's sample, or the Morse archive when
 that file gives no sample count. It is not the largest campaign file.
-A result that sets ``ranked false``, or the previous short token, stays
-off the ranked table. An adjusted configuration stays on the ranked
-table as its own row. A row whose tuning is tuned also ranks, and the
-tuning column keeps the word tuned. On a tuned row, ``ranked false``
-was the mark that kept that row off, so it does not hold the row back
-unless the file also names another reason.
+An untuned result that sets ``ranked false`` stays off the ranked table.
+A result that sets the previous short token also stays off.
+An adjusted configuration stays on the ranked table as its own row.
+A row whose tuning is tuned also ranks.
+The tuning column keeps the word tuned.
+On a tuned row, ``ranked false`` was the mark that kept that row off.
+That mark does not hold the row back unless the file also names
+another reason.
 A template that sets the same flag does not take a tuned asv row off.
 A campaign file and an asv track for the same run are one row. Two full
 versions of one method are two rows. Identical copies of one tuned
