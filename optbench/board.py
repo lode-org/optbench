@@ -25,9 +25,11 @@ table as its own row. A row whose tuning is tuned also ranks, and the
 tuning column keeps the word tuned. On a tuned row, ``ranked false``
 was the mark that kept that row off, so it does not hold the row back
 unless the file also names another reason.
+A template that sets the same flag does not take a tuned asv row off.
 A campaign file and an asv track for the same run are one row. Two full
 versions of one method are two rows. Identical copies of one tuned
-template, one version, and one force-call series are one row.
+template, one version, one setting, and one force-call series are one
+row.
 A different stored version of that template stays its own row.
 A campaign row and an asv row stay apart when their series differ.
 A profile curve uses that row's label. Two curves that share a label
