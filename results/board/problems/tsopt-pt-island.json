@@ -116,8 +116,8 @@
       "Eon svn (r2549) \u00b7 Lanczos improved L-BFGS": 1.016744169,
       "OptKing (0.5.1.dev2+g767e2c0c1) \u00b7 P_RFO": 0.0245738772,
       "OptKing (0.5.1.dev2+g767e2c0c1) \u00b7 RS_I_RFO": 0.0245738772,
-      "Sella (2.6.0) \u00b7 Sella": 1.056676719,
-      "Sella (2.6.0) \u00b7 Sella results/asv/7b912376269377c63561f3579ef78b591414a707": 1.038246312,
+      "Sella (2.6.0) \u00b7 Sella \u00b7 default": 1.056676719,
+      "Sella (2.6.0) \u00b7 Sella \u00b7 tuned": 1.038246312,
       "TSASE (1.0) \u00b7 SSDimer": 0.09215203949,
       "eOn (3.5.0) \u00b7 Dimer L-BFGS": 0.8324400901,
       "eOn (3.5.0) \u00b7 Lanczos L-BFGS": 0.7587184585,
@@ -131,12 +131,12 @@
       "pARTn (1.1.0) \u00b7 ARTn": 0.48226234,
       "rgsaddle (0.2.2 2db34b42) \u00b7 Lanczos L-BFGS": 0.7832923357,
       "rgsaddle (0.2.2 c0db2b8d) \u00b7 Lanczos L-BFGS": 0.2242366294,
-      "rgsaddle (0.2.2) \u00b7 Dimer FIRE": 0.3839668312,
-      "rgsaddle (0.2.2) \u00b7 Dimer FIRE results/asv/8c831376afbc73b9be738f74ecc7a891a3f02704": 0.09215203949,
-      "rgsaddle (0.2.2) \u00b7 Dimer L-BFGS": 0.7771488664,
-      "rgsaddle (0.2.2) \u00b7 Dimer L-BFGS results/asv/8c831376afbc73b9be738f74ecc7a891a3f02704": 0.2580257106,
-      "rgsaddle (0.2.2) \u00b7 Dimer rotation-skip L-BFGS": 0.7648619278,
-      "rgsaddle (0.2.2) \u00b7 Dimer rotation-skip L-BFGS results/asv/8c831376afbc73b9be738f74ecc7a891a3f02704": 0.6389208071,
+      "rgsaddle (0.2.2) \u00b7 Dimer FIRE \u00b7 default": 0.3839668312,
+      "rgsaddle (0.2.2) \u00b7 Dimer FIRE \u00b7 tuned": 0.09215203949,
+      "rgsaddle (0.2.2) \u00b7 Dimer L-BFGS \u00b7 default": 0.7771488664,
+      "rgsaddle (0.2.2) \u00b7 Dimer L-BFGS \u00b7 tuned": 0.2580257106,
+      "rgsaddle (0.2.2) \u00b7 Dimer rotation-skip L-BFGS \u00b7 default": 0.7648619278,
+      "rgsaddle (0.2.2) \u00b7 Dimer rotation-skip L-BFGS \u00b7 tuned": 0.6389208071,
       "rgsaddle (0.2.2) \u00b7 Lanczos L-BFGS": 0.6972837655,
       "rgsaddle (0.2.2) \u00b7 P-RFO": 1.197976513,
       "rgsaddle (main 8fa0eb15) \u00b7 Dimer FIRE": 0.3839668312
@@ -177,14 +177,14 @@
         0.0,
         0.1632653061
       ],
-      "Sella (2.6.0) \u00b7 Sella": [
+      "Sella (2.6.0) \u00b7 Sella \u00b7 default": [
         0.02040816327,
         1.0,
         1.0,
         1.0,
         1.0
       ],
-      "Sella (2.6.0) \u00b7 Sella results/asv/7b912376269377c63561f3579ef78b591414a707": [
+      "Sella (2.6.0) \u00b7 Sella \u00b7 tuned": [
         0.02040816327,
         0.9387755102,
         1.0,
@@ -282,42 +282,42 @@
         0.4693877551,
         0.5102040816
       ],
-      "rgsaddle (0.2.2) \u00b7 Dimer FIRE": [
+      "rgsaddle (0.2.2) \u00b7 Dimer FIRE \u00b7 default": [
         0.0,
         0.0,
         0.0,
         0.8367346939,
         0.8775510204
       ],
-      "rgsaddle (0.2.2) \u00b7 Dimer FIRE results/asv/8c831376afbc73b9be738f74ecc7a891a3f02704": [
+      "rgsaddle (0.2.2) \u00b7 Dimer FIRE \u00b7 tuned": [
         0.0,
         0.0,
         0.0,
         0.0,
         0.612244898
       ],
-      "rgsaddle (0.2.2) \u00b7 Dimer L-BFGS": [
+      "rgsaddle (0.2.2) \u00b7 Dimer L-BFGS \u00b7 default": [
         0.0,
         0.08163265306,
         1.0,
         1.0,
         1.0
       ],
-      "rgsaddle (0.2.2) \u00b7 Dimer L-BFGS results/asv/8c831376afbc73b9be738f74ecc7a891a3f02704": [
+      "rgsaddle (0.2.2) \u00b7 Dimer L-BFGS \u00b7 tuned": [
         0.0,
         0.0,
         0.0,
         0.5510204082,
         0.612244898
       ],
-      "rgsaddle (0.2.2) \u00b7 Dimer rotation-skip L-BFGS": [
+      "rgsaddle (0.2.2) \u00b7 Dimer rotation-skip L-BFGS \u00b7 default": [
         0.0,
         0.04081632653,
         1.0,
         1.0,
         1.0
       ],
-      "rgsaddle (0.2.2) \u00b7 Dimer rotation-skip L-BFGS results/asv/8c831376afbc73b9be738f74ecc7a891a3f02704": [
+      "rgsaddle (0.2.2) \u00b7 Dimer rotation-skip L-BFGS \u00b7 tuned": [
         0.0,
         0.0,
         0.8163265306,
@@ -352,8 +352,8 @@
       "Eon svn (r2549) \u00b7 Lanczos improved L-BFGS": 1.0,
       "OptKing (0.5.1.dev2+g767e2c0c1) \u00b7 P_RFO": 1.0,
       "OptKing (0.5.1.dev2+g767e2c0c1) \u00b7 RS_I_RFO": 1.0,
-      "Sella (2.6.0) \u00b7 Sella": 1.0,
-      "Sella (2.6.0) \u00b7 Sella results/asv/7b912376269377c63561f3579ef78b591414a707": 1.0,
+      "Sella (2.6.0) \u00b7 Sella \u00b7 default": 1.0,
+      "Sella (2.6.0) \u00b7 Sella \u00b7 tuned": 1.0,
       "TSASE (1.0) \u00b7 SSDimer": 1.0,
       "eOn (3.5.0) \u00b7 Dimer L-BFGS": 1.0,
       "eOn (3.5.0) \u00b7 Lanczos L-BFGS": 1.0,
@@ -367,12 +367,12 @@
       "pARTn (1.1.0) \u00b7 ARTn": 0.9183673469,
       "rgsaddle (0.2.2 2db34b42) \u00b7 Lanczos L-BFGS": 1.0,
       "rgsaddle (0.2.2 c0db2b8d) \u00b7 Lanczos L-BFGS": 0.5102040816,
-      "rgsaddle (0.2.2) \u00b7 Dimer FIRE": 1.0,
-      "rgsaddle (0.2.2) \u00b7 Dimer FIRE results/asv/8c831376afbc73b9be738f74ecc7a891a3f02704": 1.0,
-      "rgsaddle (0.2.2) \u00b7 Dimer L-BFGS": 1.0,
-      "rgsaddle (0.2.2) \u00b7 Dimer L-BFGS results/asv/8c831376afbc73b9be738f74ecc7a891a3f02704": 0.6326530612,
-      "rgsaddle (0.2.2) \u00b7 Dimer rotation-skip L-BFGS": 1.0,
-      "rgsaddle (0.2.2) \u00b7 Dimer rotation-skip L-BFGS results/asv/8c831376afbc73b9be738f74ecc7a891a3f02704": 1.0,
+      "rgsaddle (0.2.2) \u00b7 Dimer FIRE \u00b7 default": 1.0,
+      "rgsaddle (0.2.2) \u00b7 Dimer FIRE \u00b7 tuned": 1.0,
+      "rgsaddle (0.2.2) \u00b7 Dimer L-BFGS \u00b7 default": 1.0,
+      "rgsaddle (0.2.2) \u00b7 Dimer L-BFGS \u00b7 tuned": 0.6326530612,
+      "rgsaddle (0.2.2) \u00b7 Dimer rotation-skip L-BFGS \u00b7 default": 1.0,
+      "rgsaddle (0.2.2) \u00b7 Dimer rotation-skip L-BFGS \u00b7 tuned": 1.0,
       "rgsaddle (0.2.2) \u00b7 Lanczos L-BFGS": 1.0,
       "rgsaddle (0.2.2) \u00b7 P-RFO": 1.0,
       "rgsaddle (main 8fa0eb15) \u00b7 Dimer FIRE": 1.0

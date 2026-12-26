@@ -30,6 +30,8 @@ versions of one method are two rows. Identical copies of one tuned
 template, one version, and one force-call series are one row.
 A different stored version of that template stays its own row.
 A campaign row and an asv row stay apart when their series differ.
+A profile curve uses that row's label. Two curves that share a label
+also name the tuning word.
 """
 
 from __future__ import annotations
@@ -2100,10 +2102,26 @@ def build_board(root: Path) -> dict:
     }
 
 
-def _series_label(row: dict, used: set[str]) -> str:
-    label = str(row.get("label") or row.get("template") or row.get("entry") or "row")
+def _curve_base(row: dict) -> str:
+    """Label a profile curve starts from."""
+    return str(row.get("label") or row.get("template") or row.get("entry") or "row")
+
+
+def _series_label(row: dict, used: set[str], *, shared: bool) -> str:
+    """Name one profile curve.
+
+    A label that belongs to one row stays as written. A shared label
+    takes the tuning word, which is how the table tells the rows apart.
+    A further collision keeps the stored path.
+    """
+    label = _curve_base(row)
+    if shared:
+        tuning = tuning_text(row)
+        if tuning and tuning != "—":
+            label = f"{label} · {tuning}"
     if label in used:
-        label = f"{label} {row.get('path') or row.get('asv_commit') or len(used)}"
+        extra = row.get("path") or row.get("asv_commit") or len(used)
+        label = f"{label} {extra}"
     used.add(label)
     return label
 
@@ -2125,12 +2143,19 @@ def _aligned_costs(rows: list[dict]) -> tuple[dict[str, list[float]] | None, str
     usable = [row for row in rows if row.get("_profile")]
     if not usable:
         return None, "The ranked rows have no per-start record."
-    used: set[str] = set()
-    series = []
+    prepared = []
+    counts: dict[str, int] = defaultdict(int)
     for row in usable:
         keyed = _keyed_costs(row)
-        if keyed:
-            series.append((_series_label(row, used), keyed))
+        if not keyed:
+            continue
+        base = _curve_base(row)
+        prepared.append((row, base, keyed))
+        counts[base] += 1
+    used: set[str] = set()
+    series = []
+    for row, base, keyed in prepared:
+        series.append((_series_label(row, used, shared=counts[base] > 1), keyed))
     if not series:
         return None, "The ranked rows have no per-start record."
     key_sets = [{key for key, _cost in keyed} for _label, keyed in series]

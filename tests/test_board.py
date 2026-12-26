@@ -469,6 +469,33 @@ def test_one_start_asv_grid_is_partial(tmp_path: Path):
     assert ranked == []
 
 
+def test_a_shared_profile_label_names_the_tuning():
+    from optbench.board import _aligned_costs
+
+    bare = "rgmin (0.4.1) · NEWTON"
+    rows = [
+        {
+            "label": bare,
+            "tuning": "default",
+            "path": "results/asv/" + "a" * 40,
+            "_profile": [("0", 1.0), ("1", 2.0)],
+        },
+        {
+            "label": bare,
+            "tuning": "tuned",
+            "path": "results/asv/" + "b" * 40,
+            "_profile": [("0", 3.0), ("1", 4.0)],
+        },
+    ]
+    costs, reason = _aligned_costs(rows)
+    assert reason == ""
+    assert set(costs) == {f"{bare} · default", f"{bare} · tuned"}
+    assert costs[f"{bare} · tuned"] == [3.0, 4.0]
+    alone, alone_reason = _aligned_costs([rows[0]])
+    assert alone_reason == ""
+    assert set(alone) == {bare}
+
+
 def test_profile_lines_up_the_same_starts(tmp_path: Path):
     _problem(tmp_path, starts=2, cap=100)
     _template(tmp_path, "toy/cheap")

@@ -10,10 +10,10 @@
       "Eon svn (r2549) \u00b7 Dimer L-BFGS": 0.973832036,
       "Eon svn (r2549) \u00b7 Lanczos CG": 0.9964092856,
       "Sella (0.1.1) \u00b7 lowest eigenvector": 1.138645959,
-      "SoftSaddle (2019.04) \u00b7 Davidson": 0.001505149978,
-      "SoftSaddle (2019.04) \u00b7 Davidson results/campaign/softsaddle-2019.04-mode-davidson-loweig.dat; results/asv/d0f689dae468099ab7b57294bed04df83605d3a2": 0.0,
-      "SoftSaddle (2019.04) \u00b7 Lanczos": 0.8985745371,
-      "SoftSaddle (2019.04) \u00b7 Lanczos results/campaign/softsaddle-2019.04-mode-lanczos-loweig.dat; results/asv/d0f689dae468099ab7b57294bed04df83605d3a2": 0.06848432401,
+      "SoftSaddle (2019.04) \u00b7 Davidson \u00b7 default": 0.0,
+      "SoftSaddle (2019.04) \u00b7 Davidson \u00b7 tuned": 0.001505149978,
+      "SoftSaddle (2019.04) \u00b7 Lanczos \u00b7 default": 0.06848432401,
+      "SoftSaddle (2019.04) \u00b7 Lanczos \u00b7 tuned": 0.8985745371,
       "TSASE (1.0) \u00b7 SSDimer": 0.1520201478,
       "eOn (3.5.0) \u00b7 Dimer CG": 0.9572753862,
       "eOn (3.5.0) \u00b7 Dimer L-BFGS": 0.973832036,
@@ -27,8 +27,8 @@
       "pysisyphus (0.1.dev1) \u00b7 Lanczos": 0.8278324881,
       "rgsaddle (0.2.2 2db34b42) \u00b7 Lanczos": 1.03027516,
       "rgsaddle (0.2.2 c0db2b8d) \u00b7 Lanczos": 0.8759972874,
-      "rgsaddle (0.2.2) \u00b7 Dimer": 0.9362032865,
-      "rgsaddle (0.2.2) \u00b7 Dimer results/asv/8c831376afbc73b9be738f74ecc7a891a3f02704": 0.7886985886,
+      "rgsaddle (0.2.2) \u00b7 Dimer \u00b7 default": 0.9362032865,
+      "rgsaddle (0.2.2) \u00b7 Dimer \u00b7 tuned": 0.7886985886,
       "rgsaddle (0.2.2) \u00b7 Lanczos": 1.156707758
     },
     "rho": {
@@ -60,33 +60,33 @@
         1.0,
         1.0
       ],
-      "SoftSaddle (2019.04) \u00b7 Davidson": [
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.01
-      ],
-      "SoftSaddle (2019.04) \u00b7 Davidson results/campaign/softsaddle-2019.04-mode-davidson-loweig.dat; results/asv/d0f689dae468099ab7b57294bed04df83605d3a2": [
+      "SoftSaddle (2019.04) \u00b7 Davidson \u00b7 default": [
         0.0,
         0.0,
         0.0,
         0.0,
         0.0
       ],
-      "SoftSaddle (2019.04) \u00b7 Lanczos": [
+      "SoftSaddle (2019.04) \u00b7 Davidson \u00b7 tuned": [
         0.0,
-        0.505,
-        0.98,
-        1.0,
-        1.0
+        0.0,
+        0.0,
+        0.0,
+        0.01
       ],
-      "SoftSaddle (2019.04) \u00b7 Lanczos results/campaign/softsaddle-2019.04-mode-lanczos-loweig.dat; results/asv/d0f689dae468099ab7b57294bed04df83605d3a2": [
+      "SoftSaddle (2019.04) \u00b7 Lanczos \u00b7 default": [
         0.0,
         0.065,
         0.065,
         0.065,
         0.065
+      ],
+      "SoftSaddle (2019.04) \u00b7 Lanczos \u00b7 tuned": [
+        0.0,
+        0.505,
+        0.98,
+        1.0,
+        1.0
       ],
       "TSASE (1.0) \u00b7 SSDimer": [
         0.0,
@@ -179,14 +179,14 @@
         1.0,
         1.0
       ],
-      "rgsaddle (0.2.2) \u00b7 Dimer": [
+      "rgsaddle (0.2.2) \u00b7 Dimer \u00b7 default": [
         0.0,
         0.615,
         0.995,
         1.0,
         1.0
       ],
-      "rgsaddle (0.2.2) \u00b7 Dimer results/asv/8c831376afbc73b9be738f74ecc7a891a3f02704": [
+      "rgsaddle (0.2.2) \u00b7 Dimer \u00b7 tuned": [
         0.0,
         0.255,
         0.88,
@@ -206,10 +206,10 @@
       "Eon svn (r2549) \u00b7 Dimer L-BFGS": 1.0,
       "Eon svn (r2549) \u00b7 Lanczos CG": 1.0,
       "Sella (0.1.1) \u00b7 lowest eigenvector": 1.0,
-      "SoftSaddle (2019.04) \u00b7 Davidson": 0.855,
-      "SoftSaddle (2019.04) \u00b7 Davidson results/campaign/softsaddle-2019.04-mode-davidson-loweig.dat; results/asv/d0f689dae468099ab7b57294bed04df83605d3a2": 0.055,
-      "SoftSaddle (2019.04) \u00b7 Lanczos": 1.0,
-      "SoftSaddle (2019.04) \u00b7 Lanczos results/campaign/softsaddle-2019.04-mode-lanczos-loweig.dat; results/asv/d0f689dae468099ab7b57294bed04df83605d3a2": 0.065,
+      "SoftSaddle (2019.04) \u00b7 Davidson \u00b7 default": 0.055,
+      "SoftSaddle (2019.04) \u00b7 Davidson \u00b7 tuned": 0.855,
+      "SoftSaddle (2019.04) \u00b7 Lanczos \u00b7 default": 0.065,
+      "SoftSaddle (2019.04) \u00b7 Lanczos \u00b7 tuned": 1.0,
       "TSASE (1.0) \u00b7 SSDimer": 0.89,
       "eOn (3.5.0) \u00b7 Dimer CG": 1.0,
       "eOn (3.5.0) \u00b7 Dimer L-BFGS": 1.0,
@@ -223,8 +223,8 @@
       "pysisyphus (0.1.dev1) \u00b7 Lanczos": 0.8,
       "rgsaddle (0.2.2 2db34b42) \u00b7 Lanczos": 1.0,
       "rgsaddle (0.2.2 c0db2b8d) \u00b7 Lanczos": 1.0,
-      "rgsaddle (0.2.2) \u00b7 Dimer": 1.0,
-      "rgsaddle (0.2.2) \u00b7 Dimer results/asv/8c831376afbc73b9be738f74ecc7a891a3f02704": 1.0,
+      "rgsaddle (0.2.2) \u00b7 Dimer \u00b7 default": 1.0,
+      "rgsaddle (0.2.2) \u00b7 Dimer \u00b7 tuned": 1.0,
       "rgsaddle (0.2.2) \u00b7 Lanczos": 1.0
     },
     "taus": [

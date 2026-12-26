@@ -6,18 +6,18 @@
   "over_budget": [],
   "profile": {
     "area_log10": {
-      "ASE (3.29.0) \u00b7 BFGS": 0.3743307996,
-      "ASE (3.29.0) \u00b7 BFGS results/asv/7b912376269377c63561f3579ef78b591414a707": 0.3740297696,
-      "ASE (3.29.0) \u00b7 BFGSLineSearch": 0.3017825707,
-      "ASE (3.29.0) \u00b7 BFGSLineSearch results/asv/7b912376269377c63561f3579ef78b591414a707": 0.2557249813,
-      "ASE (3.29.0) \u00b7 FIRE": 0.2296858867,
-      "ASE (3.29.0) \u00b7 FIRE results/asv/7b912376269377c63561f3579ef78b591414a707": 0.2281807367,
-      "ASE (3.29.0) \u00b7 LBFGS": 0.484658293,
-      "ASE (3.29.0) \u00b7 LBFGS results/campaign/ase-3.29.0-lj38-lbfgs-default.dat; results/asv/7b912376269377c63561f3579ef78b591414a707": 0.5751178067,
+      "ASE (3.29.0) \u00b7 BFGS \u00b7 maxstep=0.1": 0.3743307996,
+      "ASE (3.29.0) \u00b7 BFGS \u00b7 tuned": 0.3740297696,
+      "ASE (3.29.0) \u00b7 BFGSLineSearch \u00b7 default": 0.2557249813,
+      "ASE (3.29.0) \u00b7 BFGSLineSearch \u00b7 tuned": 0.3017825707,
+      "ASE (3.29.0) \u00b7 FIRE \u00b7 default": 0.2281807367,
+      "ASE (3.29.0) \u00b7 FIRE \u00b7 tuned": 0.2296858867,
+      "ASE (3.29.0) \u00b7 LBFGS \u00b7 maxstep=0.1": 0.5751178067,
+      "ASE (3.29.0) \u00b7 LBFGS \u00b7 tuned": 0.484658293,
       "ASE (3.29.0) \u00b7 LBFGSLineSearch": 0.4033801942,
       "ASE (3.29.0) \u00b7 PreconFIRE": 0.02317930967,
-      "ASE (3.29.0) \u00b7 PreconLBFGS": 0.1917561072,
-      "ASE (3.29.0) \u00b7 PreconLBFGS results/campaign/ase-3.29.0-lj38-preconlbfgs-tuned.dat; results/asv/92a2e6afb661a907fd703ecb0db8f065d4c89ee6": 0.004966994928,
+      "ASE (3.29.0) \u00b7 PreconLBFGS \u00b7 default": 0.1917561072,
+      "ASE (3.29.0) \u00b7 PreconLBFGS \u00b7 tuned": 0.004966994928,
       "DL-FIND (0.0.3) \u00b7 L-BFGS": 0.7296967095,
       "DL-FIND (0.0.3) \u00b7 conjugate gradient": 0.004364934937,
       "DL-FIND (0.0.3) \u00b7 steepest descent": 0.003762874946,
@@ -28,142 +28,142 @@
       "LAMMPS (30 Sep 2026) \u00b7 conjugate gradient": 0.03732771946,
       "LAMMPS (30 Sep 2026) \u00b7 steepest descent": 0.0,
       "OPTIM (svn-snapshot) \u00b7 L-BFGS": 0.6592556905,
-      "Sella (2.6.0) \u00b7 Sella": 0.6065754413,
-      "Sella (2.6.0) \u00b7 Sella results/campaign/sella-2.6.0-lj38-min-default.dat; results/asv/7b912376269377c63561f3579ef78b591414a707": 0.1690283426,
+      "Sella (2.6.0) \u00b7 Sella \u00b7 default": 0.1690283426,
+      "Sella (2.6.0) \u00b7 Sella \u00b7 tuned": 0.6065754413,
       "TSASE (1.0) \u00b7 MDMin": 0.0,
       "TSASE (1.0) \u00b7 SDLBFGS": 0.761304859,
       "eOn (3.6.0) \u00b7 LBFGS": 0.760702799,
       "geomeTRIC (1.1.1) \u00b7 Cartesian": 0.4205389039,
       "geomeTRIC (1.1.1) \u00b7 TRIC": 0.1122841884,
       "pele (0.1.2) \u00b7 FIRE": 0.1652654676,
-      "pele (0.1.2) \u00b7 LBFGS": 0.762358464,
-      "pele (0.1.2) \u00b7 LBFGS results/campaign/pele-b7081b93-lj38-lbfgs.dat; results/asv/c5eb21e6dfbd676fb1379ba478c4ebd1366595d4": 0.6207238511,
+      "pele (0.1.2) \u00b7 LBFGS \u00b7 default": 0.6207238511,
+      "pele (0.1.2) \u00b7 LBFGS \u00b7 tuned": 0.762358464,
       "pele (0.1.2) \u00b7 MYLBFGS": 0.623884666,
       "pele (0.1.2) \u00b7 steepest descent": 0.0,
       "pysisyphus (0.1.dev1) \u00b7 L-BFGS": 0.0,
       "pysisyphus (0.1.dev1) \u00b7 conjugate gradient": 0.04665964933,
       "pysisyphus (0.1.dev1) \u00b7 steepest descent": 0.02980196957,
-      "rgmin (0.4.0) \u00b7 ADAM": 0.0,
-      "rgmin (0.4.0) \u00b7 ADAM results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0": 0.0,
-      "rgmin (0.4.0) \u00b7 BB": 0.3267680603,
-      "rgmin (0.4.0) \u00b7 BB results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0": 0.3267680603,
-      "rgmin (0.4.0) \u00b7 BFGS": 0.08157912882,
-      "rgmin (0.4.0) \u00b7 BFGS results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0": 0.08157912882,
-      "rgmin (0.4.0) \u00b7 CG": 0.275743476,
-      "rgmin (0.4.0) \u00b7 CG results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0": 0.275743476,
-      "rgmin (0.4.0) \u00b7 DIIS": 0.0,
-      "rgmin (0.4.0) \u00b7 DIIS results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0": 0.0,
-      "rgmin (0.4.0) \u00b7 DOGLEG": 1.076332749,
-      "rgmin (0.4.0) \u00b7 DOGLEG results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0": 1.076332749,
-      "rgmin (0.4.0) \u00b7 FIRE": 0.2271271317,
-      "rgmin (0.4.0) \u00b7 FIRE results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0": 0.2271271317,
-      "rgmin (0.4.0) \u00b7 FIRE2": 0.2149354169,
-      "rgmin (0.4.0) \u00b7 FIRE2 results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0": 0.2149354169,
+      "rgmin (0.4.0) \u00b7 ADAM \u00b7 default": 0.0,
+      "rgmin (0.4.0) \u00b7 ADAM \u00b7 tuned": 0.0,
+      "rgmin (0.4.0) \u00b7 BB \u00b7 default": 0.3267680603,
+      "rgmin (0.4.0) \u00b7 BB \u00b7 tuned": 0.3267680603,
+      "rgmin (0.4.0) \u00b7 BFGS \u00b7 default": 0.08157912882,
+      "rgmin (0.4.0) \u00b7 BFGS \u00b7 tuned": 0.08157912882,
+      "rgmin (0.4.0) \u00b7 CG \u00b7 default": 0.275743476,
+      "rgmin (0.4.0) \u00b7 CG \u00b7 tuned": 0.275743476,
+      "rgmin (0.4.0) \u00b7 DIIS \u00b7 default": 0.0,
+      "rgmin (0.4.0) \u00b7 DIIS \u00b7 tuned": 0.0,
+      "rgmin (0.4.0) \u00b7 DOGLEG \u00b7 default": 1.076332749,
+      "rgmin (0.4.0) \u00b7 DOGLEG \u00b7 tuned": 1.076332749,
+      "rgmin (0.4.0) \u00b7 FIRE \u00b7 default": 0.2271271317,
+      "rgmin (0.4.0) \u00b7 FIRE \u00b7 tuned": 0.2271271317,
+      "rgmin (0.4.0) \u00b7 FIRE2 \u00b7 default": 0.2149354169,
+      "rgmin (0.4.0) \u00b7 FIRE2 \u00b7 tuned": 0.2149354169,
       "rgmin (0.4.0) \u00b7 LBFGS": 0.764465674,
       "rgmin (0.4.0) \u00b7 LBFGS memory 10": 0.6830370602,
       "rgmin (0.4.0) \u00b7 LBFGS memory 100": 0.764465674,
       "rgmin (0.4.0) \u00b7 LBFGS memory 20": 0.7032060699,
-      "rgmin (0.4.0) \u00b7 NEWTON": 1.167093293,
-      "rgmin (0.4.0) \u00b7 NEWTON results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0": 1.167093293,
-      "rgmin (0.4.0) \u00b7 QUICKMIN": 0.03236072453,
-      "rgmin (0.4.0) \u00b7 QUICKMIN results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0": 0.03236072453,
-      "rgmin (0.4.0) \u00b7 SD": 0.0,
-      "rgmin (0.4.0) \u00b7 SD results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0": 0.0,
-      "rgmin (0.4.0) \u00b7 SR1": 0.0,
-      "rgmin (0.4.0) \u00b7 SR1 results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0": 0.0,
-      "rgmin (0.4.0) \u00b7 SR2": 0.0,
-      "rgmin (0.4.0) \u00b7 SR2 results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0": 0.0,
-      "rgmin (0.4.1) \u00b7 ADAM": 0.0003010299957,
-      "rgmin (0.4.1) \u00b7 ADAM results/asv/a088869357763eb89bf1f49424fdd8438259cb54; results/asv/7b4145c03faea8f7a2c289a0739c46f7b07a37db": 0.0003010299957,
-      "rgmin (0.4.1) \u00b7 BB": 0.3267680603,
-      "rgmin (0.4.1) \u00b7 BB results/asv/a088869357763eb89bf1f49424fdd8438259cb54; results/asv/7b4145c03faea8f7a2c289a0739c46f7b07a37db": 0.3267680603,
-      "rgmin (0.4.1) \u00b7 BFGS": 0.08157912882,
-      "rgmin (0.4.1) \u00b7 BFGS results/asv/a088869357763eb89bf1f49424fdd8438259cb54; results/asv/7b4145c03faea8f7a2c289a0739c46f7b07a37db": 0.08157912882,
-      "rgmin (0.4.1) \u00b7 CG": 0.275743476,
-      "rgmin (0.4.1) \u00b7 CG results/asv/a088869357763eb89bf1f49424fdd8438259cb54; results/asv/7b4145c03faea8f7a2c289a0739c46f7b07a37db": 0.275743476,
-      "rgmin (0.4.1) \u00b7 DIIS": 0.02649063962,
-      "rgmin (0.4.1) \u00b7 DIIS results/asv/a088869357763eb89bf1f49424fdd8438259cb54; results/asv/7b4145c03faea8f7a2c289a0739c46f7b07a37db": 0.02649063962,
-      "rgmin (0.4.1) \u00b7 DOGLEG": 1.076332749,
-      "rgmin (0.4.1) \u00b7 DOGLEG results/asv/a088869357763eb89bf1f49424fdd8438259cb54; results/asv/7b4145c03faea8f7a2c289a0739c46f7b07a37db": 1.076332749,
-      "rgmin (0.4.1) \u00b7 FIRE": 0.2271271317,
-      "rgmin (0.4.1) \u00b7 FIRE results/asv/a088869357763eb89bf1f49424fdd8438259cb54; results/asv/7b4145c03faea8f7a2c289a0739c46f7b07a37db": 0.2271271317,
-      "rgmin (0.4.1) \u00b7 FIRE2": 0.2149354169,
-      "rgmin (0.4.1) \u00b7 FIRE2 results/asv/a088869357763eb89bf1f49424fdd8438259cb54; results/asv/7b4145c03faea8f7a2c289a0739c46f7b07a37db": 0.2149354169,
+      "rgmin (0.4.0) \u00b7 NEWTON \u00b7 default": 1.167093293,
+      "rgmin (0.4.0) \u00b7 NEWTON \u00b7 tuned": 1.167093293,
+      "rgmin (0.4.0) \u00b7 QUICKMIN \u00b7 default": 0.03236072453,
+      "rgmin (0.4.0) \u00b7 QUICKMIN \u00b7 tuned": 0.03236072453,
+      "rgmin (0.4.0) \u00b7 SD \u00b7 default": 0.0,
+      "rgmin (0.4.0) \u00b7 SD \u00b7 tuned": 0.0,
+      "rgmin (0.4.0) \u00b7 SR1 \u00b7 default": 0.0,
+      "rgmin (0.4.0) \u00b7 SR1 \u00b7 tuned": 0.0,
+      "rgmin (0.4.0) \u00b7 SR2 \u00b7 default": 0.0,
+      "rgmin (0.4.0) \u00b7 SR2 \u00b7 tuned": 0.0,
+      "rgmin (0.4.1) \u00b7 ADAM \u00b7 default": 0.0003010299957,
+      "rgmin (0.4.1) \u00b7 ADAM \u00b7 tuned": 0.0003010299957,
+      "rgmin (0.4.1) \u00b7 BB \u00b7 default": 0.3267680603,
+      "rgmin (0.4.1) \u00b7 BB \u00b7 tuned": 0.3267680603,
+      "rgmin (0.4.1) \u00b7 BFGS \u00b7 default": 0.08157912882,
+      "rgmin (0.4.1) \u00b7 BFGS \u00b7 tuned": 0.08157912882,
+      "rgmin (0.4.1) \u00b7 CG \u00b7 default": 0.275743476,
+      "rgmin (0.4.1) \u00b7 CG \u00b7 tuned": 0.275743476,
+      "rgmin (0.4.1) \u00b7 DIIS \u00b7 default": 0.02649063962,
+      "rgmin (0.4.1) \u00b7 DIIS \u00b7 tuned": 0.02649063962,
+      "rgmin (0.4.1) \u00b7 DOGLEG \u00b7 default": 1.076332749,
+      "rgmin (0.4.1) \u00b7 DOGLEG \u00b7 tuned": 1.076332749,
+      "rgmin (0.4.1) \u00b7 FIRE \u00b7 default": 0.2271271317,
+      "rgmin (0.4.1) \u00b7 FIRE \u00b7 tuned": 0.2271271317,
+      "rgmin (0.4.1) \u00b7 FIRE2 \u00b7 default": 0.2149354169,
+      "rgmin (0.4.1) \u00b7 FIRE2 \u00b7 tuned": 0.2149354169,
       "rgmin (0.4.1) \u00b7 LBFGS": 0.764465674,
       "rgmin (0.4.1) \u00b7 LBFGS memory 10": 0.6830370602,
       "rgmin (0.4.1) \u00b7 LBFGS memory 100": 0.764465674,
       "rgmin (0.4.1) \u00b7 LBFGS memory 20": 0.7032060699,
-      "rgmin (0.4.1) \u00b7 NEWTON": 1.167093293,
-      "rgmin (0.4.1) \u00b7 NEWTON results/asv/a088869357763eb89bf1f49424fdd8438259cb54; results/asv/7b4145c03faea8f7a2c289a0739c46f7b07a37db": 1.167093293,
-      "rgmin (0.4.1) \u00b7 QUICKMIN": 0.03236072453,
-      "rgmin (0.4.1) \u00b7 QUICKMIN results/asv/a088869357763eb89bf1f49424fdd8438259cb54; results/asv/7b4145c03faea8f7a2c289a0739c46f7b07a37db": 0.03236072453,
-      "rgmin (0.4.1) \u00b7 SD": 0.0,
-      "rgmin (0.4.1) \u00b7 SD results/asv/a088869357763eb89bf1f49424fdd8438259cb54; results/asv/7b4145c03faea8f7a2c289a0739c46f7b07a37db": 0.0,
-      "rgmin (0.4.1) \u00b7 SR1": 0.02980196957,
-      "rgmin (0.4.1) \u00b7 SR1 results/asv/a088869357763eb89bf1f49424fdd8438259cb54; results/asv/7b4145c03faea8f7a2c289a0739c46f7b07a37db": 0.02980196957,
-      "rgmin (0.4.1) \u00b7 SR2": 0.0279957896,
-      "rgmin (0.4.1) \u00b7 SR2 results/asv/a088869357763eb89bf1f49424fdd8438259cb54; results/asv/7b4145c03faea8f7a2c289a0739c46f7b07a37db": 0.0279957896,
-      "vc-SQNM (1.3) \u00b7 ASE-SQNM": 0.4243017789,
-      "vc-SQNM (1.3) \u00b7 ASE-SQNM results/campaign/vcsqnm-42416921-lj38-ase.dat; results/asv/a81cccb63d314820fa4334dbff59c196154c92cf": 0.4230976589,
-      "vc-SQNM (1.3) \u00b7 SQNM": 0.4243017789,
-      "vc-SQNM (1.3) \u00b7 SQNM results/campaign/vcsqnm-42416921-lj38-sqnm.dat; results/asv/a81cccb63d314820fa4334dbff59c196154c92cf": 0.4230976589
+      "rgmin (0.4.1) \u00b7 NEWTON \u00b7 default": 1.167093293,
+      "rgmin (0.4.1) \u00b7 NEWTON \u00b7 tuned": 1.167093293,
+      "rgmin (0.4.1) \u00b7 QUICKMIN \u00b7 default": 0.03236072453,
+      "rgmin (0.4.1) \u00b7 QUICKMIN \u00b7 tuned": 0.03236072453,
+      "rgmin (0.4.1) \u00b7 SD \u00b7 default": 0.0,
+      "rgmin (0.4.1) \u00b7 SD \u00b7 tuned": 0.0,
+      "rgmin (0.4.1) \u00b7 SR1 \u00b7 default": 0.02980196957,
+      "rgmin (0.4.1) \u00b7 SR1 \u00b7 tuned": 0.02980196957,
+      "rgmin (0.4.1) \u00b7 SR2 \u00b7 default": 0.0279957896,
+      "rgmin (0.4.1) \u00b7 SR2 \u00b7 tuned": 0.0279957896,
+      "vc-SQNM (1.3) \u00b7 ASE-SQNM \u00b7 default": 0.4230976589,
+      "vc-SQNM (1.3) \u00b7 ASE-SQNM \u00b7 tuned": 0.4243017789,
+      "vc-SQNM (1.3) \u00b7 SQNM \u00b7 default": 0.4230976589,
+      "vc-SQNM (1.3) \u00b7 SQNM \u00b7 tuned": 0.4243017789
     },
     "rho": {
-      "ASE (3.29.0) \u00b7 BFGS": [
+      "ASE (3.29.0) \u00b7 BFGS \u00b7 maxstep=0.1": [
         0.0,
         0.0,
         0.033,
         0.719,
         0.983
       ],
-      "ASE (3.29.0) \u00b7 BFGS results/asv/7b912376269377c63561f3579ef78b591414a707": [
+      "ASE (3.29.0) \u00b7 BFGS \u00b7 tuned": [
         0.0,
         0.0,
         0.032,
         0.719,
         0.983
       ],
-      "ASE (3.29.0) \u00b7 BFGSLineSearch": [
-        0.0,
-        0.0,
-        0.004,
-        0.499,
-        0.999
-      ],
-      "ASE (3.29.0) \u00b7 BFGSLineSearch results/asv/7b912376269377c63561f3579ef78b591414a707": [
+      "ASE (3.29.0) \u00b7 BFGSLineSearch \u00b7 default": [
         0.0,
         0.0,
         0.002,
         0.353,
         0.989
       ],
-      "ASE (3.29.0) \u00b7 FIRE": [
+      "ASE (3.29.0) \u00b7 BFGSLineSearch \u00b7 tuned": [
         0.0,
         0.0,
-        0.019,
-        0.341,
-        0.806
+        0.004,
+        0.499,
+        0.999
       ],
-      "ASE (3.29.0) \u00b7 FIRE results/asv/7b912376269377c63561f3579ef78b591414a707": [
+      "ASE (3.29.0) \u00b7 FIRE \u00b7 default": [
         0.0,
         0.0,
         0.018,
         0.336,
         0.808
       ],
-      "ASE (3.29.0) \u00b7 LBFGS": [
+      "ASE (3.29.0) \u00b7 FIRE \u00b7 tuned": [
         0.0,
-        0.001,
-        0.21,
-        0.905,
-        0.988
+        0.0,
+        0.019,
+        0.341,
+        0.806
       ],
-      "ASE (3.29.0) \u00b7 LBFGS results/campaign/ase-3.29.0-lj38-lbfgs-default.dat; results/asv/7b912376269377c63561f3579ef78b591414a707": [
+      "ASE (3.29.0) \u00b7 LBFGS \u00b7 maxstep=0.1": [
         0.0,
         0.007,
         0.456,
         0.956,
         0.983
+      ],
+      "ASE (3.29.0) \u00b7 LBFGS \u00b7 tuned": [
+        0.0,
+        0.001,
+        0.21,
+        0.905,
+        0.988
       ],
       "ASE (3.29.0) \u00b7 LBFGSLineSearch": [
         0.0,
@@ -179,14 +179,14 @@
         0.0,
         0.154
       ],
-      "ASE (3.29.0) \u00b7 PreconLBFGS": [
+      "ASE (3.29.0) \u00b7 PreconLBFGS \u00b7 default": [
         0.0,
         0.0,
         0.0,
         0.19,
         0.894
       ],
-      "ASE (3.29.0) \u00b7 PreconLBFGS results/campaign/ase-3.29.0-lj38-preconlbfgs-tuned.dat; results/asv/92a2e6afb661a907fd703ecb0db8f065d4c89ee6": [
+      "ASE (3.29.0) \u00b7 PreconLBFGS \u00b7 tuned": [
         0.0,
         0.0,
         0.0,
@@ -263,19 +263,19 @@
         0.989,
         0.998
       ],
-      "Sella (2.6.0) \u00b7 Sella": [
-        0.0,
-        0.001,
-        0.519,
-        0.995,
-        1.0
-      ],
-      "Sella (2.6.0) \u00b7 Sella results/campaign/sella-2.6.0-lj38-min-default.dat; results/asv/7b912376269377c63561f3579ef78b591414a707": [
+      "Sella (2.6.0) \u00b7 Sella \u00b7 default": [
         0.0,
         0.0,
         0.0,
         0.107,
         0.909
+      ],
+      "Sella (2.6.0) \u00b7 Sella \u00b7 tuned": [
+        0.0,
+        0.001,
+        0.519,
+        0.995,
+        1.0
       ],
       "TSASE (1.0) \u00b7 MDMin": [
         0.0,
@@ -319,19 +319,19 @@
         0.224,
         0.636
       ],
-      "pele (0.1.2) \u00b7 LBFGS": [
-        0.0,
-        0.163,
-        0.871,
-        0.999,
-        0.999
-      ],
-      "pele (0.1.2) \u00b7 LBFGS results/campaign/pele-b7081b93-lj38-lbfgs.dat; results/asv/c5eb21e6dfbd676fb1379ba478c4ebd1366595d4": [
+      "pele (0.1.2) \u00b7 LBFGS \u00b7 default": [
         0.0,
         0.011,
         0.573,
         0.979,
         0.998
+      ],
+      "pele (0.1.2) \u00b7 LBFGS \u00b7 tuned": [
+        0.0,
+        0.163,
+        0.871,
+        0.999,
+        0.999
       ],
       "pele (0.1.2) \u00b7 MYLBFGS": [
         0.0,
@@ -368,112 +368,112 @@
         0.03,
         0.138
       ],
-      "rgmin (0.4.0) \u00b7 ADAM": [
+      "rgmin (0.4.0) \u00b7 ADAM \u00b7 default": [
         0.0,
         0.0,
         0.0,
         0.0,
         0.0
       ],
-      "rgmin (0.4.0) \u00b7 ADAM results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0": [
+      "rgmin (0.4.0) \u00b7 ADAM \u00b7 tuned": [
         0.0,
         0.0,
         0.0,
         0.0,
         0.0
       ],
-      "rgmin (0.4.0) \u00b7 BB": [
+      "rgmin (0.4.0) \u00b7 BB \u00b7 default": [
         0.0,
         0.0,
         0.051,
         0.566,
         0.937
       ],
-      "rgmin (0.4.0) \u00b7 BB results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0": [
+      "rgmin (0.4.0) \u00b7 BB \u00b7 tuned": [
         0.0,
         0.0,
         0.051,
         0.566,
         0.937
       ],
-      "rgmin (0.4.0) \u00b7 BFGS": [
+      "rgmin (0.4.0) \u00b7 BFGS \u00b7 default": [
         0.0,
         0.0,
         0.0,
         0.008,
         0.526
       ],
-      "rgmin (0.4.0) \u00b7 BFGS results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0": [
+      "rgmin (0.4.0) \u00b7 BFGS \u00b7 tuned": [
         0.0,
         0.0,
         0.0,
         0.008,
         0.526
       ],
-      "rgmin (0.4.0) \u00b7 CG": [
+      "rgmin (0.4.0) \u00b7 CG \u00b7 default": [
         0.0,
         0.0,
         0.034,
         0.426,
         0.912
       ],
-      "rgmin (0.4.0) \u00b7 CG results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0": [
+      "rgmin (0.4.0) \u00b7 CG \u00b7 tuned": [
         0.0,
         0.0,
         0.034,
         0.426,
         0.912
       ],
-      "rgmin (0.4.0) \u00b7 DIIS": [
+      "rgmin (0.4.0) \u00b7 DIIS \u00b7 default": [
         0.0,
         0.0,
         0.0,
         0.0,
         0.0
       ],
-      "rgmin (0.4.0) \u00b7 DIIS results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0": [
+      "rgmin (0.4.0) \u00b7 DIIS \u00b7 tuned": [
         0.0,
         0.0,
         0.0,
         0.0,
         0.0
       ],
-      "rgmin (0.4.0) \u00b7 DOGLEG": [
+      "rgmin (0.4.0) \u00b7 DOGLEG \u00b7 default": [
         0.229,
         0.961,
         1.0,
         1.0,
         1.0
       ],
-      "rgmin (0.4.0) \u00b7 DOGLEG results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0": [
+      "rgmin (0.4.0) \u00b7 DOGLEG \u00b7 tuned": [
         0.229,
         0.961,
         1.0,
         1.0,
         1.0
       ],
-      "rgmin (0.4.0) \u00b7 FIRE": [
+      "rgmin (0.4.0) \u00b7 FIRE \u00b7 default": [
         0.0,
         0.0,
         0.012,
         0.333,
         0.819
       ],
-      "rgmin (0.4.0) \u00b7 FIRE results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0": [
+      "rgmin (0.4.0) \u00b7 FIRE \u00b7 tuned": [
         0.0,
         0.0,
         0.012,
         0.333,
         0.819
       ],
-      "rgmin (0.4.0) \u00b7 FIRE2": [
+      "rgmin (0.4.0) \u00b7 FIRE2 \u00b7 default": [
         0.0,
         0.0,
         0.007,
         0.31,
         0.794
       ],
-      "rgmin (0.4.0) \u00b7 FIRE2 results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0": [
+      "rgmin (0.4.0) \u00b7 FIRE2 \u00b7 tuned": [
         0.0,
         0.0,
         0.007,
@@ -508,182 +508,182 @@
         0.992,
         0.996
       ],
-      "rgmin (0.4.0) \u00b7 NEWTON": [
+      "rgmin (0.4.0) \u00b7 NEWTON \u00b7 default": [
         0.789,
         0.995,
         0.995,
         0.995,
         0.995
       ],
-      "rgmin (0.4.0) \u00b7 NEWTON results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0": [
+      "rgmin (0.4.0) \u00b7 NEWTON \u00b7 tuned": [
         0.789,
         0.995,
         0.995,
         0.995,
         0.995
       ],
-      "rgmin (0.4.0) \u00b7 QUICKMIN": [
+      "rgmin (0.4.0) \u00b7 QUICKMIN \u00b7 default": [
         0.0,
         0.0,
         0.0,
         0.009,
         0.197
       ],
-      "rgmin (0.4.0) \u00b7 QUICKMIN results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0": [
+      "rgmin (0.4.0) \u00b7 QUICKMIN \u00b7 tuned": [
         0.0,
         0.0,
         0.0,
         0.009,
         0.197
       ],
-      "rgmin (0.4.0) \u00b7 SD": [
+      "rgmin (0.4.0) \u00b7 SD \u00b7 default": [
         0.0,
         0.0,
         0.0,
         0.0,
         0.0
       ],
-      "rgmin (0.4.0) \u00b7 SD results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0": [
+      "rgmin (0.4.0) \u00b7 SD \u00b7 tuned": [
         0.0,
         0.0,
         0.0,
         0.0,
         0.0
       ],
-      "rgmin (0.4.0) \u00b7 SR1": [
+      "rgmin (0.4.0) \u00b7 SR1 \u00b7 default": [
         0.0,
         0.0,
         0.0,
         0.0,
         0.0
       ],
-      "rgmin (0.4.0) \u00b7 SR1 results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0": [
+      "rgmin (0.4.0) \u00b7 SR1 \u00b7 tuned": [
         0.0,
         0.0,
         0.0,
         0.0,
         0.0
       ],
-      "rgmin (0.4.0) \u00b7 SR2": [
+      "rgmin (0.4.0) \u00b7 SR2 \u00b7 default": [
         0.0,
         0.0,
         0.0,
         0.0,
         0.0
       ],
-      "rgmin (0.4.0) \u00b7 SR2 results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0": [
+      "rgmin (0.4.0) \u00b7 SR2 \u00b7 tuned": [
         0.0,
         0.0,
         0.0,
         0.0,
         0.0
       ],
-      "rgmin (0.4.1) \u00b7 ADAM": [
+      "rgmin (0.4.1) \u00b7 ADAM \u00b7 default": [
         0.0,
         0.0,
         0.0,
         0.0,
         0.002
       ],
-      "rgmin (0.4.1) \u00b7 ADAM results/asv/a088869357763eb89bf1f49424fdd8438259cb54; results/asv/7b4145c03faea8f7a2c289a0739c46f7b07a37db": [
+      "rgmin (0.4.1) \u00b7 ADAM \u00b7 tuned": [
         0.0,
         0.0,
         0.0,
         0.0,
         0.002
       ],
-      "rgmin (0.4.1) \u00b7 BB": [
+      "rgmin (0.4.1) \u00b7 BB \u00b7 default": [
         0.0,
         0.0,
         0.051,
         0.566,
         0.937
       ],
-      "rgmin (0.4.1) \u00b7 BB results/asv/a088869357763eb89bf1f49424fdd8438259cb54; results/asv/7b4145c03faea8f7a2c289a0739c46f7b07a37db": [
+      "rgmin (0.4.1) \u00b7 BB \u00b7 tuned": [
         0.0,
         0.0,
         0.051,
         0.566,
         0.937
       ],
-      "rgmin (0.4.1) \u00b7 BFGS": [
+      "rgmin (0.4.1) \u00b7 BFGS \u00b7 default": [
         0.0,
         0.0,
         0.0,
         0.008,
         0.526
       ],
-      "rgmin (0.4.1) \u00b7 BFGS results/asv/a088869357763eb89bf1f49424fdd8438259cb54; results/asv/7b4145c03faea8f7a2c289a0739c46f7b07a37db": [
+      "rgmin (0.4.1) \u00b7 BFGS \u00b7 tuned": [
         0.0,
         0.0,
         0.0,
         0.008,
         0.526
       ],
-      "rgmin (0.4.1) \u00b7 CG": [
+      "rgmin (0.4.1) \u00b7 CG \u00b7 default": [
         0.0,
         0.0,
         0.034,
         0.426,
         0.912
       ],
-      "rgmin (0.4.1) \u00b7 CG results/asv/a088869357763eb89bf1f49424fdd8438259cb54; results/asv/7b4145c03faea8f7a2c289a0739c46f7b07a37db": [
+      "rgmin (0.4.1) \u00b7 CG \u00b7 tuned": [
         0.0,
         0.0,
         0.034,
         0.426,
         0.912
       ],
-      "rgmin (0.4.1) \u00b7 DIIS": [
+      "rgmin (0.4.1) \u00b7 DIIS \u00b7 default": [
         0.0,
         0.0,
         0.0,
         0.004,
         0.168
       ],
-      "rgmin (0.4.1) \u00b7 DIIS results/asv/a088869357763eb89bf1f49424fdd8438259cb54; results/asv/7b4145c03faea8f7a2c289a0739c46f7b07a37db": [
+      "rgmin (0.4.1) \u00b7 DIIS \u00b7 tuned": [
         0.0,
         0.0,
         0.0,
         0.004,
         0.168
       ],
-      "rgmin (0.4.1) \u00b7 DOGLEG": [
+      "rgmin (0.4.1) \u00b7 DOGLEG \u00b7 default": [
         0.229,
         0.961,
         1.0,
         1.0,
         1.0
       ],
-      "rgmin (0.4.1) \u00b7 DOGLEG results/asv/a088869357763eb89bf1f49424fdd8438259cb54; results/asv/7b4145c03faea8f7a2c289a0739c46f7b07a37db": [
+      "rgmin (0.4.1) \u00b7 DOGLEG \u00b7 tuned": [
         0.229,
         0.961,
         1.0,
         1.0,
         1.0
       ],
-      "rgmin (0.4.1) \u00b7 FIRE": [
+      "rgmin (0.4.1) \u00b7 FIRE \u00b7 default": [
         0.0,
         0.0,
         0.012,
         0.333,
         0.819
       ],
-      "rgmin (0.4.1) \u00b7 FIRE results/asv/a088869357763eb89bf1f49424fdd8438259cb54; results/asv/7b4145c03faea8f7a2c289a0739c46f7b07a37db": [
+      "rgmin (0.4.1) \u00b7 FIRE \u00b7 tuned": [
         0.0,
         0.0,
         0.012,
         0.333,
         0.819
       ],
-      "rgmin (0.4.1) \u00b7 FIRE2": [
+      "rgmin (0.4.1) \u00b7 FIRE2 \u00b7 default": [
         0.0,
         0.0,
         0.007,
         0.31,
         0.794
       ],
-      "rgmin (0.4.1) \u00b7 FIRE2 results/asv/a088869357763eb89bf1f49424fdd8438259cb54; results/asv/7b4145c03faea8f7a2c289a0739c46f7b07a37db": [
+      "rgmin (0.4.1) \u00b7 FIRE2 \u00b7 tuned": [
         0.0,
         0.0,
         0.007,
@@ -718,118 +718,118 @@
         0.992,
         0.996
       ],
-      "rgmin (0.4.1) \u00b7 NEWTON": [
+      "rgmin (0.4.1) \u00b7 NEWTON \u00b7 default": [
         0.789,
         0.995,
         0.995,
         0.995,
         0.995
       ],
-      "rgmin (0.4.1) \u00b7 NEWTON results/asv/a088869357763eb89bf1f49424fdd8438259cb54; results/asv/7b4145c03faea8f7a2c289a0739c46f7b07a37db": [
+      "rgmin (0.4.1) \u00b7 NEWTON \u00b7 tuned": [
         0.789,
         0.995,
         0.995,
         0.995,
         0.995
       ],
-      "rgmin (0.4.1) \u00b7 QUICKMIN": [
+      "rgmin (0.4.1) \u00b7 QUICKMIN \u00b7 default": [
         0.0,
         0.0,
         0.0,
         0.009,
         0.197
       ],
-      "rgmin (0.4.1) \u00b7 QUICKMIN results/asv/a088869357763eb89bf1f49424fdd8438259cb54; results/asv/7b4145c03faea8f7a2c289a0739c46f7b07a37db": [
+      "rgmin (0.4.1) \u00b7 QUICKMIN \u00b7 tuned": [
         0.0,
         0.0,
         0.0,
         0.009,
         0.197
       ],
-      "rgmin (0.4.1) \u00b7 SD": [
+      "rgmin (0.4.1) \u00b7 SD \u00b7 default": [
         0.0,
         0.0,
         0.0,
         0.0,
         0.0
       ],
-      "rgmin (0.4.1) \u00b7 SD results/asv/a088869357763eb89bf1f49424fdd8438259cb54; results/asv/7b4145c03faea8f7a2c289a0739c46f7b07a37db": [
+      "rgmin (0.4.1) \u00b7 SD \u00b7 tuned": [
         0.0,
         0.0,
         0.0,
         0.0,
         0.0
       ],
-      "rgmin (0.4.1) \u00b7 SR1": [
+      "rgmin (0.4.1) \u00b7 SR1 \u00b7 default": [
         0.0,
         0.0,
         0.0,
         0.012,
         0.174
       ],
-      "rgmin (0.4.1) \u00b7 SR1 results/asv/a088869357763eb89bf1f49424fdd8438259cb54; results/asv/7b4145c03faea8f7a2c289a0739c46f7b07a37db": [
+      "rgmin (0.4.1) \u00b7 SR1 \u00b7 tuned": [
         0.0,
         0.0,
         0.0,
         0.012,
         0.174
       ],
-      "rgmin (0.4.1) \u00b7 SR2": [
+      "rgmin (0.4.1) \u00b7 SR2 \u00b7 default": [
         0.0,
         0.0,
         0.0,
         0.015,
         0.156
       ],
-      "rgmin (0.4.1) \u00b7 SR2 results/asv/a088869357763eb89bf1f49424fdd8438259cb54; results/asv/7b4145c03faea8f7a2c289a0739c46f7b07a37db": [
+      "rgmin (0.4.1) \u00b7 SR2 \u00b7 tuned": [
         0.0,
         0.0,
         0.0,
         0.015,
         0.156
       ],
-      "vc-SQNM (1.3) \u00b7 ASE-SQNM": [
-        0.0,
-        0.0,
-        0.058,
-        0.854,
-        0.995
-      ],
-      "vc-SQNM (1.3) \u00b7 ASE-SQNM results/campaign/vcsqnm-42416921-lj38-ase.dat; results/asv/a81cccb63d314820fa4334dbff59c196154c92cf": [
+      "vc-SQNM (1.3) \u00b7 ASE-SQNM \u00b7 default": [
         0.0,
         0.0,
         0.057,
         0.854,
         0.989
       ],
-      "vc-SQNM (1.3) \u00b7 SQNM": [
+      "vc-SQNM (1.3) \u00b7 ASE-SQNM \u00b7 tuned": [
         0.0,
         0.0,
         0.058,
         0.854,
         0.995
       ],
-      "vc-SQNM (1.3) \u00b7 SQNM results/campaign/vcsqnm-42416921-lj38-sqnm.dat; results/asv/a81cccb63d314820fa4334dbff59c196154c92cf": [
+      "vc-SQNM (1.3) \u00b7 SQNM \u00b7 default": [
         0.0,
         0.0,
         0.057,
         0.854,
         0.989
+      ],
+      "vc-SQNM (1.3) \u00b7 SQNM \u00b7 tuned": [
+        0.0,
+        0.0,
+        0.058,
+        0.854,
+        0.995
       ]
     },
     "solved": {
-      "ASE (3.29.0) \u00b7 BFGS": 0.986,
-      "ASE (3.29.0) \u00b7 BFGS results/asv/7b912376269377c63561f3579ef78b591414a707": 0.986,
-      "ASE (3.29.0) \u00b7 BFGSLineSearch": 0.999,
-      "ASE (3.29.0) \u00b7 BFGSLineSearch results/asv/7b912376269377c63561f3579ef78b591414a707": 0.999,
-      "ASE (3.29.0) \u00b7 FIRE": 0.999,
-      "ASE (3.29.0) \u00b7 FIRE results/asv/7b912376269377c63561f3579ef78b591414a707": 0.995,
-      "ASE (3.29.0) \u00b7 LBFGS": 0.995,
-      "ASE (3.29.0) \u00b7 LBFGS results/campaign/ase-3.29.0-lj38-lbfgs-default.dat; results/asv/7b912376269377c63561f3579ef78b591414a707": 0.987,
+      "ASE (3.29.0) \u00b7 BFGS \u00b7 maxstep=0.1": 0.986,
+      "ASE (3.29.0) \u00b7 BFGS \u00b7 tuned": 0.986,
+      "ASE (3.29.0) \u00b7 BFGSLineSearch \u00b7 default": 0.999,
+      "ASE (3.29.0) \u00b7 BFGSLineSearch \u00b7 tuned": 0.999,
+      "ASE (3.29.0) \u00b7 FIRE \u00b7 default": 0.995,
+      "ASE (3.29.0) \u00b7 FIRE \u00b7 tuned": 0.999,
+      "ASE (3.29.0) \u00b7 LBFGS \u00b7 maxstep=0.1": 0.987,
+      "ASE (3.29.0) \u00b7 LBFGS \u00b7 tuned": 0.995,
       "ASE (3.29.0) \u00b7 LBFGSLineSearch": 0.993,
       "ASE (3.29.0) \u00b7 PreconFIRE": 0.998,
-      "ASE (3.29.0) \u00b7 PreconLBFGS": 0.998,
-      "ASE (3.29.0) \u00b7 PreconLBFGS results/campaign/ase-3.29.0-lj38-preconlbfgs-tuned.dat; results/asv/92a2e6afb661a907fd703ecb0db8f065d4c89ee6": 0.99,
+      "ASE (3.29.0) \u00b7 PreconLBFGS \u00b7 default": 0.998,
+      "ASE (3.29.0) \u00b7 PreconLBFGS \u00b7 tuned": 0.99,
       "DL-FIND (0.0.3) \u00b7 L-BFGS": 0.998,
       "DL-FIND (0.0.3) \u00b7 conjugate gradient": 0.991,
       "DL-FIND (0.0.3) \u00b7 steepest descent": 0.99,
@@ -840,85 +840,85 @@
       "LAMMPS (30 Sep 2026) \u00b7 conjugate gradient": 0.848,
       "LAMMPS (30 Sep 2026) \u00b7 steepest descent": 0.383,
       "OPTIM (svn-snapshot) \u00b7 L-BFGS": 0.998,
-      "Sella (2.6.0) \u00b7 Sella": 1.0,
-      "Sella (2.6.0) \u00b7 Sella results/campaign/sella-2.6.0-lj38-min-default.dat; results/asv/7b912376269377c63561f3579ef78b591414a707": 1.0,
+      "Sella (2.6.0) \u00b7 Sella \u00b7 default": 1.0,
+      "Sella (2.6.0) \u00b7 Sella \u00b7 tuned": 1.0,
       "TSASE (1.0) \u00b7 MDMin": 0.0,
       "TSASE (1.0) \u00b7 SDLBFGS": 0.996,
       "eOn (3.6.0) \u00b7 LBFGS": 1.0,
       "geomeTRIC (1.1.1) \u00b7 Cartesian": 0.994,
       "geomeTRIC (1.1.1) \u00b7 TRIC": 0.99,
       "pele (0.1.2) \u00b7 FIRE": 0.952,
-      "pele (0.1.2) \u00b7 LBFGS": 0.999,
-      "pele (0.1.2) \u00b7 LBFGS results/campaign/pele-b7081b93-lj38-lbfgs.dat; results/asv/c5eb21e6dfbd676fb1379ba478c4ebd1366595d4": 0.998,
+      "pele (0.1.2) \u00b7 LBFGS \u00b7 default": 0.998,
+      "pele (0.1.2) \u00b7 LBFGS \u00b7 tuned": 0.999,
       "pele (0.1.2) \u00b7 MYLBFGS": 0.999,
       "pele (0.1.2) \u00b7 steepest descent": 0.0,
       "pysisyphus (0.1.dev1) \u00b7 L-BFGS": 0.0,
       "pysisyphus (0.1.dev1) \u00b7 conjugate gradient": 0.254,
       "pysisyphus (0.1.dev1) \u00b7 steepest descent": 0.205,
-      "rgmin (0.4.0) \u00b7 ADAM": 0.269,
-      "rgmin (0.4.0) \u00b7 ADAM results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0": 0.269,
-      "rgmin (0.4.0) \u00b7 BB": 0.994,
-      "rgmin (0.4.0) \u00b7 BB results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0": 0.994,
-      "rgmin (0.4.0) \u00b7 BFGS": 1.0,
-      "rgmin (0.4.0) \u00b7 BFGS results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0": 1.0,
-      "rgmin (0.4.0) \u00b7 CG": 0.996,
-      "rgmin (0.4.0) \u00b7 CG results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0": 0.996,
-      "rgmin (0.4.0) \u00b7 DIIS": 0.004,
-      "rgmin (0.4.0) \u00b7 DIIS results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0": 0.004,
-      "rgmin (0.4.0) \u00b7 DOGLEG": 1.0,
-      "rgmin (0.4.0) \u00b7 DOGLEG results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0": 1.0,
-      "rgmin (0.4.0) \u00b7 FIRE": 0.997,
-      "rgmin (0.4.0) \u00b7 FIRE results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0": 0.997,
-      "rgmin (0.4.0) \u00b7 FIRE2": 0.994,
-      "rgmin (0.4.0) \u00b7 FIRE2 results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0": 0.994,
+      "rgmin (0.4.0) \u00b7 ADAM \u00b7 default": 0.269,
+      "rgmin (0.4.0) \u00b7 ADAM \u00b7 tuned": 0.269,
+      "rgmin (0.4.0) \u00b7 BB \u00b7 default": 0.994,
+      "rgmin (0.4.0) \u00b7 BB \u00b7 tuned": 0.994,
+      "rgmin (0.4.0) \u00b7 BFGS \u00b7 default": 1.0,
+      "rgmin (0.4.0) \u00b7 BFGS \u00b7 tuned": 1.0,
+      "rgmin (0.4.0) \u00b7 CG \u00b7 default": 0.996,
+      "rgmin (0.4.0) \u00b7 CG \u00b7 tuned": 0.996,
+      "rgmin (0.4.0) \u00b7 DIIS \u00b7 default": 0.004,
+      "rgmin (0.4.0) \u00b7 DIIS \u00b7 tuned": 0.004,
+      "rgmin (0.4.0) \u00b7 DOGLEG \u00b7 default": 1.0,
+      "rgmin (0.4.0) \u00b7 DOGLEG \u00b7 tuned": 1.0,
+      "rgmin (0.4.0) \u00b7 FIRE \u00b7 default": 0.997,
+      "rgmin (0.4.0) \u00b7 FIRE \u00b7 tuned": 0.997,
+      "rgmin (0.4.0) \u00b7 FIRE2 \u00b7 default": 0.994,
+      "rgmin (0.4.0) \u00b7 FIRE2 \u00b7 tuned": 0.994,
       "rgmin (0.4.0) \u00b7 LBFGS": 0.999,
       "rgmin (0.4.0) \u00b7 LBFGS memory 10": 0.996,
       "rgmin (0.4.0) \u00b7 LBFGS memory 100": 0.999,
       "rgmin (0.4.0) \u00b7 LBFGS memory 20": 0.996,
-      "rgmin (0.4.0) \u00b7 NEWTON": 0.995,
-      "rgmin (0.4.0) \u00b7 NEWTON results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0": 0.995,
-      "rgmin (0.4.0) \u00b7 QUICKMIN": 0.998,
-      "rgmin (0.4.0) \u00b7 QUICKMIN results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0": 0.998,
-      "rgmin (0.4.0) \u00b7 SD": 0.797,
-      "rgmin (0.4.0) \u00b7 SD results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0": 0.797,
-      "rgmin (0.4.0) \u00b7 SR1": 0.005,
-      "rgmin (0.4.0) \u00b7 SR1 results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0": 0.005,
-      "rgmin (0.4.0) \u00b7 SR2": 0.0,
-      "rgmin (0.4.0) \u00b7 SR2 results/asv/36a3ba9c84c6b901b3d643aa584a2438488c1dd0": 0.0,
-      "rgmin (0.4.1) \u00b7 ADAM": 0.453,
-      "rgmin (0.4.1) \u00b7 ADAM results/asv/a088869357763eb89bf1f49424fdd8438259cb54; results/asv/7b4145c03faea8f7a2c289a0739c46f7b07a37db": 0.453,
-      "rgmin (0.4.1) \u00b7 BB": 0.994,
-      "rgmin (0.4.1) \u00b7 BB results/asv/a088869357763eb89bf1f49424fdd8438259cb54; results/asv/7b4145c03faea8f7a2c289a0739c46f7b07a37db": 0.994,
-      "rgmin (0.4.1) \u00b7 BFGS": 1.0,
-      "rgmin (0.4.1) \u00b7 BFGS results/asv/a088869357763eb89bf1f49424fdd8438259cb54; results/asv/7b4145c03faea8f7a2c289a0739c46f7b07a37db": 1.0,
-      "rgmin (0.4.1) \u00b7 CG": 0.996,
-      "rgmin (0.4.1) \u00b7 CG results/asv/a088869357763eb89bf1f49424fdd8438259cb54; results/asv/7b4145c03faea8f7a2c289a0739c46f7b07a37db": 0.996,
-      "rgmin (0.4.1) \u00b7 DIIS": 0.998,
-      "rgmin (0.4.1) \u00b7 DIIS results/asv/a088869357763eb89bf1f49424fdd8438259cb54; results/asv/7b4145c03faea8f7a2c289a0739c46f7b07a37db": 0.998,
-      "rgmin (0.4.1) \u00b7 DOGLEG": 1.0,
-      "rgmin (0.4.1) \u00b7 DOGLEG results/asv/a088869357763eb89bf1f49424fdd8438259cb54; results/asv/7b4145c03faea8f7a2c289a0739c46f7b07a37db": 1.0,
-      "rgmin (0.4.1) \u00b7 FIRE": 0.997,
-      "rgmin (0.4.1) \u00b7 FIRE results/asv/a088869357763eb89bf1f49424fdd8438259cb54; results/asv/7b4145c03faea8f7a2c289a0739c46f7b07a37db": 0.997,
-      "rgmin (0.4.1) \u00b7 FIRE2": 0.994,
-      "rgmin (0.4.1) \u00b7 FIRE2 results/asv/a088869357763eb89bf1f49424fdd8438259cb54; results/asv/7b4145c03faea8f7a2c289a0739c46f7b07a37db": 0.994,
+      "rgmin (0.4.0) \u00b7 NEWTON \u00b7 default": 0.995,
+      "rgmin (0.4.0) \u00b7 NEWTON \u00b7 tuned": 0.995,
+      "rgmin (0.4.0) \u00b7 QUICKMIN \u00b7 default": 0.998,
+      "rgmin (0.4.0) \u00b7 QUICKMIN \u00b7 tuned": 0.998,
+      "rgmin (0.4.0) \u00b7 SD \u00b7 default": 0.797,
+      "rgmin (0.4.0) \u00b7 SD \u00b7 tuned": 0.797,
+      "rgmin (0.4.0) \u00b7 SR1 \u00b7 default": 0.005,
+      "rgmin (0.4.0) \u00b7 SR1 \u00b7 tuned": 0.005,
+      "rgmin (0.4.0) \u00b7 SR2 \u00b7 default": 0.0,
+      "rgmin (0.4.0) \u00b7 SR2 \u00b7 tuned": 0.0,
+      "rgmin (0.4.1) \u00b7 ADAM \u00b7 default": 0.453,
+      "rgmin (0.4.1) \u00b7 ADAM \u00b7 tuned": 0.453,
+      "rgmin (0.4.1) \u00b7 BB \u00b7 default": 0.994,
+      "rgmin (0.4.1) \u00b7 BB \u00b7 tuned": 0.994,
+      "rgmin (0.4.1) \u00b7 BFGS \u00b7 default": 1.0,
+      "rgmin (0.4.1) \u00b7 BFGS \u00b7 tuned": 1.0,
+      "rgmin (0.4.1) \u00b7 CG \u00b7 default": 0.996,
+      "rgmin (0.4.1) \u00b7 CG \u00b7 tuned": 0.996,
+      "rgmin (0.4.1) \u00b7 DIIS \u00b7 default": 0.998,
+      "rgmin (0.4.1) \u00b7 DIIS \u00b7 tuned": 0.998,
+      "rgmin (0.4.1) \u00b7 DOGLEG \u00b7 default": 1.0,
+      "rgmin (0.4.1) \u00b7 DOGLEG \u00b7 tuned": 1.0,
+      "rgmin (0.4.1) \u00b7 FIRE \u00b7 default": 0.997,
+      "rgmin (0.4.1) \u00b7 FIRE \u00b7 tuned": 0.997,
+      "rgmin (0.4.1) \u00b7 FIRE2 \u00b7 default": 0.994,
+      "rgmin (0.4.1) \u00b7 FIRE2 \u00b7 tuned": 0.994,
       "rgmin (0.4.1) \u00b7 LBFGS": 0.999,
       "rgmin (0.4.1) \u00b7 LBFGS memory 10": 0.996,
       "rgmin (0.4.1) \u00b7 LBFGS memory 100": 0.999,
       "rgmin (0.4.1) \u00b7 LBFGS memory 20": 0.996,
-      "rgmin (0.4.1) \u00b7 NEWTON": 0.995,
-      "rgmin (0.4.1) \u00b7 NEWTON results/asv/a088869357763eb89bf1f49424fdd8438259cb54; results/asv/7b4145c03faea8f7a2c289a0739c46f7b07a37db": 0.995,
-      "rgmin (0.4.1) \u00b7 QUICKMIN": 0.998,
-      "rgmin (0.4.1) \u00b7 QUICKMIN results/asv/a088869357763eb89bf1f49424fdd8438259cb54; results/asv/7b4145c03faea8f7a2c289a0739c46f7b07a37db": 0.998,
-      "rgmin (0.4.1) \u00b7 SD": 0.797,
-      "rgmin (0.4.1) \u00b7 SD results/asv/a088869357763eb89bf1f49424fdd8438259cb54; results/asv/7b4145c03faea8f7a2c289a0739c46f7b07a37db": 0.797,
-      "rgmin (0.4.1) \u00b7 SR1": 0.994,
-      "rgmin (0.4.1) \u00b7 SR1 results/asv/a088869357763eb89bf1f49424fdd8438259cb54; results/asv/7b4145c03faea8f7a2c289a0739c46f7b07a37db": 0.994,
-      "rgmin (0.4.1) \u00b7 SR2": 0.994,
-      "rgmin (0.4.1) \u00b7 SR2 results/asv/a088869357763eb89bf1f49424fdd8438259cb54; results/asv/7b4145c03faea8f7a2c289a0739c46f7b07a37db": 0.994,
-      "vc-SQNM (1.3) \u00b7 ASE-SQNM": 0.995,
-      "vc-SQNM (1.3) \u00b7 ASE-SQNM results/campaign/vcsqnm-42416921-lj38-ase.dat; results/asv/a81cccb63d314820fa4334dbff59c196154c92cf": 0.989,
-      "vc-SQNM (1.3) \u00b7 SQNM": 0.995,
-      "vc-SQNM (1.3) \u00b7 SQNM results/campaign/vcsqnm-42416921-lj38-sqnm.dat; results/asv/a81cccb63d314820fa4334dbff59c196154c92cf": 0.989
+      "rgmin (0.4.1) \u00b7 NEWTON \u00b7 default": 0.995,
+      "rgmin (0.4.1) \u00b7 NEWTON \u00b7 tuned": 0.995,
+      "rgmin (0.4.1) \u00b7 QUICKMIN \u00b7 default": 0.998,
+      "rgmin (0.4.1) \u00b7 QUICKMIN \u00b7 tuned": 0.998,
+      "rgmin (0.4.1) \u00b7 SD \u00b7 default": 0.797,
+      "rgmin (0.4.1) \u00b7 SD \u00b7 tuned": 0.797,
+      "rgmin (0.4.1) \u00b7 SR1 \u00b7 default": 0.994,
+      "rgmin (0.4.1) \u00b7 SR1 \u00b7 tuned": 0.994,
+      "rgmin (0.4.1) \u00b7 SR2 \u00b7 default": 0.994,
+      "rgmin (0.4.1) \u00b7 SR2 \u00b7 tuned": 0.994,
+      "vc-SQNM (1.3) \u00b7 ASE-SQNM \u00b7 default": 0.989,
+      "vc-SQNM (1.3) \u00b7 ASE-SQNM \u00b7 tuned": 0.995,
+      "vc-SQNM (1.3) \u00b7 SQNM \u00b7 default": 0.989,
+      "vc-SQNM (1.3) \u00b7 SQNM \u00b7 tuned": 0.995
     },
     "taus": [
       1.0,

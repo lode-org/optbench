@@ -275,8 +275,8 @@
       "Eon svn (r2549) \u00b7 Lanczos improved L-BFGS": 1.035543185,
       "LAMMPS (30 Sep 2026) \u00b7 CI-NEB-fire": 0.006020599913,
       "LAMMPS (30 Sep 2026) \u00b7 CI-NEB-quickmin": 0.0,
-      "Sella (2.6.0) \u00b7 Sella+NEB": 0.1986797971,
-      "Sella (2.6.0) \u00b7 Sella+NEB results/asv/7b912376269377c63561f3579ef78b591414a707": 0.1083707984,
+      "Sella (2.6.0) \u00b7 Sella+NEB \u00b7 default": 0.1083707984,
+      "Sella (2.6.0) \u00b7 Sella+NEB \u00b7 tuned": 0.1986797971,
       "TSASE (1.0) \u00b7 CI-NEB": 0.1174016983,
       "TSASE (1.0) \u00b7 NEB": 0.0,
       "eOn ((develop 500350d9) \u00b7 Doubly nudged CI-NEB) \u00b7 Doubly nudged CI-NEB": 0.4575655934,
@@ -295,17 +295,17 @@
       "geodesic (1.0.0) \u00b7 NEB-LBFGS geodesic": 0.1083707984,
       "rgsaddle (0.2.2 2db34b42) \u00b7 OCI-NEB": 1.183047883,
       "rgsaddle (0.2.2 c0db2b8d) \u00b7 OCI-NEB": 0.5117509926,
-      "rgsaddle (0.2.2) \u00b7 CI-NEB": 0.5478745921,
-      "rgsaddle (0.2.2) \u00b7 CI-NEB energy-weighted": 0.6050702913,
-      "rgsaddle (0.2.2) \u00b7 CI-NEB energy-weighted results/campaign/rgsaddle-0.2.2-double-ended-saddle-search-lj38--rgsaddle-ew-ci-neb.dat; results/asv/0d9fc5e9767e34ed416d44b71b1966e6f13a8437": 0.1444943979,
-      "rgsaddle (0.2.2) \u00b7 CI-NEB results/campaign/rgsaddle-0.2.2-double-ended-saddle-search-lj38--rgsaddle-ci-neb.dat; results/asv/0d9fc5e9767e34ed416d44b71b1966e6f13a8437": 0.1685767976,
-      "rgsaddle (0.2.2) \u00b7 IDPP CI-NEB": 0.5268024924,
-      "rgsaddle (0.2.2) \u00b7 IDPP CI-NEB results/campaign/rgsaddle-0.2.2-double-ended-saddle-search-lj38--rgsaddle-idpp-ci-neb.dat; results/asv/0d9fc5e9767e34ed416d44b71b1966e6f13a8437": 0.1294428981,
-      "rgsaddle (0.2.2) \u00b7 NEB": 0.0,
-      "rgsaddle (0.2.2) \u00b7 NEB results/asv/0d9fc5e9767e34ed416d44b71b1966e6f13a8437": 0.0,
+      "rgsaddle (0.2.2) \u00b7 CI-NEB energy-weighted \u00b7 default": 0.1444943979,
+      "rgsaddle (0.2.2) \u00b7 CI-NEB energy-weighted \u00b7 tuned": 0.6050702913,
+      "rgsaddle (0.2.2) \u00b7 CI-NEB \u00b7 default": 0.1685767976,
+      "rgsaddle (0.2.2) \u00b7 CI-NEB \u00b7 tuned": 0.5478745921,
+      "rgsaddle (0.2.2) \u00b7 IDPP CI-NEB \u00b7 default": 0.1294428981,
+      "rgsaddle (0.2.2) \u00b7 IDPP CI-NEB \u00b7 tuned": 0.5268024924,
+      "rgsaddle (0.2.2) \u00b7 NEB \u00b7 default": 0.0,
+      "rgsaddle (0.2.2) \u00b7 NEB \u00b7 tuned": 0.0,
       "rgsaddle (0.2.2) \u00b7 OCI-NEB": 0.1505149978,
-      "rgsaddle (0.2.2) \u00b7 S-IDPP CI-NEB": 0.5207818925,
-      "rgsaddle (0.2.2) \u00b7 S-IDPP CI-NEB results/campaign/rgsaddle-0.2.2-double-ended-saddle-search-lj38--rgsaddle-sidpp-ci-neb.dat; results/asv/0d9fc5e9767e34ed416d44b71b1966e6f13a8437": 0.138473798
+      "rgsaddle (0.2.2) \u00b7 S-IDPP CI-NEB \u00b7 default": 0.138473798,
+      "rgsaddle (0.2.2) \u00b7 S-IDPP CI-NEB \u00b7 tuned": 0.5207818925
     },
     "rho": {
       "ASE (3.29.0) \u00b7 NEB-FIRE": [
@@ -385,19 +385,19 @@
         0.0,
         0.0
       ],
-      "Sella (2.6.0) \u00b7 Sella+NEB": [
-        0.0,
-        0.0,
-        0.04,
-        0.22,
-        0.8
-      ],
-      "Sella (2.6.0) \u00b7 Sella+NEB results/asv/7b912376269377c63561f3579ef78b591414a707": [
+      "Sella (2.6.0) \u00b7 Sella+NEB \u00b7 default": [
         0.0,
         0.0,
         0.0,
         0.06,
         0.6
+      ],
+      "Sella (2.6.0) \u00b7 Sella+NEB \u00b7 tuned": [
+        0.0,
+        0.0,
+        0.04,
+        0.22,
+        0.8
       ],
       "TSASE (1.0) \u00b7 CI-NEB": [
         0.0,
@@ -525,56 +525,56 @@
         0.82,
         0.84
       ],
-      "rgsaddle (0.2.2) \u00b7 CI-NEB": [
-        0.0,
-        0.0,
-        0.58,
-        0.82,
-        0.84
-      ],
-      "rgsaddle (0.2.2) \u00b7 CI-NEB energy-weighted": [
-        0.0,
-        0.0,
-        0.6,
-        0.94,
-        0.94
-      ],
-      "rgsaddle (0.2.2) \u00b7 CI-NEB energy-weighted results/campaign/rgsaddle-0.2.2-double-ended-saddle-search-lj38--rgsaddle-ew-ci-neb.dat; results/asv/0d9fc5e9767e34ed416d44b71b1966e6f13a8437": [
+      "rgsaddle (0.2.2) \u00b7 CI-NEB energy-weighted \u00b7 default": [
         0.0,
         0.0,
         0.0,
         0.1,
         0.76
       ],
-      "rgsaddle (0.2.2) \u00b7 CI-NEB results/campaign/rgsaddle-0.2.2-double-ended-saddle-search-lj38--rgsaddle-ci-neb.dat; results/asv/0d9fc5e9767e34ed416d44b71b1966e6f13a8437": [
+      "rgsaddle (0.2.2) \u00b7 CI-NEB energy-weighted \u00b7 tuned": [
+        0.0,
+        0.0,
+        0.6,
+        0.94,
+        0.94
+      ],
+      "rgsaddle (0.2.2) \u00b7 CI-NEB \u00b7 default": [
         0.0,
         0.0,
         0.0,
         0.2,
         0.72
       ],
-      "rgsaddle (0.2.2) \u00b7 IDPP CI-NEB": [
+      "rgsaddle (0.2.2) \u00b7 CI-NEB \u00b7 tuned": [
         0.0,
         0.0,
-        0.54,
-        0.78,
-        0.86
+        0.58,
+        0.82,
+        0.84
       ],
-      "rgsaddle (0.2.2) \u00b7 IDPP CI-NEB results/campaign/rgsaddle-0.2.2-double-ended-saddle-search-lj38--rgsaddle-idpp-ci-neb.dat; results/asv/0d9fc5e9767e34ed416d44b71b1966e6f13a8437": [
+      "rgsaddle (0.2.2) \u00b7 IDPP CI-NEB \u00b7 default": [
         0.0,
         0.0,
         0.0,
         0.1,
         0.66
       ],
-      "rgsaddle (0.2.2) \u00b7 NEB": [
+      "rgsaddle (0.2.2) \u00b7 IDPP CI-NEB \u00b7 tuned": [
+        0.0,
+        0.0,
+        0.54,
+        0.78,
+        0.86
+      ],
+      "rgsaddle (0.2.2) \u00b7 NEB \u00b7 default": [
         0.0,
         0.0,
         0.0,
         0.0,
         0.0
       ],
-      "rgsaddle (0.2.2) \u00b7 NEB results/asv/0d9fc5e9767e34ed416d44b71b1966e6f13a8437": [
+      "rgsaddle (0.2.2) \u00b7 NEB \u00b7 tuned": [
         0.0,
         0.0,
         0.0,
@@ -588,19 +588,19 @@
         0.14,
         0.72
       ],
-      "rgsaddle (0.2.2) \u00b7 S-IDPP CI-NEB": [
-        0.0,
-        0.0,
-        0.52,
-        0.8,
-        0.82
-      ],
-      "rgsaddle (0.2.2) \u00b7 S-IDPP CI-NEB results/campaign/rgsaddle-0.2.2-double-ended-saddle-search-lj38--rgsaddle-sidpp-ci-neb.dat; results/asv/0d9fc5e9767e34ed416d44b71b1966e6f13a8437": [
+      "rgsaddle (0.2.2) \u00b7 S-IDPP CI-NEB \u00b7 default": [
         0.0,
         0.0,
         0.0,
         0.14,
         0.64
+      ],
+      "rgsaddle (0.2.2) \u00b7 S-IDPP CI-NEB \u00b7 tuned": [
+        0.0,
+        0.0,
+        0.52,
+        0.8,
+        0.82
       ]
     },
     "solved": {
@@ -615,8 +615,8 @@
       "Eon svn (r2549) \u00b7 Lanczos improved L-BFGS": 1.0,
       "LAMMPS (30 Sep 2026) \u00b7 CI-NEB-fire": 0.16,
       "LAMMPS (30 Sep 2026) \u00b7 CI-NEB-quickmin": 0.02,
-      "Sella (2.6.0) \u00b7 Sella+NEB": 1.0,
-      "Sella (2.6.0) \u00b7 Sella+NEB results/asv/7b912376269377c63561f3579ef78b591414a707": 1.0,
+      "Sella (2.6.0) \u00b7 Sella+NEB \u00b7 default": 1.0,
+      "Sella (2.6.0) \u00b7 Sella+NEB \u00b7 tuned": 1.0,
       "TSASE (1.0) \u00b7 CI-NEB": 0.52,
       "TSASE (1.0) \u00b7 NEB": 0.0,
       "eOn ((develop 500350d9) \u00b7 Doubly nudged CI-NEB) \u00b7 Doubly nudged CI-NEB": 0.88,
@@ -635,17 +635,17 @@
       "geodesic (1.0.0) \u00b7 NEB-LBFGS geodesic": 0.36,
       "rgsaddle (0.2.2 2db34b42) \u00b7 OCI-NEB": 1.0,
       "rgsaddle (0.2.2 c0db2b8d) \u00b7 OCI-NEB": 0.86,
-      "rgsaddle (0.2.2) \u00b7 CI-NEB": 0.86,
-      "rgsaddle (0.2.2) \u00b7 CI-NEB energy-weighted": 0.94,
-      "rgsaddle (0.2.2) \u00b7 CI-NEB energy-weighted results/campaign/rgsaddle-0.2.2-double-ended-saddle-search-lj38--rgsaddle-ew-ci-neb.dat; results/asv/0d9fc5e9767e34ed416d44b71b1966e6f13a8437": 0.78,
-      "rgsaddle (0.2.2) \u00b7 CI-NEB results/campaign/rgsaddle-0.2.2-double-ended-saddle-search-lj38--rgsaddle-ci-neb.dat; results/asv/0d9fc5e9767e34ed416d44b71b1966e6f13a8437": 0.74,
-      "rgsaddle (0.2.2) \u00b7 IDPP CI-NEB": 0.86,
-      "rgsaddle (0.2.2) \u00b7 IDPP CI-NEB results/campaign/rgsaddle-0.2.2-double-ended-saddle-search-lj38--rgsaddle-idpp-ci-neb.dat; results/asv/0d9fc5e9767e34ed416d44b71b1966e6f13a8437": 0.72,
-      "rgsaddle (0.2.2) \u00b7 NEB": 0.0,
-      "rgsaddle (0.2.2) \u00b7 NEB results/asv/0d9fc5e9767e34ed416d44b71b1966e6f13a8437": 0.0,
+      "rgsaddle (0.2.2) \u00b7 CI-NEB energy-weighted \u00b7 default": 0.78,
+      "rgsaddle (0.2.2) \u00b7 CI-NEB energy-weighted \u00b7 tuned": 0.94,
+      "rgsaddle (0.2.2) \u00b7 CI-NEB \u00b7 default": 0.74,
+      "rgsaddle (0.2.2) \u00b7 CI-NEB \u00b7 tuned": 0.86,
+      "rgsaddle (0.2.2) \u00b7 IDPP CI-NEB \u00b7 default": 0.72,
+      "rgsaddle (0.2.2) \u00b7 IDPP CI-NEB \u00b7 tuned": 0.86,
+      "rgsaddle (0.2.2) \u00b7 NEB \u00b7 default": 0.0,
+      "rgsaddle (0.2.2) \u00b7 NEB \u00b7 tuned": 0.0,
       "rgsaddle (0.2.2) \u00b7 OCI-NEB": 0.74,
-      "rgsaddle (0.2.2) \u00b7 S-IDPP CI-NEB": 0.84,
-      "rgsaddle (0.2.2) \u00b7 S-IDPP CI-NEB results/campaign/rgsaddle-0.2.2-double-ended-saddle-search-lj38--rgsaddle-sidpp-ci-neb.dat; results/asv/0d9fc5e9767e34ed416d44b71b1966e6f13a8437": 0.68
+      "rgsaddle (0.2.2) \u00b7 S-IDPP CI-NEB \u00b7 default": 0.68,
+      "rgsaddle (0.2.2) \u00b7 S-IDPP CI-NEB \u00b7 tuned": 0.84
     },
     "taus": [
       1.0,
