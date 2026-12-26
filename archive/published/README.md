@@ -10,5 +10,6 @@ These are the per-run records behind `oracle/published.jsonl`.
 - `globalopt/anneal/` holds the LJ55 and Cambridge Morse records.
 - Those cluster records come from the anneal collection.
 
-Host and machine columns in these copies are `unspecified`.
+Where a host column is present, every value is `unspecified`.
+No copy in this directory has a machine column.
 Each ledger row names its source repository and revision.
