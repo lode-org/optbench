@@ -1458,7 +1458,7 @@ def test_an_older_tuned_asv_commit_keeps_its_stored_version(tmp_path: Path, monk
 
 
 def test_shared_tuned_labels_name_the_build_and_the_memory(tmp_path: Path):
-    from optbench.board import _distinguish_shared_labels
+    from optbench.board import _distinguish_shared_labels, rank_violations
 
     def row(template: str, commit: str, label: str, cost: float) -> dict:
         return {
@@ -1497,6 +1497,9 @@ def test_shared_tuned_labels_name_the_build_and_the_memory(tmp_path: Path):
         row("rgsaddle/oci-neb-lbfgs", older, "rgsaddle (0.2.2) · OCI-NEB", 1230.8),
     ]
     for item in builds:
+        item["code"] = "rgsaddle"
+        item["problem"] = "double-ended-saddle-search/lj38"
+        item["method"] = "OCI-NEB"
         item["code_version"] = "0.2.2"
     stock = row("rgmin/lj38-lbfgs", pinned, "rgmin (0.4.1) · LBFGS", 300.0)
     stock["tuning"] = "default"
@@ -1515,3 +1518,10 @@ def test_shared_tuned_labels_name_the_build_and_the_memory(tmp_path: Path):
     assert stock["label"] == "rgmin (0.4.1) · LBFGS"
     assert [item["tuning"] for item in memory + builds] == ["tuned"] * 4
     assert [item["par2_mean"] for item in memory + builds] == [197.228, 294.105, 182.16, 1230.8]
+
+    document = {"problems": {"minimization/lj38": {"id": "minimization/lj38", "ranked": rows}}}
+    assert rank_violations(document) == []
+    memory[1]["label"] = memory[0]["label"]
+    assert rank_violations(document) == [
+        "shared label minimization/lj38 rgmin (0.4.1) · LBFGS memory 100 tuned"
+    ]

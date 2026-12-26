@@ -70,8 +70,8 @@ def _check_code_rows(label: str, table: dict, document: dict) -> list[str]:
         ranked = board_rows(problem) if problem else []
         got = _cell_map(row)
         # Two measurements can share a label. The tuning cell tells a tuned
-        # row from the stock row. The same label and tuning can still be two
-        # stored measurements, so a row matches when every shown cell agrees.
+        # row from the stock row. The label and the tuning cell together
+        # name one ranked row.
         shown_tuning = got.get("tuning", "")
         candidates = [
             item

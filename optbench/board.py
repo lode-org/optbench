@@ -1691,8 +1691,13 @@ def rank_violations(document: dict) -> list[str]:
     errors: list[str] = []
     for problem in (document.get("problems") or {}).values():
         ident = str(problem.get("id") or "")
+        seen: set[tuple[str, str]] = set()
         for row in board_rows(problem):
             label = str(row.get("label") or row.get("template") or row.get("entry") or "")
+            key = (str(row.get("label") or ""), tuning_text(row))
+            if key[0] and key in seen:
+                errors.append(f"shared label {ident} {label} {key[1]}")
+            seen.add(key)
             if row.get("short"):
                 errors.append(f"short row {ident} {label}")
             shown = str(row.get("tuning") or row.get("profile") or "").strip().lower()
