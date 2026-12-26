@@ -1442,6 +1442,85 @@ def test_a_tuned_fold_needs_the_same_starts_and_the_same_stored_setting(
     assert len(apart) == 2
 
 
+def test_build_board_keeps_a_distinct_tuned_series(tmp_path: Path, monkeypatch):
+    """Two tuned asv copies with one summary stay apart when the starts differ."""
+    from optbench import board
+
+    def layout(root: Path, calls: list[list[float]]) -> None:
+        _problem(root, starts=2, cap=100)
+        _template(root, "toy/fast-tuned")
+        path = root / "templates" / "toy" / "fast-tuned.toml"
+        text = path.read_text(encoding="utf-8").replace('tuning = "default"', 'tuning = "tuned"')
+        path.write_text(text + 'algorithm = "FAST"\n', encoding="utf-8")
+        _registry(root)
+        for commit, sample in zip(("c" * 40, "d" * 40), calls, strict=True):
+            _asv_track(root, "bench_toy.ToyFastTuned", sample, commit=commit)
+
+    monkeypatch.setattr(
+        board,
+        "_benchmark_index",
+        lambda: {
+            "bench_toy.ToyFastTuned": {
+                "template": "toy/fast-tuned",
+                "problem": "minimization/toy",
+                "cap": None,
+            }
+        },
+    )
+    swapped = tmp_path / "swapped"
+    layout(swapped, [[10.0, 20.0], [20.0, 10.0]])
+    document = board.build_board(swapped)
+    ranked = document["problems"]["minimization/toy"]["ranked"]
+    assert len(ranked) == 2
+    assert {row["tuning"] for row in ranked} == {"tuned"}
+    assert len({row["label"] for row in ranked}) == 2
+    assert board.rank_violations(document) == []
+
+    repeated = tmp_path / "repeated"
+    layout(repeated, [[10.0, 20.0], [10.0, 20.0]])
+    folded = board.build_board(repeated)["problems"]["minimization/toy"]["ranked"]
+    assert len(folded) == 1
+    assert folded[0]["tuning"] == "tuned"
+    assert "results/asv/" + "c" * 40 in folded[0]["path"]
+    assert "results/asv/" + "d" * 40 in folded[0]["path"]
+
+
+def test_build_board_keeps_a_distinct_tuned_setting(tmp_path: Path, monkeypatch):
+    """One series stays two rows when the stored template settings differ."""
+    from optbench import board
+
+    _problem(tmp_path, starts=2, cap=100)
+    _template(tmp_path, "toy/fast-tuned")
+    path = tmp_path / "templates" / "toy" / "fast-tuned.toml"
+    text = path.read_text(encoding="utf-8").replace('tuning = "default"', 'tuning = "tuned"')
+    path.write_text(text + 'algorithm = "FAST"\n', encoding="utf-8")
+    _registry(tmp_path)
+    _asv_track(tmp_path, "bench_toy.ToyFastTuned", [10.0, 20.0], commit="c" * 40)
+    _asv_track(tmp_path, "bench_toy.ToyFastTuned", [10.0, 20.0], commit="d" * 40)
+    monkeypatch.setattr(
+        board,
+        "_benchmark_index",
+        lambda: {
+            "bench_toy.ToyFastTuned": {
+                "template": "toy/fast-tuned",
+                "problem": "minimization/toy",
+                "cap": None,
+            }
+        },
+    )
+
+    def stored(_root, row, _templates):
+        step = 0.1 if str(row.get("asv_commit") or "").startswith("c") else 0.2
+        return {"id": row.get("template"), "toy": {"maxstep": step}}
+
+    monkeypatch.setattr(board, "_stored_template", stored)
+    document = board.build_board(tmp_path)
+    ranked = document["problems"]["minimization/toy"]["ranked"]
+    assert len(ranked) == 2
+    assert {row["tuning"] for row in ranked} == {"tuned"}
+    assert board.rank_violations(document) == []
+
+
 def test_an_older_tuned_asv_commit_keeps_its_stored_version(tmp_path: Path, monkeypatch):
     import subprocess
 

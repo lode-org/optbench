@@ -862,15 +862,75 @@ def _collapse_run(group: list[dict]) -> dict:
     return base
 
 
-def _dedup(rows: list[dict]) -> list[dict]:
-    """One row per run. A campaign file and its asv track share that row."""
+def _tuned_asv_key(
+    row: dict,
+    root: Path | None,
+    templates: dict[str, dict] | None,
+) -> tuple:
+    """Per-start series and stored settings of one tuned asv copy."""
+    token = _profile_token(row)
+    if root is None:
+        return (token, ())
+    stored = _template_settings(_stored_template(root, row, templates or {}))
+    settings = tuple(sorted((key, repr(value)) for key, value in stored.items()))
+    return (token, settings)
+
+
+def _dedup(
+    rows: list[dict],
+    root: Path | None = None,
+    templates: dict[str, dict] | None = None,
+) -> list[dict]:
+    """One row per run. A campaign file and its asv track share that row.
+
+    Tuned asv copies that share a summary stay together only when the
+    per-start series and the stored setting match. A different series
+    stays its own row, and so does a different setting.
+    """
     groups: dict[tuple, list[dict]] = defaultdict(list)
     for row in rows:
         groups[_dedup_key(row)].append(row)
-    merged = []
+    merged: list[dict] = []
     for group in groups.values():
-        merged.append(group[0] if len(group) == 1 else _collapse_run(group))
+        merged.extend(_dedup_summary(group, root, templates))
     return merged
+
+
+def _dedup_summary(
+    group: list[dict],
+    root: Path | None,
+    templates: dict[str, dict] | None,
+) -> list[dict]:
+    """Collapse one summary group without hiding a distinct tuned series."""
+    if len(group) == 1:
+        return [group[0]]
+    buckets: dict[tuple, list[dict]] = defaultdict(list)
+    plain: list[dict] = []
+    for row in group:
+        tuned_asv = _source_parts(row) == {"asv"} and _row_is_tuned(row)
+        if tuned_asv:
+            buckets[_tuned_asv_key(row, root, templates)].append(row)
+        else:
+            plain.append(row)
+    if len(buckets) <= 1:
+        return [_collapse_run(group)]
+    folded: list[dict] = []
+    claimed: set[int] = set()
+    for (token, _settings), series in buckets.items():
+        bucket = list(series)
+        if token is not None:
+            for row in plain:
+                if id(row) in claimed or _profile_token(row) != token:
+                    continue
+                bucket.append(row)
+                claimed.add(id(row))
+        folded.append(_collapse_run(bucket) if len(bucket) > 1 else bucket[0])
+    left = [row for row in plain if id(row) not in claimed]
+    if len(left) > 1:
+        folded.append(_collapse_run(left))
+    else:
+        folded.extend(left)
+    return folded
 
 
 def _skip_unpublished_eon(directory: Path, stem: str) -> bool:
@@ -2009,6 +2069,35 @@ def _distinguish_shared_labels(
                 if parts:
                     label = f"{label} {' '.join(parts)}".strip()
             row["label"] = label
+        _separate_remaining_labels(group)
+
+
+def _separate_remaining_labels(group: list[dict]) -> None:
+    """Name the asv run when a shared label is still shared.
+
+    The library build and the differing setting are applied first.
+    Two rows that still share a label name the asv commit that stored
+    them. When that commit is also shared, the rows take a series number.
+    """
+    labels = [str(row.get("label") or "") for row in group]
+    if len(labels) == len(set(labels)):
+        return
+    counts: dict[str, int] = defaultdict(int)
+    for label in labels:
+        counts[label] += 1
+    shared: dict[str, list[dict]] = defaultdict(list)
+    for row in group:
+        label = str(row.get("label") or "")
+        if counts[label] > 1:
+            shared[label].append(row)
+    for label, rows in shared.items():
+        runs = [str(row.get("asv_commit") or "").split(";")[0].strip()[:8] for row in rows]
+        if all(runs) and len(set(runs)) == len(runs):
+            marks = [f"asv {run}" for run in runs]
+        else:
+            marks = [f"series {index}" for index in range(1, len(rows) + 1)]
+        for row, mark in zip(rows, marks):
+            row["label"] = f"{label} {mark}".strip()
 
 
 def build_board(root: Path) -> dict:
@@ -2025,7 +2114,12 @@ def build_board(root: Path) -> dict:
             row["tuning"] = "tuned"
     _restore_stored_hessian(campaign + asv_rows)
     scored = [_public(row) for row in campaign + asv_rows]
-    rows = _collapse_repeated_tuned(_dedup(campaign + asv_rows), registry, root, templates)
+    rows = _collapse_repeated_tuned(
+        _dedup(campaign + asv_rows, root, templates),
+        registry,
+        root,
+        templates,
+    )
     full_n: dict[str, int | None] = {}
     for problem_id, problem in problems.items():
         full_n[problem_id] = stated_full_n(root, problem)

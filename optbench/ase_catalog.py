@@ -688,8 +688,8 @@ def _sella_search_specs() -> list[dict]:
                     note
                     + "Sixteen searches, each a Gaussian displacement of standard deviation 0.1 "
                     + "on the free atoms, then Sella order 1 with v0 unset. "
-                    + "One search is not the saddle catalog, so this row is not ranked and "
-                    + "fraction_connected is not reported. The cost is the per-search harness count."
+                    + "One search is not the saddle catalog, so fraction_connected is not "
+                    + "reported. The cost is the per-search harness count."
                 ),
                 "optimizer": {"name": "Sella", "parameters": params},
                 "potential": MORSE_SLAB,
