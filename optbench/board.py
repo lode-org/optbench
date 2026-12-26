@@ -1830,6 +1830,154 @@ def _collapse_repeated_tuned(rows: list[dict], registry: list[dict]) -> list[dic
     return rest + merged
 
 
+_SHIPPED_MEMORY = re.compile(
+    r"shipped(?:\s+L-?BFGS)?\s+memory is (\d+)",
+    re.IGNORECASE,
+)
+_TEMPLATE_IDENTITY = {
+    "id",
+    "engine",
+    "problem",
+    "code",
+    "code_version",
+    "commit",
+    "algorithm",
+    "tuning",
+    "note",
+    "ranked",
+    "short",
+}
+
+
+def _stored_template(root: Path, row: dict, templates: dict[str, dict]) -> dict:
+    """The template a row was recorded with."""
+    template_id = str(row.get("template") or "")
+    asv_commit = str(row.get("asv_commit") or "").split(";")[0].strip()
+    if asv_commit and template_id:
+        loaded = _template_at_commit(root, asv_commit, template_id)
+        if loaded:
+            return loaded
+    return templates.get(template_id) or {}
+
+
+def _template_settings(template: dict) -> dict[str, object]:
+    """Scalar settings written in a template, without its identity fields."""
+    found: dict[str, object] = {}
+
+    def walk(prefix: str, value: object) -> None:
+        if isinstance(value, dict):
+            for key, item in value.items():
+                if not prefix and key in _TEMPLATE_IDENTITY:
+                    continue
+                walk(str(key) if not prefix else f"{prefix}.{key}", item)
+        elif isinstance(value, (str, int, float, bool)):
+            found[prefix] = value
+
+    walk("", template)
+    return found
+
+
+def _setting_name(key: str, keys: list[str]) -> str:
+    leaf = key.rsplit(".", 1)[-1]
+    leaves = [item.rsplit(".", 1)[-1] for item in keys]
+    return leaf if leaves.count(leaf) == 1 else key
+
+
+def _template_marks(template_ids: list[str]) -> dict[str, str]:
+    """The part of each template name that the others do not share."""
+    leaves = [item.rsplit("/", 1)[-1] for item in template_ids]
+    split = [leaf.split("-") for leaf in leaves]
+    common = set(split[0]) if split else set()
+    for parts in split[1:]:
+        common &= set(parts)
+    marks: dict[str, str] = {}
+    for template_id, leaf, parts in zip(template_ids, leaves, split):
+        kept = [part for part in parts if part not in common]
+        marks[template_id] = "-".join(kept) if kept else leaf
+    return marks
+
+
+def _with_build(label: str, version: str, commit: str) -> str:
+    """Put a short library commit beside the version in a label."""
+    short = commit[:8]
+    if not short or short in label:
+        return label
+    if version:
+        shown = f"({version})"
+        if shown in label:
+            return label.replace(shown, f"({version} {short})", 1)
+    return f"{label} {short}".strip()
+
+
+def _distinguish_shared_labels(
+    root: Path,
+    rows: list[dict],
+    templates: dict[str, dict],
+) -> None:
+    """Name the build or the setting that tells two ranked labels apart.
+
+    Ranked rows of one problem can share a label and the stored tuning
+    word. A second library build of one version string then carries its
+    short commit. A second template of one method carries the setting
+    that differs. Every row stays. The tuning cell keeps its stored word.
+    """
+    shared: dict[tuple[str, str], list[dict]] = defaultdict(list)
+    for row in rows:
+        shared[(str(row.get("label") or ""), tuning_text(row))].append(row)
+    for group in shared.values():
+        if len(group) < 2:
+            continue
+        commits = {str(row.get("commit") or "") for row in group}
+        commits.discard("")
+        template_ids = [str(row.get("template") or "") for row in group]
+        distinct_templates = list(dict.fromkeys(item for item in template_ids if item))
+        stored = [_stored_template(root, row, templates) for row in group]
+        settings = [_template_settings(item) for item in stored]
+        differing: list[str] = []
+        if len(distinct_templates) > 1:
+            names: list[str] = []
+            for item in settings:
+                for key in item:
+                    if key not in names:
+                        names.append(key)
+            for key in names:
+                if len({repr(item.get(key)) for item in settings}) > 1:
+                    differing.append(key)
+        shipped = ""
+        for item in stored:
+            match = _SHIPPED_MEMORY.search(" ".join(str(item.get("note") or "").split()))
+            if match:
+                shipped = match.group(1)
+                break
+        marks = _template_marks(distinct_templates) if len(distinct_templates) > 1 else {}
+        for row, item in zip(group, settings):
+            label = str(row.get("label") or "")
+            version = version_text(
+                str(row.get("code_version") or ""), str(row.get("commit") or "")
+            )
+            commit = str(row.get("commit") or "")
+            if len(commits) > 1 and commit:
+                label = _with_build(label, version, commit)
+            if len(distinct_templates) > 1:
+                parts: list[str] = []
+                if 0 < len(differing) <= 2:
+                    for key in differing:
+                        name = _setting_name(key, differing)
+                        if key in item:
+                            parts.append(f"{name} {item[key]}")
+                        elif name == "memory" and shipped:
+                            parts.append(f"memory {shipped}")
+                        else:
+                            parts.append(f"shipped {name}")
+                else:
+                    mark = marks.get(str(row.get("template") or ""), "")
+                    if mark:
+                        parts.append(mark)
+                if parts:
+                    label = f"{label} {' '.join(parts)}".strip()
+            row["label"] = label
+
+
 def build_board(root: Path) -> dict:
     """Score every stored campaign file, asv track, and archived row under ``root``."""
     root = Path(root)
@@ -1909,6 +2057,9 @@ def build_board(root: Path) -> dict:
         unit = rank_unit(problem, ranked)
         other_units = _unit_groups([row for row in ranked if row.get("unit") != unit])
         ranked = [row for row in ranked if row.get("unit") == unit]
+        _distinguish_shared_labels(root, ranked, templates)
+        for _name, unit_rows in other_units:
+            _distinguish_shared_labels(root, unit_rows, templates)
         stated_cap = _cap_of(problem, None, {})
         for row in ranked:
             if _rank_cap(row) is None and stated_cap is not None:

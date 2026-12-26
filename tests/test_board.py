@@ -1455,3 +1455,63 @@ def test_an_older_tuned_asv_commit_keeps_its_stored_version(tmp_path: Path, monk
     assert repeat in current["path"]
     stored = next(row for row in ranked if row["code_version"] == "0.4.0")
     assert stored["path"] == f"results/asv/{old}"
+
+
+def test_shared_tuned_labels_name_the_build_and_the_memory(tmp_path: Path):
+    from optbench.board import _distinguish_shared_labels
+
+    def row(template: str, commit: str, label: str, cost: float) -> dict:
+        return {
+            "problem": "minimization/lj38",
+            "template": template,
+            "code": "rgmin",
+            "code_version": "0.4.1",
+            "commit": commit,
+            "tuning": "tuned",
+            "label": label,
+            "method": "LBFGS",
+            "par2_mean": cost,
+        }
+
+    pinned = "f15726f1c7983b3656c5dbc2f812e2394e144500"
+    older = "c0db2b8d333c557251635cb8bb7b3d81f0088a71"
+    shipped = "The shipped L-BFGS memory is 10."
+    templates = {
+        "rgmin/lj38-lbfgs-m100-tuned": {
+            "id": "rgmin/lj38-lbfgs-m100-tuned",
+            "note": shipped,
+            "rgmin": {"method": "lbfgs", "memory": 100},
+        },
+        "rgmin/lj38-lbfgs-tuned": {
+            "id": "rgmin/lj38-lbfgs-tuned",
+            "note": "",
+            "rgmin": {"method": "lbfgs"},
+        },
+    }
+    memory = [
+        row("rgmin/lj38-lbfgs-m100-tuned", pinned, "rgmin (0.4.1) · LBFGS", 197.228),
+        row("rgmin/lj38-lbfgs-tuned", pinned, "rgmin (0.4.1) · LBFGS", 294.105),
+    ]
+    builds = [
+        row("rgsaddle/oci-neb-lbfgs", "2db34b42" + "0" * 32, "rgsaddle (0.2.2) · OCI-NEB", 182.16),
+        row("rgsaddle/oci-neb-lbfgs", older, "rgsaddle (0.2.2) · OCI-NEB", 1230.8),
+    ]
+    for item in builds:
+        item["code_version"] = "0.2.2"
+    stock = row("rgmin/lj38-lbfgs", pinned, "rgmin (0.4.1) · LBFGS", 300.0)
+    stock["tuning"] = "default"
+    rows = memory + builds + [stock]
+
+    _distinguish_shared_labels(tmp_path, rows, templates)
+
+    assert [item["label"] for item in memory] == [
+        "rgmin (0.4.1) · LBFGS memory 100",
+        "rgmin (0.4.1) · LBFGS memory 10",
+    ]
+    assert [item["label"] for item in builds] == [
+        "rgsaddle (0.2.2 2db34b42) · OCI-NEB",
+        "rgsaddle (0.2.2 c0db2b8d) · OCI-NEB",
+    ]
+    assert stock["label"] == "rgmin (0.4.1) · LBFGS"
+    assert [item["tuning"] for item in memory + builds] == ["tuned"] * 4
+    assert [item["par2_mean"] for item in memory + builds] == [197.228, 294.105, 182.16, 1230.8]
