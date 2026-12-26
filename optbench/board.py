@@ -2995,12 +2995,16 @@ def _render_page_plots(root: Path, document: dict, plot_dir: Path, score_stems: 
         if name:
             stems.add(Path(name).stem)
     written = []
+    kept: set[str] = set()
     for stem in sorted(stems):
         for suffix in (".svg", ".png", ".webp"):
             path = directory / f"{stem}{suffix}"
             if path.is_file():
                 written.append(str(path))
-    _drop_rasters(directory, stems)
+                kept.add(path.name)
+    for path in directory.iterdir():
+        if path.is_file() and path.suffix.lower() in {".svg", ".png", ".webp"} and path.name not in kept:
+            path.unlink()
     return written
 
 
@@ -3107,9 +3111,10 @@ def dumps_board(document) -> str:
 def write_board(root: Path, output: Path, *, site: bool | None = None) -> dict:
     """Write the leaderboard JSON, the plots, and the Board page include.
 
-    With ``site`` true, the plots are also copied to the site and the include
-    is the Board page under ``root/docs``. Otherwise every file goes under
-    ``output``. ``site`` left as None is true only when ``output`` is the
+    With ``site`` true, the site copies are restyled and the suite figures
+    are kept. The include is the Board page under ``root/docs``.
+    Otherwise every file goes under ``output``.
+    ``site`` left as None is true only when ``output`` is the
     checkout's ``results/board``.
 
     PNG and WebP thumbnails are written with the SVG. They are not stored
@@ -3172,13 +3177,16 @@ def write_board(root: Path, output: Path, *, site: bool | None = None) -> dict:
         sections.append(
             "<section id=\"unmapped\"><h2>Not a problem template</h2><ul>" + "".join(items) + "</ul></section>"
         )
-    if site and site_plots != plot_dir and plot_dir.is_dir():
-        site_plots.mkdir(parents=True, exist_ok=True)
-        for path in plot_dir.iterdir():
-            if path.is_file():
-                shutil.copy(path, site_plots / path.name)
-        _drop_unwritten(site_plots, written_names)
     public = _strip_private(document)
+    if site and site_plots != plot_dir and plot_dir.is_dir():
+        score_stems = {Path(name).stem for name in written_names}
+        page_plots = _render_page_plots(root, public, plot_dir, score_stems)
+        if not page_plots:
+            site_plots.mkdir(parents=True, exist_ok=True)
+            for path in plot_dir.iterdir():
+                if path.is_file():
+                    shutil.copy(path, site_plots / path.name)
+            _drop_unwritten(site_plots, written_names)
     library = _library_sha256(root)
     if library is not None:
         public["rgsaddle_lib_sha256"] = library

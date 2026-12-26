@@ -1115,6 +1115,8 @@ def test_board_render_redraws_thumbnails_from_the_saved_rows(tmp_path: Path):
     saved = index.read_bytes()
     plots = tmp_path / "results" / "board" / "plots"
     site = tmp_path / "docs" / "source" / "_static" / "board"
+    assert (site / "suite-minimization.svg").is_file()
+    assert (site / "minimization-toy-cost.svg").read_bytes() != (plots / "minimization-toy-cost.svg").read_bytes()
     for directory in (plots, site):
         for path in directory.glob("*"):
             if path.suffix in {".png", ".webp"}:
