@@ -804,7 +804,7 @@ L 507.869291 348.450059
       </g>
      </g>
      <g id="text_23">
-      <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #1c1915" x="208.676959" y="403.02398" transform="rotate(-0 208.676959 403.02398)">OPTIM (first order (forward finite differences))</text>
+      <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #1c1915" x="208.676959" y="403.02398" transform="rotate(-0 208.676959 403.02398)">rgsaddle (default)</text>
      </g>
     </g>
     <g id="ytick_12">
@@ -814,7 +814,7 @@ L 507.869291 348.450059
       </g>
      </g>
      <g id="text_24">
-      <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #1c1915" x="208.676959" y="432.406304" transform="rotate(-0 208.676959 432.406304)">pele (first order (forward finite differences))</text>
+      <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #1c1915" x="208.676959" y="432.406304" transform="rotate(-0 208.676959 432.406304)">OPTIM (first order (forward finite differences))</text>
      </g>
     </g>
     <g id="ytick_13">
@@ -824,7 +824,7 @@ L 507.869291 348.450059
       </g>
      </g>
      <g id="text_25">
-      <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #1c1915" x="208.676959" y="461.788275" transform="rotate(-0 208.676959 461.788275)">Eon svn</text>
+      <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #1c1915" x="208.676959" y="461.788627" transform="rotate(-0 208.676959 461.788627)">pele (first order (forward finite differences))</text>
      </g>
     </g>
     <g id="ytick_14">
@@ -834,7 +834,7 @@ L 507.869291 348.450059
       </g>
      </g>
      <g id="text_26">
-      <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #1c1915" x="208.676959" y="491.170598" transform="rotate(-0 208.676959 491.170598)">eOn</text>
+      <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #1c1915" x="208.676959" y="491.170598" transform="rotate(-0 208.676959 491.170598)">Eon svn</text>
      </g>
     </g>
     <g id="ytick_15">
@@ -844,7 +844,7 @@ L 507.869291 348.450059
       </g>
      </g>
      <g id="text_27">
-      <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #1c1915" x="208.676959" y="520.553273" transform="rotate(-0 208.676959 520.553273)">rgsaddle (tuned)</text>
+      <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #1c1915" x="208.676959" y="520.552921" transform="rotate(-0 208.676959 520.552921)">eOn</text>
      </g>
     </g>
     <g id="ytick_16">
@@ -888,40 +888,40 @@ z
    </g>
    <g id="patch_18">
     <path d="M 215.676959 390.496163 
-L 298.587346 390.496163 
-L 298.587346 408.713204 
+L 292.024324 390.496163 
+L 292.024324 408.713204 
 L 215.676959 408.713204 
 z
 " clip-path="url(#p73cfe6f45f)" style="fill: #1c1915"/>
    </g>
    <g id="patch_19">
     <path d="M 215.676959 419.878487 
-L 307.667157 419.878487 
-L 307.667157 438.095527 
+L 298.587346 419.878487 
+L 298.587346 438.095527 
 L 215.676959 438.095527 
 z
 " clip-path="url(#p73cfe6f45f)" style="fill: #1c1915"/>
    </g>
    <g id="patch_20">
     <path d="M 215.676959 449.26081 
-L 315.53913 449.26081 
-L 315.53913 467.47785 
+L 307.667157 449.26081 
+L 307.667157 467.47785 
 L 215.676959 467.47785 
 z
 " clip-path="url(#p73cfe6f45f)" style="fill: #1c1915"/>
    </g>
    <g id="patch_21">
     <path d="M 215.676959 478.643133 
-L 315.677349 478.643133 
-L 315.677349 496.860173 
+L 315.53913 478.643133 
+L 315.53913 496.860173 
 L 215.676959 496.860173 
 z
 " clip-path="url(#p73cfe6f45f)" style="fill: #1c1915"/>
    </g>
    <g id="patch_22">
     <path d="M 215.676959 508.025456 
-L 329.540642 508.025456 
-L 329.540642 526.242496 
+L 315.677349 508.025456 
+L 315.677349 526.242496 
 L 215.676959 526.242496 
 z
 " clip-path="url(#p73cfe6f45f)" style="fill: #1c1915"/>
