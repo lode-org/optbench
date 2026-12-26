@@ -34,6 +34,12 @@ template, one version, one setting, and one force-call series are one
 row.
 A different stored version of that template stays its own row.
 A campaign row and an asv row stay apart when their series differ.
+Two tuned asv copies can share one summary.
+They stay apart when their starts differ.
+They also stay apart when their stored settings differ.
+A shared ranked label names the build or the setting first.
+A label that is still shared names the asv run.
+When that run is also shared, the rows take a series number.
 A profile curve uses that row's label. Two curves that share a label
 also name the tuning word. If that word still collides, the curve
 keeps the stored path.
@@ -2013,6 +2019,8 @@ def _distinguish_shared_labels(
     """Name the library build or the differing setting on a shared label.
 
     Every row stays, and the tuning cell keeps its stored word.
+    A label that is still shared names the asv run.
+    When that run is also shared, the rows take a series number.
     """
     shared: dict[tuple[str, str], list[dict]] = defaultdict(list)
     for row in rows:
@@ -2076,8 +2084,8 @@ def _separate_remaining_labels(group: list[dict]) -> None:
     """Name the asv run when a shared label is still shared.
 
     The library build and the differing setting are applied first.
-    Two rows that still share a label name the asv commit that stored
-    them. When that commit is also shared, the rows take a series number.
+    Two rows that still share a label name the asv run that stored them.
+    When that run is also shared, the rows take a series number.
     """
     labels = [str(row.get("label") or "") for row in group]
     if len(labels) == len(set(labels)):
