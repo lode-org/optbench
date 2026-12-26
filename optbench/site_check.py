@@ -266,16 +266,18 @@ def _headline_ids(text: str) -> set[str]:
     return found
 
 
-def check_site(root: Path) -> list[str]:
+def check_site(root: Path, document: dict | None = None) -> list[str]:
     """Compare rendered v2 tables with a fresh board.
 
     ``docs/build`` is included when that directory exists.
+    A board already built for ``root`` is reused when it is given.
     """
     root = Path(root)
-    try:
-        document = build_board(root)
-    except MissingAsvCommit as exc:
-        return [str(exc)]
+    if document is None:
+        try:
+            document = build_board(root)
+        except MissingAsvCommit as exc:
+            return [str(exc)]
     from .check import tuned_row_errors
 
     problems = load_all(root / "problems") if (root / "problems").is_dir() else {}

@@ -364,13 +364,18 @@ def check(problems_dir: Path, oracle_path: Path) -> int:
         for line in tuned:
             print(line)
         return 1
-    from .board import build_board, rank_violations
+    from .board import MissingAsvCommit, build_board, rank_violations
     from .campaign import list_templates
     from .pins import pin_errors
     from .site_check import check_site
 
-    site_errors = check_site(root)
-    document = build_board(root)
+    try:
+        document = build_board(root)
+    except MissingAsvCommit:
+        site_errors = check_site(root)
+        document = build_board(root)
+    else:
+        site_errors = check_site(root, document)
     site_errors.extend(rank_violations(document))
     site_errors.extend(pin_errors(root, list_templates(root), document["_scored_rows"]))
     site_errors.extend(held_back_errors(root))
