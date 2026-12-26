@@ -1919,12 +1919,9 @@ def _distinguish_shared_labels(
     rows: list[dict],
     templates: dict[str, dict],
 ) -> None:
-    """Name the build or the setting that tells two ranked labels apart.
+    """Name the library build or the differing setting on a shared label.
 
-    Ranked rows of one problem can share a label and the stored tuning
-    word. A second library build of one version string then carries its
-    short commit. A second template of one method carries the setting
-    that differs. Every row stays. The tuning cell keeps its stored word.
+    Every row stays, and the tuning cell keeps its stored word.
     """
     shared: dict[tuple[str, str], list[dict]] = defaultdict(list)
     for row in rows:

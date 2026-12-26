@@ -1,4 +1,4 @@
-# Shared tuned labels name their build
+# Shared labels name the build or the setting
 
 Ranked rows that shared a label and the word tuned now differ.
 A second library build of one version names its commit.
