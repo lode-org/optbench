@@ -503,6 +503,29 @@ def test_profile_lines_up_the_same_starts(tmp_path: Path):
     assert page["ranked_count"] == 2
 
 
+def test_svg_coordinates_agree_when_the_last_digit_moves():
+    from optbench.board import _stabilize_svg
+
+    left = '<use xlink:href="#m97dde00479" x="66.36" y="248.376426"/>'
+    right = '<use xlink:href="#m97dde00479" x="66.36" y="248.376425"/>'
+    assert _stabilize_svg(left) == _stabilize_svg(right)
+    body = '<rect x="60.6" y="26.16" width="447" height="235.44"/>'
+    first = (
+        '<g clip-path="url(#p2e9d6e0038)"></g>'
+        f'<clipPath id="p2e9d6e0038">{body}</clipPath>'
+    )
+    second = (
+        '<g clip-path="url(#pcdea5c2060)"></g>'
+        f'<clipPath id="pcdea5c2060">{body}</clipPath>'
+    )
+    assert _stabilize_svg(first) == _stabilize_svg(second)
+    assert "p2e9d6e0038" not in _stabilize_svg(first)
+    linked = f'<use xlink:href="#p2e9d6e0038"/><clipPath id="p2e9d6e0038">{body}</clipPath>'
+    assert "p2e9d6e0038" not in _stabilize_svg(linked)
+    declared = '<?xml version="1.0" encoding="utf-8" standalone="no"?>\n<svg/>'
+    assert _stabilize_svg(declared).startswith('<?xml version="1.0"')
+
+
 def test_plot_bytes_match_across_two_writes(tmp_path: Path):
     from optbench.board import _write_plots
 

@@ -32,6 +32,7 @@ versions of one method are two rows.
 from __future__ import annotations
 
 import ast
+import hashlib
 import html
 import json
 import math
@@ -2061,9 +2062,61 @@ def _raster_thumbnails(figure, stem: Path) -> list[str]:
     return [str(png_path), str(webp_path)]
 
 
+# A ten-thousandth of a pixel. Matplotlib prints six digits and hashes the
+# raw clip bounds, so one later digit can change the file.
+_SVG_DECIMALS = 4
+_SVG_FLOAT = re.compile(
+    r"(?<![A-Za-z0-9.])([+-]?(?:\d+\.\d+|\d+\.|\.\d+)(?:[eE][+-]?\d+)?)(?![0-9])"
+)
+_SVG_CLIP = re.compile(r'(<clipPath id=")([^"]+)(">)(.*?)(</clipPath>)', re.DOTALL)
+_SVG_PROLOG = re.compile(r"\A(?:<\?xml[^>]*\?>\s*)?(?:<!DOCTYPE[^>]*>\s*)?")
+
+
+def _svg_coordinate(match: re.Match[str]) -> str:
+    value = round(float(match.group(1)), _SVG_DECIMALS)
+    if value == 0.0:
+        return "0"
+    return f"{value:.{_SVG_DECIMALS}f}".rstrip("0").rstrip(".")
+
+
+def _stabilize_svg(text: str) -> str:
+    """Round drawn coordinates and name each clip from the printed path.
+
+    The XML declaration stays as written. The site test compares these
+    bytes, and a tie at the last printed digit must not change the file.
+    """
+    prolog = _SVG_PROLOG.match(text)
+    cut = prolog.end() if prolog else 0
+    head = text[:cut]
+    rounded = _SVG_FLOAT.sub(_svg_coordinate, text[cut:])
+    replacements: dict[str, str] = {}
+
+    def _clip(match: re.Match[str]) -> str:
+        body = match.group(4)
+        digest = hashlib.sha256(b"optbench" + body.encode("utf-8")).hexdigest()[:10]
+        new = f"p{digest}"
+        replacements[match.group(2)] = new
+        return f"{match.group(1)}{new}{match.group(3)}{body}{match.group(5)}"
+
+    rewritten = _SVG_CLIP.sub(_clip, rounded)
+    if not replacements:
+        return head + rewritten
+    names = "|".join(map(re.escape, replacements))
+    pattern = re.compile(r'(url\(#|(?:xlink:)?href="#)(' + names + r")")
+    rewritten = pattern.sub(
+        lambda item: item.group(1) + replacements[item.group(2)],
+        rewritten,
+    )
+    return head + rewritten
+
+
 def _save_figure(figure, directory: Path, stem: str) -> list[str]:
     svg_path = directory / f"{stem}.svg"
     figure.savefig(svg_path, format="svg")
+    svg_path.write_text(
+        _stabilize_svg(svg_path.read_text(encoding="utf-8")),
+        encoding="utf-8",
+    )
     written = [str(svg_path)]
     written.extend(_raster_thumbnails(figure, directory / stem))
     return written
