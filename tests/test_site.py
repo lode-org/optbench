@@ -267,7 +267,7 @@ def test_rendered_pages_use_the_board_rank(site: Path):
         encoding="utf-8"
     )
     assert 'data-board-table="ranked" data-problem="saddle-search/pt-island"' in saddle
-    assert "rgsaddle/saddle-dimer-rotskip" in saddle
+    assert 'data-field="label">rgsaddle (0.2.2) · Dimer rotation-skip L-BFGS<' in saddle
     saddle_templates = [
         str(row.get("template") or "")
         for row in document["problems"]["saddle-search/pt-island"]["ranked"]

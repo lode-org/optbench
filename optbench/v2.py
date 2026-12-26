@@ -312,11 +312,11 @@ def tuning_from_template(root: Path, template_id: str) -> str:
 
 
 def tuning_label(run: dict) -> str:
-    """``default`` or ``adjusted`` when the record or the eOn memory says so.
+    """``default``, ``tuned``, or ``adjusted`` when the record names one.
 
-    ``tuned`` is the previous token for the same class and is still accepted.
-
-    eOn 3.5.0 ships L-BFGS memory 20. Memory 100 is the archived setting.
+    A stored ``tuned`` stays ``tuned``.
+    eOn 3.5.0 ships L-BFGS memory 20.
+    Memory 100 is the archived setting and is labelled ``adjusted``.
     Anything else stays unlabelled.
     """
     named = str(run.get("tuning") or "")
