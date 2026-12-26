@@ -111,53 +111,54 @@
   "over_budget": [],
   "profile": {
     "area_log10": {
-      "Eon svn (r2549) \u00b7 Dimer L-BFGS": 1.047461516,
-      "Eon svn (r2549) \u00b7 Lanczos L-BFGS": 0.9491660067,
-      "Eon svn (r2549) \u00b7 Lanczos improved L-BFGS": 1.053604985,
-      "OptKing (0.5.1.dev2+g767e2c0c1) \u00b7 P_RFO": 0.1197976513,
-      "OptKing (0.5.1.dev2+g767e2c0c1) \u00b7 RS_I_RFO": 0.122869386,
-      "Sella (2.6.0) \u00b7 Sella": 1.201048248,
-      "Sella (2.6.0) \u00b7 Sella results/asv/7b912376269377c63561f3579ef78b591414a707": 1.053604985,
-      "TSASE (1.0) \u00b7 SSDimer": 0.1597302018,
-      "eOn (3.5.0) \u00b7 Dimer L-BFGS": 0.9491660067,
-      "eOn (3.5.0) \u00b7 Lanczos L-BFGS": 0.9123051909,
-      "eOn (3.5.0) \u00b7 Lanczos improved L-BFGS": 1.047461516,
-      "eOn (3.6.0) \u00b7 LBFGS": 0.9675964146,
-      "eOn (3.6.0) \u00b7 Lanczos": 0.7402880506,
-      "eOn (develop 8f3119a2) \u00b7 LBFGS": 0.3440342808,
-      "eOn (develop b0bd4d5a) \u00b7 Dimer L-BFGS": 1.047461516,
-      "eOn (develop b0bd4d5a) \u00b7 Lanczos L-BFGS": 0.9491660067,
-      "eOn (develop b0bd4d5a) \u00b7 Lanczos improved L-BFGS": 1.053604985,
-      "pARTn (1.1.0) \u00b7 ARTn": 0.5314100944,
-      "rgsaddle (0.2.2) \u00b7 Dimer FIRE": 0.4116124431,
-      "rgsaddle (0.2.2) \u00b7 Dimer FIRE results/asv/8c831376afbc73b9be738f74ecc7a891a3f02704": 0.1382280592,
-      "rgsaddle (0.2.2) \u00b7 Dimer L-BFGS": 0.9061617216,
-      "rgsaddle (0.2.2) \u00b7 Dimer L-BFGS results/asv/8c831376afbc73b9be738f74ecc7a891a3f02704": 0.2887430571,
-      "rgsaddle (0.2.2) \u00b7 Dimer rotation-skip L-BFGS": 0.8877313137,
-      "rgsaddle (0.2.2) \u00b7 Dimer rotation-skip L-BFGS results/asv/8c831376afbc73b9be738f74ecc7a891a3f02704": 0.7157141734,
-      "rgsaddle (0.2.2) \u00b7 Lanczos L-BFGS": 0.9245921295,
-      "rgsaddle (0.2.2) \u00b7 Lanczos L-BFGS results/asv/8c831376afbc73b9be738f74ecc7a891a3f02704": 0.2426670373,
-      "rgsaddle (0.2.2) \u00b7 Lanczos L-BFGS results/campaign/rgsaddle-2db34b42-pt-lanczos-ts-pt.dat": 0.7587184585,
-      "rgsaddle (main 8fa0eb15) \u00b7 Dimer FIRE": 0.4116124431
+      "Eon svn (r2549) \u00b7 Dimer L-BFGS": 0.9307355988,
+      "Eon svn (r2549) \u00b7 Lanczos L-BFGS": 0.789435805,
+      "Eon svn (r2549) \u00b7 Lanczos improved L-BFGS": 1.016744169,
+      "OptKing (0.5.1.dev2+g767e2c0c1) \u00b7 P_RFO": 0.0245738772,
+      "OptKing (0.5.1.dev2+g767e2c0c1) \u00b7 RS_I_RFO": 0.0245738772,
+      "Sella (2.6.0) \u00b7 Sella": 1.056676719,
+      "Sella (2.6.0) \u00b7 Sella results/asv/7b912376269377c63561f3579ef78b591414a707": 1.038246312,
+      "TSASE (1.0) \u00b7 SSDimer": 0.09215203949,
+      "eOn (3.5.0) \u00b7 Dimer L-BFGS": 0.8324400901,
+      "eOn (3.5.0) \u00b7 Lanczos L-BFGS": 0.7587184585,
+      "eOn (3.5.0) \u00b7 Lanczos improved L-BFGS": 1.0106007,
+      "eOn (3.6.0) \u00b7 LBFGS": 0.8262966208,
+      "eOn (3.6.0) \u00b7 Lanczos": 0.6542794804,
+      "eOn (develop 8f3119a2) \u00b7 LBFGS": 0.2887430571,
+      "eOn (develop b0bd4d5a) \u00b7 Dimer L-BFGS": 0.9307355988,
+      "eOn (develop b0bd4d5a) \u00b7 Lanczos L-BFGS": 0.789435805,
+      "eOn (develop b0bd4d5a) \u00b7 Lanczos improved L-BFGS": 1.016744169,
+      "pARTn (1.1.0) \u00b7 ARTn": 0.48226234,
+      "rgsaddle (0.2.2) \u00b7 Dimer FIRE": 0.3839668312,
+      "rgsaddle (0.2.2) \u00b7 Dimer FIRE results/asv/8c831376afbc73b9be738f74ecc7a891a3f02704": 0.09215203949,
+      "rgsaddle (0.2.2) \u00b7 Dimer L-BFGS": 0.7771488664,
+      "rgsaddle (0.2.2) \u00b7 Dimer L-BFGS results/asv/8c831376afbc73b9be738f74ecc7a891a3f02704": 0.2580257106,
+      "rgsaddle (0.2.2) \u00b7 Dimer rotation-skip L-BFGS": 0.7648619278,
+      "rgsaddle (0.2.2) \u00b7 Dimer rotation-skip L-BFGS results/asv/8c831376afbc73b9be738f74ecc7a891a3f02704": 0.6389208071,
+      "rgsaddle (0.2.2) \u00b7 Lanczos L-BFGS": 0.7832923357,
+      "rgsaddle (0.2.2) \u00b7 Lanczos L-BFGS results/asv/8c831376afbc73b9be738f74ecc7a891a3f02704": 0.2242366294,
+      "rgsaddle (0.2.2) \u00b7 Lanczos L-BFGS results/campaign/rgsaddle-2db34b42-pt-lanczos-ts-pt.dat": 0.6972837655,
+      "rgsaddle (0.2.2) \u00b7 P-RFO": 1.197976513,
+      "rgsaddle (main 8fa0eb15) \u00b7 Dimer FIRE": 0.3839668312
     },
     "rho": {
       "Eon svn (r2549) \u00b7 Dimer L-BFGS": [
         0.0,
-        0.9795918367,
+        0.5918367347,
         1.0,
         1.0,
         1.0
       ],
       "Eon svn (r2549) \u00b7 Lanczos L-BFGS": [
         0.0,
-        0.6530612245,
+        0.1224489796,
         1.0,
         1.0,
         1.0
       ],
       "Eon svn (r2549) \u00b7 Lanczos improved L-BFGS": [
         0.0,
-        1.0,
+        0.8775510204,
         1.0,
         1.0,
         1.0
@@ -167,25 +168,25 @@
         0.0,
         0.0,
         0.0,
-        0.7959183673
+        0.1632653061
       ],
       "OptKing (0.5.1.dev2+g767e2c0c1) \u00b7 RS_I_RFO": [
         0.0,
         0.0,
         0.0,
         0.0,
-        0.8163265306
+        0.1632653061
       ],
       "Sella (2.6.0) \u00b7 Sella": [
-        0.9795918367,
+        0.02040816327,
         1.0,
         1.0,
         1.0,
         1.0
       ],
       "Sella (2.6.0) \u00b7 Sella results/asv/7b912376269377c63561f3579ef78b591414a707": [
-        0.04081632653,
-        0.9795918367,
+        0.02040816327,
+        0.9387755102,
         1.0,
         1.0,
         1.0
@@ -194,68 +195,68 @@
         0.0,
         0.0,
         0.0,
-        0.1632653061,
-        0.7346938776
+        0.02040816327,
+        0.5714285714
       ],
       "eOn (3.5.0) \u00b7 Dimer L-BFGS": [
         0.0,
-        0.6530612245,
-        1.0,
+        0.2857142857,
+        0.9795918367,
         1.0,
         1.0
       ],
       "eOn (3.5.0) \u00b7 Lanczos L-BFGS": [
         0.0,
-        0.5510204082,
+        0.0612244898,
         0.9795918367,
-        1.0,
+        0.9795918367,
         1.0
       ],
       "eOn (3.5.0) \u00b7 Lanczos improved L-BFGS": [
         0.0,
+        0.8775510204,
         0.9795918367,
-        1.0,
         1.0,
         1.0
       ],
       "eOn (3.6.0) \u00b7 LBFGS": [
         0.0,
-        0.7142857143,
-        1.0,
+        0.2653061224,
+        0.9795918367,
         1.0,
         1.0
       ],
       "eOn (3.6.0) \u00b7 Lanczos": [
         0.0,
-        0.2244897959,
-        0.7959183673,
+        0.0,
+        0.7346938776,
         0.9387755102,
         1.0
       ],
       "eOn (develop 8f3119a2) \u00b7 LBFGS": [
         0.0,
-        0.1224489796,
+        0.0612244898,
         0.1428571429,
-        0.5510204082,
+        0.4285714286,
         0.6530612245
       ],
       "eOn (develop b0bd4d5a) \u00b7 Dimer L-BFGS": [
         0.0,
-        0.9795918367,
+        0.5918367347,
         1.0,
         1.0,
         1.0
       ],
       "eOn (develop b0bd4d5a) \u00b7 Lanczos L-BFGS": [
         0.0,
-        0.6530612245,
+        0.1224489796,
         1.0,
         1.0,
         1.0
       ],
       "eOn (develop b0bd4d5a) \u00b7 Lanczos improved L-BFGS": [
         0.0,
-        1.0,
+        0.8775510204,
         1.0,
         1.0,
         1.0
@@ -263,27 +264,27 @@
       "pARTn (1.1.0) \u00b7 ARTn": [
         0.0,
         0.02040816327,
-        0.5102040816,
-        0.7755102041,
-        0.9183673469
+        0.387755102,
+        0.7551020408,
+        0.8775510204
       ],
       "rgsaddle (0.2.2) \u00b7 Dimer FIRE": [
         0.0,
         0.0,
         0.0,
-        0.8775510204,
-        0.9795918367
+        0.8367346939,
+        0.8775510204
       ],
       "rgsaddle (0.2.2) \u00b7 Dimer FIRE results/asv/8c831376afbc73b9be738f74ecc7a891a3f02704": [
         0.0,
         0.0,
         0.0,
-        0.04081632653,
-        0.8367346939
+        0.0,
+        0.612244898
       ],
       "rgsaddle (0.2.2) \u00b7 Dimer L-BFGS": [
         0.0,
-        0.5102040816,
+        0.08163265306,
         1.0,
         1.0,
         1.0
@@ -291,27 +292,27 @@
       "rgsaddle (0.2.2) \u00b7 Dimer L-BFGS results/asv/8c831376afbc73b9be738f74ecc7a891a3f02704": [
         0.0,
         0.0,
-        0.0612244898,
-        0.5918367347,
+        0.0,
+        0.5510204082,
         0.612244898
       ],
       "rgsaddle (0.2.2) \u00b7 Dimer rotation-skip L-BFGS": [
         0.0,
-        0.4489795918,
+        0.04081632653,
         1.0,
         1.0,
         1.0
       ],
       "rgsaddle (0.2.2) \u00b7 Dimer rotation-skip L-BFGS results/asv/8c831376afbc73b9be738f74ecc7a891a3f02704": [
         0.0,
-        0.1836734694,
+        0.0,
+        0.8163265306,
         0.8367346939,
-        0.8571428571,
-        1.0
+        0.9387755102
       ],
       "rgsaddle (0.2.2) \u00b7 Lanczos L-BFGS": [
         0.0,
-        0.5714285714,
+        0.1020408163,
         1.0,
         1.0,
         1.0
@@ -319,13 +320,20 @@
       "rgsaddle (0.2.2) \u00b7 Lanczos L-BFGS results/asv/8c831376afbc73b9be738f74ecc7a891a3f02704": [
         0.0,
         0.0,
-        0.08163265306,
+        0.02040816327,
         0.4693877551,
         0.5102040816
       ],
       "rgsaddle (0.2.2) \u00b7 Lanczos L-BFGS results/campaign/rgsaddle-2db34b42-pt-lanczos-ts-pt.dat": [
         0.0,
-        0.02040816327,
+        0.0,
+        0.8163265306,
+        1.0,
+        1.0
+      ],
+      "rgsaddle (0.2.2) \u00b7 P-RFO": [
+        0.9591836735,
+        1.0,
         1.0,
         1.0,
         1.0
@@ -334,8 +342,8 @@
         0.0,
         0.0,
         0.0,
-        0.8775510204,
-        0.9795918367
+        0.8367346939,
+        0.8775510204
       ]
     },
     "solved": {
@@ -366,6 +374,7 @@
       "rgsaddle (0.2.2) \u00b7 Lanczos L-BFGS": 1.0,
       "rgsaddle (0.2.2) \u00b7 Lanczos L-BFGS results/asv/8c831376afbc73b9be738f74ecc7a891a3f02704": 0.5102040816,
       "rgsaddle (0.2.2) \u00b7 Lanczos L-BFGS results/campaign/rgsaddle-2db34b42-pt-lanczos-ts-pt.dat": 1.0,
+      "rgsaddle (0.2.2) \u00b7 P-RFO": 1.0,
       "rgsaddle (main 8fa0eb15) \u00b7 Dimer FIRE": 1.0
     },
     "taus": [
@@ -422,6 +431,58 @@
       "success_rate": null,
       "template": "",
       "tuning": "",
+      "unit": "force calls"
+    },
+    {
+      "asv_commit": "",
+      "call_unit": "total",
+      "cap": 10000,
+      "code": "rgsaddle",
+      "code_version": "0.2.2",
+      "commit": "2db34b42e6e029ebcf5b9868b94fcdf969103c9f",
+      "counter": "harness",
+      "entry": "rgsaddle-2db34b42-pt-prfo-ts-pt",
+      "failure_note": "",
+      "failures": {
+        "cap": 0,
+        "crash": 0,
+        "divergence": 0,
+        "wrong_stationary": 0
+      },
+      "family": "single-ended",
+      "family_rank": 2,
+      "fd_calls": 0.0,
+      "full_n": 49,
+      "hessian_calls": 0.0,
+      "kind": "",
+      "label": "rgsaddle (0.2.2) \u00b7 P-RFO",
+      "max_calls": 116.0,
+      "mean_calls": 60.79591837,
+      "mean_per_image": null,
+      "median": 60.0,
+      "median_calls": 60.0,
+      "median_high": 62.0,
+      "median_low": 57.0,
+      "median_per_image": null,
+      "method": "P-RFO",
+      "min_calls": 33.0,
+      "n": 49,
+      "nfailed": 0,
+      "note": "starts.jsonl",
+      "origin": "harness",
+      "par2_mean": 60.79591837,
+      "path": "results/campaign/rgsaddle-2db34b42-pt-prfo-ts-pt.dat",
+      "problem": "tsopt/pt-island",
+      "published": null,
+      "rank_cost": 60.79591837,
+      "registry_match": true,
+      "scored": true,
+      "short": false,
+      "short_reason": "",
+      "source": "campaign",
+      "success_rate": 1.0,
+      "template": "rgsaddle/pt-prfo",
+      "tuning": "default",
       "unit": "force calls"
     },
     {
@@ -488,7 +549,7 @@
         "wrong_stationary": 0
       },
       "family": "single-ended",
-      "family_rank": 2,
+      "family_rank": 3,
       "fd_calls": 0.0,
       "full_n": 49,
       "hessian_calls": 0.0,
@@ -540,7 +601,7 @@
         "wrong_stationary": 0
       },
       "family": "single-ended",
-      "family_rank": 3,
+      "family_rank": 4,
       "fd_calls": 0.0,
       "full_n": 49,
       "hessian_calls": 0.0,
@@ -1045,7 +1106,7 @@
         "wrong_stationary": 0
       },
       "family": "single-ended",
-      "family_rank": 4,
+      "family_rank": 5,
       "fd_calls": 0.0,
       "full_n": 49,
       "hessian_calls": 0.0,
@@ -1716,7 +1777,7 @@
         "wrong_stationary": 0
       },
       "family": "single-ended",
-      "family_rank": 5,
+      "family_rank": 6,
       "fd_calls": 1029.0,
       "full_n": 49,
       "hessian_calls": 1.0,
@@ -1768,7 +1829,7 @@
         "wrong_stationary": 0
       },
       "family": "single-ended",
-      "family_rank": 6,
+      "family_rank": 7,
       "fd_calls": 1029.0,
       "full_n": 49,
       "hessian_calls": 1.0,
@@ -1924,7 +1985,7 @@
         "wrong_stationary": 0
       },
       "family": "single-ended",
-      "family_rank": 7,
+      "family_rank": 8,
       "fd_calls": 0.0,
       "full_n": 49,
       "hessian_calls": 0.0,
@@ -1976,7 +2037,7 @@
         "wrong_stationary": 0
       },
       "family": "single-ended",
-      "family_rank": 8,
+      "family_rank": 9,
       "fd_calls": 0.0,
       "full_n": 49,
       "hessian_calls": 0.0,

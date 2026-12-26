@@ -123,7 +123,7 @@
    <td data-label="Row" data-field="label">pysisyphus (0.1.dev1) · conjugate gradient</td>
    <td data-label="Tuning" data-field="tuning">default</td>
    <td data-label="Family" data-field="family">Minimizers</td>
-   <td data-label="Family rank" data-field="family_rank">94</td>
+   <td data-label="Family rank" data-field="family_rank">106</td>
    <td data-label="Unit" data-field="unit">force calls</td>
    <td data-label="PAR-2" data-field="par2_mean">15124.7</td>
    <td data-label="Cap" data-field="cap">10000</td>
@@ -141,7 +141,7 @@
    <td data-label="Row" data-field="label">pysisyphus (0.1.dev1) · steepest descent</td>
    <td data-label="Tuning" data-field="tuning">default</td>
    <td data-label="Family" data-field="family">Minimizers</td>
-   <td data-label="Family rank" data-field="family_rank">95</td>
+   <td data-label="Family rank" data-field="family_rank">107</td>
    <td data-label="Unit" data-field="unit">force calls</td>
    <td data-label="PAR-2" data-field="par2_mean">16094.8</td>
    <td data-label="Cap" data-field="cap">10000</td>
@@ -159,7 +159,7 @@
    <td data-label="Row" data-field="label">pysisyphus (0.1.dev1) · L-BFGS</td>
    <td data-label="Tuning" data-field="tuning">default</td>
    <td data-label="Family" data-field="family">Minimizers</td>
-   <td data-label="Family rank" data-field="family_rank">104</td>
+   <td data-label="Family rank" data-field="family_rank">116</td>
    <td data-label="Unit" data-field="unit">force calls</td>
    <td data-label="PAR-2" data-field="par2_mean">20000</td>
    <td data-label="Cap" data-field="cap">10000</td>
