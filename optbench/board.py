@@ -1755,12 +1755,15 @@ def _restore_stored_hessian(rows: list[dict]) -> None:
             row["hessian_calls"] = value
 
 
-def _measurement_key(row: dict) -> tuple:
-    """One tuned template, one stored version, and one force-call series.
+def _measurement_key(row: dict, settings: tuple = ()) -> tuple:
+    """One tuned template, one stored version, one setting, and one force-call series.
 
-    The series is the scored count: the PAR-2 mean, the call summary,
-    the start count, and the cap. A second version of that template
-    stays out of this key. A campaign file is not folded on this key.
+    The series is the per-start cost of every start, with the PAR-2 mean,
+    the call summary, the start count, and the cap. Equal summaries of two
+    different per-start series are two measurements. ``settings`` are the
+    stored template settings, so a changed setting stays its own row.
+    A second version of that template stays out of this key. A campaign
+    file is not folded on this key.
     """
     return (
         row.get("problem"),
@@ -1774,6 +1777,8 @@ def _measurement_key(row: dict) -> tuple:
         row.get("min_calls"),
         row.get("max_calls"),
         row.get("cap"),
+        _profile_token(row),
+        settings,
     )
 
 
@@ -1815,18 +1820,29 @@ def _prefer_repeated_copy(group: list[dict], registry: list[dict]) -> dict:
     return base
 
 
-def _collapse_repeated_tuned(rows: list[dict], registry: list[dict]) -> list[dict]:
+def _collapse_repeated_tuned(
+    rows: list[dict],
+    registry: list[dict],
+    root: Path | None = None,
+    templates: dict[str, dict] | None = None,
+) -> list[dict]:
     """Keep one row when several asv commits store one tuned measurement.
 
-    The measurement is one template, one code version, and one force-call
-    series. A second version stays its own row. A campaign file stays
-    out of this fold, so a different series on the same template stays.
+    The measurement is one template, one code version, one stored setting,
+    and one force-call series. A second version stays its own row. A
+    campaign file stays out of this fold, so a different series on the
+    same template stays. With ``root`` the setting is the template each
+    asv commit recorded.
     """
     groups: dict[tuple, list[dict]] = defaultdict(list)
     rest: list[dict] = []
     for row in rows:
         if _row_is_tuned(row) and _source_parts(row) == {"asv"}:
-            groups[_measurement_key(row)].append(row)
+            settings: tuple = ()
+            if root is not None:
+                stored = _template_settings(_stored_template(root, row, templates or {}))
+                settings = tuple(sorted((key, repr(value)) for key, value in stored.items()))
+            groups[_measurement_key(row, settings)].append(row)
         else:
             rest.append(row)
     merged: list[dict] = []
@@ -1994,7 +2010,7 @@ def build_board(root: Path) -> dict:
             row["tuning"] = "tuned"
     _restore_stored_hessian(campaign + asv_rows)
     scored = [_public(row) for row in campaign + asv_rows]
-    rows = _collapse_repeated_tuned(_dedup(campaign + asv_rows), registry)
+    rows = _collapse_repeated_tuned(_dedup(campaign + asv_rows), registry, root, templates)
     full_n: dict[str, int | None] = {}
     for problem_id, problem in problems.items():
         full_n[problem_id] = stated_full_n(root, problem)

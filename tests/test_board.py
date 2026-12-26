@@ -1398,6 +1398,50 @@ def test_a_repeated_tuned_version_is_one_row_and_another_version_stays():
     assert {row["source"] for row in oci} == {"campaign", "asv"}
 
 
+def test_a_tuned_fold_needs_the_same_starts_and_the_same_stored_setting(
+    tmp_path: Path, monkeypatch
+):
+    from optbench import board
+
+    def tuned(asv_commit: str, profile: list[tuple[str, float]]) -> dict:
+        return {
+            "problem": "minimization/toy",
+            "template": "toy/fast-tuned",
+            "code": "toy",
+            "code_version": "1.0",
+            "commit": PIN,
+            "tuning": "tuned",
+            "source": "asv",
+            "par2_mean": 15.0,
+            "n": 2,
+            "nfailed": 0,
+            "mean_calls": 15.0,
+            "median_calls": 15.0,
+            "min_calls": 10.0,
+            "max_calls": 20.0,
+            "cap": 100,
+            "hessian_calls": 0.0,
+            "path": f"results/asv/{asv_commit}",
+            "asv_commit": asv_commit,
+            "_profile": profile,
+        }
+
+    same = [("0", 10.0), ("1", 20.0)]
+    swapped = [("0", 20.0), ("1", 10.0)]
+    rows = [tuned("a" * 40, same), tuned("b" * 40, same), tuned("c" * 40, swapped)]
+    merged = board._collapse_repeated_tuned(rows, [])
+    assert sorted(len(row["path"].split("; ")) for row in merged) == [1, 2]
+
+    steps = {"a" * 40: 0.1, "b" * 40: 0.2}
+
+    def stored(_root, row, _templates):
+        return {"id": row["template"], "toy": {"maxstep": steps[row["asv_commit"]]}}
+
+    monkeypatch.setattr(board, "_stored_template", stored)
+    apart = board._collapse_repeated_tuned(rows[:2], [], tmp_path, {})
+    assert len(apart) == 2
+
+
 def test_an_older_tuned_asv_commit_keeps_its_stored_version(tmp_path: Path, monkeypatch):
     import subprocess
 
