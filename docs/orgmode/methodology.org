@@ -28,7 +28,8 @@ The tuning column on the board and on the problem pages shows that value.
 ablation means the optimizer parameters match a stock row and one input is exchanged, such as the initial path.
 That row stays on the ranked table.
 
-The token tuned stays off the ranked table.
+A row whose tuning is tuned ranks on the board.
+The tuning column keeps the stored word tuned.
 
 * Archived scores
 
