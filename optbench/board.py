@@ -26,7 +26,8 @@ tuning column keeps the word tuned. On a tuned row, ``ranked false``
 was the mark that kept that row off, so it does not hold the row back
 unless the file also names another reason.
 A campaign file and an asv track for the same run are one row. Two full
-versions of one method are two rows.
+versions of one method are two rows. Two tuned result commits of one
+template and one version with the same score are one row.
 """
 
 from __future__ import annotations
@@ -790,8 +791,23 @@ def _mark_short(row: dict, full_n: int | None) -> None:
 
 
 def _dedup_key(row: dict) -> tuple:
+    """Identity of one stored configuration and one score.
+
+    The commit keeps two stock runs apart until the version collapse.
+    A tuned row skips that collapse, so a second result commit of the
+    same tuned template, version, and score would count one run twice.
+    Those tuned commits share a key. Two tuned versions stay apart
+    because the version remains in the key. A row without a template
+    and a version keeps the commit, or the path.
+    """
+    template = str(row.get("template") or "")
+    version = str(row.get("code_version") or "")
     commit = str(row.get("commit") or "")
-    identity = commit[:12] if commit else str(row.get("path") or "")
+    tuning = str(row.get("tuning") or row.get("profile") or "").strip().lower()
+    if template and version and tuning == "tuned":
+        identity = ""
+    else:
+        identity = commit[:12] if commit else str(row.get("path") or "")
     return (
         row.get("problem"),
         row.get("template"),
@@ -818,12 +834,40 @@ def _join_sources(rows: list[dict]) -> str:
     return ", ".join(found)
 
 
-def _collapse_run(group: list[dict]) -> dict:
-    ordered = sorted(
-        group,
-        key=lambda row: ("campaign" not in _source_parts(row), str(row.get("path") or "")),
+def _collapse_run(group: list[dict], registry: list[dict] | None = None) -> dict:
+    """One stored run.
+
+    A campaign file wins over its asv track. A tuned group then prefers
+    the registry pin, then a row that still has its Hessian count, so a
+    repeated copy does not replace that count with zero.
+    """
+    registry = registry or []
+    tuned = any(
+        str(row.get("tuning") or row.get("profile") or "").strip().lower() == "tuned" for row in group
     )
+
+    def tuned_key(row: dict) -> tuple:
+        return (
+            0 if "campaign" in _source_parts(row) else 1,
+            0 if _registry_match(row, registry) else 1,
+            0 if float(row.get("hessian_calls") or 0) else 1,
+            str(row.get("path") or ""),
+        )
+
+    if tuned:
+        ordered = sorted(group, key=tuned_key)
+    else:
+        ordered = sorted(
+            group,
+            key=lambda row: ("campaign" not in _source_parts(row), str(row.get("path") or "")),
+        )
     base = dict(ordered[0])
+    if tuned and not float(base.get("hessian_calls") or 0):
+        for row in ordered:
+            value = float(row.get("hessian_calls") or 0)
+            if value:
+                base["hessian_calls"] = value
+                break
     paths: list[str] = []
     asv_commits: list[str] = []
     for row in ordered:
@@ -851,14 +895,19 @@ def _collapse_run(group: list[dict]) -> dict:
     return base
 
 
-def _dedup(rows: list[dict]) -> list[dict]:
-    """One row per run. A campaign file and its asv track share that row."""
+def _dedup(rows: list[dict], registry: list[dict] | None = None) -> list[dict]:
+    """One row per stored configuration and score.
+
+    A campaign file and its asv track share that row. Two tuned commits
+    of one template and one version share it when the score matches.
+    Two versions stay two rows.
+    """
     groups: dict[tuple, list[dict]] = defaultdict(list)
     for row in rows:
         groups[_dedup_key(row)].append(row)
     merged = []
     for group in groups.values():
-        merged.append(group[0] if len(group) == 1 else _collapse_run(group))
+        merged.append(group[0] if len(group) == 1 else _collapse_run(group, registry))
     return merged
 
 
@@ -1747,9 +1796,15 @@ def _restore_stored_hessian(rows: list[dict]) -> None:
 
 
 def _measurement_key(row: dict) -> tuple:
+    """One tuned template, one version, and one score.
+
+    A second asv commit of that measurement folds in.
+    A different stored version stays its own row.
+    """
     return (
         row.get("problem"),
         row.get("template"),
+        row.get("code_version") or "",
         row.get("par2_mean"),
         row.get("n"),
         row.get("nfailed"),
@@ -1776,6 +1831,12 @@ def _prefer_repeated_copy(group: list[dict], registry: list[dict]) -> dict:
 
     ordered = sorted(group, key=key, reverse=True)
     base = dict(ordered[0])
+    if not float(base.get("hessian_calls") or 0):
+        for row in ordered:
+            value = float(row.get("hessian_calls") or 0)
+            if value:
+                base["hessian_calls"] = value
+                break
     paths: list[str] = []
     commits: list[str] = []
     for row in ordered:
@@ -1793,7 +1854,11 @@ def _prefer_repeated_copy(group: list[dict], registry: list[dict]) -> dict:
 
 
 def _collapse_repeated_tuned(rows: list[dict], registry: list[dict]) -> list[dict]:
-    """Keep one row when several asv commits store the same tuned measurement."""
+    """Keep one row when several asv commits store the same tuned measurement.
+
+    The same template, version, and score are one measurement.
+    A different stored version stays its own row.
+    """
     groups: dict[tuple, list[dict]] = defaultdict(list)
     rest: list[dict] = []
     for row in rows:
@@ -1821,7 +1886,7 @@ def build_board(root: Path) -> dict:
             row["tuning"] = "tuned"
     _restore_stored_hessian(campaign + asv_rows)
     scored = [_public(row) for row in campaign + asv_rows]
-    rows = _collapse_repeated_tuned(_dedup(campaign + asv_rows), registry)
+    rows = _collapse_repeated_tuned(_dedup(campaign + asv_rows, registry), registry)
     full_n: dict[str, int | None] = {}
     for problem_id, problem in problems.items():
         full_n[problem_id] = stated_full_n(root, problem)
