@@ -62,7 +62,7 @@
    </tr>
    </tbody></table></div>
    <p class="bench-note">The tables below list every ranked row, by method family and overall.</p>
-   <p class="bench-gaps">Eon rows are not yet on the harness counter.</p><p class="bench-gaps">eOn rows are off the ranked table.</p><p class="bench-gaps">A run short of the full set stays off the ranked table.</p>
+   <p class="bench-gaps">Eon rows are not yet on the harness counter.</p><p class="bench-gaps">eOn rows are off the ranked table.</p><p class="bench-gaps">A run short of the full set stays off the ranked table.</p><p class="bench-gaps">Files with no per-start harness record stay off the ranked table.</p>
    <p class="bench-gaps" data-board-note="failures">These archived rows rank on the value each one published, which leaves out any failure. The failure rule has no score for them, for the reason given with each.</p><ul><li>SoftSaddle · adaptive_HSphere-lbfgs-davidson-sm50 (the entry records no failure count)</li><li>SoftSaddle · adaptive_HSphere-lbfgs-lanczos-sm50 (the entry records no failure count)</li><li>SoftSaddle · adaptive_HSphere-lbfgs-lanczos-sm0 (the entry records no failure count)</li><li>eOn (r2213) · eon-dimer-lbfgs-5-rotations-20-bowl_breakout (the entry records no failure count)</li><li>eOn (r2205) · eon-md (the entry records no failure count)</li><li>eOn (r2213) · eon-dimer-lbfgs-5-rotations (the entry records no failure count)</li><li>eOn (r2213) · eon-dimer-lbfgs-20-rotations-20-bowl_breakout (the entry records no failure count)</li><li>eOn (r2213) · eon-dimer-lbfgs-20-rotations (the entry records no failure count)</li><li>eOn (r2213) · eon-dimer-cg-5-rotations-20-bowl_breakout (the entry records no failure count)</li><li>eOn (r2205) · eon-dimer (the entry records no failure count)</li><li>eOn (r2213) · eon-dimer-cg-20-rotations-20-bowl_breakout (the entry records no failure count)</li><li>eOn (r2213) · eon-dimer-cg-20-rotations (the entry records no failure count)</li></ul>
    <h3>Minimum mode</h3>
    <div class="bench-scroll">
@@ -142,6 +142,11 @@
    <li>eOn (3.5.0 (7ec1840) compiled Fri Oct 02 07:25:16 AM GMT 2026) · Dimer n=16974, counter client-search-results.</li>
    <li>eOn (3.5.0) n=10, not yet on the harness counter.</li>
    <li>eOn (3.5.0) n=10, not yet on the harness counter.</li>
+   </ul>
+   <h3>Not scored</h3><ul>
+   <li>rgsaddle: no per-start record</li>
+   <li>rgsaddle: no per-start record</li>
+   <li>rgsaddle: no per-start record</li>
    </ul>
    <p class="bench-note">Success on this problem: index 1 at eigenvalue tolerance 1e-6, force norm at the stop, barrier below 1.5 eV, and exactly one minimized endpoint the same structure as the minimized minimum.</p>
    <p class="bench-note">Two structures are the same when every atom is closer than distance_difference to its own position in the other (minimum image, atoms by index), as eOn Matter::compare.</p>

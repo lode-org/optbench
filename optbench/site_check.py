@@ -69,19 +69,29 @@ def _check_code_rows(label: str, table: dict, document: dict) -> list[str]:
         problem = (document.get("problems") or {}).get(problem_id)
         ranked = board_rows(problem) if problem else []
         got = _cell_map(row)
-        # Two measurements can share a label, so the tuning cell tells them apart.
+        # Two measurements can share a label. The tuning cell tells a tuned
+        # row from the stock row. The same label and tuning can still be two
+        # stored measurements, so a row matches when every shown cell agrees.
         shown_tuning = got.get("tuning", "")
+        candidates = [
+            item
+            for item in ranked
+            if str(item.get("label") or "") == shown and tuning_text(item) == shown_tuning
+        ]
+        if not candidates:
+            errors.append(f"{label} {problem_id} code row {shown!r} is not a ranked board row")
+            continue
         board_row = next(
             (
                 item
-                for item in ranked
-                if str(item.get("label") or "") == shown and tuning_text(item) == shown_tuning
+                for item in candidates
+                if all(got.get(field) == value for field, value in ranked_cells(item, False))
             ),
             None,
         )
-        if board_row is None:
-            errors.append(f"{label} {problem_id} code row {shown!r} is not a ranked board row")
+        if board_row is not None:
             continue
+        board_row = candidates[0]
         expected = dict(ranked_cells(board_row, False))
         for field, value in expected.items():
             if got.get(field) != value:

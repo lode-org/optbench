@@ -24,9 +24,13 @@ PROBLEMS = {
 
 ASE_IDS = {
     "geodesic/ase-de-lj38-default",
+    "geodesic/ase-de-lj38-tuned",
     "geodesic/ase-de-2ts-default",
+    "geodesic/ase-de-2ts-tuned",
     "geodesic/ase-de-pt-default",
+    "geodesic/ase-de-pt-tuned",
     "geodesic/ase-heptamer-default",
+    "geodesic/ase-heptamer-tuned",
 }
 
 RGSADDLE_IDS = {"geodesic/ci-neb", "geodesic/ci-neb-lbfgs"}
@@ -45,7 +49,7 @@ def test_templates_are_an_initialiser_ablation():
     found = [item for item in list_templates(ROOT) if item["id"].startswith("geodesic/")]
     assert {item["id"] for item in found} == ASE_IDS | RGSADDLE_IDS
     band = [item for item in list_templates(ROOT) if item.get("engine") == "rgsaddle-band"]
-    assert len(band) == 6
+    assert len(band) == 12
     pin = _registry(ROOT, "geodesic")
     for item in found:
         loaded = load_template(ROOT, item["id"])
@@ -54,6 +58,8 @@ def test_templates_are_an_initialiser_ablation():
         assert loaded["code_version"] == "1.0.0"
         assert loaded["commit"] == pin["commit"]
         assert loaded["tuning"] == "ablation"
+        if loaded["id"].endswith("-tuned"):
+            assert loaded["profile"] == "ablation"
         assert "Initialiser ablation" in loaded["note"]
         assert loaded["backend"] in {"ase", "rgsaddle"}
     for ident in RGSADDLE_IDS:

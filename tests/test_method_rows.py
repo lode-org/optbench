@@ -76,18 +76,19 @@ def test_lj38_2ts_ranks_each_eon_method_and_keeps_tsase_split():
     assert rank_violations(document) == []
 
 
-def test_tuned_and_short_rows_stay_off_the_rank():
+def test_short_rows_stay_off_the_rank_and_tuned_rows_keep_their_tuning():
     document = _document()
+    tuned = 0
     for problem in document["problems"].values():
         for row in problem["ranked"]:
             assert row["short"] is False
-            tuning = str(row.get("tuning") or row.get("profile") or "").lower()
-            assert tuning != "tuned"
-            template = str(row.get("template") or "")
-            assert not template.endswith("-tuned")
             assert "ranked false" not in str(row.get("short_reason") or "")
-    withheld = document["withheld"]
-    assert not any(str(row.get("template") or "").endswith("-tuned") for row in withheld)
+            template = str(row.get("template") or "")
+            tuning = str(row.get("tuning") or row.get("profile") or "").lower()
+            if template.endswith("-tuned"):
+                assert tuning and tuning != "default"
+                tuned += 1
+    assert tuned > 0
 
 
 def test_band_and_dimer_in_the_double_ended_suite_is_connect():

@@ -844,7 +844,7 @@ L 507.869291 348.450059
       </g>
      </g>
      <g id="text_27">
-      <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #1c1915" x="208.676959" y="520.553273" transform="rotate(-0 208.676959 520.553273)">rgsaddle (default)</text>
+      <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #1c1915" x="208.676959" y="520.553273" transform="rotate(-0 208.676959 520.553273)">rgsaddle (tuned)</text>
      </g>
     </g>
     <g id="ytick_16">
@@ -920,8 +920,8 @@ z
    </g>
    <g id="patch_22">
     <path d="M 215.676959 508.025456 
-L 329.622448 508.025456 
-L 329.622448 526.242496 
+L 329.540642 508.025456 
+L 329.540642 526.242496 
 L 215.676959 526.242496 
 z
 " clip-path="url(#p73cfe6f45f)" style="fill: #1c1915"/>

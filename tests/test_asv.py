@@ -177,8 +177,9 @@ def test_rgsaddle_grid_is_seed_then_one_start_until_full(monkeypatch):
         and getattr(value, "template_id", "").startswith("rgsaddle/")
         and value.problem_id != "saddle-search/pt-island"
     ]
-    assert len(classes) == 11
-    assert all(not benchmark.template_id.endswith("-tuned") for benchmark in classes)
+    assert len(classes) == 22
+    tuned = [benchmark for benchmark in classes if benchmark.template_id.endswith("-tuned")]
+    assert len(tuned) == 11
     for benchmark in classes:
         assert benchmark.param_names == ["seed", "start"]
         assert benchmark.params[0] == ["0"]

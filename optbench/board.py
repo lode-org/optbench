@@ -21,7 +21,10 @@ The full set is the problem file's sample, or the Morse archive when
 that file gives no sample count. It is not the largest campaign file.
 A result that sets ``ranked false``, or the previous short token, stays
 off the ranked table. An adjusted configuration stays on the ranked
-table as its own row. A row whose tuning is tuned stays off.
+table as its own row. A row whose tuning is tuned also ranks, and the
+tuning column keeps the word tuned. On a tuned row, ``ranked false``
+was the mark that kept that row off, so it does not hold the row back
+unless the file also names another reason.
 A campaign file and an asv track for the same run are one row. Two full
 versions of one method are two rows.
 """
@@ -875,6 +878,26 @@ def _skip_unpublished_eon(directory: Path, stem: str) -> bool:
     return not module.provenance_publishes(provenance)
 
 
+def _ranked_false_only_hides_tuned(fields: dict[str, str], tuning: str) -> bool:
+    """True when ``ranked false`` only kept a tuned row off the board.
+
+    The stored tuning word is ``tuned``, or the file sets ``tuned`` true.
+    A named potential, or a stated reason, is another cause, so that
+    row stays off. A template whose name ends in ``-tuned`` and whose
+    tuning word is ``adjusted`` is not this case.
+    """
+    if str(fields.get("ranked") or "").lower() != "false":
+        return False
+    if str(fields.get("potential") or "").strip():
+        return False
+    reason = str(fields.get("partial_reason") or fields.get("short_reason") or "").strip()
+    if reason:
+        return False
+    word = str(tuning or "").strip().lower()
+    flagged = str(fields.get("tuned") or "").strip().lower() == "true"
+    return word == "tuned" or flagged
+
+
 def _campaign_rows(root: Path, problems: dict[str, dict], templates: dict[str, dict]) -> tuple[list[dict], list[dict]]:
     rows: list[dict] = []
     unparsed: list[dict] = []
@@ -963,7 +986,8 @@ def _campaign_rows(root: Path, problems: dict[str, dict], templates: dict[str, d
             row["finding"] = finding
         named = str(fields.get("potential") or "").strip()
         declared = ""
-        if str(fields.get("ranked") or "").lower() == "false":
+        ranked_false = str(fields.get("ranked") or "").lower() == "false"
+        if ranked_false and not _ranked_false_only_hides_tuned(fields, str(tuning or "")):
             declared = "result file sets ranked false"
         elif str(fields.get("partial") or "").lower() == "true" or str(fields.get("short") or "").lower() == "true":
             declared = "result file sets short true"
@@ -1058,20 +1082,109 @@ def _benchmark_index() -> dict[str, dict]:
 
 
 def omit_retired_tuned_track(class_name: str, described: dict) -> bool:
-    """A tuned benchmark class that is no longer registered is not a row.
+    """A stored tuned or L-BFGS track is a row.
 
-    The measurements can stay in the asv store. Without a template they are
-    not a ranked row and not an unranked row. ``*Tuned`` is the old suffix.
-    ``*LbfgsM100`` is the eOn and pele memory-100 class. An unregistered
-    rgsaddle class ending in ``Lbfgs`` is a band stepper the library does
-    not ship.
+    Tuned tracks and the rgsaddle L-BFGS band tracks rank with the tuning
+    they stored. rgsaddle ships the L-BFGS band stepper: the C band
+    configuration takes ``RGSADDLE_METHOD_LBFGS``. No class is omitted
+    for its name.
     """
-    if described.get("template") or described.get("problem"):
-        return False
-    name = str(class_name)
-    if name.endswith("Tuned") or name.endswith("LbfgsM100"):
-        return True
-    return "Rgsaddle" in name and name.endswith("Lbfgs")
+    del class_name, described
+    return False
+
+
+# Retired benchmark classes and the template and problem each one ran.
+# The class names follow the modules that recorded them.
+_RETIRED_BAND_PROBLEMS = (
+    ("Heptamer", "neb/Pt-heptamer"),
+    ("PtIsland", "double-ended-saddle-search/pt-island"),
+    ("Lj38De", "double-ended-saddle-search/lj38"),
+    ("Lj38TwoTs", "double-ended-saddle-search/lj38_2ts_separation"),
+)
+_RETIRED_RGSADDLE_BANDS = (
+    ("NebLbfgs", "rgsaddle/neb-lbfgs"),
+    ("CiNebLbfgs", "rgsaddle/ci-neb-lbfgs"),
+    ("EwCiNebLbfgs", "rgsaddle/ew-ci-neb-lbfgs"),
+    ("IdppCiNebLbfgs", "rgsaddle/idpp-ci-neb-lbfgs"),
+    ("SidppCiNebLbfgs", "rgsaddle/sidpp-ci-neb-lbfgs"),
+    ("OciNebLbfgs", "rgsaddle/oci-neb-lbfgs"),
+)
+_RETIRED_GEODESIC = (
+    ("Lj38De", "geodesic/ase-de-lj38-tuned", "double-ended-saddle-search/lj38"),
+    ("Lj38TwoTs", "geodesic/ase-de-2ts-tuned", "double-ended-saddle-search/lj38_2ts_separation"),
+    ("PtIsland", "geodesic/ase-de-pt-tuned", "double-ended-saddle-search/pt-island"),
+    ("Heptamer", "geodesic/ase-heptamer-tuned", "neb/Pt-heptamer"),
+)
+_RETIRED_RGSADDLE_MINMODE = (
+    ("RgsaddleLj38DimerLbfgsTuned", "rgsaddle/dimer-lbfgs-tuned", "tsopt/LJ38"),
+    ("RgsaddleLj38DimerFireTuned", "rgsaddle/dimer-fire-tuned", "tsopt/LJ38"),
+    ("RgsaddleLj38LanczosTuned", "rgsaddle/lanczos-tuned", "tsopt/LJ38"),
+    ("RgsaddleLj38DimerRotskipTuned", "rgsaddle/dimer-rotskip-tuned", "tsopt/LJ38"),
+    ("RgsaddleLj38PrfoTuned", "rgsaddle/prfo-tuned", "tsopt/LJ38"),
+    ("RgsaddlePtDimerLbfgsTuned", "rgsaddle/pt-dimer-lbfgs-tuned", "tsopt/pt-island"),
+    ("RgsaddlePtDimerFireTuned", "rgsaddle/pt-dimer-fire-tuned", "tsopt/pt-island"),
+    ("RgsaddlePtLanczosTuned", "rgsaddle/pt-lanczos-tuned", "tsopt/pt-island"),
+    ("RgsaddlePtDimerRotskipTuned", "rgsaddle/pt-dimer-rotskip-tuned", "tsopt/pt-island"),
+    ("RgsaddleModeDimerTuned", "rgsaddle/mode-dimer-tuned", "lowest-eigenvector/lj38"),
+    ("RgsaddleModeLanczosTuned", "rgsaddle/mode-lanczos-tuned", "lowest-eigenvector/lj38"),
+)
+_RETIRED_SOFTSADDLE = (
+    ("SoftsaddleModeLanczosTuned", "softsaddle/mode-lanczos-tuned", "lowest-eigenvector/lj38"),
+    ("SoftsaddleModeDavidsonTuned", "softsaddle/mode-davidson-tuned", "lowest-eigenvector/lj38"),
+)
+
+
+def _camel(template_id: str) -> str:
+    slug = template_id.split("/", 1)[1]
+    return "".join(part.capitalize() for part in slug.split("-"))
+
+
+def retired_track_index(templates: dict[str, dict]) -> dict[str, dict]:
+    """Map a retired benchmark class to its registered template.
+
+    A module that builds its classes from ``templates/`` already
+    registers a restored template. This index covers the modules that
+    list their classes by hand, and a module that does not import.
+    """
+    index: dict[str, dict] = {}
+
+    def add(module: str, class_name: str, template_id: str, problem_id: str) -> None:
+        if template_id not in templates:
+            return
+        problem = problem_id or str(templates[template_id].get("problem") or "")
+        index[f"{module}.{class_name}"] = {"template": template_id, "problem": problem, "cap": None}
+
+    for prefix, problem in _RETIRED_BAND_PROBLEMS:
+        for suffix, template_id in _RETIRED_RGSADDLE_BANDS:
+            add("bench_rgsaddle", f"{prefix}Rgsaddle{suffix}", template_id, problem)
+    for prefix, template_id, problem in _RETIRED_GEODESIC:
+        add("bench_geodesic", f"{prefix}GeodesicAseTuned", template_id, problem)
+    for class_name, template_id, problem in _RETIRED_RGSADDLE_MINMODE:
+        add("bench_rgsaddle", class_name, template_id, problem)
+    for class_name, template_id, problem in _RETIRED_SOFTSADDLE:
+        add("bench_softsaddle", class_name, template_id, problem)
+    add("bench_lj38", "Lj38EonLbfgsM100", "eon-client/lbfgs-m100", "minimization/lj38")
+    modules = {
+        "rgmin": ("bench_rgmin", "Rgmin"),
+        "pele": ("bench_pele", "Pele"),
+        "vcsqnm": ("bench_vcsqnm", "Vcsqnm"),
+        "ase": ("bench_ase_sella", "Ase"),
+        "sella": ("bench_ase_sella", "Sella"),
+    }
+    for template_id, template in templates.items():
+        folder = template_id.split("/", 1)[0]
+        if not (template_id.endswith("-tuned") or template_id.endswith("-lbfgs-m100")):
+            continue
+        module = modules.get(folder)
+        if module is None:
+            continue
+        add(
+            module[0],
+            module[1] + _camel(template_id),
+            template_id,
+            str(template.get("problem") or ""),
+        )
+    return index
 
 
 def _asv_rows(root: Path, problems: dict[str, dict], templates: dict[str, dict]) -> tuple[list[dict], list[dict], list[dict]]:
@@ -1083,6 +1196,8 @@ def _asv_rows(root: Path, problems: dict[str, dict], templates: dict[str, dict])
     from .asv_score import track_rows
 
     index = _benchmark_index()
+    for key, described_retired in retired_track_index(templates).items():
+        index.setdefault(key, described_retired)
     rows: list[dict] = []
     unparsed: list[dict] = []
     unmapped: list[dict] = []
@@ -1195,6 +1310,9 @@ def _asv_rows(root: Path, problems: dict[str, dict], templates: dict[str, dict])
                 row["n"] = len(records)
                 unmapped.append(row)
                 continue
+            template_doc = source_template or template or {}
+            if template_doc.get("ranked") is False and _row_is_tuned(row):
+                row["_declared_short"] = "template sets ranked false"
             if not records:
                 row["note"] = "asv track has no starts"
                 unparsed.append(row)
@@ -1573,8 +1691,11 @@ def rank_violations(document: dict) -> list[str]:
             label = str(row.get("label") or row.get("template") or row.get("entry") or "")
             if row.get("short"):
                 errors.append(f"short row {ident} {label}")
-            if _row_is_tuned(row):
-                errors.append(f"tuned row {ident} {label}")
+            shown = str(row.get("tuning") or row.get("profile") or "").strip().lower()
+            if _row_is_tuned(row) and shown == "default":
+                errors.append(f"tuned row relabelled default {ident} {label}")
+            elif _row_is_tuned(row) and not shown:
+                errors.append(f"tuned row without its tuning {ident} {label}")
             reason = str(row.get("short_reason") or "")
             if "ranked false" in reason:
                 errors.append(f"unranked row {ident} {label}")
@@ -1582,13 +1703,108 @@ def rank_violations(document: dict) -> list[str]:
 
 
 def _row_is_tuned(row: dict) -> bool:
-    """A tuned template or ``tuning`` ``tuned`` stays off the ranked table.
+    """A tuned template, ``tuning`` ``tuned``, or ``tuned`` true.
 
-    Adjusted settings rank. The tuning column shows which settings a row used.
+    A tuned row ranks as its own row. The tuning column shows the stored
+    word tuned.
     """
     tuning = str(row.get("tuning") or row.get("profile") or "").strip().lower()
     template = str(row.get("template") or "")
     return tuning == "tuned" or template.endswith("-tuned") or row.get("tuned") is True
+
+
+def _profile_token(row: dict) -> tuple | None:
+    """Per-start costs, so a repeated asv track can match the stored run."""
+    profile = row.get("_profile")
+    if not profile:
+        return None
+    return tuple(profile)
+
+
+def _restore_stored_hessian(rows: list[dict]) -> None:
+    """Copy a stored Hessian count onto a tuned row that dropped it.
+
+    An asv track stores force calls and not Hessian calls. When those
+    per-start costs match a campaign run that recorded the count, the
+    tuned row keeps that count.
+    """
+    donors: dict[tuple, float] = {}
+    for row in rows:
+        token = _profile_token(row)
+        hess = float(row.get("hessian_calls") or 0)
+        if token is None or not hess:
+            continue
+        donors.setdefault((row.get("problem"), token), hess)
+    for row in rows:
+        if not _row_is_tuned(row) or float(row.get("hessian_calls") or 0):
+            continue
+        token = _profile_token(row)
+        if token is None:
+            continue
+        value = donors.get((row.get("problem"), token))
+        if value:
+            row["hessian_calls"] = value
+
+
+def _measurement_key(row: dict) -> tuple:
+    return (
+        row.get("problem"),
+        row.get("template"),
+        row.get("par2_mean"),
+        row.get("n"),
+        row.get("nfailed"),
+        row.get("mean_calls"),
+        row.get("median_calls"),
+        row.get("min_calls"),
+        row.get("max_calls"),
+        row.get("cap"),
+    )
+
+
+def _prefer_repeated_copy(group: list[dict], registry: list[dict]) -> dict:
+    """One copy of a tuned track written under more than one asv commit.
+
+    The registry pin wins. A row that still has its Hessian count is next.
+    """
+
+    def key(row: dict) -> tuple:
+        return (
+            1 if _registry_match(row, registry) else 0,
+            1 if float(row.get("hessian_calls") or 0) else 0,
+            str(row.get("path") or ""),
+        )
+
+    ordered = sorted(group, key=key, reverse=True)
+    base = dict(ordered[0])
+    paths: list[str] = []
+    commits: list[str] = []
+    for row in ordered:
+        path = str(row.get("path") or "")
+        if path and path not in paths:
+            paths.append(path)
+        asv_commit = str(row.get("asv_commit") or "")
+        if asv_commit and asv_commit not in commits:
+            commits.append(asv_commit)
+    if len(paths) > 1:
+        base["path"] = "; ".join(paths)
+    if commits:
+        base["asv_commit"] = commits[0]
+    return base
+
+
+def _collapse_repeated_tuned(rows: list[dict], registry: list[dict]) -> list[dict]:
+    """Keep one row when several asv commits store the same tuned measurement."""
+    groups: dict[tuple, list[dict]] = defaultdict(list)
+    rest: list[dict] = []
+    for row in rows:
+        if _row_is_tuned(row) and _source_parts(row) == {"asv"}:
+            groups[_measurement_key(row)].append(row)
+        else:
+            rest.append(row)
+    merged: list[dict] = []
+    for group in groups.values():
+        merged.append(group[0] if len(group) == 1 else _prefer_repeated_copy(group, registry))
+    return rest + merged
 
 
 def build_board(root: Path) -> dict:
@@ -1600,10 +1816,12 @@ def build_board(root: Path) -> dict:
     campaign, unparsed = _campaign_rows(root, problems, templates)
     asv_rows, asv_unparsed, unmapped = _asv_rows(root, problems, templates)
     unparsed.extend(asv_unparsed)
-    scored = [_public(row) for row in campaign + asv_rows if not _row_is_tuned(row)]
-    rows = [row for row in _dedup(campaign + asv_rows) if not _row_is_tuned(row)]
-    unparsed = [row for row in unparsed if not _row_is_tuned(row)]
-    unmapped = [row for row in unmapped if not _row_is_tuned(row)]
+    for row in campaign + asv_rows + unparsed + unmapped:
+        if _row_is_tuned(row) and not str(row.get("tuning") or "").strip():
+            row["tuning"] = "tuned"
+    _restore_stored_hessian(campaign + asv_rows)
+    scored = [_public(row) for row in campaign + asv_rows]
+    rows = _collapse_repeated_tuned(_dedup(campaign + asv_rows), registry)
     full_n: dict[str, int | None] = {}
     for problem_id, problem in problems.items():
         full_n[problem_id] = stated_full_n(root, problem)
@@ -1652,8 +1870,6 @@ def build_board(root: Path) -> dict:
                 held_short.append(row)
             elif not row.get("comparable"):
                 held_client.append(row)
-            elif _row_is_tuned(row):
-                held_adjusted.append(row)
             elif row.get("_over_budget"):
                 held_budget.append(row)
             else:
@@ -2067,7 +2283,7 @@ def gap_paragraph(problem: dict, unparsed: list[dict] | None = None) -> str:
     if problem.get("short"):
         bits.append("A run short of the full set stays off the ranked table")
     if problem.get("withheld"):
-        bits.append("A row whose tuning is tuned stays off the ranked table")
+        bits.append("A withheld row stays off the ranked table")
     if unparsed:
         bits.append("Files with no per-start harness record stay off the ranked table")
     if not bits and not problem.get("ranked"):

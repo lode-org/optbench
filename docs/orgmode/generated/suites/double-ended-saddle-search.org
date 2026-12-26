@@ -14,9 +14,9 @@
    <div class="lead-charts">
    <figure class="plate-figure"><svg class="plate-chart" role="img" aria-labelledby="baker-chan-reactions-cost-bars-title" viewBox="0 0 680 182.0"><title id="baker-chan-reactions-cost-bars-title">Ranking cost for Baker-Chan reactions</title><text class="group-label" x="0" y="18">Baker-Chan reactions</text><line class="axis" x1="168.00" y1="146.00" x2="584.00" y2="146.00"/><line class="grid" x1="168.00" y1="32.00" x2="168.00" y2="146.00"/><line class="axis" x1="168.00" y1="142.00" x2="168.00" y2="146.00"/><text class="num" x="168.00" y="160.00" text-anchor="middle">10¹</text><line class="grid" x1="272.00" y1="32.00" x2="272.00" y2="146.00"/><line class="axis" x1="272.00" y1="142.00" x2="272.00" y2="146.00"/><text class="num" x="272.00" y="160.00" text-anchor="middle">10²</text><line class="grid" x1="376.00" y1="32.00" x2="376.00" y2="146.00"/><line class="axis" x1="376.00" y1="142.00" x2="376.00" y2="146.00"/><text class="num" x="376.00" y="160.00" text-anchor="middle">10³</text><line class="grid" x1="480.00" y1="32.00" x2="480.00" y2="146.00"/><line class="axis" x1="480.00" y1="142.00" x2="480.00" y2="146.00"/><text class="num" x="480.00" y="160.00" text-anchor="middle">10⁴</text><line class="grid" x1="584.00" y1="32.00" x2="584.00" y2="146.00"/><line class="axis" x1="584.00" y1="142.00" x2="584.00" y2="146.00"/><text class="num" x="584.00" y="160.00" text-anchor="middle">10⁵</text><text class="axis-name" x="376.00" y="176.00" text-anchor="middle">cost (force calls, log scale)</text><g><title>GPRidge (linalg_mode=default): 41</title><text class="code-label" x="156" y="46.00" text-anchor="end">GPRidge (linalg_mode=default)</text><rect class="suite-bar is-best" x="168.00" y="37.00" width="63.7295" height="10"/><text class="num" x="592.00" y="46.00">41</text></g><g><title>Sella: 5266.25</title><text class="code-label" x="156" y="68.00" text-anchor="end">Sella</text><rect class="suite-bar" x="168.00" y="59.00" width="283.0362" height="10"/><text class="num" x="592.00" y="68.00">5266.25</text></g><g><title>geomeTRIC: 7834.61</title><text class="code-label" x="156" y="90.00" text-anchor="end">geomeTRIC</text><rect class="suite-bar" x="168.00" y="81.00" width="300.9778" height="10"/><text class="num" x="592.00" y="90.00">7834.61</text></g><g><title>ASE: 10381.3</title><text class="code-label" x="156" y="112.00" text-anchor="end">ASE</text><rect class="suite-bar" x="168.00" y="103.00" width="313.6903" height="10"/><text class="num" x="592.00" y="112.00">10381.3</text></g><g><title>pysisyphus: 11591.3</title><text class="code-label" x="156" y="134.00" text-anchor="end">pysisyphus</text><rect class="suite-bar" x="168.00" y="125.00" width="318.6698" height="10"/><text class="num" x="592.00" y="134.00">11591.3</text></g></svg><figcaption>A shorter bar is a lower cost on a log scale shared by the codes of this problem.</figcaption></figure>
    <figure class="plate-figure"><svg class="plate-chart" role="img" aria-labelledby="birkholz-schlegel-reactions-cost-bars-title" viewBox="0 0 680 182.0"><title id="birkholz-schlegel-reactions-cost-bars-title">Ranking cost for Birkholz-Schlegel reactions</title><text class="group-label" x="0" y="18">Birkholz-Schlegel reactions</text><line class="axis" x1="168.00" y1="146.00" x2="584.00" y2="146.00"/><line class="grid" x1="168.00" y1="32.00" x2="168.00" y2="146.00"/><line class="axis" x1="168.00" y1="142.00" x2="168.00" y2="146.00"/><text class="num" x="168.00" y="160.00" text-anchor="middle">10¹</text><line class="grid" x1="272.00" y1="32.00" x2="272.00" y2="146.00"/><line class="axis" x1="272.00" y1="142.00" x2="272.00" y2="146.00"/><text class="num" x="272.00" y="160.00" text-anchor="middle">10²</text><line class="grid" x1="376.00" y1="32.00" x2="376.00" y2="146.00"/><line class="axis" x1="376.00" y1="142.00" x2="376.00" y2="146.00"/><text class="num" x="376.00" y="160.00" text-anchor="middle">10³</text><line class="grid" x1="480.00" y1="32.00" x2="480.00" y2="146.00"/><line class="axis" x1="480.00" y1="142.00" x2="480.00" y2="146.00"/><text class="num" x="480.00" y="160.00" text-anchor="middle">10⁴</text><line class="grid" x1="584.00" y1="32.00" x2="584.00" y2="146.00"/><line class="axis" x1="584.00" y1="142.00" x2="584.00" y2="146.00"/><text class="num" x="584.00" y="160.00" text-anchor="middle">10⁵</text><text class="axis-name" x="376.00" y="176.00" text-anchor="middle">cost (force calls, log scale)</text><g><title>GPRidge (linalg_mode=default): 88</title><text class="code-label" x="156" y="46.00" text-anchor="end">GPRidge (linalg_mode=default)</text><rect class="suite-bar is-best" x="168.00" y="37.00" width="98.2262" height="10"/><text class="num" x="592.00" y="46.00">88</text></g><g><title>ASE: 12693.9</title><text class="code-label" x="156" y="68.00" text-anchor="end">ASE</text><rect class="suite-bar" x="168.00" y="59.00" width="322.7738" height="10"/><text class="num" x="592.00" y="68.00">12693.9</text></g><g><title>Sella: 14012.9</title><text class="code-label" x="156" y="90.00" text-anchor="end">Sella</text><rect class="suite-bar" x="168.00" y="81.00" width="327.2389" height="10"/><text class="num" x="592.00" y="90.00">14012.9</text></g><g><title>geomeTRIC: 14051</title><text class="code-label" x="156" y="112.00" text-anchor="end">geomeTRIC</text><rect class="suite-bar" x="168.00" y="103.00" width="327.3616" height="10"/><text class="num" x="592.00" y="112.00">14051</text></g><g><title>pysisyphus: 14061.2</title><text class="code-label" x="156" y="134.00" text-anchor="end">pysisyphus</text><rect class="suite-bar" x="168.00" y="125.00" width="327.3943" height="10"/><text class="num" x="592.00" y="134.00">14061.2</text></g></svg><figcaption>A shorter bar is a lower cost on a log scale shared by the codes of this problem.</figcaption></figure>
-   <figure class="plate-figure"><svg class="plate-chart" role="img" aria-labelledby="lennard-jones-38-transition-state-separation-cost-bars-title" viewBox="0 0 680 314.0"><title id="lennard-jones-38-transition-state-separation-cost-bars-title">Ranking cost for Lennard-Jones 38 transition-state separation</title><text class="group-label" x="0" y="18">Lennard-Jones 38 transition-state separation</text><line class="axis" x1="168.00" y1="278.00" x2="584.00" y2="278.00"/><line class="grid" x1="168.00" y1="32.00" x2="168.00" y2="278.00"/><line class="axis" x1="168.00" y1="274.00" x2="168.00" y2="278.00"/><text class="num" x="168.00" y="292.00" text-anchor="middle">10²</text><line class="grid" x1="272.00" y1="32.00" x2="272.00" y2="278.00"/><line class="axis" x1="272.00" y1="274.00" x2="272.00" y2="278.00"/><text class="num" x="272.00" y="292.00" text-anchor="middle">10³</text><line class="grid" x1="376.00" y1="32.00" x2="376.00" y2="278.00"/><line class="axis" x1="376.00" y1="274.00" x2="376.00" y2="278.00"/><text class="num" x="376.00" y="292.00" text-anchor="middle">10⁴</text><line class="grid" x1="480.00" y1="32.00" x2="480.00" y2="278.00"/><line class="axis" x1="480.00" y1="274.00" x2="480.00" y2="278.00"/><text class="num" x="480.00" y="292.00" text-anchor="middle">10⁵</text><line class="grid" x1="584.00" y1="32.00" x2="584.00" y2="278.00"/><line class="axis" x1="584.00" y1="274.00" x2="584.00" y2="278.00"/><text class="num" x="584.00" y="292.00" text-anchor="middle">10⁶</text><text class="axis-name" x="376.00" y="308.00" text-anchor="middle">cost (force calls, log scale)</text><g><title>eOn: 484.627</title><text class="code-label" x="156" y="46.00" text-anchor="end">eOn</text><rect class="suite-bar is-best" x="168.00" y="37.00" width="71.2824" height="10"/><text class="num" x="592.00" y="46.00">484.627</text></g><g><title>Eon svn: 502.784</title><text class="code-label" x="156" y="68.00" text-anchor="end">Eon svn</text><rect class="suite-bar" x="168.00" y="59.00" width="72.9437" height="10"/><text class="num" x="592.00" y="68.00">502.784</text></g><g><title>OPTIM: 2885</title><text class="code-label" x="156" y="90.00" text-anchor="end">OPTIM</text><rect class="suite-bar" x="168.00" y="81.00" width="151.8552" height="10"/><text class="num" x="592.00" y="90.00">2885</text></g><g><title>Sella (default): 31447.3</title><text class="code-label" x="156" y="112.00" text-anchor="end">Sella (default)</text><rect class="suite-bar" x="168.00" y="103.00" width="259.7487" height="10"/><text class="num" x="592.00" y="112.00">31447.3</text></g><g><title>pele: 52961.9</title><text class="code-label" x="156" y="134.00" text-anchor="end">pele</text><rect class="suite-bar" x="168.00" y="125.00" width="283.2922" height="10"/><text class="num" x="592.00" y="134.00">52961.9</text></g><g><title>COMPASS (default): 100831</title><text class="code-label" x="156" y="156.00" text-anchor="end">COMPASS (default)</text><rect class="suite-bar" x="168.00" y="147.00" width="312.3738" height="10"/><text class="num" x="592.00" y="156.00">100831</text></g><g><title>rgsaddle (default): 266216</title><text class="code-label" x="156" y="178.00" text-anchor="end">rgsaddle (default)</text><rect class="suite-bar" x="168.00" y="169.00" width="356.2243" height="10"/><text class="num" x="592.00" y="178.00">266216</text></g><g><title>geodesic (ablation): 412102</title><text class="code-label" x="156" y="200.00" text-anchor="end">geodesic (ablation)</text><rect class="suite-bar" x="168.00" y="191.00" width="375.9604" height="10"/><text class="num" x="592.00" y="200.00">412102</text></g><g><title>ASE (default): 444244</title><text class="code-label" x="156" y="222.00" text-anchor="end">ASE (default)</text><rect class="suite-bar" x="168.00" y="213.00" width="379.3527" height="10"/><text class="num" x="592.00" y="222.00">444244</text></g><g><title>TSASE (default): 451753</title><text class="code-label" x="156" y="244.00" text-anchor="end">TSASE (default)</text><rect class="suite-bar" x="168.00" y="235.00" width="380.1097" height="10"/><text class="num" x="592.00" y="244.00">451753</text></g><g><title>LAMMPS (default): 451959</title><text class="code-label" x="156" y="266.00" text-anchor="end">LAMMPS (default)</text><rect class="suite-bar" x="168.00" y="257.00" width="380.1303" height="10"/><text class="num" x="592.00" y="266.00">451959</text></g></svg><figcaption>A shorter bar is a lower cost on a log scale shared by the codes of this problem.</figcaption></figure>
-   <figure class="plate-figure"><svg class="plate-chart" role="img" aria-labelledby="lj38-double-ended-saddle-cost-bars-title" viewBox="0 0 680 314.0"><title id="lj38-double-ended-saddle-cost-bars-title">Ranking cost for LJ38 double-ended saddle</title><text class="group-label" x="0" y="18">LJ38 double-ended saddle</text><line class="axis" x1="168.00" y1="278.00" x2="584.00" y2="278.00"/><line class="grid" x1="168.00" y1="32.00" x2="168.00" y2="278.00"/><line class="axis" x1="168.00" y1="274.00" x2="168.00" y2="278.00"/><text class="num" x="168.00" y="292.00" text-anchor="middle">10²</text><line class="grid" x1="376.00" y1="32.00" x2="376.00" y2="278.00"/><line class="axis" x1="376.00" y1="274.00" x2="376.00" y2="278.00"/><text class="num" x="376.00" y="292.00" text-anchor="middle">10³</text><line class="grid" x1="584.00" y1="32.00" x2="584.00" y2="278.00"/><line class="axis" x1="584.00" y1="274.00" x2="584.00" y2="278.00"/><text class="num" x="584.00" y="292.00" text-anchor="middle">10⁴</text><text class="axis-name" x="376.00" y="308.00" text-anchor="middle">cost (force calls, log scale)</text><g><title>OPTIM (first order (forward finite differences)): 131</title><text class="code-label" x="156" y="46.00" text-anchor="end">OPTIM (first order (forward finite differences))</text><rect class="suite-bar is-best" x="168.00" y="37.00" width="24.3924" height="10"/><text class="num" x="592.00" y="46.00">131</text></g><g><title>eOn: 230.72</title><text class="code-label" x="156" y="68.00" text-anchor="end">eOn</text><rect class="suite-bar" x="168.00" y="59.00" width="75.5217" height="10"/><text class="num" x="592.00" y="68.00">230.72</text></g><g><title>Eon svn: 235.2</title><text class="code-label" x="156" y="90.00" text-anchor="end">Eon svn</text><rect class="suite-bar" x="168.00" y="81.00" width="77.2590" height="10"/><text class="num" x="592.00" y="90.00">235.2</text></g><g><title>pele: 293</title><text class="code-label" x="156" y="112.00" text-anchor="end">pele</text><rect class="suite-bar" x="168.00" y="103.00" width="97.1085" height="10"/><text class="num" x="592.00" y="112.00">293</text></g><g><title>geodesic (ablation): 1208.42</title><text class="code-label" x="156" y="134.00" text-anchor="end">geodesic (ablation)</text><rect class="suite-bar" x="168.00" y="125.00" width="225.1013" height="10"/><text class="num" x="592.00" y="134.00">1208.42</text></g><g><title>COMPASS (default): 1517.3</title><text class="code-label" x="156" y="156.00" text-anchor="end">COMPASS (default)</text><rect class="suite-bar" x="168.00" y="147.00" width="245.6629" height="10"/><text class="num" x="592.00" y="156.00">1517.3</text></g><g><title>Sella (default): 2055.3</title><text class="code-label" x="156" y="178.00" text-anchor="end">Sella (default)</text><rect class="suite-bar" x="168.00" y="169.00" width="273.0780" height="10"/><text class="num" x="592.00" y="178.00">2055.3</text></g><g><title>rgsaddle (default): 2145.72</title><text class="code-label" x="156" y="200.00" text-anchor="end">rgsaddle (default)</text><rect class="suite-bar" x="168.00" y="191.00" width="276.9672" height="10"/><text class="num" x="592.00" y="200.00">2145.72</text></g><g><title>TSASE (default): 3119.56</title><text class="code-label" x="156" y="222.00" text-anchor="end">TSASE (default)</text><rect class="suite-bar" x="168.00" y="213.00" width="310.7714" height="10"/><text class="num" x="592.00" y="222.00">3119.56</text></g><g><title>LAMMPS (default): 4526.2</title><text class="code-label" x="156" y="244.00" text-anchor="end">LAMMPS (default)</text><rect class="suite-bar" x="168.00" y="235.00" width="344.3926" height="10"/><text class="num" x="592.00" y="244.00">4526.2</text></g><g><title>ASE (default): 4912.84</title><text class="code-label" x="156" y="266.00" text-anchor="end">ASE (default)</text><rect class="suite-bar" x="168.00" y="257.00" width="351.7972" height="10"/><text class="num" x="592.00" y="266.00">4912.84</text></g></svg><figcaption>A shorter bar is a lower cost on a log scale shared by the codes of this problem.</figcaption></figure>
-   <figure class="plate-figure"><svg class="plate-chart" role="img" aria-labelledby="pt-heptamer-island-cost-bars-title" viewBox="0 0 680 336.0"><title id="pt-heptamer-island-cost-bars-title">Ranking cost for Pt heptamer island</title><text class="group-label" x="0" y="18">Pt heptamer island</text><line class="axis" x1="168.00" y1="300.00" x2="584.00" y2="300.00"/><line class="grid" x1="168.00" y1="32.00" x2="168.00" y2="300.00"/><line class="axis" x1="168.00" y1="296.00" x2="168.00" y2="300.00"/><text class="num" x="168.00" y="314.00" text-anchor="middle">10¹</text><line class="grid" x1="306.67" y1="32.00" x2="306.67" y2="300.00"/><line class="axis" x1="306.67" y1="296.00" x2="306.67" y2="300.00"/><text class="num" x="306.67" y="314.00" text-anchor="middle">10²</text><line class="grid" x1="445.33" y1="32.00" x2="445.33" y2="300.00"/><line class="axis" x1="445.33" y1="296.00" x2="445.33" y2="300.00"/><text class="num" x="445.33" y="314.00" text-anchor="middle">10³</text><line class="grid" x1="584.00" y1="32.00" x2="584.00" y2="300.00"/><line class="axis" x1="584.00" y1="296.00" x2="584.00" y2="300.00"/><text class="num" x="584.00" y="314.00" text-anchor="middle">10⁴</text><text class="axis-name" x="376.00" y="330.00" text-anchor="middle">cost (force calls, log scale)</text><g><title>GPRidge (adjusted): 27.8475</title><text class="code-label" x="156" y="46.00" text-anchor="end">GPRidge (adjusted)</text><rect class="suite-bar is-best" x="168.00" y="37.00" width="61.6769" height="10"/><text class="num" x="592.00" y="46.00">27.8475</text></g><g><title>OPTIM (first order (forward finite differences)): 103</title><text class="code-label" x="156" y="68.00" text-anchor="end">OPTIM (first order (forward finite differences))</text><rect class="suite-bar" x="168.00" y="59.00" width="140.4468" height="10"/><text class="num" x="592.00" y="68.00">103</text></g><g><title>Eon svn: 110</title><text class="code-label" x="156" y="90.00" text-anchor="end">Eon svn</text><rect class="suite-bar" x="168.00" y="81.00" width="144.4065" height="10"/><text class="num" x="592.00" y="90.00">110</text></g><g><title>eOn: 197.542</title><text class="code-label" x="156" y="112.00" text-anchor="end">eOn</text><rect class="suite-bar" x="168.00" y="103.00" width="179.6649" height="10"/><text class="num" x="592.00" y="112.00">197.542</text></g><g><title>pele: 449.746</title><text class="code-label" x="156" y="134.00" text-anchor="end">pele</text><rect class="suite-bar" x="168.00" y="125.00" width="229.2114" height="10"/><text class="num" x="592.00" y="134.00">449.746</text></g><g><title>geodesic (ablation): 824.119</title><text class="code-label" x="156" y="156.00" text-anchor="end">geodesic (ablation)</text><rect class="suite-bar" x="168.00" y="147.00" width="265.6839" height="10"/><text class="num" x="592.00" y="156.00">824.119</text></g><g><title>ASE (default): 926.475</title><text class="code-label" x="156" y="178.00" text-anchor="end">ASE (default)</text><rect class="suite-bar" x="168.00" y="169.00" width="272.7342" height="10"/><text class="num" x="592.00" y="178.00">926.475</text></g><g><title>rgsaddle (default): 938.102</title><text class="code-label" x="156" y="200.00" text-anchor="end">rgsaddle (default)</text><rect class="suite-bar" x="168.00" y="191.00" width="273.4853" height="10"/><text class="num" x="592.00" y="200.00">938.102</text></g><g><title>Sella (default): 968.525</title><text class="code-label" x="156" y="222.00" text-anchor="end">Sella (default)</text><rect class="suite-bar" x="168.00" y="213.00" width="275.4074" height="10"/><text class="num" x="592.00" y="222.00">968.525</text></g><g><title>COMPASS (default): 1078.12</title><text class="code-label" x="156" y="244.00" text-anchor="end">COMPASS (default)</text><rect class="suite-bar" x="168.00" y="235.00" width="281.8631" height="10"/><text class="num" x="592.00" y="244.00">1078.12</text></g><g><title>TSASE (default): 2524.53</title><text class="code-label" x="156" y="266.00" text-anchor="end">TSASE (default)</text><rect class="suite-bar" x="168.00" y="257.00" width="333.1023" height="10"/><text class="num" x="592.00" y="266.00">2524.53</text></g><g><title>LAMMPS (default): 2668.64</title><text class="code-label" x="156" y="288.00" text-anchor="end">LAMMPS (default)</text><rect class="suite-bar" x="168.00" y="279.00" width="336.4456" height="10"/><text class="num" x="592.00" y="288.00">2668.64</text></g></svg><figcaption>A shorter bar is a lower cost on a log scale shared by the codes of this problem.</figcaption></figure>
+   <figure class="plate-figure"><svg class="plate-chart" role="img" aria-labelledby="lennard-jones-38-transition-state-separation-cost-bars-title" viewBox="0 0 680 314.0"><title id="lennard-jones-38-transition-state-separation-cost-bars-title">Ranking cost for Lennard-Jones 38 transition-state separation</title><text class="group-label" x="0" y="18">Lennard-Jones 38 transition-state separation</text><line class="axis" x1="168.00" y1="278.00" x2="584.00" y2="278.00"/><line class="grid" x1="168.00" y1="32.00" x2="168.00" y2="278.00"/><line class="axis" x1="168.00" y1="274.00" x2="168.00" y2="278.00"/><text class="num" x="168.00" y="292.00" text-anchor="middle">10²</text><line class="grid" x1="272.00" y1="32.00" x2="272.00" y2="278.00"/><line class="axis" x1="272.00" y1="274.00" x2="272.00" y2="278.00"/><text class="num" x="272.00" y="292.00" text-anchor="middle">10³</text><line class="grid" x1="376.00" y1="32.00" x2="376.00" y2="278.00"/><line class="axis" x1="376.00" y1="274.00" x2="376.00" y2="278.00"/><text class="num" x="376.00" y="292.00" text-anchor="middle">10⁴</text><line class="grid" x1="480.00" y1="32.00" x2="480.00" y2="278.00"/><line class="axis" x1="480.00" y1="274.00" x2="480.00" y2="278.00"/><text class="num" x="480.00" y="292.00" text-anchor="middle">10⁵</text><line class="grid" x1="584.00" y1="32.00" x2="584.00" y2="278.00"/><line class="axis" x1="584.00" y1="274.00" x2="584.00" y2="278.00"/><text class="num" x="584.00" y="292.00" text-anchor="middle">10⁶</text><text class="axis-name" x="376.00" y="308.00" text-anchor="middle">cost (force calls, log scale)</text><g><title>eOn: 484.627</title><text class="code-label" x="156" y="46.00" text-anchor="end">eOn</text><rect class="suite-bar is-best" x="168.00" y="37.00" width="71.2824" height="10"/><text class="num" x="592.00" y="46.00">484.627</text></g><g><title>Eon svn: 502.784</title><text class="code-label" x="156" y="68.00" text-anchor="end">Eon svn</text><rect class="suite-bar" x="168.00" y="59.00" width="72.9437" height="10"/><text class="num" x="592.00" y="68.00">502.784</text></g><g><title>OPTIM: 2885</title><text class="code-label" x="156" y="90.00" text-anchor="end">OPTIM</text><rect class="suite-bar" x="168.00" y="81.00" width="151.8552" height="10"/><text class="num" x="592.00" y="90.00">2885</text></g><g><title>rgsaddle (tuned): 20170.9</title><text class="code-label" x="156" y="112.00" text-anchor="end">rgsaddle (tuned)</text><rect class="suite-bar" x="168.00" y="103.00" width="239.6914" height="10"/><text class="num" x="592.00" y="112.00">20170.9</text></g><g><title>Sella (tuned): 30105.9</title><text class="code-label" x="156" y="134.00" text-anchor="end">Sella (tuned)</text><rect class="suite-bar" x="168.00" y="125.00" width="257.7798" height="10"/><text class="num" x="592.00" y="134.00">30105.9</text></g><g><title>pele: 52961.9</title><text class="code-label" x="156" y="156.00" text-anchor="end">pele</text><rect class="suite-bar" x="168.00" y="147.00" width="283.2922" height="10"/><text class="num" x="592.00" y="156.00">52961.9</text></g><g><title>COMPASS (default): 100831</title><text class="code-label" x="156" y="178.00" text-anchor="end">COMPASS (default)</text><rect class="suite-bar" x="168.00" y="169.00" width="312.3738" height="10"/><text class="num" x="592.00" y="178.00">100831</text></g><g><title>geodesic (ablation): 412102</title><text class="code-label" x="156" y="200.00" text-anchor="end">geodesic (ablation)</text><rect class="suite-bar" x="168.00" y="191.00" width="375.9604" height="10"/><text class="num" x="592.00" y="200.00">412102</text></g><g><title>ASE (tuned): 442917</title><text class="code-label" x="156" y="222.00" text-anchor="end">ASE (tuned)</text><rect class="suite-bar" x="168.00" y="213.00" width="379.2175" height="10"/><text class="num" x="592.00" y="222.00">442917</text></g><g><title>TSASE (default): 451753</title><text class="code-label" x="156" y="244.00" text-anchor="end">TSASE (default)</text><rect class="suite-bar" x="168.00" y="235.00" width="380.1097" height="10"/><text class="num" x="592.00" y="244.00">451753</text></g><g><title>LAMMPS (default): 451959</title><text class="code-label" x="156" y="266.00" text-anchor="end">LAMMPS (default)</text><rect class="suite-bar" x="168.00" y="257.00" width="380.1303" height="10"/><text class="num" x="592.00" y="266.00">451959</text></g></svg><figcaption>A shorter bar is a lower cost on a log scale shared by the codes of this problem.</figcaption></figure>
+   <figure class="plate-figure"><svg class="plate-chart" role="img" aria-labelledby="lj38-double-ended-saddle-cost-bars-title" viewBox="0 0 680 314.0"><title id="lj38-double-ended-saddle-cost-bars-title">Ranking cost for LJ38 double-ended saddle</title><text class="group-label" x="0" y="18">LJ38 double-ended saddle</text><line class="axis" x1="168.00" y1="278.00" x2="584.00" y2="278.00"/><line class="grid" x1="168.00" y1="32.00" x2="168.00" y2="278.00"/><line class="axis" x1="168.00" y1="274.00" x2="168.00" y2="278.00"/><text class="num" x="168.00" y="292.00" text-anchor="middle">10²</text><line class="grid" x1="376.00" y1="32.00" x2="376.00" y2="278.00"/><line class="axis" x1="376.00" y1="274.00" x2="376.00" y2="278.00"/><text class="num" x="376.00" y="292.00" text-anchor="middle">10³</text><line class="grid" x1="584.00" y1="32.00" x2="584.00" y2="278.00"/><line class="axis" x1="584.00" y1="274.00" x2="584.00" y2="278.00"/><text class="num" x="584.00" y="292.00" text-anchor="middle">10⁴</text><text class="axis-name" x="376.00" y="308.00" text-anchor="middle">cost (force calls, log scale)</text><g><title>OPTIM (first order (forward finite differences)): 131</title><text class="code-label" x="156" y="46.00" text-anchor="end">OPTIM (first order (forward finite differences))</text><rect class="suite-bar is-best" x="168.00" y="37.00" width="24.3924" height="10"/><text class="num" x="592.00" y="46.00">131</text></g><g><title>rgsaddle (tuned): 182.16</title><text class="code-label" x="156" y="68.00" text-anchor="end">rgsaddle (tuned)</text><rect class="suite-bar" x="168.00" y="59.00" width="54.1742" height="10"/><text class="num" x="592.00" y="68.00">182.16</text></g><g><title>eOn: 230.72</title><text class="code-label" x="156" y="90.00" text-anchor="end">eOn</text><rect class="suite-bar" x="168.00" y="81.00" width="75.5217" height="10"/><text class="num" x="592.00" y="90.00">230.72</text></g><g><title>Eon svn: 235.2</title><text class="code-label" x="156" y="112.00" text-anchor="end">Eon svn</text><rect class="suite-bar" x="168.00" y="103.00" width="77.2590" height="10"/><text class="num" x="592.00" y="112.00">235.2</text></g><g><title>pele: 293</title><text class="code-label" x="156" y="134.00" text-anchor="end">pele</text><rect class="suite-bar" x="168.00" y="125.00" width="97.1085" height="10"/><text class="num" x="592.00" y="134.00">293</text></g><g><title>geodesic (ablation): 1208.42</title><text class="code-label" x="156" y="156.00" text-anchor="end">geodesic (ablation)</text><rect class="suite-bar" x="168.00" y="147.00" width="225.1013" height="10"/><text class="num" x="592.00" y="156.00">1208.42</text></g><g><title>COMPASS (default): 1517.3</title><text class="code-label" x="156" y="178.00" text-anchor="end">COMPASS (default)</text><rect class="suite-bar" x="168.00" y="169.00" width="245.6629" height="10"/><text class="num" x="592.00" y="178.00">1517.3</text></g><g><title>Sella (tuned): 1753.96</title><text class="code-label" x="156" y="200.00" text-anchor="end">Sella (tuned)</text><rect class="suite-bar" x="168.00" y="191.00" width="258.7561" height="10"/><text class="num" x="592.00" y="200.00">1753.96</text></g><g><title>TSASE (default): 3119.56</title><text class="code-label" x="156" y="222.00" text-anchor="end">TSASE (default)</text><rect class="suite-bar" x="168.00" y="213.00" width="310.7714" height="10"/><text class="num" x="592.00" y="222.00">3119.56</text></g><g><title>ASE (tuned): 3463.64</title><text class="code-label" x="156" y="244.00" text-anchor="end">ASE (tuned)</text><rect class="suite-bar" x="168.00" y="235.00" width="320.2228" height="10"/><text class="num" x="592.00" y="244.00">3463.64</text></g><g><title>LAMMPS (default): 4526.2</title><text class="code-label" x="156" y="266.00" text-anchor="end">LAMMPS (default)</text><rect class="suite-bar" x="168.00" y="257.00" width="344.3926" height="10"/><text class="num" x="592.00" y="266.00">4526.2</text></g></svg><figcaption>A shorter bar is a lower cost on a log scale shared by the codes of this problem.</figcaption></figure>
+   <figure class="plate-figure"><svg class="plate-chart" role="img" aria-labelledby="pt-heptamer-island-cost-bars-title" viewBox="0 0 680 336.0"><title id="pt-heptamer-island-cost-bars-title">Ranking cost for Pt heptamer island</title><text class="group-label" x="0" y="18">Pt heptamer island</text><line class="axis" x1="168.00" y1="300.00" x2="584.00" y2="300.00"/><line class="grid" x1="168.00" y1="32.00" x2="168.00" y2="300.00"/><line class="axis" x1="168.00" y1="296.00" x2="168.00" y2="300.00"/><text class="num" x="168.00" y="314.00" text-anchor="middle">10¹</text><line class="grid" x1="306.67" y1="32.00" x2="306.67" y2="300.00"/><line class="axis" x1="306.67" y1="296.00" x2="306.67" y2="300.00"/><text class="num" x="306.67" y="314.00" text-anchor="middle">10²</text><line class="grid" x1="445.33" y1="32.00" x2="445.33" y2="300.00"/><line class="axis" x1="445.33" y1="296.00" x2="445.33" y2="300.00"/><text class="num" x="445.33" y="314.00" text-anchor="middle">10³</text><line class="grid" x1="584.00" y1="32.00" x2="584.00" y2="300.00"/><line class="axis" x1="584.00" y1="296.00" x2="584.00" y2="300.00"/><text class="num" x="584.00" y="314.00" text-anchor="middle">10⁴</text><text class="axis-name" x="376.00" y="330.00" text-anchor="middle">cost (force calls, log scale)</text><g><title>GPRidge (adjusted): 27.8475</title><text class="code-label" x="156" y="46.00" text-anchor="end">GPRidge (adjusted)</text><rect class="suite-bar is-best" x="168.00" y="37.00" width="61.6769" height="10"/><text class="num" x="592.00" y="46.00">27.8475</text></g><g><title>OPTIM (first order (forward finite differences)): 103</title><text class="code-label" x="156" y="68.00" text-anchor="end">OPTIM (first order (forward finite differences))</text><rect class="suite-bar" x="168.00" y="59.00" width="140.4468" height="10"/><text class="num" x="592.00" y="68.00">103</text></g><g><title>Eon svn: 110</title><text class="code-label" x="156" y="90.00" text-anchor="end">Eon svn</text><rect class="suite-bar" x="168.00" y="81.00" width="144.4065" height="10"/><text class="num" x="592.00" y="90.00">110</text></g><g><title>rgsaddle (tuned): 119.729</title><text class="code-label" x="156" y="112.00" text-anchor="end">rgsaddle (tuned)</text><rect class="suite-bar" x="168.00" y="103.00" width="149.5102" height="10"/><text class="num" x="592.00" y="112.00">119.729</text></g><g><title>eOn: 197.542</title><text class="code-label" x="156" y="134.00" text-anchor="end">eOn</text><rect class="suite-bar" x="168.00" y="125.00" width="179.6649" height="10"/><text class="num" x="592.00" y="134.00">197.542</text></g><g><title>pele: 449.746</title><text class="code-label" x="156" y="156.00" text-anchor="end">pele</text><rect class="suite-bar" x="168.00" y="147.00" width="229.2114" height="10"/><text class="num" x="592.00" y="156.00">449.746</text></g><g><title>geodesic (ablation): 595.983</title><text class="code-label" x="156" y="178.00" text-anchor="end">geodesic (ablation)</text><rect class="suite-bar" x="168.00" y="169.00" width="246.1658" height="10"/><text class="num" x="592.00" y="178.00">595.983</text></g><g><title>ASE (tuned): 847.678</title><text class="code-label" x="156" y="200.00" text-anchor="end">ASE (tuned)</text><rect class="suite-bar" x="168.00" y="191.00" width="267.3814" height="10"/><text class="num" x="592.00" y="200.00">847.678</text></g><g><title>Sella (tuned): 849.322</title><text class="code-label" x="156" y="222.00" text-anchor="end">Sella (tuned)</text><rect class="suite-bar" x="168.00" y="213.00" width="267.4980" height="10"/><text class="num" x="592.00" y="222.00">849.322</text></g><g><title>COMPASS (default): 1078.12</title><text class="code-label" x="156" y="244.00" text-anchor="end">COMPASS (default)</text><rect class="suite-bar" x="168.00" y="235.00" width="281.8631" height="10"/><text class="num" x="592.00" y="244.00">1078.12</text></g><g><title>TSASE (default): 2524.53</title><text class="code-label" x="156" y="266.00" text-anchor="end">TSASE (default)</text><rect class="suite-bar" x="168.00" y="257.00" width="333.1023" height="10"/><text class="num" x="592.00" y="266.00">2524.53</text></g><g><title>LAMMPS (default): 2668.64</title><text class="code-label" x="156" y="288.00" text-anchor="end">LAMMPS (default)</text><rect class="suite-bar" x="168.00" y="279.00" width="336.4456" height="10"/><text class="num" x="592.00" y="288.00">2668.64</text></g></svg><figcaption>A shorter bar is a lower cost on a log scale shared by the codes of this problem.</figcaption></figure>
    <p class="chart-files"><a href="../../_static/board/suite-double-ended-saddle-search.svg">SVG file</a></p>
    <div class="bench-export">
    <figure class="bench-plot"><a href="../../_static/board/suite-double-ended-saddle-search.svg"><picture><source srcset="../../_static/board/suite-double-ended-saddle-search.webp" type="image/webp"><img src="../../_static/board/suite-double-ended-saddle-search.png" alt="Double-ended saddle search ranking cost" loading="lazy" decoding="async"></picture></a><figcaption>Double-ended saddle search ranking cost. Select the plot for the full SVG.</figcaption></figure>
@@ -161,15 +161,25 @@
    <tr>
    <td class="rank-cell" data-label="Rank"><span class="rank">4</span></td>
    <td class="problem" data-label="Problem"><a href="double-ended-saddle-search/lj38_2ts_separation.html">Lennard-Jones 38 transition-state separation</a></td>
-   <td class="code" data-label="Code"><a href="../codes/sella.html">Sella</a></td>
-   <td data-label="Tuning">default</td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:62.4396%"><i></i></span><span class="bar-num">12873</span></td>
-   <td class="num" data-label="Median">32178</td>
-   <td class="num" data-label="Success">100.0%</td>
-   <td class="num" data-label="PAR-2">31447.3</td>
+   <td class="code" data-label="Code"><a href="../codes/rgsaddle.html">rgsaddle</a></td>
+   <td data-label="Tuning">tuned</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:57.6181%"><i></i></span><span class="bar-num">118</span></td>
+   <td class="num" data-label="Median">325</td>
+   <td class="num" data-label="Success">96.1%</td>
+   <td class="num" data-label="PAR-2">20170.9</td>
    </tr>
    <tr>
    <td class="rank-cell" data-label="Rank"><span class="rank">5</span></td>
+   <td class="problem" data-label="Problem"><a href="double-ended-saddle-search/lj38_2ts_separation.html">Lennard-Jones 38 transition-state separation</a></td>
+   <td class="code" data-label="Code"><a href="../codes/sella.html">Sella</a></td>
+   <td data-label="Tuning">tuned</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:61.9663%"><i></i></span><span class="bar-num">4397</span></td>
+   <td class="num" data-label="Median">32141</td>
+   <td class="num" data-label="Success">100.0%</td>
+   <td class="num" data-label="PAR-2">30105.9</td>
+   </tr>
+   <tr>
+   <td class="rank-cell" data-label="Rank"><span class="rank">6</span></td>
    <td class="problem" data-label="Problem"><a href="double-ended-saddle-search/lj38_2ts_separation.html">Lennard-Jones 38 transition-state separation</a></td>
    <td class="code" data-label="Code"><a href="../codes/pele.html">pele</a></td>
    <td data-label="Tuning">—</td>
@@ -179,7 +189,7 @@
    <td class="num" data-label="PAR-2">52961.9</td>
    </tr>
    <tr>
-   <td class="rank-cell" data-label="Rank"><span class="rank">6</span></td>
+   <td class="rank-cell" data-label="Rank"><span class="rank">7</span></td>
    <td class="problem" data-label="Problem"><a href="double-ended-saddle-search/lj38_2ts_separation.html">Lennard-Jones 38 transition-state separation</a></td>
    <td class="code" data-label="Code"><a href="../codes/compass.html">COMPASS</a></td>
    <td data-label="Tuning">default</td>
@@ -187,16 +197,6 @@
    <td class="num" data-label="Median">4031</td>
    <td class="num" data-label="Success">80.4%</td>
    <td class="num" data-label="PAR-2">100831</td>
-   </tr>
-   <tr>
-   <td class="rank-cell" data-label="Rank"><span class="rank">7</span></td>
-   <td class="problem" data-label="Problem"><a href="double-ended-saddle-search/lj38_2ts_separation.html">Lennard-Jones 38 transition-state separation</a></td>
-   <td class="code" data-label="Code"><a href="../codes/rgsaddle.html">rgsaddle</a></td>
-   <td data-label="Tuning">default</td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:85.6308%"><i></i></span><span class="bar-num">1044</span></td>
-   <td class="num" data-label="Median">10000</td>
-   <td class="num" data-label="Success">47.1%</td>
-   <td class="num" data-label="PAR-2">266216</td>
    </tr>
    <tr>
    <td class="rank-cell" data-label="Rank"><span class="rank">8</span></td>
@@ -212,11 +212,11 @@
    <td class="rank-cell" data-label="Rank"><span class="rank">9</span></td>
    <td class="problem" data-label="Problem"><a href="double-ended-saddle-search/lj38_2ts_separation.html">Lennard-Jones 38 transition-state separation</a></td>
    <td class="code" data-label="Code"><a href="../codes/ase.html">ASE</a></td>
-   <td data-label="Tuning">default</td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:91.1905%"><i></i></span><span class="bar-num">12782</span></td>
+   <td data-label="Tuning">tuned</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:91.1581%"><i></i></span><span class="bar-num">4397</span></td>
    <td class="num" data-label="Median">40001</td>
    <td class="num" data-label="Success">11.8%</td>
-   <td class="num" data-label="PAR-2">444244</td>
+   <td class="num" data-label="PAR-2">442917</td>
    </tr>
    <tr>
    <td class="rank-cell" data-label="Rank"><span class="rank">10</span></td>
@@ -251,6 +251,16 @@
    <tr>
    <td class="rank-cell" data-label="Rank"><span class="rank r2">2</span></td>
    <td class="problem" data-label="Problem"><a href="double-ended-saddle-search/lj38.html">LJ38 double-ended saddle</a></td>
+   <td class="code" data-label="Code"><a href="../codes/rgsaddle.html">rgsaddle</a></td>
+   <td data-label="Tuning">tuned</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:13.0227%"><i></i></span><span class="bar-num">97</span></td>
+   <td class="num" data-label="Median">135</td>
+   <td class="num" data-label="Success">100.0%</td>
+   <td class="num" data-label="PAR-2">182.16</td>
+   </tr>
+   <tr>
+   <td class="rank-cell" data-label="Rank"><span class="rank r3">3</span></td>
+   <td class="problem" data-label="Problem"><a href="double-ended-saddle-search/lj38.html">LJ38 double-ended saddle</a></td>
    <td class="code" data-label="Code"><a href="../codes/eon.html">eOn</a></td>
    <td data-label="Tuning">—</td>
    <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:18.1543%"><i></i></span><span class="bar-num">83</span></td>
@@ -259,7 +269,7 @@
    <td class="num" data-label="PAR-2">230.72</td>
    </tr>
    <tr>
-   <td class="rank-cell" data-label="Rank"><span class="rank r3">3</span></td>
+   <td class="rank-cell" data-label="Rank"><span class="rank">4</span></td>
    <td class="problem" data-label="Problem"><a href="double-ended-saddle-search/lj38.html">LJ38 double-ended saddle</a></td>
    <td class="code" data-label="Code"><a href="../codes/eon-svn.html">Eon svn</a></td>
    <td data-label="Tuning">—</td>
@@ -269,7 +279,7 @@
    <td class="num" data-label="PAR-2">235.2</td>
    </tr>
    <tr>
-   <td class="rank-cell" data-label="Rank"><span class="rank">4</span></td>
+   <td class="rank-cell" data-label="Rank"><span class="rank">5</span></td>
    <td class="problem" data-label="Problem"><a href="double-ended-saddle-search/lj38.html">LJ38 double-ended saddle</a></td>
    <td class="code" data-label="Code"><a href="../codes/pele.html">pele</a></td>
    <td data-label="Tuning">—</td>
@@ -279,7 +289,7 @@
    <td class="num" data-label="PAR-2">293</td>
    </tr>
    <tr>
-   <td class="rank-cell" data-label="Rank"><span class="rank">5</span></td>
+   <td class="rank-cell" data-label="Rank"><span class="rank">6</span></td>
    <td class="problem" data-label="Problem"><a href="double-ended-saddle-search/lj38.html">LJ38 double-ended saddle</a></td>
    <td class="code" data-label="Code"><a href="../codes/geodesic.html">geodesic</a></td>
    <td data-label="Tuning">ablation</td>
@@ -289,7 +299,7 @@
    <td class="num" data-label="PAR-2">1208.42</td>
    </tr>
    <tr>
-   <td class="rank-cell" data-label="Rank"><span class="rank">6</span></td>
+   <td class="rank-cell" data-label="Rank"><span class="rank">7</span></td>
    <td class="problem" data-label="Problem"><a href="double-ended-saddle-search/lj38.html">LJ38 double-ended saddle</a></td>
    <td class="code" data-label="Code"><a href="../codes/compass.html">COMPASS</a></td>
    <td data-label="Tuning">default</td>
@@ -299,24 +309,14 @@
    <td class="num" data-label="PAR-2">1517.3</td>
    </tr>
    <tr>
-   <td class="rank-cell" data-label="Rank"><span class="rank">7</span></td>
-   <td class="problem" data-label="Problem"><a href="double-ended-saddle-search/lj38.html">LJ38 double-ended saddle</a></td>
-   <td class="code" data-label="Code"><a href="../codes/sella.html">Sella</a></td>
-   <td data-label="Tuning">default</td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:65.6438%"><i></i></span><span class="bar-num">663</span></td>
-   <td class="num" data-label="Median">2047.5</td>
-   <td class="num" data-label="Success">100.0%</td>
-   <td class="num" data-label="PAR-2">2055.3</td>
-   </tr>
-   <tr>
    <td class="rank-cell" data-label="Rank"><span class="rank">8</span></td>
    <td class="problem" data-label="Problem"><a href="double-ended-saddle-search/lj38.html">LJ38 double-ended saddle</a></td>
-   <td class="code" data-label="Code"><a href="../codes/rgsaddle.html">rgsaddle</a></td>
-   <td data-label="Tuning">default</td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:66.5787%"><i></i></span><span class="bar-num">674</span></td>
-   <td class="num" data-label="Median">1461.5</td>
-   <td class="num" data-label="Success">78.0%</td>
-   <td class="num" data-label="PAR-2">2145.72</td>
+   <td class="code" data-label="Code"><a href="../codes/sella.html">Sella</a></td>
+   <td data-label="Tuning">tuned</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:62.2010%"><i></i></span><span class="bar-num">344</span></td>
+   <td class="num" data-label="Median">2051.5</td>
+   <td class="num" data-label="Success">100.0%</td>
+   <td class="num" data-label="PAR-2">1753.96</td>
    </tr>
    <tr>
    <td class="rank-cell" data-label="Rank"><span class="rank">9</span></td>
@@ -331,22 +331,22 @@
    <tr>
    <td class="rank-cell" data-label="Rank"><span class="rank">10</span></td>
    <td class="problem" data-label="Problem"><a href="double-ended-saddle-search/lj38.html">LJ38 double-ended saddle</a></td>
+   <td class="code" data-label="Code"><a href="../codes/ase.html">ASE</a></td>
+   <td data-label="Tuning">tuned</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:76.9766%"><i></i></span><span class="bar-num">322</span></td>
+   <td class="num" data-label="Median">2501</td>
+   <td class="num" data-label="Success">42.0%</td>
+   <td class="num" data-label="PAR-2">3463.64</td>
+   </tr>
+   <tr>
+   <td class="rank-cell" data-label="Rank"><span class="rank">11</span></td>
+   <td class="problem" data-label="Problem"><a href="double-ended-saddle-search/lj38.html">LJ38 double-ended saddle</a></td>
    <td class="code" data-label="Code"><a href="../codes/lammps.html">LAMMPS</a></td>
    <td data-label="Tuning">default</td>
    <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:82.7867%"><i></i></span><span class="bar-num">2002</span></td>
    <td class="num" data-label="Median">2065</td>
    <td class="num" data-label="Success">16.0%</td>
    <td class="num" data-label="PAR-2">4526.2</td>
-   </tr>
-   <tr>
-   <td class="rank-cell" data-label="Rank"><span class="rank">11</span></td>
-   <td class="problem" data-label="Problem"><a href="double-ended-saddle-search/lj38.html">LJ38 double-ended saddle</a></td>
-   <td class="code" data-label="Code"><a href="../codes/ase.html">ASE</a></td>
-   <td data-label="Tuning">default</td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:84.5666%"><i></i></span><span class="bar-num">642</span></td>
-   <td class="num" data-label="Median">2501</td>
-   <td class="num" data-label="Success">2.0%</td>
-   <td class="num" data-label="PAR-2">4912.84</td>
    </tr>
    <tr class="is-best group-start">
    <td class="rank-cell" data-label="Rank"><span class="rank r1">1</span></td>
@@ -381,6 +381,16 @@
    <tr>
    <td class="rank-cell" data-label="Rank"><span class="rank">4</span></td>
    <td class="problem" data-label="Problem"><a href="double-ended-saddle-search/pt-island.html">Pt heptamer island</a></td>
+   <td class="code" data-label="Code"><a href="../codes/rgsaddle.html">rgsaddle</a></td>
+   <td data-label="Tuning">tuned</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:35.9400%"><i></i></span><span class="bar-num">73</span></td>
+   <td class="num" data-label="Median">115</td>
+   <td class="num" data-label="Success">100.0%</td>
+   <td class="num" data-label="PAR-2">119.729</td>
+   </tr>
+   <tr>
+   <td class="rank-cell" data-label="Rank"><span class="rank">5</span></td>
+   <td class="problem" data-label="Problem"><a href="double-ended-saddle-search/pt-island.html">Pt heptamer island</a></td>
    <td class="code" data-label="Code"><a href="../codes/eon.html">eOn</a></td>
    <td data-label="Tuning">—</td>
    <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:43.1887%"><i></i></span><span class="bar-num">76</span></td>
@@ -389,7 +399,7 @@
    <td class="num" data-label="PAR-2">197.542</td>
    </tr>
    <tr>
-   <td class="rank-cell" data-label="Rank"><span class="rank">5</span></td>
+   <td class="rank-cell" data-label="Rank"><span class="rank">6</span></td>
    <td class="problem" data-label="Problem"><a href="double-ended-saddle-search/pt-island.html">Pt heptamer island</a></td>
    <td class="code" data-label="Code"><a href="../codes/pele.html">pele</a></td>
    <td data-label="Tuning">—</td>
@@ -399,44 +409,34 @@
    <td class="num" data-label="PAR-2">449.746</td>
    </tr>
    <tr>
-   <td class="rank-cell" data-label="Rank"><span class="rank">6</span></td>
+   <td class="rank-cell" data-label="Rank"><span class="rank">7</span></td>
    <td class="problem" data-label="Problem"><a href="double-ended-saddle-search/pt-island.html">Pt heptamer island</a></td>
    <td class="code" data-label="Code"><a href="../codes/geodesic.html">geodesic</a></td>
    <td data-label="Tuning">ablation</td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:63.8663%"><i></i></span><span class="bar-num">233</span></td>
-   <td class="num" data-label="Median">716</td>
-   <td class="num" data-label="Success">98.3%</td>
-   <td class="num" data-label="PAR-2">824.119</td>
-   </tr>
-   <tr>
-   <td class="rank-cell" data-label="Rank"><span class="rank">7</span></td>
-   <td class="problem" data-label="Problem"><a href="double-ended-saddle-search/pt-island.html">Pt heptamer island</a></td>
-   <td class="code" data-label="Code"><a href="../codes/ase.html">ASE</a></td>
-   <td data-label="Tuning">default</td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:65.5611%"><i></i></span><span class="bar-num">299</span></td>
-   <td class="num" data-label="Median">707</td>
-   <td class="num" data-label="Success">98.3%</td>
-   <td class="num" data-label="PAR-2">926.475</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:59.1745%"><i></i></span><span class="bar-num">131</span></td>
+   <td class="num" data-label="Median">347</td>
+   <td class="num" data-label="Success">96.6%</td>
+   <td class="num" data-label="PAR-2">595.983</td>
    </tr>
    <tr>
    <td class="rank-cell" data-label="Rank"><span class="rank">8</span></td>
    <td class="problem" data-label="Problem"><a href="double-ended-saddle-search/pt-island.html">Pt heptamer island</a></td>
-   <td class="code" data-label="Code"><a href="../codes/rgsaddle.html">rgsaddle</a></td>
-   <td data-label="Tuning">default</td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:65.7417%"><i></i></span><span class="bar-num">334</span></td>
-   <td class="num" data-label="Median">478</td>
-   <td class="num" data-label="Success">93.2%</td>
-   <td class="num" data-label="PAR-2">938.102</td>
+   <td class="code" data-label="Code"><a href="../codes/ase.html">ASE</a></td>
+   <td data-label="Tuning">tuned</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:64.2744%"><i></i></span><span class="bar-num">173</span></td>
+   <td class="num" data-label="Median">374</td>
+   <td class="num" data-label="Success">91.5%</td>
+   <td class="num" data-label="PAR-2">847.678</td>
    </tr>
    <tr>
    <td class="rank-cell" data-label="Rank"><span class="rank">9</span></td>
    <td class="problem" data-label="Problem"><a href="double-ended-saddle-search/pt-island.html">Pt heptamer island</a></td>
    <td class="code" data-label="Code"><a href="../codes/sella.html">Sella</a></td>
-   <td data-label="Tuning">default</td>
-   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:66.2037%"><i></i></span><span class="bar-num">307</span></td>
-   <td class="num" data-label="Median">756</td>
-   <td class="num" data-label="Success">98.3%</td>
-   <td class="num" data-label="PAR-2">968.525</td>
+   <td data-label="Tuning">tuned</td>
+   <td class="num best" data-label="Best"><span class="bar" aria-hidden="true" style="--w:64.3024%"><i></i></span><span class="bar-num">187</span></td>
+   <td class="num" data-label="Median">374</td>
+   <td class="num" data-label="Success">91.5%</td>
+   <td class="num" data-label="PAR-2">849.322</td>
    </tr>
    <tr>
    <td class="rank-cell" data-label="Rank"><span class="rank">10</span></td>

@@ -267,13 +267,17 @@ def test_rendered_pages_use_the_board_rank(site: Path):
         encoding="utf-8"
     )
     assert 'data-board-table="ranked" data-problem="saddle-search/pt-island"' in saddle
-    assert "rgsaddle/saddle-dimer-rotskip-tuned" not in saddle
+    assert "rgsaddle/saddle-dimer-rotskip" in saddle
     saddle_templates = [
         str(row.get("template") or "")
         for row in document["problems"]["saddle-search/pt-island"]["ranked"]
     ]
     assert any(saddle_templates)
-    assert all(not item.endswith("-tuned") for item in saddle_templates)
+    assert all(
+        str(row.get("tuning") or "") != "default"
+        for row in document["problems"]["saddle-search/pt-island"]["ranked"]
+        if str(row.get("template") or "").endswith("-tuned")
+    )
     assert "No full harness row." not in saddle
     entries = [row.get("entry") for row in document.get("client_counter", [])]
     entries.extend(

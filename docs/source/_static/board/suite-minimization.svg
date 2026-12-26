@@ -215,7 +215,7 @@ L -3.5 0
       </g>
      </g>
      <g id="text_15">
-      <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #1c1915" x="482.447115" y="264.62539" transform="rotate(-0 482.447115 264.62539)">GMIN (default)</text>
+      <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #1c1915" x="482.447115" y="264.62539" transform="rotate(-0 482.447115 264.62539)">Sella (tuned)</text>
      </g>
     </g>
     <g id="ytick_10">
@@ -225,7 +225,7 @@ L -3.5 0
       </g>
      </g>
      <g id="text_16">
-      <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #1c1915" x="482.447115" y="291.512299" transform="rotate(-0 482.447115 291.512299)">ASE (M=5 maxstep=0.2)</text>
+      <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #1c1915" x="482.447115" y="291.512651" transform="rotate(-0 482.447115 291.512651)">GMIN (default)</text>
      </g>
     </g>
     <g id="ytick_11">
@@ -235,7 +235,7 @@ L -3.5 0
       </g>
      </g>
      <g id="text_17">
-      <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #1c1915" x="482.447115" y="318.399912" transform="rotate(-0 482.447115 318.399912)">geomeTRIC (default)</text>
+      <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #1c1915" x="482.447115" y="318.399561" transform="rotate(-0 482.447115 318.399561)">ASE (M=5 maxstep=0.2)</text>
      </g>
     </g>
     <g id="ytick_12">
@@ -245,7 +245,7 @@ L -3.5 0
       </g>
      </g>
      <g id="text_18">
-      <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #1c1915" x="482.447115" y="345.287173" transform="rotate(-0 482.447115 345.287173)">vc-SQNM (default)</text>
+      <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #1c1915" x="482.447115" y="345.287173" transform="rotate(-0 482.447115 345.287173)">vc-SQNM (tuned)</text>
      </g>
     </g>
     <g id="ytick_13">
@@ -255,7 +255,7 @@ L -3.5 0
       </g>
      </g>
      <g id="text_19">
-      <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #1c1915" x="482.447115" y="372.174434" transform="rotate(-0 482.447115 372.174434)">Sella (default)</text>
+      <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end; fill: #1c1915" x="482.447115" y="372.174434" transform="rotate(-0 482.447115 372.174434)">geomeTRIC (default)</text>
      </g>
     </g>
     <g id="ytick_14">
@@ -345,40 +345,40 @@ z
    </g>
    <g id="patch_11">
     <path d="M 489.447115 252.871042 
-L 496.259368 252.871042 
-L 496.259368 269.541144 
+L 495.916516 252.871042 
+L 495.916516 269.541144 
 L 489.447115 269.541144 
 z
 " clip-path="url(#pfec6ebbfa0)" style="fill: #1c1915"/>
    </g>
    <g id="patch_12">
     <path d="M 489.447115 279.758303 
-L 496.694491 279.758303 
-L 496.694491 296.428405 
+L 496.259368 279.758303 
+L 496.259368 296.428405 
 L 489.447115 296.428405 
 z
 " clip-path="url(#pfec6ebbfa0)" style="fill: #1c1915"/>
    </g>
    <g id="patch_13">
     <path d="M 489.447115 306.645564 
-L 497.302297 306.645564 
-L 497.302297 323.315666 
+L 496.694491 306.645564 
+L 496.694491 323.315666 
 L 489.447115 323.315666 
 z
 " clip-path="url(#pfec6ebbfa0)" style="fill: #1c1915"/>
    </g>
    <g id="patch_14">
     <path d="M 489.447115 333.532826 
-L 497.629958 333.532826 
-L 497.629958 350.202927 
+L 497.200598 333.532826 
+L 497.200598 350.202927 
 L 489.447115 350.202927 
 z
 " clip-path="url(#pfec6ebbfa0)" style="fill: #1c1915"/>
    </g>
    <g id="patch_15">
     <path d="M 489.447115 360.420087 
-L 497.973418 360.420087 
-L 497.973418 377.090189 
+L 497.302297 360.420087 
+L 497.302297 377.090189 
 L 489.447115 377.090189 
 z
 " clip-path="url(#pfec6ebbfa0)" style="fill: #1c1915"/>

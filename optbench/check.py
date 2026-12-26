@@ -166,54 +166,24 @@ def held_back_errors(root: Path) -> list[str]:
     return errors
 
 
-def _sets_tuned_true(value: object) -> bool:
-    """True when a template document sets the boolean ``tuned`` key."""
-    if isinstance(value, dict):
-        if value.get("tuned") is True:
-            return True
-        return any(_sets_tuned_true(item) for item in value.values())
-    if isinstance(value, list):
-        return any(_sets_tuned_true(item) for item in value)
-    return False
-
-
-def _sets_tuning_tuned(value: object) -> bool:
-    """True when a template document sets ``tuning = "tuned"``."""
-    if isinstance(value, dict):
-        if value.get("tuning") == "tuned":
-            return True
-        return any(_sets_tuning_tuned(item) for item in value.values())
-    if isinstance(value, list):
-        return any(_sets_tuning_tuned(item) for item in value)
-    return False
-
-
 def tuned_template_errors(root: Path) -> list[str]:
-    """Templates named ``*-tuned``, setting ``tuned = true``, or ``tuning = "tuned"``.
+    """A tuned template that cannot be read.
 
-    The name is the file stem or the template id. The label is rejected on
-    every id, not only on a ranked row.
+    A template named `*-tuned`, or one that sets `tuning = "tuned"`,
+    is a registered configuration. Its rows rank with the stored word
+    tuned.
     """
     directory = Path(root) / "templates"
     if not directory.is_dir():
         return []
     errors: list[str] = []
     for path in sorted(directory.rglob("*.toml")):
-        rel = path.relative_to(root)
-        try:
-            data = tomllib.loads(path.read_text(encoding="utf-8"))
-        except tomllib.TOMLDecodeError as exc:
-            if path.stem.endswith("-tuned"):
-                errors.append(f"tuned template {rel} unreadable {exc}")
+        if not path.stem.endswith("-tuned"):
             continue
-        ident = str(data.get("id") or "")
-        if (
-            path.stem.endswith("-tuned")
-            or ident.endswith("-tuned")
-            or _sets_tuned_true(data)
-            or _sets_tuning_tuned(data)
-        ):
-            errors.append(f"tuned template {rel}")
+        try:
+            tomllib.loads(path.read_text(encoding="utf-8"))
+        except tomllib.TOMLDecodeError as exc:
+            errors.append(f"tuned template {path.relative_to(root)} unreadable {exc}")
     return errors
 
 
@@ -299,23 +269,40 @@ def stored_host_label_errors(root: Path) -> list[str]:
 
 
 def tuned_row_errors(document: dict) -> list[str]:
-    """Board rows whose template is tuned, on every list."""
+    """Tuned board rows that lost the stored word tuned.
+
+    A tuned row may sit on any list. Its tuning column names the word
+    tuned, or the word its record stored.
+    """
     errors: list[str] = []
 
     def one(row: object, where: str) -> None:
         if not isinstance(row, dict):
             return
         template = str(row.get("template") or "")
-        if template.endswith("-tuned") or row.get("tuned") is True or row.get("tuning") == "tuned":
-            errors.append(f"tuned row {where} {template or where}")
+        tuning = str(row.get("tuning") or row.get("profile") or "").strip()
+        if (template.endswith("-tuned") or row.get("tuned") is True) and not tuning:
+            errors.append(f"tuned row without its tuning {where} {template or where}")
+        if (
+            template.endswith("-tuned") or row.get("tuned") is True
+        ) and tuning.lower() == "default":
+            errors.append(f"tuned row relabelled default {where} {template or where}")
 
     for problem_id, problem in (document.get("problems") or {}).items():
         if not isinstance(problem, dict):
             continue
-        for bucket in ("ranked", "partial", "history", "not_comparable"):
+        for bucket in ("ranked", "partial", "history", "short", "withheld", "not_comparable"):
             for row in problem.get(bucket) or []:
                 one(row, f"{problem_id} {bucket}")
-    for bucket in ("partial", "history", "not_comparable", "unparsed", "unmapped"):
+    for bucket in (
+        "partial",
+        "history",
+        "short",
+        "withheld",
+        "not_comparable",
+        "unparsed",
+        "unmapped",
+    ):
         for row in document.get(bucket) or []:
             one(row, bucket)
     return errors
