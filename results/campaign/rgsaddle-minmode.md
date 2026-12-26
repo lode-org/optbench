@@ -84,7 +84,8 @@ The default `rgsaddle/pt-prfo` row has a campaign file.
 That file is `results/campaign/rgsaddle-2db34b42-pt-prfo-ts-pt.dat`.
 No tuned Pt P-RFO template is registered, so there is no tuned row.
 Each converged start is checked with a Hessian of 525 coordinates.
-That check takes 1050 `verify_calls` per start and is not in `force_calls`.
+That check takes 1050 `verify_calls` per start.
+Those calls are outside `force_calls`.
 The P-RFO steps take no analytic Hessian, so the board shows 0 Hessians.
 This asv suite still has no Pt P-RFO track.
 
