@@ -4,8 +4,8 @@ A ranked row is one code, one version, and one stock method or preset.
 The version is the recorded version string. A develop pin keeps the short
 commit in that string, so the label is `eOn (develop 500350d9) · Lanczos improved`.
 A release is `TSASE (1.0) · CI-NEB`.
-Two ranked rows of one problem can share a label and a tuning word.
-The label then names the library build or the differing setting.
+When two ranked rows of one problem share a label and a tuning word,
+the label names the library build or the differing setting.
 Two methods of one code are two rows.
 Two versions of one method are two rows. An archived score uses the same
 key and sits in the same tables.

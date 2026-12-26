@@ -31,7 +31,8 @@ template, one version, and one force-call series are one row.
 A different stored version of that template stays its own row.
 A campaign row and an asv row stay apart when their series differ.
 A profile curve uses that row's label. Two curves that share a label
-also name the tuning word.
+also name the tuning word. If that word still collides, the curve
+keeps the stored path.
 """
 
 from __future__ import annotations
@@ -2103,7 +2104,6 @@ def build_board(root: Path) -> dict:
 
 
 def _curve_base(row: dict) -> str:
-    """Label a profile curve starts from."""
     return str(row.get("label") or row.get("template") or row.get("entry") or "row")
 
 
@@ -2112,7 +2112,7 @@ def _series_label(row: dict, used: set[str], *, shared: bool) -> str:
 
     A label that belongs to one row stays as written. A shared label
     takes the tuning word, which is how the table tells the rows apart.
-    A further collision keeps the stored path.
+    If that word still collides, the curve keeps the stored path.
     """
     label = _curve_base(row)
     if shared:

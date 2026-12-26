@@ -181,7 +181,7 @@ repository = "https://github.com/OmniPotentRPC/rgsaddle"
 ref = "main"
 commit = "2db34b42e6e029ebcf5b9868b94fcdf969103c9f"
 committed = "2026-10-21"
-note = "0.2.2 at main 2db34b42, the merge of pull request 23. The min-mode Lanczos rows, the OCI-NEB L-BFGS refinement, and the platinum-island P-RFO row were measured on this commit. Dimer, the other P-RFO rows, and the other band presets stay on the earlier campaign files, which still name c0db2b8. Campaign files scored at 38c3137f keep that commit on their row. Stencil.band presets are not built here. The campaign calls the C band and min-mode API. OCI-NEB is CI-NEB followed by a min-mode refinement. Nonlinear CG is refused by check_force_driven; the min-mode translators are L-BFGS and FIRE."
+note = "0.2.2 at main 2db34b42, the merge of pull request 23. The min-mode Lanczos rows, the OCI-NEB L-BFGS refinement, and the platinum-island P-RFO row were measured on this commit. Dimer, the other P-RFO rows, and the other band presets keep the commits they were measured on. Those commits include c0db2b8 and 38c3137f. Stencil.band presets are not built here. The campaign calls the C band and min-mode API. OCI-NEB is CI-NEB followed by a min-mode refinement. Nonlinear CG is refused by check_force_driven; the min-mode translators are L-BFGS and FIRE."
 
 [[code]]
 id = "rgsaddle-8fa0eb15"
