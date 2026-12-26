@@ -371,11 +371,11 @@ def check(problems_dir: Path, oracle_path: Path) -> int:
 
     try:
         document = build_board(root)
-    except MissingAsvCommit:
-        site_errors = check_site(root)
-        document = build_board(root)
-    else:
-        site_errors = check_site(root, document)
+    except MissingAsvCommit as exc:
+        print("site 1")
+        print(str(exc))
+        return 1
+    site_errors = check_site(root, document)
     site_errors.extend(rank_violations(document))
     site_errors.extend(pin_errors(root, list_templates(root), document["_scored_rows"]))
     site_errors.extend(held_back_errors(root))
