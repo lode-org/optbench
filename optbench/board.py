@@ -1734,23 +1734,34 @@ def _restore_stored_hessian(rows: list[dict]) -> None:
     """Copy a stored Hessian count onto a tuned row that dropped it.
 
     An asv track stores force calls and not Hessian calls. When those
-    per-start costs match a campaign run that recorded the count, the
-    tuned row keeps that count.
+    per-start costs match a campaign run of the same code and method
+    that recorded the count, the tuned row keeps that count. Another
+    method with the same force calls can take a different number of
+    Hessians, so it is not a source.
     """
+
+    def method_key(row: dict, token: tuple) -> tuple:
+        return (
+            row.get("problem"),
+            str(row.get("code") or "").casefold(),
+            str(row.get("method") or "").casefold(),
+            token,
+        )
+
     donors: dict[tuple, float] = {}
     for row in rows:
         token = _profile_token(row)
         hess = float(row.get("hessian_calls") or 0)
         if token is None or not hess:
             continue
-        donors.setdefault((row.get("problem"), token), hess)
+        donors.setdefault(method_key(row, token), hess)
     for row in rows:
         if not _row_is_tuned(row) or float(row.get("hessian_calls") or 0):
             continue
         token = _profile_token(row)
         if token is None:
             continue
-        value = donors.get((row.get("problem"), token))
+        value = donors.get(method_key(row, token))
         if value:
             row["hessian_calls"] = value
 

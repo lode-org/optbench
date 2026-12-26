@@ -1630,3 +1630,28 @@ def test_shared_tuned_labels_name_the_build_and_the_memory(tmp_path: Path):
     assert rank_violations(document) == [
         "shared label minimization/lj38 rgmin (0.4.1) · LBFGS memory 100 tuned"
     ]
+
+
+def test_a_tuned_row_takes_a_stored_hessian_count_only_from_its_own_method():
+    from optbench.board import _restore_stored_hessian
+
+    profile = [("0", 4.0), ("1", 13.0)]
+
+    def row(template: str, method: str, tuning: str, hessian: float) -> dict:
+        return {
+            "problem": "minimization/morse-bulk",
+            "template": template,
+            "code": "rgmin",
+            "code_version": "0.4.1",
+            "method": method,
+            "tuning": tuning,
+            "hessian_calls": hessian,
+            "_profile": list(profile),
+        }
+
+    stock = row("rgmin/morse-newton", "NEWTON", "default", 7.35)
+    newton = row("rgmin/morse-newton-tuned", "NEWTON", "tuned", 0.0)
+    dogleg = row("rgmin/morse-dogleg-tuned", "DOGLEG", "tuned", 0.0)
+    _restore_stored_hessian([stock, newton, dogleg])
+    assert newton["hessian_calls"] == 7.35
+    assert dogleg["hessian_calls"] == 0.0
