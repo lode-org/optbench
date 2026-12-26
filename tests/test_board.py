@@ -1484,6 +1484,40 @@ def test_an_older_tuned_asv_commit_keeps_its_stored_version(tmp_path: Path, monk
     assert stored["path"] == f"results/asv/{old}"
 
 
+def test_a_tuned_asv_row_ranks_like_its_default_when_both_templates_set_ranked_false(
+    tmp_path: Path, monkeypatch
+):
+    from optbench import board
+
+    _problem(tmp_path, starts=2, cap=10000)
+    _registry(tmp_path)
+    for name, tuning in (("search-default", "default"), ("search-tuned", "tuned")):
+        _template(tmp_path, f"toy/{name}")
+        path = tmp_path / "templates" / "toy" / f"{name}.toml"
+        text = path.read_text(encoding="utf-8")
+        text = text.replace('tuning = "default"', f'tuning = "{tuning}"')
+        path.write_text(text + "ranked = false\n", encoding="utf-8")
+    index = {
+        f"bench_toy.ToySearch{word}": {
+            "template": f"toy/search-{word.lower()}",
+            "problem": "minimization/toy",
+            "cap": None,
+        }
+        for word in ("Default", "Tuned")
+    }
+    monkeypatch.setattr(board, "_benchmark_index", lambda: index)
+    _asv_track(tmp_path, "bench_toy.ToySearchDefault", [10.0, 20.0], commit="d" * 40)
+    _asv_track(tmp_path, "bench_toy.ToySearchTuned", [8.0, 16.0], commit="e" * 40)
+
+    document = build_board(tmp_path)
+    ranked = document["problems"]["minimization/toy"]["ranked"]
+    assert sorted((row["template"], row["tuning"]) for row in ranked) == [
+        ("toy/search-default", "default"),
+        ("toy/search-tuned", "tuned"),
+    ]
+    assert not [row for row in document["short"] if row.get("template") == "toy/search-tuned"]
+
+
 def test_shared_tuned_labels_name_the_build_and_the_memory(tmp_path: Path):
     from optbench.board import _distinguish_shared_labels, rank_violations
 

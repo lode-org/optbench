@@ -1317,9 +1317,6 @@ def _asv_rows(root: Path, problems: dict[str, dict], templates: dict[str, dict])
                 row["n"] = len(records)
                 unmapped.append(row)
                 continue
-            template_doc = source_template or template or {}
-            if template_doc.get("ranked") is False and _row_is_tuned(row):
-                row["_declared_short"] = "template sets ranked false"
             if not records:
                 row["note"] = "asv track has no starts"
                 unparsed.append(row)
