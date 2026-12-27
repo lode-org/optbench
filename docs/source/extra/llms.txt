@@ -1,0 +1,21 @@
+# OptBench
+
+> Scores for geometry optimization, saddle searches and global optimization. A score describes a code version, a parameter template and a set of starting structures.
+
+## Reproduce a comparison
+
+- [Tutorial](https://lode-org.github.io/optbench/tutorial.html) scores two optimizers on the same 100 starts.
+- [Board](https://lode-org.github.io/optbench/board.html) compares results. Where the archive records failures, each failed run costs twice the cap in the PAR-2 score.
+- [Archive](https://lode-org.github.io/optbench/archive.html) describes the stored results.
+- [Codes](https://lode-org.github.io/optbench/codes.html) lists the implementations.
+
+## Selected suites
+
+- [Minimization](https://lode-org.github.io/optbench/generated/suites/minimization.html)
+- [Saddle search](https://lode-org.github.io/optbench/generated/suites/saddle-search.html)
+- [Nudged elastic bands](https://lode-org.github.io/optbench/generated/suites/neb.html)
+
+## Cite the result
+
+- [Citation instructions](https://lode-org.github.io/optbench/) specify which revision and method details to record.
+- [Source code and result pins](https://github.com/lode-org/optbench) contain the configuration for restoring the published data.
