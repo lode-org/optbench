@@ -309,12 +309,33 @@ CASES = {
     "saddle file and an unnamed file beside a linked band": (
         {f"{CELL}/band": "scratch/band", "scratch/other.con": None},
         {f"{CELL}/saddle/out.con": "saddle/out.con"}, "scratch/band", "build"),
+    "recorded cell that lost its saddle beside another case": (
+        {f"{CELL}/band": "scratch/baker/01_hcn/band",
+         "scratch/baker/01_hcn/saddle/old.con": None,
+         "scratch/baker/01_hcn/result.json": {"case": {"set": "baker", "label": "01_hcn"}}},
+        {"scratch/baker/01_hcn/new.con": None, f"{CELL}/reactant.con": "reactant.con"},
+        f"{CELL}/band", "build"),
+    "cell without a saddle beside another recorded case": (
+        {f"{CELL}/band": "scratch/heptamer/min01/band",
+         "scratch/heptamer/min01/saddle/old.con": None,
+         "scratch/heptamer/min01/result.json": {"case": {"set": "heptamer", "label": "min01"}}},
+        {"scratch/heptamer/min01/new.con": None, f"{CELL}/reactant.con": "reactant.con"},
+        "scratch/heptamer/min01/band", "build"),
+    "recorded cell that lost its saddle on the band of another case": (
+        {f"{CELL}/band": "scratch/baker/01_hcn/band",
+         "scratch/baker/01_hcn/saddle/old.con": None,
+         "scratch/baker/01_hcn/result.json": {"case": {"set": "baker", "label": "01_hcn"}}},
+        {"scratch/baker/01_hcn/new.con": None, f"{CELL}/reactant.con": "reactant.con"},
+        "scratch/baker/01_hcn/band", "build"),
 }
 # These cells hold no reactant.
 BARE = ("missing name beside a product and a note beside a shortcut",
         "missing name in a cell without a file and a note beside a shortcut")
 # This cell holds no saddle.
-ONE_STAGE = ("cell without a saddle and a target in a set folder",)
+ONE_STAGE = ("cell without a saddle and a target in a set folder",
+             "recorded cell that lost its saddle beside another case",
+             "cell without a saddle beside another recorded case",
+             "recorded cell that lost its saddle on the band of another case")
 # The scratch target or the shortcut lies in a folder with the name of a set.
 IN_A_SET = tuple(name for name in CASES if name.endswith("in a set folder"))
 # The command alone does not tell these cells.
@@ -331,6 +352,9 @@ RECORD_ONLY = (
     "link beside a shortcut to the reactant and a note there",
     "link to the reactant beside a second shortcut",
     "copy of the record beside the target",
+    "recorded cell that lost its saddle beside another case",
+    "cell without a saddle beside another recorded case",
+    "recorded cell that lost its saddle on the band of another case",
     "link to the record and a note beside a shortcut in a set folder",
     *(name for name in IN_A_SET if "target" in name))
 
@@ -411,3 +435,18 @@ def test_a_case_record_keeps_a_cell_outside_baker(
 def test_the_command_tells_a_cell_without_a_case_record(tmp_path: Path, name: str) -> None:
     """The files in the command find the cell when no case record is there."""
     _replay(tmp_path.resolve(), name, stored=None)
+
+
+def test_a_moved_cell_keeps_its_reactant_when_the_target_holds_the_record(tmp_path: Path) -> None:
+    """A result.json beside the link target does not take a moved cell."""
+    _replay(tmp_path.resolve(), "copy of the record beside the target",
+            "moved/01_hcn", "campaign/baker/01_hcn")
+
+
+@pytest.mark.parametrize("name", [
+    "recorded cell that lost its saddle beside another case",
+    "recorded cell that lost its saddle on the band of another case",
+])
+def test_a_cell_that_lost_its_saddle_keeps_its_reactant(tmp_path: Path, name: str) -> None:
+    """Another recorded case that still has both stages does not take this cell."""
+    _replay(tmp_path.resolve(), name, "campaign/heptamer/min01", "campaign/heptamer/min01")
