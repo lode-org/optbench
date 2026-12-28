@@ -264,10 +264,29 @@ CASES = {
         {f"{CELL}/band": "scratch/run", **SHORTCUT, "band": f"{CELL}/band",
          "saddle": f"{CELL}/saddle", "b.con": f"{CELL}/reactant.con"},
         {"b.con": "reactant.con"}, "keep/band", "build"),
+    "missing name on a target in a set folder": (
+        {f"{CELL}/band": "scratch/baker/01_hcn/band",
+         f"{CELL}/saddle": "scratch/baker/01_hcn/saddle",
+         "scratch/baker/01_hcn/other.con": None},
+        {"scratch/baker/01_hcn/new.con": None, f"{CELL}/reactant.con": "reactant.con"},
+        "scratch/baker/01_hcn/band", "build"),
+    "plain result beside a target in a set folder": (
+        {f"{CELL}/band": "scratch/baker/01_hcn/band",
+         f"{CELL}/saddle": "scratch/baker/01_hcn/saddle",
+         "scratch/baker/01_hcn/result.json": None},
+        {"scratch/baker/01_hcn/new.con": None, f"{CELL}/reactant.con": "reactant.con"},
+        "scratch/baker/01_hcn/band", "build"),
 }
 # These cells hold no reactant.
 BARE = ("missing name beside a product and a note beside a shortcut",
         "missing name in a cell without a file and a note beside a shortcut")
+
+
+def _case_record(folder: Path, cell: str) -> None:
+    """Store the case record that the native runner writes in a cell."""
+    parts = Path(cell).parts
+    record = {"case": {"set": parts[-2], "label": parts[-1]}, "settings": {}, "status": "finished"}
+    (folder / "result.json").write_text(json.dumps(record), encoding="utf-8")
 
 
 def _script(path: Path, text: str) -> Path:
@@ -300,6 +319,7 @@ def test_a_link_to_the_record_writes_the_fresh_cell(tmp_path: Path, name: str) -
         records.pop()
     for record in records:
         record.write_text("recorded", encoding="utf-8")
+    _case_record(root / CELL, CELL)
     program = _script(root / build / "gprn", PROGRAM)
     stored = [str(program), "--mlflow-store", "mlruns", "--mlflow-experiment", "board"]
     for word in words:
@@ -315,3 +335,37 @@ def test_a_link_to_the_record_writes_the_fresh_cell(tmp_path: Path, name: str) -
     for word, landed in words.items():
         path = fresh / landed if landed else root / word
         assert path.read_text(encoding="utf-8") == "wrote"
+
+
+@pytest.mark.parametrize("cell,stored", [
+    ("campaign/heptamer/min01", "campaign/heptamer/min01"),
+    ("moved/01_hcn", "campaign/baker/01_hcn"),
+])
+def test_a_case_record_keeps_a_cell_outside_baker(tmp_path: Path, cell: str, stored: str) -> None:
+    """A case record keeps the recorded cell when the scratch target sits in a baker folder."""
+    root = tmp_path.resolve()
+    target = "scratch/baker/01_hcn"
+    (root / target / "band").mkdir(parents=True)
+    (root / target / "saddle").mkdir(parents=True)
+    (root / target / "other.con").write_text("input", encoding="utf-8")
+    (root / cell).mkdir(parents=True)
+    (root / cell / "band").symlink_to(root / target / "band")
+    (root / cell / "saddle").symlink_to(root / target / "saddle")
+    records = [root / cell / path for path in ("band/out.con", "saddle/out.con", "reactant.con")]
+    for record in records:
+        record.write_text("recorded", encoding="utf-8")
+    _case_record(root / cell, stored)
+    program = _script(root / "build" / "gprn", PROGRAM)
+    command_words = [str(program), "--mlflow-store", "mlruns", "--mlflow-experiment", "board",
+                     "--write", str(root / target / "new.con"),
+                     "--write", str(root / cell / "reactant.con")]
+    (root / cell / "band/gprn.argv.json").write_text(json.dumps(command_words), encoding="utf-8")
+    fresh = root / "fresh"
+    command = [str(SCRIPT), "--argv", str(root / target / "band/gprn.argv.json"),
+               "--output", str(fresh), "--debugger", str(_script(root / "debugger", DEBUGGER))]
+    done = subprocess.run([sys.executable, "-I", *command], cwd=root, capture_output=True,
+                          text=True, check=False)
+    assert done.returncode == 0, done.stderr
+    assert [record.read_text(encoding="utf-8") for record in records] == ["recorded"] * 3
+    assert (fresh / "reactant.con").read_text(encoding="utf-8") == "wrote"
+    assert (root / target / "new.con").read_text(encoding="utf-8") == "wrote"

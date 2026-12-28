@@ -1,1 +1,1 @@
-The GPU trace takes the recorded cell from the folder where the native runner writes a case, and then from its result.json, so a missing name beside a scratch target no longer moves it out of that cell.
+The GPU trace takes the recorded cell from the case record that the native runner stored, so a missing name beside a scratch target no longer moves it out of that cell.

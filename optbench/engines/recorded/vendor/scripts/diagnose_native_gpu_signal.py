@@ -58,7 +58,8 @@ def recorded_band(argv: list[str], reference: Path) -> Path:
 
     That directory can be a link, and so can the way to it, so several places can hold it.
     The cell holds both stages.
-    The folder of a case comes first, and then the place of its result.
+    The case record that the native runner stored comes first.
+    That record names the set and the label of the case.
     The links alone do not tell a cell from a scratch target or an outside shortcut.
     Otherwise the files in the command decide.
     The command names a file beside the stages, a real file before a name.
@@ -87,12 +88,32 @@ def recorded_band(argv: list[str], reference: Path) -> Path:
     def complete(cell: Path) -> bool:
         return all(os.path.exists(cell / stage) for stage in stages)
 
-    def of_a_set(cell: Path) -> bool:
-        """Tell whether run_native_case.py wrote the cell, <campaign>/<set>/<label>."""
-        return any(path.parent.name in ("baker", "birkholz") for path in (cell, cell.resolve()))
+    def case_record(cell: Path) -> dict | None:
+        """Return the case that run_native_case.py stored in this cell."""
+        path = cell / "result.json"
+        if path.is_symlink() or not path.is_file():
+            return None
+        try:
+            record = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeError, ValueError):
+            return None
+        case = record.get("case") if isinstance(record, dict) else None
+        if not isinstance(case, dict):
+            return None
+        if not isinstance(case.get("set"), str) or not isinstance(case.get("label"), str):
+            return None
+        return case
+
+    def placed(cell: Path) -> bool:
+        """Tell whether the stored case names this folder, <campaign>/<set>/<label>."""
+        case = case_record(cell)
+        if case is None:
+            return False
+        return any(path.name == case["label"] and path.parent.name == case["set"]
+                   for path in (cell, cell.resolve()))
 
     def with_result(cell: Path) -> bool:
-        return (cell / "result.json").is_file()
+        return case_record(cell) is not None
 
     def beside(files: list[Path], cell: Path) -> tuple[int, int]:
         """Score a file that a word names beside the stages, alone and with where a link leads.
@@ -131,7 +152,7 @@ def recorded_band(argv: list[str], reference: Path) -> Path:
     named = [place for body in bodies if os.path.isabs(body) for place in holding(Path(body))]
     order = [place for place in spelled if place in named] + spelled + named
     on_way = {place.parent for place in spelled}
-    for holds in (complete, of_a_set, with_result):
+    for holds in (complete, placed, with_result):
         order = [place for place in order if holds(place.parent)] or order
     cells = {place.parent for place in order}
     return max(dict.fromkeys(order), key=rank, default=reference.resolve().parent)
