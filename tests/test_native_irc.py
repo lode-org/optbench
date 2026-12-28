@@ -130,3 +130,67 @@ def test_the_kept_driver_starts_without_a_campaign_root(tmp_path: Path):
     )
     assert done.returncode == 0, done.stderr
     assert "--request" in done.stdout
+
+
+def test_the_kept_driver_reads_the_source_its_request_names(tmp_path: Path):
+    """A branch finds baker_irc_rg in the request's source with no GPR_SOURCE_ROOT."""
+    import os
+    import subprocess
+    import sys
+
+    from optbench.engines.recorded.campaign import launch_root
+
+    template = load_template(ROOT, TEMPLATE)
+    tree = launch_root(tmp_path / "work", None)
+    driver = tree / protocol_of(template)["driver"]
+    source = tmp_path / "source"
+    baselines = source / "bench" / "baselines"
+    baselines.mkdir(parents=True)
+    (baselines / "baker_irc_rg.py").write_text(
+        "class IrcConfig:\n"
+        "    pass\n"
+        "\n"
+        "\n"
+        "class Version:\n"
+        "    pass\n"
+        "\n"
+        "\n"
+        "class Report:\n"
+        "    pass\n"
+        "\n"
+        "\n"
+        "class SurfaceFn:\n"
+        "    pass\n"
+        "\n"
+        "\n"
+        "def load_lib(path):\n"
+        "    raise RuntimeError('source from request')\n",
+        encoding="utf-8",
+    )
+    request = tmp_path / "request.json"
+    request.write_text(json.dumps({
+        "surface": "well",
+        "direction": 0,
+        "dx": 0.1,
+        "force_tolerance": 0.0514221,
+        "max_steps": 2,
+        "positions_A": [[0.0, 0.0, 0.0], [0.7, 0.0, 0.0]],
+        "masses_amu": [1.0, 1.0],
+        "mode_cartesian": [1.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        "library": str(tmp_path / "librgsaddle.so"),
+        "source_root": str(source),
+    }), encoding="utf-8")
+    environment = {key: value for key, value in os.environ.items() if key != "GPR_SOURCE_ROOT"}
+    done = subprocess.run(
+        [sys.executable, "-I", str(driver), "--request", str(request),
+         "--output", str(tmp_path / "branch.json")],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        timeout=60,
+        check=False,
+        env=environment,
+    )
+    assert done.returncode != 0
+    assert "source from request" in done.stderr
+    assert "No module named 'baker_irc_rg'" not in done.stderr

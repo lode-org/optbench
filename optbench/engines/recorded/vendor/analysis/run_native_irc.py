@@ -60,6 +60,12 @@ def open_surface(request):
 
 def run_branch(request, direction, dx, force_tolerance, max_steps):
     """One branch. The library session and rgsaddle_irc_step stay inside it."""
+    named = request.get("source_root")
+    if named:
+        # The tracer reads baker_irc_rg from the source this request names.
+        baselines = str(Path(named) / "bench/baselines")
+        if baselines not in sys.path:
+            sys.path.insert(0, baselines)
     surface, calculator = open_surface(request)
     try:
         branch = trace_branch(
