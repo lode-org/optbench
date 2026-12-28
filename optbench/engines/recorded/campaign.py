@@ -23,7 +23,15 @@ from optbench.engines.common import registry_pin, require_pin, write_campaign
 from optbench.engines.molecular.subprocess_budget import THREAD_NAMES, run_bounded
 
 VENDOR = Path(__file__).resolve().parent / "vendor"
-_SUCCESS_KEYS = ("accepted", "certificate_pass", "converged", "ok", "success", "solved")
+_SUCCESS_KEYS = (
+    "accepted",
+    "certificate_pass",
+    "converged",
+    "ok",
+    "passed",
+    "success",
+    "solved",
+)
 RESULT_KEYS = ("force_calls", "max_force")
 
 
@@ -120,7 +128,7 @@ def driver_argv(block: dict, cell: dict) -> list[str]:
     """The driver arguments: the cell's, then every recorded option it left out."""
     given = [str(item) for item in cell.get("argv") or []]
     present = {flag for flag in (_flag_of(item) for item in given) if flag}
-    argv = [str(item) for item in block.get("subcommand") or []]
+    argv = [str(item) for item in block.get("subcommand") or [] if str(item) not in present]
     argv.extend(given)
     defaults = block.get("options") or {}
     for flag, value in defaults.items():
@@ -251,6 +259,9 @@ def run(
     sys.stdout.write(stdout)
     sys.stderr.write(stderr)
     (base / "child.log").write_text(stdout + stderr, encoding="utf-8")
+    if native is not None and bool(block.get("prints_record", False)):
+        native.parent.mkdir(parents=True, exist_ok=True)
+        native.write_text(stdout, encoding="utf-8")
     record = native_record(native)
     calls = force_calls(record, fields["force_calls"], base)
     ok = (not timed_out) and succeeded(record, code)

@@ -27,6 +27,7 @@ subcommand = []
 campaign = "native-launch"
 driver = "scripts/launch_native_campaign.py"
 wall_s = 3600
+prints_record = true
 
 [recorded.options]
 

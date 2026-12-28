@@ -5,8 +5,11 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
+
 from optbench.campaign import list_templates, load_template, resolve_problem
 from optbench.engines import ENGINES
+from optbench.engines.recorded import campaign
 from optbench.engines.recorded.campaign import (
     VENDOR,
     driver_argv,
@@ -166,3 +169,60 @@ def test_a_driver_without_a_count_says_so(tmp_path: Path):
     assert start["success"] is True
     assert start["force_calls_stated"] is False
     assert start["force_norm"] is None
+
+
+def _stand_in(tmp_path: Path, monkeypatch, name: str, body: str) -> dict:
+    """The template of a campaign whose vendored driver is a small script."""
+    template = load_template(ROOT, f"recorded/{name}")
+    vendor = tmp_path / "vendor"
+    driver = vendor / template["recorded"]["driver"]
+    driver.parent.mkdir(parents=True)
+    driver.write_text("import json, sys\nfrom pathlib import Path\n" + body)
+    monkeypatch.setattr(campaign, "VENDOR", vendor)
+    return template
+
+
+def _start(tmp_path: Path, template: dict, native: Path, argv: list[str]) -> dict:
+    name = template["recorded"]["campaign"]
+    cell = tmp_path / "cell.json"
+    cell.write_text(json.dumps({"campaign": name, "argv": argv, "native_output": str(native)}))
+    output = tmp_path / "record" / "benchmark.dat"
+    run(ROOT, template["problems"][0], template["id"], output=output, cell=cell)
+    return json.loads(output.with_suffix(".starts.jsonl").read_text())
+
+
+@pytest.mark.parametrize("passed", [True, False])
+def test_a_native_board_cell_has_the_verdict_of_its_case(tmp_path: Path, monkeypatch, passed):
+    # native_cell.py exits with 0 once the case has any recorded outcome.
+    native = tmp_path / "case" / "result.json"
+    record = {
+        "passed": passed,
+        "status": "finished",
+        "search_calls": 41,
+        "validation": {"max_force_eV_per_A": 0.012},
+    }
+    body = (
+        "native = Path(sys.argv[1])\nnative.parent.mkdir()\n"
+        f"native.write_text(json.dumps({record!r}))\n"
+    )
+    template = _stand_in(tmp_path, monkeypatch, "native-cell", body)
+    start = _start(tmp_path, template, native, [str(native)])
+    assert start["success"] is passed
+    assert start["failure"] == (None if passed else "wrong_stationary")
+    assert start["force_calls"] == 41
+    assert start["force_norm"] == 0.012
+
+
+def test_a_printed_record_is_kept(tmp_path: Path, monkeypatch):
+    native = tmp_path / "launch" / "launch-on.json"
+    template = _stand_in(tmp_path, monkeypatch, "native-launch", "print(json.dumps({'job': '7'}))\n")
+    start = _start(tmp_path, template, native, [])
+    assert json.loads(native.read_text()) == {"job": "7"}
+    assert start["success"] is True
+    assert start["force_calls_stated"] is False
+
+
+def test_a_stated_subcommand_flag_is_not_repeated():
+    block = protocol_of(load_template(ROOT, "recorded/native-plan"))
+    assert driver_argv(block, {"argv": ["--prepare-only", "--repro", "r"]}).count("--prepare-only") == 1
+    assert driver_argv(block, {"argv": ["--repro", "r"]})[0] == "--prepare-only"
