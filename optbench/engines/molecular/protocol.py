@@ -73,7 +73,23 @@ def _loaded_math_libraries():
             continue
 
 
+def _load_scipy_linalg() -> None:
+    """Load SciPy's LAPACK before an OpenBLAS pool is resized.
+
+    SciPy 1.18's divide-and-conquer SVD allocates its workspace from
+    the pool size it sees when the bindings load. Resizing a pool that
+    is already running, and loading those bindings afterwards, makes
+    the next decomposition ask for a workspace it cannot allocate.
+    Sella stops in that decomposition, before any force call.
+    """
+    try:
+        import scipy.linalg  # noqa: F401
+    except ImportError:
+        return
+
+
 def _limit_loaded_blas(threads: int) -> None:
+    _load_scipy_linalg()
     for library in _loaded_math_libraries():
         for name in _BLAS_SETTERS:
             setter = getattr(library, name, None)
