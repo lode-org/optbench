@@ -47,9 +47,9 @@ def _hops(path: Path) -> list[Path]:
     return [*left, here]
 
 
-def _files_named(path: Path) -> list[Path]:
-    """Return each link to a file on the way to path, and then the file itself."""
-    *left, end = _hops(path)
+def _files_named(trail: list[Path]) -> list[Path]:
+    """Return each link to a file among the hops to a path, and then the file itself."""
+    *left, end = trail
     return [*(hop for hop in left if hop.is_symlink() and not hop.is_dir()), end]
 
 
@@ -145,38 +145,42 @@ def recorded_band(argv: list[str], reference: Path) -> Path:
         score = 3 + joins - bool(others - on_way)
         return score, score
 
-    def in_own_stage(files: list[Path], cell: Path) -> bool:
+    def in_own_stage(trail: list[Path], cell: Path) -> bool:
         """Tell whether a word opens a file in a stage that no other cell leads to.
 
         The stage can be a link, so the file is found by the directory that the stage leads to.
-        A link in that directory counts where it lies, as in a stage that is no link.
+        A link to a file or a folder in that directory counts where it lies.
+        A linked folder does not count for a file that lies in a stage of another cell.
         A shortcut to the whole cell is the same cell, so it takes no stage from it.
         """
         real = os.path.realpath(cell)
         others = [other for other in cells if os.path.realpath(other) != real]
         shared = {os.path.realpath(other / stage) for other in others for stage in stages}
         own = {os.path.realpath(cell / stage) for stage in stages} - shared
-        return files[-1].is_file() and any(
-            path.is_relative_to(root) for path in files for root in own)
+        taken = any(trail[-1].is_relative_to(root) for root in shared)
+        entered = _files_named(trail) if taken else [*filter(Path.is_symlink, trail), trail[-1]]
+        return trail[-1].is_file() and any(
+            path != Path(root) and path.is_relative_to(root) for path in entered for root in own)
 
     def rank(place: Path) -> tuple[int, ...]:
         """Return what speaks for a place, the strongest point first."""
         cell = place.parent
-        words = [_files_named(_stored_path(body, place)) for body in bodies]
-        counted = [files for body, files in zip(bodies, words, strict=True)
-                   if files[-1].is_file() or ".." not in Path(body).parts]
-        alone, score = map(max, zip((0, 0), *(beside(files, cell) for files in counted)))
+        trails = [_hops(_stored_path(body, place)) for body in bodies]
+        counted = [trail for body, trail in zip(bodies, trails, strict=True)
+                   if trail[-1].is_file() or ".." not in Path(body).parts]
+        words = map(_files_named, counted)
+        alone, score = map(max, zip((0, 0), *(beside(files, cell) for files in words)))
         own = any(path.is_file() and not path.is_symlink() and path.name not in skipped
                   for path in cell.iterdir())
         linked = any(os.path.islink(cell / stage) for stage in stages)
         counted_place = cell in on_way or with_result(cell)
         near = alone if counted_place and (alone > 1 or own or linked) else 0
-        if with_result(cell) and any(in_own_stage(files, cell) for files in counted):
+        if with_result(cell) and any(in_own_stage(trail, cell) for trail in counted):
             near = max(near, 2)
         # A renamed cell lost its label, so a file or a name comes before the label.
         return (min(near, 2), carries_label(cell), near, score,
-                sum(os.path.isdir(files[-1].parent) for files in counted),
-                sum(os.path.exists(files[-1]) for files in counted),
+                sum(os.path.isdir(trail[-1].parent) for trail in counted),
+                sum(os.path.exists(trail[-1]) for trail in counted),
                 own, not cell.is_symlink())
 
     spelled = holding(Path.cwd() / reference)
@@ -308,7 +312,7 @@ def _leave_record(word: str, recorded_cwd: Path, output: Path) -> str:
     if not os.path.isabs(body) or opened.is_relative_to(os.path.realpath(output)):
         return word
     cell = recorded_cwd.parent
-    for path in _files_named(Path(body)):
+    for path in _files_named(_hops(Path(body))):
         found = []
         for place in (recorded_cwd, cell / "band", cell / "saddle", cell):
             target = os.path.realpath(place)
