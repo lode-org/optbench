@@ -72,7 +72,7 @@ def run_bounded(
     argv: list[str],
     cwd: Path,
     env: dict[str, str],
-    seconds: int,
+    seconds: float,
     pass_fds: tuple[int, ...] = (),
 ):
     """Return ``(returncode, stdout, stderr, timed_out)``.

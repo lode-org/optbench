@@ -78,14 +78,14 @@ def _outer_limit(spec: dict, argv: list[str]) -> int:
     return limit
 
 
-def _budget(spec: dict, wall_s: float) -> int:
+def _budget(spec: dict, wall_s: float) -> float:
     raw = spec["timeout_s"] if "timeout_s" in spec else wall_s
     if isinstance(raw, bool) or not isinstance(raw, (int, float)):
         raise ValueError("band replay timeout must be a number")
     value = float(raw)
     if not math.isfinite(value) or value <= 0:
         raise ValueError("band replay timeout must be finite and positive")
-    return max(1, math.ceil(value))
+    return value
 
 
 def _environment(output: Path) -> dict[str, str]:
@@ -254,7 +254,7 @@ def run(
         images=None,
         comment=(
             f"Recorded band replay on {problem['id']}. "
-            f"Outer steps {outer}. Timeout {seconds} s."
+            f"Outer steps {outer}. Timeout {seconds:g} s."
         ),
         counter="harness",
     )

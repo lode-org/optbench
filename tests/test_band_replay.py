@@ -125,7 +125,7 @@ def test_the_timeout_is_the_optbench_budget(tmp_path: Path, monkeypatch):
     output_dir.mkdir()
     program = _gprn(tmp_path / "runtime" / "gprn", "#!/bin/sh\nsleep 30\n")
     argv = [str(program), "--max-iterations", "4"]
-    cell = _cell(tmp_path, argv, output_dir, timeout_s=1)
+    cell = _cell(tmp_path, argv, output_dir, timeout_s=0.5)
     benchmark = tmp_path / "benchmark.dat"
     with pytest.raises(SystemExit) as caught:
         run(ROOT, PROBLEM, TEMPLATE, output=benchmark, cell=cell)
@@ -140,7 +140,7 @@ def test_the_timeout_is_the_optbench_budget(tmp_path: Path, monkeypatch):
     assert '"force_calls": 0' not in starts
     assert start["wall_s"] < 8
     assert _provenance(benchmark)["machine"]["node"] == "unspecified"
-    assert _provenance(benchmark)["parameters"]["timeout_s"] == 1
+    assert _provenance(benchmark)["parameters"]["timeout_s"] == 0.5
     score = json.loads(benchmark.with_suffix(".v2.json").read_text(encoding="utf-8"))["score"]
     assert score["par2_mean"] is None
     assert score["n_wall"] == score["nfailed"] == score["n"] == score["n_unscored"] == 1
