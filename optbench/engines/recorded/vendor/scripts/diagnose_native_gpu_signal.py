@@ -60,7 +60,7 @@ def _stored_path(text: str, recorded_cwd: Path) -> Path:
             here = here.resolve().parent
         else:
             here = here.parent
-    return here.resolve()
+    return here
 
 
 def cell_spellings(argv: list[str], cell: Path, recorded_cwd: Path) -> list[str]:
@@ -88,7 +88,7 @@ def cell_spellings(argv: list[str], cell: Path, recorded_cwd: Path) -> list[str]
             if prefix in ("", ".", "/"):
                 continue
             try:
-                resolved = _stored_path(prefix, recorded_cwd)
+                resolved = _stored_path(prefix, recorded_cwd).resolve()
             except (OSError, RuntimeError):
                 continue
             if resolved == cell:
@@ -138,12 +138,16 @@ def replay_command(argv: list[str], recorded_cwd: Path, output: Path) -> list[st
     """Rewrite the stored command so that it writes below output.
 
     A word that names the target of a linked directory names the cell too.
-    A shortcut link that names this band is written as the band first, so
-    the cell rewrite does not leave the recorded file in place.
+    A shortcut link to the band or the saddle is written as that directory
+    first, because a band command stores paths in both.
     """
-    spellings = cell_spellings(argv, recorded_cwd.resolve(), recorded_cwd)
-    argv = [replace_cell(word, spellings, str(recorded_cwd), recorded_cwd) for word in argv]
-    spellings = cell_spellings(argv, recorded_cwd.parent, recorded_cwd)
+    cell = recorded_cwd.parent
+    # Both names can lead to one directory. The name where the command ran wins.
+    stages = {path.resolve(): path for path in (cell / "band", cell / "saddle", recorded_cwd)}
+    for target, stage in stages.items():
+        spellings = cell_spellings(argv, target, recorded_cwd)
+        argv = [replace_cell(word, spellings, str(stage), recorded_cwd) for word in argv]
+    spellings = cell_spellings(argv, cell, recorded_cwd)
     return [replace_cell(word, spellings, str(output), recorded_cwd) for word in argv]
 
 

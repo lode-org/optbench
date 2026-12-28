@@ -491,3 +491,38 @@ def test_a_shortcut_stored_in_the_command_is_not_written(tmp_path: Path, referen
     assert command[command.index("--reactant") + 1] == str(fresh / "band" / "band.con")
     assert f"--product={fresh / 'product.con'}" in command
     assert command[command.index("--side") + 1] == str(sibling)
+
+
+@pytest.mark.parametrize(
+    ("stored", "landed"),
+    [
+        ("../../../../hcn/out.con", "band/out.con"),
+        ("{root}/final/out.con", "saddle/out.con"),
+        ("{root}/tight/out.con", "saddle/out.con"),
+        ("../band/../saddle/out.con", "saddle/out.con"),
+        ("../band/../out.con", "out.con"),
+    ],
+)
+def test_a_stored_link_into_the_cell_is_not_written(tmp_path: Path, stored: str, landed: str):
+    """A link to the band, the saddle or a file of the cell keeps the record."""
+    tmp_path = tmp_path.resolve()
+    cell = tmp_path / "campaign" / "baker" / "01_hcn"
+    band = cell / "band"
+    band.mkdir(parents=True)
+    tight = tmp_path / "tight"
+    tight.mkdir()
+    (cell / "saddle").symlink_to(tight)
+    (cell / "out.con").symlink_to(tmp_path / "kept.con")
+    (tmp_path / "hcn").symlink_to(band)
+    (tmp_path / "final").symlink_to(cell / "saddle")
+    records = [band / "out.con", tight / "out.con", tmp_path / "kept.con"]
+    for record in records:
+        record.write_text("recorded\n", encoding="utf-8")
+    program, debugger = _tools(tmp_path)
+    command = [str(program), "--reactant", stored.format(root=tmp_path)]
+    (band / "gprn.argv.json").write_text(json.dumps(command), encoding="utf-8")
+    fresh = tmp_path / "fresh"
+    done = _run(tmp_path, str(band / "gprn.argv.json"), str(fresh), debugger)
+    assert done.returncode == 0, done.stderr
+    assert [record.read_text(encoding="utf-8") for record in records] == ["recorded\n"] * 3
+    assert (fresh / landed).read_text(encoding="utf-8") == "wrote"
