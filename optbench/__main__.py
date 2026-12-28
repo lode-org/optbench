@@ -57,6 +57,22 @@ def templates(root: Path = Path(".")) -> None:
         print(template["id"])
 
 
+def _summary_line(summary: dict) -> str:
+    """The mean over accepted starts, then the calls every start spent.
+
+    A campaign without an accepted start has no such mean. Its calls are
+    still shown.
+    """
+    mean = summary.get("force_calls")
+    parts = [summary["problem"], summary["template"]]
+    parts.append(f"force_calls={'none-accepted' if mean is None else mean}")
+    if summary.get("force_calls_spent") is not None:
+        parts.append(f"force_calls_spent={summary['force_calls_spent']}")
+    parts.append(f"nfailed={summary['nfailed']}")
+    parts.append(f"starts={summary['starts']}")
+    return " ".join(str(part) for part in parts)
+
+
 @app.command
 def run(
     problem: str,
@@ -130,12 +146,7 @@ def run(
             seed=seed,
             cell=cell,
         )
-    calls = summary.get("force_calls")
-    print(
-        f"{summary['problem']} {summary['template']} "
-        f"force_calls={calls} nfailed={summary['nfailed']} "
-        f"starts={summary['starts']}"
-    )
+    print(_summary_line(summary))
 
 
 @app.command(name="eon-job")

@@ -285,6 +285,7 @@ def _dat(records: list[dict], template: dict, *, images: int | None, comment: st
             per_image = [count / images for count in calls]
             lines.append(f"force_calls_per_image {_number(round(statistics.fmean(per_image)))}")
             lines.append("call_unit total")
+    lines.append(f"force_calls_spent {sum(int(row['force_calls']) for row in records)}")
     lines.append(f"successes {len(calls)}")
     lines.append(f"nfailed {len(records) - len(calls)}")
     lines.append(f"n {len(records)}")
@@ -346,6 +347,7 @@ def write_campaign(
         settings["cap"],
     )
     successes = [int(row["force_calls"]) for row in stamped if row["success"]]
+    spent = sum(int(row["force_calls"]) for row in stamped)
     success_only = {
         "successes": len(successes),
         "nfailed": len(stamped) - len(successes),
@@ -370,6 +372,7 @@ def write_campaign(
         ),
         "score": score,
         "success_mean": success_only,
+        "force_calls_spent": spent,
     }
     output.with_suffix(".v2.json").write_text(
         json.dumps(document, indent=2, sort_keys=True) + "\n",
@@ -379,6 +382,7 @@ def write_campaign(
         "problem": problem["id"],
         "template": template["id"],
         "force_calls": success_only.get("force_calls"),
+        "force_calls_spent": spent,
         "nfailed": success_only["nfailed"],
         "starts": success_only["n"],
         "successes": success_only["successes"],

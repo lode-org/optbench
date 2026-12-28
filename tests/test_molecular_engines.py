@@ -188,6 +188,54 @@ def test_optbench_run_dispatches_one_molecular_cell(monkeypatch, tmp_path: Path)
     assert score["schema"] == "optbench.score/v2"
 
 
+def test_rejected_starts_keep_their_calls_in_the_summary(monkeypatch, tmp_path: Path):
+    calls = {1: 40, 2: 62, 3: 50, 4: 7, 5: 11, 6: 13}
+
+    def fake_cell(job):
+        seed = job["seed"]
+        row = campaign.crash_record(job["name"], job["reaction"], seed, calls[seed], 1.0, "stub")
+        if seed in (1, 3):
+            row.update(success=True, converged=True, failure=None, reasons=[])
+        return row
+
+    monkeypatch.setattr(campaign, "run_cell", fake_cell)
+    monkeypatch.setattr("optbench.engines.molecular.availability.reason", lambda arm: None)
+    monkeypatch.setattr(campaign, "uma_package", lambda reaction: tmp_path / "m.pt2")
+    output = tmp_path / "benchmark.dat"
+    summary = run(
+        ROOT,
+        PROBLEMS[0],
+        "sella/molecular-sella-baker-chan",
+        output=output,
+        workers=1,
+        work=tmp_path / "work",
+        reaction="01_hcn",
+    )
+    assert summary["force_calls"] == 45
+    assert summary["force_calls_spent"] == sum(calls.values()) == 183
+    assert summary["nfailed"] == 4
+    fields = dict(
+        line.split(" ", 1)
+        for line in output.read_text(encoding="utf-8").splitlines()
+        if not line.startswith("#")
+    )
+    assert fields["force_calls"] == "45"
+    assert fields["force_calls_spent"] == "183"
+    document = json.loads(output.with_suffix(".v2.json").read_text(encoding="utf-8"))
+    assert document["force_calls_spent"] == 183
+
+
+def test_the_printed_summary_names_the_calls_of_rejected_starts():
+    from optbench.__main__ import _summary_line
+
+    row = {"problem": "p", "template": "t", "nfailed": 1, "starts": 1, "force_calls_spent": 62}
+    assert _summary_line({**row, "force_calls": None}) == (
+        "p t force_calls=none-accepted force_calls_spent=62 nfailed=1 starts=1"
+    )
+    accepted = {**row, "nfailed": 0, "force_calls": 62}
+    assert _summary_line(accepted) == "p t force_calls=62 force_calls_spent=62 nfailed=0 starts=1"
+
+
 def test_child_env_keeps_an_existing_pythonpath(monkeypatch, tmp_path: Path):
     monkeypatch.setenv("PYTHONPATH", "/already")
     env = campaign.child_env(tmp_path)
