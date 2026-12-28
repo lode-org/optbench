@@ -96,6 +96,7 @@ def replace_cell(text: str, spellings: list[str], output: str, recorded_cwd: Pat
 
     The replay runs in the fresh band. A relative path that leaves the cell
     becomes the absolute path it named from the recorded band.
+    A parent step that stays inside the cell is collapsed first.
     """
     if not isinstance(text, str):
         return text
@@ -111,8 +112,10 @@ def replace_cell(text: str, spellings: list[str], output: str, recorded_cwd: Pat
         if text.startswith(prefix):
             rest = text[len(prefix):].lstrip("/")
             # A leading ".." leaves the cell, as in ../../01_hcn_extra.
-            if os.path.normpath(rest).split("/")[0] != "..":
-                return lead + output + "/" + rest
+            # A step that stays inside is collapsed, as in band/obs/../out.con.
+            normalized = os.path.normpath(rest) if rest else rest
+            if normalized.split("/")[0] != "..":
+                return lead + output + "/" + normalized
             if not Path(body).is_absolute():
                 return lead + str(_stored_path(os.path.join(body, rest), recorded_cwd))
     return text

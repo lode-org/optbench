@@ -332,3 +332,23 @@ def test_a_linked_band_directory_lands_in_the_fresh_cell(tmp_path: Path):
     assert reactant.read_text(encoding="utf-8") == "reactant\n"
     assert (fresh / "reactant.con").read_text(encoding="utf-8") == "wrote"
     assert not (tmp_path / "elsewhere" / "reactant.con").exists()
+
+
+def test_a_parent_step_inside_the_band_lands_in_the_fresh_cell(tmp_path: Path):
+    """01_hcn/band/<dir>/../band.con names the file in the fresh band."""
+    tmp_path = tmp_path.resolve()
+    cell = tmp_path / "campaign" / "baker" / "01_hcn"
+    band = cell / "band"
+    (band / "extra").mkdir(parents=True)
+    program, debugger = _tools(tmp_path)
+    stored_path = str(band / "extra" / ".." / "band.con")
+    assert stored_path.endswith("01_hcn/band/extra/../band.con")
+    stored = [str(program), "--reactant", stored_path]
+    (band / "gprn.argv.json").write_text(json.dumps(stored), encoding="utf-8")
+    fresh = tmp_path / "fresh"
+    done = _run(tmp_path, str(band / "gprn.argv.json"), str(fresh), debugger)
+    assert done.returncode == 0, done.stderr
+    assert (fresh / "band" / "band.con").read_text(encoding="utf-8") == "wrote"
+    assert not (band / "band.con").exists()
+    command = json.loads((fresh / "inputs.json").read_text(encoding="utf-8"))["command"]
+    assert command[command.index("--reactant") + 1] == str(fresh / "band" / "band.con")
