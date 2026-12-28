@@ -320,10 +320,23 @@ def test_a_linked_band_directory_lands_in_the_fresh_cell(tmp_path: Path):
     reactant = cell / "reactant.con"
     reactant.write_text("reactant\n", encoding="utf-8")
     program, debugger = _tools(tmp_path)
+    program.write_text(
+        "#!/usr/bin/env python3\n"
+        "import sys\n"
+        "args = sys.argv\n"
+        "for flag in ('--reactant', '--output'):\n"
+        "    if flag not in args:\n"
+        "        continue\n"
+        "    destination = args[args.index(flag) + 1]\n"
+        "    open(destination, 'w', encoding='utf-8').write('wrote')\n",
+        encoding="utf-8",
+    )
     stored = [
         str(program),
         "--reactant",
         "../reactant.con",
+        "--output",
+        str(band / "band.con"),
     ]
     (band / "gprn.argv.json").write_text(json.dumps(stored), encoding="utf-8")
     fresh = tmp_path / "fresh"
@@ -331,7 +344,11 @@ def test_a_linked_band_directory_lands_in_the_fresh_cell(tmp_path: Path):
     assert done.returncode == 0, done.stderr
     assert reactant.read_text(encoding="utf-8") == "reactant\n"
     assert (fresh / "reactant.con").read_text(encoding="utf-8") == "wrote"
-    assert not (tmp_path / "elsewhere" / "reactant.con").exists()
+    assert (fresh / "band" / "band.con").read_text(encoding="utf-8") == "wrote"
+    assert not (target / "band.con").exists()
+    command = json.loads((fresh / "inputs.json").read_text(encoding="utf-8"))["command"]
+    assert command[command.index("--reactant") + 1] == str(fresh / "reactant.con")
+    assert command[command.index("--output") + 1] == str(fresh / "band" / "band.con")
 
 
 def test_a_parent_step_inside_the_band_lands_in_the_fresh_cell(tmp_path: Path):
