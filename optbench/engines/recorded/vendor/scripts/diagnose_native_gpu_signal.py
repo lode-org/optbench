@@ -57,9 +57,9 @@ def recorded_band(argv: list[str], reference: Path) -> Path:
     """Return the band or saddle directory of the cell where the command ran.
 
     That directory can be a link, and so can the way to it, so several places can hold it.
-    The cell holds both stages.
     The case record that the native runner stored comes first.
     That record names the set and the label of the case.
+    Then comes a cell that holds both stages.
     The links alone do not tell a cell from a scratch target or an outside shortcut.
     Otherwise the files in the command decide.
     The command names a file beside the stages, a real file before a name.
@@ -152,7 +152,7 @@ def recorded_band(argv: list[str], reference: Path) -> Path:
     named = [place for body in bodies if os.path.isabs(body) for place in holding(Path(body))]
     order = [place for place in spelled if place in named] + spelled + named
     on_way = {place.parent for place in spelled}
-    for holds in (complete, placed, with_result):
+    for holds in (placed, with_result, complete):
         order = [place for place in order if holds(place.parent)] or order
     cells = {place.parent for place in order}
     return max(dict.fromkeys(order), key=rank, default=reference.resolve().parent)

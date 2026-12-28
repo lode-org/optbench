@@ -32,6 +32,7 @@ exec "$@"
 # Each case gives the links, and for each stored word the file it has to write.
 # Words and links are relative to the test directory, except words that start with "..".
 # A link without a target is a plain file there, and a word without one stays where it is.
+# A link to a JSON object is a file that holds it.
 CASES = {
     "file link beside a shortcut reference": (
         {**KEEP, "saddle.con": f"{CELL}/saddle/out.con"},
@@ -273,13 +274,65 @@ CASES = {
     "plain result beside a target in a set folder": (
         {f"{CELL}/band": "scratch/baker/01_hcn/band",
          f"{CELL}/saddle": "scratch/baker/01_hcn/saddle",
-         "scratch/baker/01_hcn/result.json": None},
+         "scratch/baker/01_hcn/result.json": {"returncode": 0}},
         {"scratch/baker/01_hcn/new.con": None, f"{CELL}/reactant.con": "reactant.con"},
         "scratch/baker/01_hcn/band", "build"),
+    "result with a case name beside a target in a set folder": (
+        {f"{CELL}/band": "scratch/baker/01_hcn/band",
+         f"{CELL}/saddle": "scratch/baker/01_hcn/saddle",
+         "scratch/baker/01_hcn/result.json": {"case": "01_hcn", "returncode": 86}},
+        {"scratch/baker/01_hcn/new.con": None, f"{CELL}/reactant.con": "reactant.con"},
+        "scratch/baker/01_hcn/band", "build"),
+    "missing name beside the cell and a note beside a shortcut in a set folder": (
+        {"x/baker/keep/band": f"{CELL}/band", "x/baker/keep/saddle": f"{CELL}/saddle",
+         "x/baker/keep/note.con": None},
+        {"x/baker/keep/note.con": None, f"{CELL}/new.con": "new.con"},
+        f"{CELL}/band", "build"),
+    "link to the record and a note beside a shortcut in a set folder": (
+        {"x/baker/keep/band": f"{CELL}/band", "x/baker/keep/saddle": f"{CELL}/saddle",
+         "x/baker/keep/result.json": f"{CELL}/result.json", "x/baker/keep/note.con": None},
+        {"x/baker/keep/note.con": None, f"{CELL}/band/out.con": "band/out.con"},
+        f"{CELL}/band", "build"),
+    "cell without a saddle and a target in a set folder": (
+        {f"{CELL}/band": "scratch/baker/01_hcn/band",
+         "scratch/baker/01_hcn/saddle/old.con": None},
+        {"scratch/baker/01_hcn/new.con": None, f"{CELL}/reactant.con": "reactant.con"},
+        "scratch/baker/01_hcn/band", "build"),
+    "copy of the record beside the target": (
+        {**LINKED, "scratch/result.json": {"case": {"set": "baker", "label": "01_hcn"}}},
+        {"scratch/new.con": None, f"{CELL}/reactant.con": "reactant.con"},
+        "scratch/band", "build"),
+    "missing parent step and an unnamed file beside the target": (
+        {**LINKED, "scratch/other.con": None},
+        {"../new.con": "new.con", f"{CELL}/reactant.con": "reactant.con"},
+        "scratch/band", "build"),
+    "saddle file and an unnamed file beside a linked band": (
+        {f"{CELL}/band": "scratch/band", "scratch/other.con": None},
+        {f"{CELL}/saddle/out.con": "saddle/out.con"}, "scratch/band", "build"),
 }
 # These cells hold no reactant.
 BARE = ("missing name beside a product and a note beside a shortcut",
         "missing name in a cell without a file and a note beside a shortcut")
+# This cell holds no saddle.
+ONE_STAGE = ("cell without a saddle and a target in a set folder",)
+# The scratch target or the shortcut lies in a folder with the name of a set.
+IN_A_SET = tuple(name for name in CASES if name.endswith("in a set folder"))
+# The command alone does not tell these cells.
+RECORD_ONLY = (
+    "link beside the target to the reactant and the reactant",
+    "missing name on the target beside an unnamed file",
+    "stage file and a missing name beside an unnamed file",
+    "target stage file and a missing name beside an unnamed file",
+    "saddle file and a missing name beside an unnamed file",
+    "missing name on the target beside a reactant",
+    "missing name on the target beside a result",
+    "missing name on a target in a set and the result in the cell",
+    "missing name in a cell without a file and a note beside a shortcut",
+    "link beside a shortcut to the reactant and a note there",
+    "link to the reactant beside a second shortcut",
+    "copy of the record beside the target",
+    "link to the record and a note beside a shortcut in a set folder",
+    *(name for name in IN_A_SET if "target" in name))
 
 
 def _case_record(folder: Path, cell: str) -> None:
@@ -296,35 +349,35 @@ def _script(path: Path, text: str) -> Path:
     return path
 
 
-@pytest.mark.parametrize("name", CASES)
-def test_a_link_to_the_record_writes_the_fresh_cell(tmp_path: Path, name: str) -> None:
-    """The replay writes each file below its own output and leaves the record."""
-    root = tmp_path.resolve()
-    links, words, reference, build = CASES[name]
-    for stage in ("band", "saddle"):
-        if f"{CELL}/{stage}" not in links:
-            (root / CELL / stage).mkdir(parents=True)
+def _replay(root: Path, name: str, cell: str = CELL, stored: str | None = CELL) -> None:
+    """Replay one layout in this cell, then check the record and each file it writes."""
+    links, words, reference, build = json.loads(json.dumps(CASES[name]).replace(CELL, cell))
+    stages = ("band",) if name in ONE_STAGE else ("band", "saddle")
+    for stage in stages:
+        if f"{cell}/{stage}" not in links:
+            (root / cell / stage).mkdir(parents=True)
     for link, target in links.items():
         (root / link).parent.mkdir(parents=True, exist_ok=True)
-        if target is None:
-            (root / link).write_text("input", encoding="utf-8")
+        if not isinstance(target, str):
+            (root / link).write_text(json.dumps(target) if target else "input", encoding="utf-8")
             continue
-        if not target.endswith(".con"):
+        if not target.endswith((".con", ".json")):
             (root / target).mkdir(parents=True, exist_ok=True)
         (root / link).symlink_to(root / target)
-    (root / CELL / "band/images/sub").mkdir(parents=True, exist_ok=True)
-    records = [root / CELL / path for path in (
-        "band/out.con", "band/images/out.con", "saddle/out.con", "reactant.con")]
+    (root / cell / "band/images/sub").mkdir(parents=True, exist_ok=True)
+    records = [root / cell / path for path in (
+        "band/images/out.con", *(f"{stage}/out.con" for stage in stages), "reactant.con")]
     if name in BARE:
         records.pop()
     for record in records:
         record.write_text("recorded", encoding="utf-8")
-    _case_record(root / CELL, CELL)
+    if stored:
+        _case_record(root / cell, stored)
     program = _script(root / build / "gprn", PROGRAM)
-    stored = [str(program), "--mlflow-store", "mlruns", "--mlflow-experiment", "board"]
+    argv = [str(program), "--mlflow-store", "mlruns", "--mlflow-experiment", "board"]
     for word in words:
-        stored += ["--write", word if word.startswith("..") else f"{root}/{word}"]
-    (root / CELL / "band/gprn.argv.json").write_text(json.dumps(stored), encoding="utf-8")
+        argv += ["--write", word if word.startswith("..") else f"{root}/{word}"]
+    (root / cell / "band/gprn.argv.json").write_text(json.dumps(argv), encoding="utf-8")
     fresh = root / "fresh"
     command = [str(SCRIPT), "--argv", str(root / reference / "gprn.argv.json"),
                "--output", str(fresh), "--debugger", str(_script(root / "debugger", DEBUGGER))]
@@ -337,35 +390,24 @@ def test_a_link_to_the_record_writes_the_fresh_cell(tmp_path: Path, name: str) -
         assert path.read_text(encoding="utf-8") == "wrote"
 
 
+@pytest.mark.parametrize("name", CASES)
+def test_a_link_to_the_record_writes_the_fresh_cell(tmp_path: Path, name: str) -> None:
+    """The replay writes each file below its own output and leaves the record."""
+    _replay(tmp_path.resolve(), name)
+
+
+@pytest.mark.parametrize("name", IN_A_SET)
 @pytest.mark.parametrize("cell,stored", [
     ("campaign/heptamer/min01", "campaign/heptamer/min01"),
     ("moved/01_hcn", "campaign/baker/01_hcn"),
 ])
-def test_a_case_record_keeps_a_cell_outside_baker(tmp_path: Path, cell: str, stored: str) -> None:
-    """A case record keeps the recorded cell when the scratch target sits in a baker folder."""
-    root = tmp_path.resolve()
-    target = "scratch/baker/01_hcn"
-    (root / target / "band").mkdir(parents=True)
-    (root / target / "saddle").mkdir(parents=True)
-    (root / target / "other.con").write_text("input", encoding="utf-8")
-    (root / cell).mkdir(parents=True)
-    (root / cell / "band").symlink_to(root / target / "band")
-    (root / cell / "saddle").symlink_to(root / target / "saddle")
-    records = [root / cell / path for path in ("band/out.con", "saddle/out.con", "reactant.con")]
-    for record in records:
-        record.write_text("recorded", encoding="utf-8")
-    _case_record(root / cell, stored)
-    program = _script(root / "build" / "gprn", PROGRAM)
-    command_words = [str(program), "--mlflow-store", "mlruns", "--mlflow-experiment", "board",
-                     "--write", str(root / target / "new.con"),
-                     "--write", str(root / cell / "reactant.con")]
-    (root / cell / "band/gprn.argv.json").write_text(json.dumps(command_words), encoding="utf-8")
-    fresh = root / "fresh"
-    command = [str(SCRIPT), "--argv", str(root / target / "band/gprn.argv.json"),
-               "--output", str(fresh), "--debugger", str(_script(root / "debugger", DEBUGGER))]
-    done = subprocess.run([sys.executable, "-I", *command], cwd=root, capture_output=True,
-                          text=True, check=False)
-    assert done.returncode == 0, done.stderr
-    assert [record.read_text(encoding="utf-8") for record in records] == ["recorded"] * 3
-    assert (fresh / "reactant.con").read_text(encoding="utf-8") == "wrote"
-    assert (root / target / "new.con").read_text(encoding="utf-8") == "wrote"
+def test_a_case_record_keeps_a_cell_outside_baker(
+        tmp_path: Path, cell: str, stored: str, name: str) -> None:
+    """A case record keeps the recorded cell when a neighbour sits in a baker folder."""
+    _replay(tmp_path.resolve(), name, cell, stored)
+
+
+@pytest.mark.parametrize("name", [name for name in CASES if name not in RECORD_ONLY])
+def test_the_command_tells_a_cell_without_a_case_record(tmp_path: Path, name: str) -> None:
+    """The files in the command find the cell when no case record is there."""
+    _replay(tmp_path.resolve(), name, stored=None)
