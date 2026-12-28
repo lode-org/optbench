@@ -14,6 +14,7 @@ SCRIPT = ROOT / "optbench/engines/recorded/vendor/scripts/diagnose_native_gpu_si
 CELL = "campaign/baker/01_hcn"
 KEEP = {"keep/band": f"{CELL}/band"}
 LINKED = {f"{CELL}/band": "scratch/band", f"{CELL}/saddle": "scratch/saddle"}
+SHORTCUT = {"keep/band": f"{CELL}/band", "keep/saddle": f"{CELL}/saddle"}
 PROGRAM = """#!/usr/bin/env python3
 import sys
 from pathlib import Path
@@ -191,11 +192,82 @@ CASES = {
          "b.con": f"{CELL}/reactant.con"},
         {"b.con": "reactant.con", f"{CELL}/band/out.con": "band/out.con"},
         f"{CELL}/band", "build"),
+    "link beside the target to the reactant and the reactant": (
+        {**LINKED, "scratch/a.con": f"{CELL}/reactant.con"},
+        {"scratch/a.con": "reactant.con", f"{CELL}/reactant.con": "reactant.con"},
+        "scratch/band", "build"),
     "link beside the target to the reactant and the plain reference": (
         {**LINKED, "scratch/a.con": f"{CELL}/reactant.con"},
         {"scratch/a.con": "reactant.con", f"{CELL}/reactant.con": "reactant.con"},
         f"{CELL}/band", "build"),
+    "missing name beside an empty target": (
+        LINKED, {"scratch/new.con": None, f"{CELL}/reactant.con": "reactant.con"},
+        "scratch/band", "build"),
+    "missing name on the target beside an unnamed file": (
+        {**LINKED, "scratch/other.con": None},
+        {"scratch/new.con": None, f"{CELL}/reactant.con": "reactant.con"},
+        "scratch/band", "build"),
+    "stage file and a missing name beside an unnamed file": (
+        {**LINKED, "scratch/other.con": None},
+        {"scratch/new.con": None, f"{CELL}/band/out.con": "band/out.con",
+         f"{CELL}/reactant.con": "reactant.con"},
+        "scratch/band", "build"),
+    "target stage file and a missing name beside an unnamed file": (
+        {**LINKED, "scratch/other.con": None},
+        {"scratch/new.con": None, "scratch/band/out.con": "band/out.con",
+         f"{CELL}/reactant.con": "reactant.con"},
+        "scratch/band", "build"),
+    "saddle file and a missing name beside an unnamed file": (
+        {**LINKED, "scratch/other.con": None},
+        {"scratch/new.con": None, "scratch/saddle/out.con": "saddle/out.con",
+         f"{CELL}/reactant.con": "reactant.con"},
+        "scratch/band", "build"),
+    "missing name on the target beside a reactant": (
+        {**LINKED, "scratch/reactant.con": None},
+        {"scratch/new.con": None, f"{CELL}/reactant.con": "reactant.con"},
+        "scratch/band", "build"),
+    "missing name on the target beside a result": (
+        {**LINKED, "scratch/result.json": None},
+        {"scratch/new.con": None, f"{CELL}/reactant.con": "reactant.con"},
+        "scratch/band", "build"),
+    "missing name on a target in a set and the result in the cell": (
+        {f"{CELL}/band": "scratch/baker/01_hcn/band",
+         f"{CELL}/saddle": "scratch/baker/01_hcn/saddle",
+         "scratch/baker/01_hcn/other.con": None, f"{CELL}/result.json": None},
+        {"scratch/baker/01_hcn/new.con": None, f"{CELL}/reactant.con": "reactant.con"},
+        "scratch/baker/01_hcn/band", "build"),
+    "missing name beside the cell and a note beside a shortcut": (
+        {**SHORTCUT, "keep/note.con": None},
+        {"keep/note.con": None, f"{CELL}/new.con": "new.con"},
+        f"{CELL}/band", "build"),
+    "missing name beside a linked cell and a note beside a shortcut": (
+        {**LINKED, **SHORTCUT, "keep/note.con": None},
+        {"keep/note.con": None, f"{CELL}/new.con": "new.con"},
+        f"{CELL}/band", "build"),
+    "missing name beside a product and a note beside a shortcut": (
+        {**SHORTCUT, "keep/note.con": None, f"{CELL}/product.con": None},
+        {"keep/note.con": None, f"{CELL}/new.con": "new.con"},
+        f"{CELL}/band", "build"),
+    "missing name in a cell without a file and a note beside a shortcut": (
+        {**SHORTCUT, "keep/note.con": None},
+        {"keep/note.con": None, f"{CELL}/new.con": "new.con"},
+        f"{CELL}/band", "build"),
+    "missing name beside the cell and a reactant beside a shortcut": (
+        {**SHORTCUT, "keep/reactant.con": None},
+        {"keep/reactant.con": None, f"{CELL}/new.con": "new.con"},
+        f"{CELL}/band", "build"),
+    "link beside a shortcut to the reactant and a note there": (
+        {**SHORTCUT, "keep/note.con": None, "keep/a.con": f"{CELL}/reactant.con"},
+        {"keep/note.con": None, "keep/a.con": "reactant.con"},
+        f"{CELL}/band", "build"),
+    "link to the reactant beside a second shortcut": (
+        {f"{CELL}/band": "scratch/run", **SHORTCUT, "band": f"{CELL}/band",
+         "saddle": f"{CELL}/saddle", "b.con": f"{CELL}/reactant.con"},
+        {"b.con": "reactant.con"}, "keep/band", "build"),
 }
+# These cells hold no reactant.
+BARE = ("missing name beside a product and a note beside a shortcut",
+        "missing name in a cell without a file and a note beside a shortcut")
 
 
 def _script(path: Path, text: str) -> Path:
@@ -224,6 +296,8 @@ def test_a_link_to_the_record_writes_the_fresh_cell(tmp_path: Path, name: str) -
     (root / CELL / "band/images/sub").mkdir(parents=True, exist_ok=True)
     records = [root / CELL / path for path in (
         "band/out.con", "band/images/out.con", "saddle/out.con", "reactant.con")]
+    if name in BARE:
+        records.pop()
     for record in records:
         record.write_text("recorded", encoding="utf-8")
     program = _script(root / build / "gprn", PROGRAM)
@@ -237,7 +311,7 @@ def test_a_link_to_the_record_writes_the_fresh_cell(tmp_path: Path, name: str) -
     done = subprocess.run([sys.executable, "-I", *command], cwd=root, capture_output=True,
                           text=True, check=False)
     assert done.returncode == 0, done.stderr
-    assert [record.read_text(encoding="utf-8") for record in records] == ["recorded"] * 4
+    assert [record.read_text(encoding="utf-8") for record in records] == ["recorded"] * len(records)
     for word, landed in words.items():
         path = fresh / landed if landed else root / word
         assert path.read_text(encoding="utf-8") == "wrote"

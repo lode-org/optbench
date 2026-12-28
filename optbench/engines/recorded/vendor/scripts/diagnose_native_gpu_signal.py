@@ -58,9 +58,13 @@ def recorded_band(argv: list[str], reference: Path) -> Path:
 
     That directory can be a link, and so can the way to it, so several places can hold it.
     The cell holds both stages.
+    The folder of a case comes first, and then the place of its result.
+    The links alone do not tell a cell from a scratch target or an outside shortcut.
+    Otherwise the files in the command decide.
     The command names a file beside the stages, a real file before a name.
     A link to a file counts where the command names it.
     Such a place on the way of the reference comes before one that only the command names.
+    A name that is not there does that only beside a file or a linked stage.
     The folders in the command come next, then what else exists, then files of its own.
     A path with a parent step counts only when it opens a real file.
     A shortcut to a whole cell comes last, and otherwise the reference decides.
@@ -82,6 +86,13 @@ def recorded_band(argv: list[str], reference: Path) -> Path:
 
     def complete(cell: Path) -> bool:
         return all(os.path.exists(cell / stage) for stage in stages)
+
+    def of_a_set(cell: Path) -> bool:
+        """Tell whether run_native_case.py wrote the cell, <campaign>/<set>/<label>."""
+        return any(path.parent.name in ("baker", "birkholz") for path in (cell, cell.resolve()))
+
+    def with_result(cell: Path) -> bool:
+        return (cell / "result.json").is_file()
 
     def beside(files: list[Path], cell: Path) -> tuple[int, int]:
         """Score a file that a word names beside the stages, alone and with where a link leads.
@@ -110,8 +121,8 @@ def recorded_band(argv: list[str], reference: Path) -> Path:
         alone, score = map(max, zip((0, 0), *(beside(files, cell) for files in counted)))
         own = any(path.is_file() and not path.is_symlink() and path.name not in skipped
                   for path in cell.iterdir())
-        return (complete(cell),
-                alone if cell in on_way else 0, score,
+        linked = any(os.path.islink(cell / stage) for stage in stages)
+        return (alone if cell in on_way and (alone > 1 or own or linked) else 0, score,
                 sum(os.path.isdir(files[-1].parent) for files in counted),
                 sum(os.path.exists(files[-1]) for files in counted),
                 own, not cell.is_symlink())
@@ -120,8 +131,9 @@ def recorded_band(argv: list[str], reference: Path) -> Path:
     named = [place for body in bodies if os.path.isabs(body) for place in holding(Path(body))]
     order = [place for place in spelled if place in named] + spelled + named
     on_way = {place.parent for place in spelled}
+    for holds in (complete, of_a_set, with_result):
+        order = [place for place in order if holds(place.parent)] or order
     cells = {place.parent for place in order}
-    cells = set(filter(complete, cells)) or cells
     return max(dict.fromkeys(order), key=rank, default=reference.resolve().parent)
 
 
