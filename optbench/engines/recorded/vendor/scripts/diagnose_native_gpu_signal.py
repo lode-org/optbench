@@ -59,15 +59,16 @@ def recorded_band(argv: list[str], reference: Path) -> Path:
     That directory can be a link, and so can the way to it, so several places can hold it.
     The case record that the native runner stored comes first.
     That record names the set and the label of the case.
-    A folder that still has the label comes before a record that names another directory.
-    A missing stage does not drop a cell that holds a case record.
+    A cell in <set>/<label> comes before another cell that holds a case record.
+    A cell that holds a case record stays when a stage is gone.
     Then comes a cell that holds both stages.
     The links alone do not tell a cell from a scratch target or an outside shortcut.
     Otherwise the files in the command decide.
     The command names a file beside the stages, a real file before a name.
     A link to a file counts where the command names it.
     Such a place on the way of the reference comes before one that only the command names.
-    A file beside a folder that the case record names still counts off that way.
+    Between cells with a case record that way does not count, and the label breaks a tie.
+    There a file in a stage that only one of them holds counts like a file beside it.
     A name that is not there does that only beside a file or a linked stage.
     The folders in the command come next, then what else exists, then files of its own.
     A path with a parent step counts only when it opens a real file.
@@ -116,7 +117,7 @@ def recorded_band(argv: list[str], reference: Path) -> Path:
                    for path in (cell, cell.resolve()))
 
     def carries_label(cell: Path) -> bool:
-        """Tell whether this folder still has the label stored in its case record."""
+        """Tell whether the folder name, or the resolved name, is the stored label."""
         case = case_record(cell)
         if case is None or not case["label"]:
             return False
@@ -143,6 +144,13 @@ def recorded_band(argv: list[str], reference: Path) -> Path:
         score = 3 + joins - bool(others - on_way)
         return score, score
 
+    def in_own_stage(files: list[Path], cell: Path) -> bool:
+        """Tell whether a word opens a file in a stage that no other place leads to."""
+        shared = {os.path.realpath(other / stage) for other in cells - {cell} for stage in stages}
+        return files[-1].is_file() and any(
+            path.is_relative_to(cell / stage) for path in files for stage in stages
+            if os.path.realpath(cell / stage) not in shared)
+
     def rank(place: Path) -> tuple[int, ...]:
         """Return what speaks for a place, the strongest point first."""
         cell = place.parent
@@ -153,9 +161,12 @@ def recorded_band(argv: list[str], reference: Path) -> Path:
         own = any(path.is_file() and not path.is_symlink() and path.name not in skipped
                   for path in cell.iterdir())
         linked = any(os.path.islink(cell / stage) for stage in stages)
-        # A file beside a case folder still counts when the reference is the other case.
-        counted_place = cell in on_way or placed(cell)
-        return (alone if counted_place and (alone > 1 or own or linked) else 0, score,
+        counted_place = cell in on_way or with_result(cell)
+        near = alone if counted_place and (alone > 1 or own or linked) else 0
+        if with_result(cell) and any(in_own_stage(files, cell) for files in counted):
+            near = max(near, 2)
+        # A renamed cell lost its label, so a file or a name comes before the label.
+        return (min(near, 2), carries_label(cell), near, score,
                 sum(os.path.isdir(files[-1].parent) for files in counted),
                 sum(os.path.exists(files[-1]) for files in counted),
                 own, not cell.is_symlink())
@@ -164,10 +175,12 @@ def recorded_band(argv: list[str], reference: Path) -> Path:
     named = [place for body in bodies if os.path.isabs(body) for place in holding(Path(body))]
     order = [place for place in spelled if place in named] + spelled + named
     on_way = {place.parent for place in spelled}
-    for holds in (placed, carries_label, with_result):
+    for holds in (placed, with_result):
         order = [place for place in order if holds(place.parent)] or order
-    # A missing stage must not drop a cell the case record already named.
-    if not any(with_result(place.parent) for place in order):
+    if any(with_result(place.parent) for place in order):
+        # The reference can lead through the stages of another case.
+        on_way = set()
+    else:
         order = [place for place in order if complete(place.parent)] or order
     cells = {place.parent for place in order}
     return max(dict.fromkeys(order), key=rank, default=reference.resolve().parent)

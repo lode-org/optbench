@@ -1,1 +1,1 @@
-The GPU trace keeps a moved cell whose folder still has its label and a placed cell that lost its saddle beside another recorded case, so the reactant of that cell stays.
+Between folders that hold a case record, the GPU trace takes the cell from the files that the command names, then from the folder label. A moved cell, a renamed cell and a cell that lost its saddle each keep their reactant.

@@ -15,6 +15,12 @@ CELL = "campaign/baker/01_hcn"
 KEEP = {"keep/band": f"{CELL}/band"}
 LINKED = {f"{CELL}/band": "scratch/band", f"{CELL}/saddle": "scratch/saddle"}
 SHORTCUT = {"keep/band": f"{CELL}/band", "keep/saddle": f"{CELL}/saddle"}
+OTHER = "scratch/heptamer/min01"
+# Another recorded case with links to the stages and the reactant of the cell.
+READS_THE_CELL = {
+    **{f"{OTHER}/{stage}": f"{CELL}/{stage}" for stage in ("band", "saddle")},
+    f"{OTHER}/link.con": f"{CELL}/reactant.con",
+    f"{OTHER}/result.json": {"case": {"set": "heptamer", "label": "min01"}}}
 PROGRAM = """#!/usr/bin/env python3
 import sys
 from pathlib import Path
@@ -327,6 +333,54 @@ CASES = {
          "scratch/baker/01_hcn/result.json": {"case": {"set": "baker", "label": "01_hcn"}}},
         {"scratch/baker/01_hcn/new.con": None, f"{CELL}/reactant.con": "reactant.con"},
         "scratch/baker/01_hcn/band", "build"),
+    "copy of the record and a named file beside the target": (
+        {**LINKED, "scratch/other.con": None,
+         "scratch/result.json": {"case": {"set": "baker", "label": "01_hcn"}}},
+        {"scratch/other.con": None, f"{CELL}/reactant.con": "reactant.con"},
+        "scratch/band", "build"),
+    "copy of the record in a label folder": (
+        {**{f"{CELL}/{stage}": f"scratch/01_hcn/{stage}" for stage in ("band", "saddle")},
+         "scratch/01_hcn/result.json": {"case": {"set": "baker", "label": "01_hcn"}}},
+        {"scratch/01_hcn/new.con": None, f"{CELL}/reactant.con": "reactant.con"},
+        f"{CELL}/band", "build"),
+    "another case in a label folder": (
+        {**{f"{CELL}/{stage}": f"scratch/min01/{stage}" for stage in ("band", "saddle")},
+         "scratch/min01/result.json": {"case": {"set": "heptamer", "label": "min01"}}},
+        {"scratch/min01/new.con": None, f"{CELL}/reactant.con": "reactant.con"},
+        "scratch/min01/band", "build"),
+    "named files in the cell and in a label folder": (
+        {**{f"{CELL}/{stage}": f"scratch/min01/{stage}" for stage in ("band", "saddle")},
+         "scratch/min01/other.con": None,
+         "scratch/min01/result.json": {"case": {"set": "heptamer", "label": "min01"}}},
+        {"scratch/min01/other.con": None, f"{CELL}/reactant.con": "reactant.con"},
+        "scratch/min01/band", "build"),
+    "saddle file of the cell and a named file beside the target": (
+        {f"{CELL}/band": "scratch/band", "scratch/other.con": None,
+         "scratch/result.json": {"case": {"set": "baker", "label": "01_hcn"}}},
+        {"scratch/other.con": None, f"{CELL}/saddle/out.con": "saddle/out.con"},
+        "scratch/band", "build"),
+    "missing name in the cell and a file of the linked band": (
+        {**LINKED, "scratch/result.json": {"case": {"set": "baker", "label": "01_hcn"}}},
+        {f"{CELL}/new.con": "new.con", f"{CELL}/band/out.con": "band/out.con"},
+        f"{CELL}/band", "build"),
+    "link into the target and a note beside a shortcut with a record": (
+        {**LINKED, **SHORTCUT, "keep/note.con": None,
+         f"{CELL}/reactant.con": "scratch/reactant.con",
+         "scratch/result.json": {"case": {"set": "baker", "label": "01_hcn"}},
+         "keep/result.json": {"case": {"set": "baker", "label": "01_hcn"}}},
+        {"keep/note.con": None, f"{CELL}/reactant.con": "reactant.con"},
+        f"{CELL}/band", "build"),
+    "missing name on the target and a band file": (
+        LINKED, {"scratch/new.con": None, f"{CELL}/band/out.con": "band/out.con"},
+        "scratch/band", "build"),
+    "link to the reactant beside another case": (
+        READS_THE_CELL,
+        {f"{OTHER}/link.con": "reactant.con", f"{CELL}/reactant.con": "reactant.con"},
+        f"{CELL}/band", "build"),
+    "link to the reactant on the band of another case": (
+        READS_THE_CELL,
+        {f"{OTHER}/link.con": "reactant.con", f"{CELL}/reactant.con": "reactant.con"},
+        f"{OTHER}/band", "build"),
 }
 # These cells hold no reactant.
 BARE = ("missing name beside a product and a note beside a shortcut",
@@ -355,6 +409,16 @@ RECORD_ONLY = (
     "recorded cell that lost its saddle beside another case",
     "cell without a saddle beside another recorded case",
     "recorded cell that lost its saddle on the band of another case",
+    "copy of the record and a named file beside the target",
+    "copy of the record in a label folder",
+    "another case in a label folder",
+    "named files in the cell and in a label folder",
+    "saddle file of the cell and a named file beside the target",
+    "missing name in the cell and a file of the linked band",
+    "link into the target and a note beside a shortcut with a record",
+    "missing name on the target and a band file",
+    "link to the reactant beside another case",
+    "link to the reactant on the band of another case",
     "link to the record and a note beside a shortcut in a set folder",
     *(name for name in IN_A_SET if "target" in name))
 
@@ -437,10 +501,18 @@ def test_the_command_tells_a_cell_without_a_case_record(tmp_path: Path, name: st
     _replay(tmp_path.resolve(), name, stored=None)
 
 
-def test_a_moved_cell_keeps_its_reactant_when_the_target_holds_the_record(tmp_path: Path) -> None:
-    """A result.json beside the link target does not take a moved cell."""
-    _replay(tmp_path.resolve(), "copy of the record beside the target",
-            "moved/01_hcn", "campaign/baker/01_hcn")
+@pytest.mark.parametrize("name", [
+    "copy of the record beside the target",
+    "copy of the record and a named file beside the target",
+    "another case in a label folder",
+    "saddle file of the cell and a named file beside the target",
+    "missing name in the cell and a file of the linked band",
+    "link into the target and a note beside a shortcut with a record",
+])
+def test_a_moved_cell_keeps_its_reactant_when_the_target_holds_the_record(
+        tmp_path: Path, name: str) -> None:
+    """Another case record outside its set folder does not take a moved cell."""
+    _replay(tmp_path.resolve(), name, "moved/01_hcn", "campaign/baker/01_hcn")
 
 
 @pytest.mark.parametrize("name", [
@@ -450,3 +522,14 @@ def test_a_moved_cell_keeps_its_reactant_when_the_target_holds_the_record(tmp_pa
 def test_a_cell_that_lost_its_saddle_keeps_its_reactant(tmp_path: Path, name: str) -> None:
     """Another recorded case that still has both stages does not take this cell."""
     _replay(tmp_path.resolve(), name, "campaign/heptamer/min01", "campaign/heptamer/min01")
+
+
+@pytest.mark.parametrize("name", [
+    "copy of the record in a label folder",
+    "another case in a label folder",
+    "missing name on the target and a band file",
+])
+def test_a_renamed_cell_with_its_case_record_stays_the_recorded_cell(
+        tmp_path: Path, name: str) -> None:
+    """The files in the command find a cell that lost its label, also beside a label folder."""
+    _replay(tmp_path.resolve(), name, "moved/old", "campaign/baker/01_hcn")
