@@ -53,6 +53,23 @@ def _files_named(trail: list[Path]) -> list[Path]:
     return [*(hop for hop in left if hop.is_symlink() and not hop.is_dir()), end]
 
 
+def _case_record(cell: Path) -> dict | None:
+    """Return the case that run_native_case.py stored in this cell."""
+    path = cell / "result.json"
+    if path.is_symlink() or not path.is_file():
+        return None
+    try:
+        record = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, ValueError):
+        return None
+    case = record.get("case") if isinstance(record, dict) else None
+    if not isinstance(case, dict):
+        return None
+    if not isinstance(case.get("set"), str) or not isinstance(case.get("label"), str):
+        return None
+    return case
+
+
 def recorded_band(argv: list[str], reference: Path) -> Path:
     """Return the band or saddle directory of the cell where the command ran.
 
@@ -93,25 +110,9 @@ def recorded_band(argv: list[str], reference: Path) -> Path:
     def complete(cell: Path) -> bool:
         return all(os.path.exists(cell / stage) for stage in stages)
 
-    def case_record(cell: Path) -> dict | None:
-        """Return the case that run_native_case.py stored in this cell."""
-        path = cell / "result.json"
-        if path.is_symlink() or not path.is_file():
-            return None
-        try:
-            record = json.loads(path.read_text(encoding="utf-8"))
-        except (OSError, UnicodeError, ValueError):
-            return None
-        case = record.get("case") if isinstance(record, dict) else None
-        if not isinstance(case, dict):
-            return None
-        if not isinstance(case.get("set"), str) or not isinstance(case.get("label"), str):
-            return None
-        return case
-
     def placed(cell: Path) -> bool:
         """Tell whether the stored case names this folder, <campaign>/<set>/<label>."""
-        case = case_record(cell)
+        case = _case_record(cell)
         if case is None:
             return False
         return any(path.name == case["label"] and path.parent.name == case["set"]
@@ -119,13 +120,13 @@ def recorded_band(argv: list[str], reference: Path) -> Path:
 
     def carries_label(cell: Path) -> bool:
         """Tell whether the folder name, or the resolved name, is the stored label."""
-        case = case_record(cell)
+        case = _case_record(cell)
         if case is None or not case["label"]:
             return False
         return any(path.name == case["label"] for path in (cell, cell.resolve()))
 
     def with_result(cell: Path) -> bool:
-        return case_record(cell) is not None
+        return _case_record(cell) is not None
 
     def beside(files: list[Path], cell: Path) -> tuple[int, int]:
         """Score a file that a word names beside the stages, alone and with where a link leads.
@@ -301,13 +302,47 @@ def replace_cell(text: str, spellings: list[str], output: str, recorded_cwd: Pat
     return text
 
 
-def _leave_record(word: str, recorded_cwd: Path, output: Path) -> str:
+def _linked_folders(recorded_cwd: Path) -> list[tuple[Path, Path]]:
+    """Return each linked folder in the band and the saddle with the directory it leads to.
+
+    A folder below a linked folder can be a link too. Each such directory is read once.
+    A link that leads to the cell or a stage, or above one of them, is not such a folder.
+    Neither is a link into a stage of another cell with a case record.
+    The stage where the command ran comes first, and names come in their own order.
+    """
+    cell = recorded_cwd.parent
+    waiting = [recorded_cwd, cell / "band", cell / "saddle"]
+    homes = [path.resolve() for path in (cell, *waiting)]
+    read, found = set(), []
+    for top in waiting:
+        if top.resolve() in read:
+            continue
+        read.add(top.resolve())
+        for directory, names, _files in os.walk(top):
+            names[:] = [] if _case_record(Path(directory)) else sorted(names)
+            for link in filter(Path.is_symlink, [Path(directory) / name for name in names]):
+                target = link.resolve()
+                holders = [folder for hop in _hops(link) for folder in hop.parents
+                           if _case_record(folder)]
+                taken = [(folder / stage).resolve()
+                         for folder in holders for stage in ("band", "saddle")]
+                if not (any(home.is_relative_to(target) for home in homes)
+                        or any(map(target.is_relative_to, taken))):
+                    found.append((link, target))
+                    waiting.append(link)
+    return found
+
+
+def _leave_record(word: str, recorded_cwd: Path, output: Path,
+                  folders: list[tuple[Path, Path]]) -> str:
     """Move a path that opens a recorded file to the same place below output.
 
     A link to one recorded file, or to a directory inside the band, names no cell.
     The deepest recorded directory gives the place.
     A file below a linked folder in a stage counts where that link lies, after the file itself.
     The link to the stage itself does not count that way.
+    The target of a linked folder comes last. The shortest path from the cell gives its place.
+    The program stays, and so does a file of another cell with a case record.
     """
     flag, body = _split_word(word)
     opened = Path(os.path.realpath(body))
@@ -331,6 +366,15 @@ def _leave_record(word: str, recorded_cwd: Path, output: Path) -> str:
                 found.append((len(target), str(fresh)))
         if found:
             return flag + max(found, key=lambda item: item[0])[1]
+    if Path(body).name in ("gprn", "gprd"):
+        return word
+    below = []
+    for link, target in folders:
+        way = [path for path in (opened, *opened.parents) if path.is_relative_to(target)]
+        if way and not any(map(_case_record, way)):
+            below.append(link.relative_to(cell) / opened.relative_to(target))
+    if below:
+        return flag + str(output / min(below, key=lambda path: len(path.parts)))
     return word
 
 
@@ -343,12 +387,13 @@ def replay_command(argv: list[str], recorded_cwd: Path, output: Path) -> list[st
     A path that still opens a recorded file is moved last.
     """
     cell = recorded_cwd.parent
+    folders = _linked_folders(recorded_cwd)
     for target, stage in _stages(recorded_cwd).items():
         spellings = cell_spellings(argv, target, recorded_cwd)
         argv = [replace_cell(word, spellings, str(stage), recorded_cwd) for word in argv]
     spellings = cell_spellings(argv, cell, recorded_cwd)
     argv = [replace_cell(word, spellings, str(output), recorded_cwd) for word in argv]
-    return [_leave_record(word, recorded_cwd, output) for word in argv]
+    return [_leave_record(word, recorded_cwd, output, folders) for word in argv]
 
 
 def main():
