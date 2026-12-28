@@ -497,6 +497,25 @@ CASES = {
         {f"{OTHER}/saddle/images/new.con": None, f"{OTHER}/new.con": None,
          f"{CELL}/saddle/out.con": "saddle/out.con"},
         f"{CELL}/band", "build"),
+    "linked file in a linked folder in the saddle": (
+        {f"{CELL}/saddle/images": "coords/images", "far/note.con": None,
+         "coords/images/out.con": "far/out.con",
+         "coords/images/in.con": None, "ext/in.con": "coords/images/in.con"},
+        {"coords/images/out.con": "saddle/images/out.con", "ext/in.con": "saddle/images/in.con"},
+        f"{CELL}/band", "build"),
+    "linked file in a linked folder in the band": (
+        {f"{CELL}/band/images": "coords/images", "far/note.con": None,
+         "coords/images/out.con": "far/out.con"},
+        {"../../../../coords/images/out.con": "band/images/out.con"},
+        f"{CELL}/band", "build"),
+    "links to one file in a linked folder": (
+        {f"{CELL}/saddle/images": "coords/images", "far/r.con": None,
+         "coords/images/a.con": "far/r.con", "coords/images/b.con": "far/r.con",
+         "coords/images/c.con": "coords/images/out.con"},
+        {"coords/images/a.con": "saddle/images/a.con",
+         "coords/images/b.con": "saddle/images/b.con",
+         "coords/images/c.con": "saddle/images/c.con"},
+        f"{CELL}/band", "build"),
     "file beside the cell and links above the cell and its stages": (
         {f"{CELL}/band": "scratch/band", f"{CELL}/band/up": "scratch",
          f"{CELL}/saddle/up": "campaign", f"{CELL}/saddle/cell": CELL},
@@ -687,6 +706,7 @@ def test_the_command_tells_a_cell_without_a_case_record(tmp_path: Path, name: st
     "direct name of a linked folder in the band",
     "direct name of a linked folder in a linked folder",
     "direct name of a linked folder of another case",
+    "linked file in a linked folder in the saddle",
 ])
 def test_a_moved_cell_keeps_its_reactant_when_the_target_holds_the_record(
         tmp_path: Path, name: str) -> None:
@@ -721,6 +741,7 @@ def test_a_cell_that_lost_its_saddle_keeps_its_reactant(tmp_path: Path, name: st
     "direct name of a linked folder in the band",
     "direct name of a linked folder in a linked folder",
     "direct name of a linked folder of another case",
+    "linked file in a linked folder in the saddle",
 ])
 def test_a_renamed_cell_with_its_case_record_stays_the_recorded_cell(
         tmp_path: Path, name: str) -> None:

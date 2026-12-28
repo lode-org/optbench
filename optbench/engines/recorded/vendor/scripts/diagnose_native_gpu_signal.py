@@ -333,6 +333,16 @@ def _linked_folders(recorded_cwd: Path) -> list[tuple[Path, Path]]:
     return found
 
 
+def _below_folders(path: Path, cell: Path, folders: list[tuple[Path, Path]]) -> list[Path]:
+    """Return the places in the cell that linked folders give to a path, without other cases."""
+    places = []
+    for link, target in folders:
+        way = [step for step in (path, *path.parents) if step.is_relative_to(target)]
+        if way and not any(map(_case_record, way)):
+            places.append(link.relative_to(cell) / path.relative_to(target))
+    return places
+
+
 def _leave_record(word: str, recorded_cwd: Path, output: Path,
                   folders: list[tuple[Path, Path]]) -> str:
     """Move a path that opens a recorded file to the same place below output.
@@ -341,7 +351,8 @@ def _leave_record(word: str, recorded_cwd: Path, output: Path,
     The deepest recorded directory gives the place.
     A file below a linked folder in a stage counts where that link lies, after the file itself.
     The link to the stage itself does not count that way.
-    The target of a linked folder comes last. The shortest path from the cell gives its place.
+    The target of a linked folder comes last. A link to a file in it keeps its own name there.
+    The shortest path from the cell gives the place.
     The program stays, and so does a file of another cell with a case record.
     """
     flag, body = _split_word(word)
@@ -368,13 +379,15 @@ def _leave_record(word: str, recorded_cwd: Path, output: Path,
             return flag + max(found, key=lambda item: item[0])[1]
     if Path(body).name in ("gprn", "gprd"):
         return word
-    below = []
-    for link, target in folders:
-        way = [path for path in (opened, *opened.parents) if path.is_relative_to(target)]
-        if way and not any(map(_case_record, way)):
-            below.append(link.relative_to(cell) / opened.relative_to(target))
-    if below:
-        return flag + str(output / min(below, key=lambda path: len(path.parts)))
+    own = opened
+    if os.path.islink(body) and not os.path.isdir(body) and not os.path.islink(opened):
+        # The cell spells a link in a linked folder by its own name, so its target comes second.
+        # A path that is still a link is part of a circle, and nothing can open it.
+        own = Path(os.path.realpath(Path(body).parent)) / Path(body).name
+    for path in (own, opened):
+        below = _below_folders(path, cell, folders)
+        if below:
+            return flag + str(output / min(below, key=lambda place: len(place.parts)))
     return word
 
 
