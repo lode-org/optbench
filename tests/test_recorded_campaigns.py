@@ -10,6 +10,7 @@ import pytest
 from optbench.campaign import list_templates, load_template, resolve_problem
 from optbench.engines import ENGINES
 from optbench.engines.recorded import campaign
+from optbench.v2 import HOST_LABEL_ENV
 from optbench.engines.recorded.campaign import (
     VENDOR,
     driver_argv,
@@ -227,3 +228,45 @@ def test_a_stated_subcommand_flag_is_not_repeated():
     block = protocol_of(load_template(ROOT, "recorded/native-plan"))
     assert driver_argv(block, {"argv": ["--prepare-only", "--repro", "r"]}).count("--prepare-only") == 1
     assert driver_argv(block, {"argv": ["--repro", "r"]})[0] == "--prepare-only"
+
+
+def test_a_recorded_result_keeps_the_bench_host_label(tmp_path: Path, monkeypatch):
+    monkeypatch.setenv(HOST_LABEL_ENV, "workstation-a")
+    planted = "vendored-host-name"
+    native = tmp_path / "case" / "result.json"
+    record = {
+        "passed": True,
+        "status": "finished",
+        "host": planted,
+        "hostname": planted,
+        "search_calls": 4,
+        "validation": {"max_force_eV_per_A": 0.02},
+    }
+    body = (
+        "native = Path(sys.argv[1])\nnative.parent.mkdir()\n"
+        f"native.write_text(json.dumps({record!r}))\n"
+    )
+    template = _stand_in(tmp_path, monkeypatch, "native-cell", body)
+    name = template["recorded"]["campaign"]
+    cell = tmp_path / "cell.json"
+    cell.write_text(
+        json.dumps(
+            {
+                "campaign": name,
+                "argv": [str(native)],
+                "native_output": str(native),
+            }
+        )
+    )
+    output = tmp_path / "record" / "benchmark.dat"
+    run(ROOT, template["problems"][0], template["id"], output=output, cell=cell)
+    written = (
+        output,
+        output.with_suffix(".starts.jsonl"),
+        output.with_suffix(".v2.json"),
+    )
+    for path in written:
+        assert planted not in path.read_text(encoding="utf-8")
+    score = json.loads(output.with_suffix(".v2.json").read_text(encoding="utf-8"))
+    assert score["provenance"]["machine"]["node"] == "workstation-a"
+    assert planted in native.read_text(encoding="utf-8")

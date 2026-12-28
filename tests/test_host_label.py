@@ -155,15 +155,45 @@ def test_a_second_machine_directory_is_picked_by_label(monkeypatch, tmp_path):
     assert again["provenance"]["machine"]["machine"] == "workstation-a"
 
 
-def test_no_runner_reads_the_machine_name():
-    readers = ("gethostname", "getfqdn", "platform.node", "platform.uname", "os.uname")
-    hits = [
+VENDORED_DRIVERS = PACKAGE / "engines" / "recorded" / "vendor"
+HOST_READERS = ("gethostname", "getfqdn", "platform.node", "platform.uname", "os.uname")
+
+
+def _vendored_driver(path: Path) -> bool:
+    """True for the recorded vendor tree and every file kept inside it."""
+    try:
+        path.relative_to(VENDORED_DRIVERS)
+    except ValueError:
+        return False
+    return True
+
+
+def _runners() -> list[Path]:
+    """Package modules the host scan reads. The vendor tree is the one omission."""
+    return [path for path in sorted(PACKAGE.rglob("*.py")) if not _vendored_driver(path)]
+
+
+def _host_readers(paths) -> list[str]:
+    return [
         f"{path.relative_to(PACKAGE)}: {reader}"
-        for path in sorted(PACKAGE.rglob("*.py"))
-        for reader in readers
+        for path in paths
+        for reader in HOST_READERS
         if reader in path.read_text(encoding="utf-8")
     ]
-    assert hits == []
+
+
+def test_no_runner_reads_the_machine_name():
+    assert _host_readers(_runners()) == []
+
+
+def test_the_recorded_engine_is_inside_the_runner_scan():
+    engine = PACKAGE / "engines" / "recorded" / "campaign.py"
+    runners = _runners()
+    vendor_files = set(VENDORED_DRIVERS.rglob("*.py"))
+    assert vendor_files
+    assert engine in runners
+    assert set(PACKAGE.rglob("*.py")) - set(runners) == vendor_files
+    assert _host_readers([engine]) == []
 
 
 def _commands(path: Path) -> list[str]:
