@@ -122,6 +122,32 @@ def test_pin_one_thread_shrinks_a_loaded_blas_pool():
     assert max(_blas_pool_sizes()) == 1
 
 
+@pytest.mark.parametrize("last", ["center", "endpoint"])
+def test_a_cached_endpoint_is_not_scored_as_the_center(last):
+    """A dimer evaluates its endpoints through the calculator of its center."""
+    from molecular_fixture import RadialSaddle
+    from optbench.engines.molecular.arms import _finish
+    from optbench.engines.molecular.protocol import CountingCalculator, atomic_fmax
+
+    counter = CountingCalculator(RadialSaddle())
+    forces = {}
+    for name in ("endpoint", "center") if last == "center" else ("center", "endpoint"):
+        atoms = Atoms("H2", positions=[[0.0, 0.0, 0.0], [{"center": 0.75, "endpoint": 0.80}[name], 0.0, 0.0]])
+        atoms.calc = counter.calc
+        forces[name] = atomic_fmax(atoms.get_forces())
+        if name == "center":
+            center = atoms
+    assert forces["center"] < FMAX_EV_A < forces["endpoint"]
+    row = _finish("baker", center, counter, counter.n_calls, 0.1, True, "protocol fmax")
+    assert row["fmax_eV_A"] == forces["center"]
+    assert row["n_imaginary"] == 1
+    assert row["accepted"] is True
+    assert row["force_calls"] == 2
+    # The index-one check costs 13 calls. A stale result costs one more.
+    assert row["validation_calls"] == (13 if last == "center" else 14)
+    assert counter.n_calls == row["force_calls"] + row["validation_calls"]
+
+
 def test_geometric_neb_scores_the_optimized_band(tmp_path, monkeypatch):
     """A minimum band, so the search returns without the UMA packages.
 

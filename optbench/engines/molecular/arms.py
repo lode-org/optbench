@@ -30,24 +30,48 @@ def _attach(atoms, base, charge: int, spin: int) -> CountingCalculator:
     return counter
 
 
+def _recorded_on(atoms, counter) -> bool:
+    """True when the calculator result was produced on this geometry.
+
+    A missing geometry record keeps the stored result. pysisyphus evaluates
+    dimer endpoints through the same calculator, and that result is not the
+    center being scored.
+    """
+    results = getattr(counter.calc, "results", None) or {}
+    if "forces" not in results:
+        return False
+    cached = getattr(counter.calc, "atoms", None)
+    if cached is None:
+        return True
+    cached_positions = np.asarray(cached.get_positions(), dtype=float)
+    positions = np.asarray(atoms.get_positions(), dtype=float)
+    return (
+        cached_positions.shape == positions.shape
+        and np.allclose(cached_positions, positions, rtol=0.0, atol=1e-8)
+    )
+
+
 def _finish(panel, atoms, counter, search_calls, wall, stopped, stop_reason, **extra):
     """Index-one check only when the protocol force is already met.
 
     The Hessian is outside ``search_calls`` and outside the search timer.
+    A force result recorded on another geometry is recalculated first, and
+    that recalculation counts as a validation call.
     """
+    before = counter.n_calls
+    if not _recorded_on(atoms, counter):
+        atoms.get_forces()
     forces = counter.calc.results.get("forces")
     if forces is None:
         atoms.get_forces()
         forces = counter.calc.results["forces"]
     fmax = atomic_fmax(forces)
     report = None
-    validation_calls = 0
     if fmax < FMAX_EV_A:
-        before = counter.n_calls
         report = index_one_report(atoms)
-        validation_calls = counter.n_calls - before
         stopped = True
         fmax = report["max_force_eV_per_A"]
+    validation_calls = counter.n_calls - before
     accepted = False
     if report is not None:
         accepted = campaign_accepted(panel, report, True)
