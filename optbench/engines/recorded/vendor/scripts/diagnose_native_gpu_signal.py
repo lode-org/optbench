@@ -8,18 +8,95 @@ from pathlib import Path
 import subprocess
 
 
+def _prefixes(word: str):
+    """Yield each directory prefix stored in word, longest first."""
+    text = word
+    while text:
+        yield text
+        stripped = text.rstrip("/")
+        cut = stripped.rfind("/")
+        if cut <= 0:
+            return
+        text = stripped[:cut]
+
+
+def cell_spellings(argv: list[str], cell: Path, recorded_cwd: Path) -> list[str]:
+    """Spellings of the cell that the recorded command actually stores.
+
+    The case runner resolves the output root and then joins the set and the
+    label. A link below that root stays in the stored text. A relative word
+    is read from the directory where the recorded command ran.
+    """
+    found = []
+    seen = set()
+    for word in argv:
+        if not isinstance(word, str) or not word:
+            continue
+        lead = ""
+        body = word
+        if word.startswith("-"):
+            if "=" not in word:
+                continue
+            name, body = word.split("=", 1)
+            lead = name + "="
+            if not body:
+                continue
+        for prefix in _prefixes(body):
+            if prefix in ("", ".", "/"):
+                continue
+            candidate = Path(prefix)
+            if not candidate.is_absolute():
+                candidate = recorded_cwd / candidate
+            try:
+                resolved = candidate.resolve()
+            except (OSError, RuntimeError):
+                continue
+            if resolved == cell:
+                spelling = lead + prefix
+                if spelling not in seen:
+                    seen.add(spelling)
+                    found.append(spelling)
+                break
+    resolved_text = str(cell)
+    if resolved_text not in seen and resolved_text not in ("", ".", "/"):
+        found.append(resolved_text)
+    found.sort(key=len, reverse=True)
+    return found
+
+
+def replace_cell(text: str, spellings: list[str], output: str) -> str:
+    """Replace one cell prefix. A longer sibling path is not a cell path."""
+    if not isinstance(text, str):
+        return text
+    for spelling in spellings:
+        lead = ""
+        body = spelling
+        if spelling.startswith("-") and "=" in spelling:
+            name, body = spelling.split("=", 1)
+            lead = name + "="
+        if text == spelling:
+            return lead + output
+        prefix = spelling + "/"
+        if text.startswith(prefix):
+            return lead + output + "/" + text[len(prefix):]
+    return text
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--argv", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--debugger", required=True)
     args = parser.parse_args()
+    # A parent step or a link in the reference is resolved so it matches the
+    # cell. A link below the output root stays in the recorded spelling.
+    args.argv = args.argv.resolve()
+    args.output = args.output.resolve()
     args.output.mkdir(parents=True, exist_ok=False)
     command = json.loads(args.argv.read_text())
     start = next(i for i, value in enumerate(command) if Path(value).name in ("gprn", "gprd"))
     command = command[start:]
-    original = args.argv.parent.parent
-    command = [value.replace(str(original), str(args.output)) for value in command]
+    spellings = cell_spellings(command, args.argv.parent.parent, args.argv.parent)
+    command = [replace_cell(value, spellings, str(args.output)) for value in command]
     (args.output / "band").mkdir()
     (args.output / "saddle").mkdir()
     program = Path(command[0])
