@@ -279,7 +279,7 @@ def run(
         "reaction": label,
         "panel": problem["id"],
         "seed": value,
-        "force_calls": 0 if calls is None else calls,
+        "force_calls": calls,
         "force_calls_stated": calls is not None,
         "verify_calls": 0,
         "counter": "harness",

@@ -169,8 +169,11 @@ def test_a_driver_without_a_count_says_so(tmp_path: Path):
     assert "The driver states no force-call count." in output.read_text()
     start = json.loads(output.with_suffix(".starts.jsonl").read_text())
     assert start["success"] is True
+    assert start["force_calls"] is None
     assert start["force_calls_stated"] is False
     assert start["force_norm"] is None
+    assert "\nforce_calls " not in output.read_text()
+    assert json.loads(output.with_suffix(".v2.json").read_text())["score"]["par2_mean"] is None
 
 
 def _stand_in(tmp_path: Path, monkeypatch, name: str, body: str) -> dict:
