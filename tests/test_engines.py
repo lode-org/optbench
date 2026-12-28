@@ -207,6 +207,8 @@ def test_new_templates_match_a_problem_stop():
         "recorded/native-irc",
         "recorded/reference-refinement",
         "recorded/native-replay",
+        "recorded/native-dimer-refinement",
+        "recorded/revision-start",
     }
     found = []
     for template in list_templates(ROOT):

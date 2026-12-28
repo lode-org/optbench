@@ -375,6 +375,7 @@ def test_pending_grid_is_every_problem_and_code():
         "mlfsm-1.0.1",
         "pygsm-1b4d5a5",
         "gpridge-recorded-c555918f7",
+        "gpridge-caller-revision",
         "gpridge-recorded-c2f545383",
         "gpridge-recorded-09ddf9b43",
         "eon-recorded-094df5bb",

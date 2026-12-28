@@ -610,6 +610,15 @@ committed = "2026-09-20"
 note = "The GPRidge revision recorded by the native paper boards."
 
 [[code]]
+id = "gpridge-caller-revision"
+name = "GPRidge, caller revision"
+role = "recorded saddle search"
+repository = "https://github.com/TheochemUI/gpridge"
+ref = "caller"
+commit = "caller"
+note = "The GPRidge revision that the caller built. No release is pinned. The record of a run states the revision that its cell names."
+
+[[code]]
 id = "gpridge-recorded-c2f545383"
 name = "GPRidge c2f545383"
 role = "recorded saddle search"
@@ -1651,4 +1660,20 @@ code = "gpridge-recorded-c555918f7"
 problem = "double-ended-saddle-search/baker-chan"
 profile = "recorded"
 task = "native-replay"
+ranked = false
+
+[[template]]
+id = "recorded/native-dimer-refinement"
+code = "gpridge-recorded-c555918f7"
+problem = "double-ended-saddle-search/baker-chan"
+profile = "recorded"
+task = "native-dimer-refinement"
+ranked = false
+
+[[template]]
+id = "recorded/revision-start"
+code = "gpridge-caller-revision"
+problem = "neb/Pt-heptamer"
+profile = "recorded"
+task = "revision-start"
 ranked = false

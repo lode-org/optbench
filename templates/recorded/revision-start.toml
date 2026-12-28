@@ -1,0 +1,35 @@
+id = "recorded/revision-start"
+code = "gpridge-caller-revision"
+code_version = "caller"
+commit = "caller"
+engine = "recorded-native-boards"
+tuning = "recorded"
+ranked = false
+counter = "harness"
+comparable = false
+algorithm = "GP-band"
+problem = "neb/Pt-heptamer"
+problems = ["neb/Pt-heptamer", "double-ended-saddle-search/pt-island"]
+note = "One start of a GP band at a caller revision. The cell names the gprn binary, its revision, the flags and the timeout. No release is pinned, and the record of a run states the revision."
+
+[recorded]
+wall_margin_s = 60
+force_stop_eV_A = 0.01
+force_norm = "l2"
+threads = 1
+pin_threads = false
+seeds = [42]
+start_displacement_A = 0.0
+potential = "morse"
+model = "morse"
+task = "pt"
+subcommand = []
+campaign = "revision-start"
+driver = "umaRuns/workflow/scripts/recorded_gprn_band.py"
+wall_s = 1800
+
+[recorded.options]
+
+[recorded.result]
+force_calls = []
+max_force = []

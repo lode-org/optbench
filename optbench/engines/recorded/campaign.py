@@ -2,10 +2,12 @@
 
 The template states the campaign's recorded protocol. The cell file
 names the inputs of one cell and the interpreter of that campaign. The
-driver is the copy OptBench keeps under vendor/. OptBench holds the
-wall, reads the force calls the driver finished and writes
-benchmark.dat, benchmark.starts.jsonl and benchmark.v2.json. The
-campaign's own output stays where the driver wrote it.
+driver is the copy OptBench keeps under vendor/. A cell that states
+timeout_s is stopped at that number. Otherwise OptBench holds the
+template wall plus its margin. It reads the force calls the driver
+finished and writes benchmark.dat, benchmark.starts.jsonl and
+benchmark.v2.json. The campaign's own output stays where the driver
+wrote it.
 """
 
 from __future__ import annotations
@@ -210,6 +212,25 @@ def _child_env(block: dict, cell: dict, root: Path) -> dict[str, str]:
     return env
 
 
+def _budget(spec: dict, block: dict) -> tuple[float, int | float]:
+    """Return the wall named in the record and the seconds the child may run.
+
+    A cell that states timeout_s is stopped at that number. Otherwise the
+    template wall plus its margin is the budget, and the record names the
+    template wall.
+    """
+    if "timeout_s" not in spec:
+        wall = float(block["wall_s"])
+        return wall, int(wall + float(block["wall_margin_s"]))
+    raw = spec["timeout_s"]
+    if isinstance(raw, bool) or not isinstance(raw, (int, float)):
+        raise ValueError("recorded timeout must be a number")
+    stated = float(raw)
+    if not math.isfinite(stated) or stated <= 0:
+        raise ValueError("recorded timeout must be finite and positive")
+    return stated, stated
+
+
 def run(
     root: Path,
     problem_name: str,
@@ -255,8 +276,7 @@ def run(
     driver = tree / str(block["driver"])
     argv = [*interpreter, str(driver), *driver_argv(block, spec)]
     cwd = Path(spec.get("cwd") or os.getcwd())
-    wall = float(block["wall_s"])
-    budget = int(wall + float(block["wall_margin_s"]))
+    wall, budget = _budget(spec, block)
     label = str(reaction if reaction is not None else spec.get("reaction") or "cell")
     value = int(seed if seed is not None else spec.get("seed") or 0)
     seeds = [int(item) for item in block["seeds"]]
@@ -277,6 +297,7 @@ def run(
     calls = force_calls(record, fields["force_calls"], base)
     # A cell can name another build than the one the campaign recorded.
     revision = stated_text(record, [str(path) for path in block.get("revision") or []])
+    revision = revision or stated_text(spec, ["revision"])
     ok = (not timed_out) and succeeded(record, code)
     if ok:
         failure = None

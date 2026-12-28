@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import sys
+import time
 from pathlib import Path
 
 import pytest
@@ -59,6 +61,8 @@ CAMPAIGNS = (
     "native-irc",
     "reference-refinement",
     "native-replay",
+    "native-dimer-refinement",
+    "revision-start",
 )
 
 
@@ -382,3 +386,133 @@ def test_a_recorded_result_keeps_the_bench_host_label(tmp_path: Path, monkeypatc
     score = json.loads(output.with_suffix(".v2.json").read_text(encoding="utf-8"))
     assert score["provenance"]["machine"]["node"] == "workstation-a"
     assert planted in native.read_text(encoding="utf-8")
+
+
+def _binary_cell(tmp_path: Path, argv: list[str], **extra) -> tuple[dict, Path, Path]:
+    template = load_template(ROOT, "recorded/binary-search")
+    native = tmp_path / "record.json"
+    spec = {
+        "campaign": "binary-search",
+        "argv": argv,
+        "native_output": str(native),
+        **extra,
+    }
+    cell = tmp_path / "cell.json"
+    cell.write_text(json.dumps(spec), encoding="utf-8")
+    return template, cell, tmp_path / "benchmark.dat"
+
+
+def test_a_stated_cell_timeout_is_the_budget(tmp_path: Path, monkeypatch):
+    seen = {}
+
+    def fake(argv, cwd, env, seconds):
+        seen["seconds"] = seconds
+        return 0, "", "", False
+
+    monkeypatch.setattr(campaign, "run_bounded", fake)
+    argv = [
+        "--binary", "/bin/true",
+        "--log", str(tmp_path / "log"),
+        "--record", str(tmp_path / "record.json"),
+    ]
+    template, cell, output = _binary_cell(tmp_path, argv, timeout_s=2.5)
+    run(ROOT, template["problems"][0], template["id"], output=output, cell=cell)
+    assert seen["seconds"] == 2.5
+
+
+def test_an_unstated_timeout_keeps_the_template_wall_and_margin(tmp_path: Path, monkeypatch):
+    seen = {}
+
+    def fake(argv, cwd, env, seconds):
+        seen["seconds"] = seconds
+        return 0, "", "", False
+
+    monkeypatch.setattr(campaign, "run_bounded", fake)
+    template = load_template(ROOT, "recorded/binary-search")
+    argv = [
+        "--binary", "/bin/true",
+        "--log", str(tmp_path / "log"),
+        "--record", str(tmp_path / "record.json"),
+    ]
+    _, cell, output = _binary_cell(tmp_path, argv)
+    run(ROOT, template["problems"][0], template["id"], output=output, cell=cell)
+    wall = float(template["recorded"]["wall_s"])
+    margin = float(template["recorded"]["wall_margin_s"])
+    assert seen["seconds"] == int(wall + margin)
+
+
+def test_a_stated_timeout_stops_the_child(tmp_path: Path):
+    sleeper = tmp_path / "sleep.py"
+    sleeper.write_text("import time\ntime.sleep(8)\n", encoding="utf-8")
+    native = tmp_path / "record.json"
+    argv = [
+        "--binary",
+        sys.executable,
+        "--log",
+        str(tmp_path / "log"),
+        "--record",
+        str(native),
+        "--",
+        str(sleeper),
+    ]
+    template, cell, output = _binary_cell(tmp_path, argv, timeout_s=0.8)
+    started = time.monotonic()
+    with pytest.raises(SystemExit) as caught:
+        run(ROOT, template["problems"][0], template["id"], output=output, cell=cell)
+    elapsed = time.monotonic() - started
+    assert caught.value.code == 124
+    assert elapsed < 5
+    start = json.loads(output.with_suffix(".starts.jsonl").read_text(encoding="utf-8"))
+    assert start["failure"] == "wall"
+
+
+@pytest.mark.parametrize("timeout_s", [0, -1, True, "2", float("inf")])
+def test_a_recorded_timeout_must_be_a_positive_number(tmp_path: Path, monkeypatch, timeout_s):
+    def fake(*args):
+        raise AssertionError("the child must not start")
+
+    monkeypatch.setattr(campaign, "run_bounded", fake)
+    argv = [
+        "--binary", "/bin/true",
+        "--log", str(tmp_path / "log"),
+        "--record", str(tmp_path / "record.json"),
+    ]
+    template, cell, output = _binary_cell(tmp_path, argv, timeout_s=timeout_s)
+    with pytest.raises(ValueError, match="recorded timeout"):
+        run(ROOT, template["problems"][0], template["id"], output=output, cell=cell)
+
+
+def test_the_stated_command_campaigns_name_their_drivers():
+    dimer = protocol_of(load_template(ROOT, "recorded/native-dimer-refinement"))
+    revision = protocol_of(load_template(ROOT, "recorded/revision-start"))
+    assert dimer["driver"].endswith("recorded_binary.py")
+    assert dimer["wall_s"] == 14400
+    assert dimer["pin_threads"] is False
+    assert revision["driver"].endswith("recorded_gprn_band.py")
+    assert revision["wall_s"] == 1800
+    assert revision["pin_threads"] is False
+
+
+def test_a_revision_start_is_labelled_with_the_revision_of_the_caller(tmp_path: Path):
+    native = tmp_path / "gprn.record.json"
+    cell = tmp_path / "cell.json"
+    cell.write_text(
+        json.dumps(
+            {
+                "campaign": "revision-start",
+                "argv": ["--gprn", "true", "--log", str(tmp_path / "log"), "--record", str(native)],
+                "native_output": str(native),
+                "revision": "09ddf9b43",
+                "timeout_s": 30,
+            }
+        )
+    )
+    output = tmp_path / "benchmark.dat"
+    summary = run(ROOT, "neb/Pt-heptamer", "recorded/revision-start", output=output, cell=cell)
+    assert summary["successes"] == 1
+    text = output.read_text()
+    assert "The native build is revision 09ddf9b43." in text
+    assert "\ncode gpridge-caller-revision\ncode_version caller\ncommit caller\n" in text
+    assert "1.0.0" not in text
+    provenance = json.loads(output.with_suffix(".v2.json").read_text())["provenance"]
+    assert provenance["parameters"]["native_revision"] == "09ddf9b43"
