@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import pytest
@@ -185,6 +186,14 @@ def test_optbench_run_dispatches_one_molecular_cell(monkeypatch, tmp_path: Path)
     assert json.loads(starts[0])["force_calls"] == 4
     score = json.loads(output.with_suffix(".v2.json").read_text(encoding="utf-8"))
     assert score["schema"] == "optbench.score/v2"
+
+
+def test_child_env_keeps_an_existing_pythonpath(monkeypatch, tmp_path: Path):
+    monkeypatch.setenv("PYTHONPATH", "/already")
+    env = campaign.child_env(tmp_path)
+    root, previous = env["PYTHONPATH"].split(os.pathsep, 1)
+    assert root.endswith("optbench")
+    assert previous == "/already"
 
 
 def test_molecular_campaigns_stay_serial(tmp_path: Path):
