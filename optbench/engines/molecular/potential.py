@@ -92,7 +92,9 @@ class UmaPackageCalculator(_Calculator):
     implemented_properties = ["energy", "forces"]
 
     def __init__(self, package: Path, charge: int, spin: int):
-        super().__init__(parameters={}, use_cache=True)
+        # ASE treats Calculator(parameters=...) as a parameter file.
+        super().__init__()
+        self.use_cache = True
         import torch
 
         torch.set_num_threads(1)

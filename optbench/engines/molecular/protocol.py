@@ -245,7 +245,9 @@ class CountingCalculator:
             implemented_properties = ["energy", "forces"]
 
             def __init__(self):
-                super().__init__(parameters={}, use_cache=True)
+                # ASE treats Calculator(parameters=...) as a parameter file.
+                super().__init__()
+                self.use_cache = True
                 self.n_calls = 0
                 self.n_returned = 0
 

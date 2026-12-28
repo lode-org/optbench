@@ -15,7 +15,9 @@ class RadialSaddle(Calculator):
     implemented_properties = ["energy", "forces"]
 
     def __init__(self):
-        super().__init__(parameters={}, use_cache=True)
+        # ASE treats Calculator(parameters=...) as a parameter file.
+        super().__init__()
+        self.use_cache = True
 
     def calculate(self, atoms=None, properties=("energy",), system_changes=all_changes):
         super().calculate(atoms, properties, system_changes)
