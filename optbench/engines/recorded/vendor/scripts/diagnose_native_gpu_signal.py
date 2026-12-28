@@ -118,18 +118,70 @@ def _band_with_the_cell(named: list[Path], spelled: Path, argv: list[str]) -> Pa
     return tied[0]
 
 
-def _stored_path(text: str, recorded_cwd: Path) -> Path:
-    """Follow a stored path from the directory where the command ran.
-
-    A step out of that directory leads to its cell, also when it is a link.
-    A step out of a linked saddle keeps the names the path spells.
-    """
+def _lexical_path(text: str, recorded_cwd: Path) -> Path:
+    """The names a stored path spells, with no link followed."""
     here = recorded_cwd
     for part in Path(text).parts:
         if part == "..":
             here = here.parent
         elif part not in ("", "."):
             here = here / part
+    return here
+
+
+def _spelled_in_record(here: Path, recorded_cwd: Path) -> Path:
+    """Spell an outside path that leads into the record as that record.
+
+    A shortcut can lead to a band or a saddle that is itself a link.
+    The parent of that target is not the cell.
+    The recorded spelling of the band or the saddle keeps the cell above it.
+    """
+    cell = recorded_cwd.parent
+    if _lex_inside(here, cell):
+        return here
+    try:
+        resolved = here.resolve()
+    except (OSError, RuntimeError):
+        return here
+    pairs: list[tuple[Path, Path]] = []
+    for root in (recorded_cwd, cell / "band", cell / "saddle", cell):
+        try:
+            pairs.append((root.resolve(), root))
+        except (OSError, RuntimeError):
+            continue
+    pairs.sort(key=lambda item: len(item[0].parts), reverse=True)
+    for real, root in pairs:
+        try:
+            relative = resolved.relative_to(real)
+        except ValueError:
+            continue
+        if relative == Path("."):
+            return root
+        return root / relative
+    return here
+
+
+def _stored_path(text: str, recorded_cwd: Path) -> Path:
+    """Follow a stored path from the directory where the command ran.
+
+    A step out of that directory leads to its cell, also when it is a link.
+    A step out of a linked band or saddle inside the cell keeps the names.
+    A shortcut outside the cell is spelled as the record it leads into.
+    A step out of any other shortcut outside the cell follows that shortcut.
+    """
+    here = recorded_cwd
+    cell = recorded_cwd.parent
+    for part in Path(text).parts:
+        if part == "..":
+            if here.is_symlink() and not _lex_inside(here, cell):
+                try:
+                    here = here.resolve().parent
+                    continue
+                except (OSError, RuntimeError):
+                    pass
+            here = here.parent
+        elif part not in ("", "."):
+            here = _spelled_in_record(here / part, recorded_cwd)
     return here
 
 
@@ -223,9 +275,9 @@ def relocate_interior(word: str, recorded_cwd: Path) -> str:
         lead = name + "="
         if not body:
             return word
-    lexical = _stored_path(body, recorded_cwd)
+    lexical = _lexical_path(body, recorded_cwd)
     try:
-        resolved = lexical.resolve()
+        resolved = _stored_path(body, recorded_cwd).resolve()
     except (OSError, RuntimeError):
         return word
     cell = recorded_cwd.parent

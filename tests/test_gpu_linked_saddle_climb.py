@@ -61,3 +61,43 @@ def test_a_climb_out_of_a_linked_saddle_lands_in_the_fresh_band(tmp_path: Path) 
     assert (tight / "out.con").read_text(encoding="utf-8") == "recorded-saddle\n"
     assert not (tmp_path / "band" / "out.con").exists()
     assert (fresh / "band" / "out.con").read_text(encoding="utf-8") == "wrote"
+
+
+def test_a_climb_out_of_an_outside_shortcut_lands_in_the_fresh_saddle(tmp_path: Path) -> None:
+    tmp_path = tmp_path.resolve()
+    cell = tmp_path / "campaign" / "baker" / "01_hcn"
+    band = cell / "band"
+    saddle = cell / "saddle"
+    band.mkdir(parents=True)
+    saddle.mkdir()
+    (band / "out.con").write_text("recorded\n", encoding="utf-8")
+    (saddle / "out.con").write_text("recorded-saddle\n", encoding="utf-8")
+    shortcut = tmp_path / "hcn"
+    shortcut.symlink_to(band)
+    stored = str(shortcut / ".." / "saddle" / "out.con")
+    fresh = _run(tmp_path, band, ["--output", stored])
+    assert (band / "out.con").read_text(encoding="utf-8") == "recorded\n"
+    assert (saddle / "out.con").read_text(encoding="utf-8") == "recorded-saddle\n"
+    assert not (tmp_path / "saddle").exists()
+    assert (fresh / "saddle" / "out.con").read_text(encoding="utf-8") == "wrote"
+
+
+def test_an_outside_shortcut_to_a_linked_band_keeps_the_cell(tmp_path: Path) -> None:
+    tmp_path = tmp_path.resolve()
+    cell = tmp_path / "campaign" / "baker" / "01_hcn"
+    band = cell / "band"
+    saddle = cell / "saddle"
+    band.mkdir(parents=True)
+    saddle.mkdir()
+    (band / "out.con").write_text("recorded\n", encoding="utf-8")
+    (saddle / "out.con").write_text("recorded-saddle\n", encoding="utf-8")
+    target = tmp_path / "real-band"
+    band.rename(target)
+    band.symlink_to(target)
+    shortcut = tmp_path / "hcn"
+    shortcut.symlink_to(target)
+    fresh = _run(tmp_path, band, ["--output", f"{shortcut}/../saddle/out.con"])
+    assert (band / "out.con").read_text(encoding="utf-8") == "recorded\n"
+    assert (saddle / "out.con").read_text(encoding="utf-8") == "recorded-saddle\n"
+    assert not (tmp_path / "saddle" / "out.con").exists()
+    assert (fresh / "saddle" / "out.con").read_text(encoding="utf-8") == "wrote"
