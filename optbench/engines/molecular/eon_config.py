@@ -136,5 +136,3 @@ def phase_calls(res: dict) -> dict:
     if total is not None and search is not None and total >= search:
         preparation = total - search
     return {"calls": total, "search_calls": search, "preparation_calls": preparation}
-
-

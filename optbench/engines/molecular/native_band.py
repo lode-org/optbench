@@ -261,5 +261,3 @@ def oracle_calls(text, program="gprn"):
         )
         partial.extend(int(next(value for value in hit if value)) for hit in hits)
     return max(partial) if partial else None
-
-
