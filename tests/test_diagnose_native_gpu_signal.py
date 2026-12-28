@@ -306,3 +306,29 @@ def test_a_relative_sibling_keeps_the_file_it_named(tmp_path: Path):
     assert f"--reactant={fresh / 'reactant.con'}" in command
     assert f"--output={sibling}" in command
     assert command[command.index("--mlflow-experiment") + 1] == "board"
+
+
+def test_a_linked_band_directory_lands_in_the_fresh_cell(tmp_path: Path):
+    """A band directory that is itself a link stays inside its cell."""
+    tmp_path = tmp_path.resolve()
+    cell = tmp_path / "campaign" / "baker" / "01_hcn"
+    cell.mkdir(parents=True)
+    target = tmp_path / "elsewhere" / "band"
+    target.mkdir(parents=True)
+    band = cell / "band"
+    band.symlink_to(target)
+    reactant = cell / "reactant.con"
+    reactant.write_text("reactant\n", encoding="utf-8")
+    program, debugger = _tools(tmp_path)
+    stored = [
+        str(program),
+        "--reactant",
+        "../reactant.con",
+    ]
+    (band / "gprn.argv.json").write_text(json.dumps(stored), encoding="utf-8")
+    fresh = tmp_path / "fresh"
+    done = _run(tmp_path, str(band / "gprn.argv.json"), str(fresh), debugger)
+    assert done.returncode == 0, done.stderr
+    assert reactant.read_text(encoding="utf-8") == "reactant\n"
+    assert (fresh / "reactant.con").read_text(encoding="utf-8") == "wrote"
+    assert not (tmp_path / "elsewhere" / "reactant.con").exists()
