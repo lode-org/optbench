@@ -26,6 +26,7 @@ task = "omol"
 campaign = "native-cell"
 driver = "scripts/native_cell.py"
 wall_s = 14400
+revision = ["runtime.source_revision"]
 subcommand = []
 source_config = "umaRuns/config/elja_boards.yaml"
 

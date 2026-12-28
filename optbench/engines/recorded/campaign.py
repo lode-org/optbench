@@ -151,6 +151,17 @@ def stated_number(record: dict, paths: list[str]) -> float | None:
     return None
 
 
+def stated_text(record: dict, paths: list[str]) -> str | None:
+    """The first text the output holds at one of the paths."""
+    for path in paths:
+        node = record
+        for key in path.split("."):
+            node = node.get(key) if isinstance(node, dict) else None
+        if isinstance(node, str) and node:
+            return node
+    return None
+
+
 def native_record(path: Path | None) -> dict:
     if path is None or not path.is_file():
         return {}
@@ -264,6 +275,8 @@ def run(
         native.write_text(stdout, encoding="utf-8")
     record = native_record(native)
     calls = force_calls(record, fields["force_calls"], base)
+    # A cell can name another build than the one the campaign recorded.
+    revision = stated_text(record, [str(path) for path in block.get("revision") or []])
     ok = (not timed_out) and succeeded(record, code)
     if ok:
         failure = None
@@ -319,12 +332,14 @@ def run(
             "model": block["model"],
             "task": block["task"],
             "native_output": str(native) if native is not None else None,
+            "native_revision": revision,
         },
         images=None,
         comment=(
             f"Recorded {block['campaign']} on {problem['id']}. "
             f"Wall {wall:g} s. Force stop {block['force_stop_eV_A']} eV/A."
             + ("" if calls is not None else " The driver states no force-call count.")
+            + ("" if revision is None else f" The native build is revision {revision}.")
         ),
         counter="harness",
     )

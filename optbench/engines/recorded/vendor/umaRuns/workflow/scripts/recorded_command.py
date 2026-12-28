@@ -28,6 +28,15 @@ def stated(text: str, program: str) -> dict:
     }
 
 
+def source_revision(command: list[str], program: str) -> str | None:
+    """The revision that the runtime of this program states."""
+    for word in command:
+        manifest = Path(word).parent / "runtime.json"
+        if Path(word).name == program and manifest.is_file():
+            return json.loads(manifest.read_text(encoding="utf-8")).get("source_revision")
+    return None
+
+
 def execute(command: list[str], log: Path, events: Path | None) -> int:
     """Run the command in this directory. OptBench holds the limit."""
     began = time.monotonic()
@@ -65,6 +74,7 @@ def main(argv: list[str] | None = None) -> int:
     code = execute(command, args.log, args.events)
     record = {
         "program": args.program,
+        "source_revision": source_revision(command, args.program),
         "returncode": code,
         "wall_s": time.monotonic() - began,
         **stated(args.log.read_text(encoding="utf-8", errors="replace"), args.program),

@@ -27,6 +27,7 @@ subcommand = []
 campaign = "native-replay"
 driver = "umaRuns/workflow/scripts/recorded_command.py"
 wall_s = 14400
+revision = ["source_revision"]
 
 [recorded.options]
 

@@ -208,6 +208,7 @@ def test_a_native_board_cell_has_the_verdict_of_its_case(tmp_path: Path, monkeyp
         "status": "finished",
         "search_calls": 41,
         "validation": {"max_force_eV_per_A": 0.012},
+        "runtime": {"source_revision": "3ddd83b77"},
     }
     body = (
         "native = Path(sys.argv[1])\nnative.parent.mkdir()\n"
@@ -219,6 +220,10 @@ def test_a_native_board_cell_has_the_verdict_of_its_case(tmp_path: Path, monkeyp
     assert start["failure"] == (None if passed else "wrong_stationary")
     assert start["force_calls"] == 41
     assert start["force_norm"] == 0.012
+    # The template names the recorded campaign build, not the build of this cell.
+    output = tmp_path / "record" / "benchmark.dat"
+    assert "The native build is revision 3ddd83b77." in output.read_text()
+    assert '"native_revision": "3ddd83b77"' in output.with_suffix(".v2.json").read_text()
 
 
 @pytest.mark.parametrize("passed", [True, False])
@@ -288,6 +293,18 @@ def test_a_native_replay_states_the_printed_total(tmp_path: Path, program: str, 
     assert start["force_calls"] == 117
     assert start["panel"] == "double-ended-saddle-search/birkholz-schlegel"
     assert (folder / "search.log").read_text().endswith(f"{line}: 117\n")
+
+
+def test_a_native_replay_names_the_build_of_its_program(tmp_path: Path):
+    build = tmp_path / "build"
+    build.mkdir()
+    (build / "runtime.json").write_text(json.dumps({"source_revision": "3ddd83b77"}))
+    (build / "gprd").write_text("#!/bin/sh\necho 'Converged: yes'\n")
+    (build / "gprd").chmod(0o755)
+    code, _, folder = _replay(tmp_path, "gprd", str(build / "gprd"))
+    assert code == 0
+    assert json.loads((folder / "record.json").read_text())["source_revision"] == "3ddd83b77"
+    assert "revision 3ddd83b77." in (tmp_path / "record" / "benchmark.dat").read_text()
 
 
 def test_a_native_replay_without_a_total_states_no_count(tmp_path: Path):

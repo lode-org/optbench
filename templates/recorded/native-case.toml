@@ -27,6 +27,7 @@ subcommand = []
 campaign = "native-case"
 driver = "umaRuns/workflow/scripts/run_native_case.py"
 wall_s = 14400
+revision = ["runtime.source_revision"]
 
 [recorded.options]
 "--timeout" = 14400
