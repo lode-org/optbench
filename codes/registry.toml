@@ -1636,3 +1636,11 @@ problem = "double-ended-saddle-search/baker-chan"
 profile = "recorded"
 task = "native-irc"
 ranked = false
+
+[[template]]
+id = "recorded/reference-refinement"
+code = "gpridge-recorded-c555918f7"
+problem = "double-ended-saddle-search/baker-chan"
+profile = "recorded"
+task = "reference-refinement"
+ranked = false

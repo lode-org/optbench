@@ -205,6 +205,7 @@ def test_new_templates_match_a_problem_stop():
         "recorded/public-dlfind",
         "recorded/native-band-replay",
         "recorded/native-irc",
+        "recorded/reference-refinement",
     }
     found = []
     for template in list_templates(ROOT):

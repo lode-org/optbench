@@ -1,0 +1,37 @@
+id = "recorded/reference-refinement"
+code = "gpridge-recorded-c555918f7"
+code_version = "c555918f7"
+commit = "c555918f7d32c24ec1f1f142b3a27186c49647a0"
+engine = "recorded-native-boards"
+tuning = "recorded"
+ranked = false
+counter = "harness"
+comparable = false
+algorithm = "P-RFO"
+problem = "double-ended-saddle-search/baker-chan"
+problems = ["double-ended-saddle-search/baker-chan", "double-ended-saddle-search/birkholz-schlegel"]
+note = "One partitioned rational function refinement of a reference saddle. The cell names the geometry, its charge and spin, the potential and the saddle library. The count ends with the search and leaves out the frequency check."
+
+[recorded]
+wall_margin_s = 0
+force_stop_eV_A = 0.005
+force_norm = "max_force_on_atom"
+threads = 1
+pin_threads = false
+seeds = [0]
+start_displacement_A = 0.0
+potential = "uma"
+model = "uma-s-1p1"
+task = "omol"
+subcommand = []
+campaign = "reference-refinement"
+driver = "analysis/refine_native_reference.py"
+wall_s = 900
+
+[recorded.options]
+"--force-tolerance" = 0.005
+"--max-steps" = 200
+
+[recorded.result]
+force_calls = ["search_oracle_calls"]
+max_force = ["validation.max_force_eV_per_A"]

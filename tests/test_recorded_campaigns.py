@@ -57,6 +57,7 @@ CAMPAIGNS = (
     "public-dlfind",
     "native-band-replay",
     "native-irc",
+    "reference-refinement",
 )
 
 
@@ -217,6 +218,33 @@ def test_a_native_board_cell_has_the_verdict_of_its_case(tmp_path: Path, monkeyp
     assert start["failure"] == (None if passed else "wrong_stationary")
     assert start["force_calls"] == 41
     assert start["force_norm"] == 0.012
+
+
+@pytest.mark.parametrize("passed", [True, False])
+def test_a_reference_refinement_counts_its_search(tmp_path: Path, monkeypatch, passed):
+    native = tmp_path / "cell" / "refinement.json"
+    record = {
+        "converged": passed,
+        "search_oracle_calls": 37,
+        "total_oracle_calls": 91,
+        "validation": {"max_force_eV_per_A": 0.004},
+    }
+    body = (
+        "native = Path(sys.argv[1])\nnative.parent.mkdir()\n"
+        f"native.write_text(json.dumps({record!r}))\nsys.exit({0 if passed else 1})\n"
+    )
+    template = _stand_in(tmp_path, monkeypatch, "reference-refinement", body)
+    if passed:
+        start = _start(tmp_path, template, native, [str(native)])
+    else:
+        with pytest.raises(SystemExit) as stopped:
+            _start(tmp_path, template, native, [str(native)])
+        assert stopped.value.code == 1
+        start = json.loads((tmp_path / "record" / "benchmark.starts.jsonl").read_text())
+    assert start["success"] is passed
+    assert start["failure"] == (None if passed else "wrong_stationary")
+    assert start["force_calls"] == 37
+    assert start["force_norm"] == 0.004
 
 
 def test_a_printed_record_is_kept(tmp_path: Path, monkeypatch):
