@@ -1,0 +1,24 @@
+#+TITLE: OPTIM molecular
+#+OPTIONS: toc:nil num:nil author:nil
+
+#+begin_export rst
+.. raw:: html
+
+   <section class="bench" id="code-optim-molecular">
+   <p>OPTIM molecular is used for molecular saddle search. Wales svn.tar.bz2, 122840760 bytes, sha256 4903b8ee817716e3d9ceb760fa4a651326e6618f98ae9d5cb5933a3f582d3183, OPTIM SVNREV 2ea38118e0b3f3ce73174d4ccbb99d0c78b0969b.</p>
+   <h3>Versions</h3>
+   <div class="bench-scroll"><table class="bench-sortable">
+   <caption>Registry pins for this code.</caption>
+   <thead><tr><th>Role</th><th>Ref</th><th>Commit</th><th>Source</th></tr></thead><tbody>
+   <tr>
+   <td data-label="Role">molecular saddle search</td>
+   <td data-label="Ref">svn.tar.bz2</td>
+   <td data-label="Commit">4903b8ee8177</td>
+   <td data-label="Source"><a href="https://www-wales.ch.cam.ac.uk/svn.tar.bz2">https://www-wales.ch.cam.ac.uk/svn.tar.bz2</a></td>
+   </tr>
+   </tbody></table></div>
+   <h3>Results</h3>
+   <p>Ranked rows for this code, one version and one method on each row. PAR-2 counts a finished run as the calls it used and a failed run as twice the cap. An archived row shows the average it published, and its PAR-2 applies that rule to the failures the entry records. <a href="../../methodology.html">Scoring rules</a>.</p>
+   <p>No ranked row.</p>
+   </section>
+#+end_export

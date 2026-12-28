@@ -1,0 +1,24 @@
+#+TITLE: pysisyphus 1.0.0 P-RFO
+#+OPTIONS: toc:nil num:nil author:nil
+
+#+begin_export rst
+.. raw:: html
+
+   <section class="bench" id="code-pysisyphus-1-0-0-p-rfo">
+   <p>pysisyphus 1.0.0 P-RFO is used for molecular saddle search. pysisyphus 1.0.0 RSPRFOptimizer on Cartesian coordinates.</p>
+   <h3>Versions</h3>
+   <div class="bench-scroll"><table class="bench-sortable">
+   <caption>Registry pins for this code.</caption>
+   <thead><tr><th>Role</th><th>Ref</th><th>Commit</th><th>Source</th></tr></thead><tbody>
+   <tr>
+   <td data-label="Role">molecular saddle search</td>
+   <td data-label="Ref">1.0.0</td>
+   <td data-label="Commit">e531f04cd1a5</td>
+   <td data-label="Source"><a href="https://github.com/eljost/pysisyphus">https://github.com/eljost/pysisyphus</a></td>
+   </tr>
+   </tbody></table></div>
+   <h3>Results</h3>
+   <p>Ranked rows for this code, one version and one method on each row. PAR-2 counts a finished run as the calls it used and a failed run as twice the cap. An archived row shows the average it published, and its PAR-2 applies that rule to the failures the entry records. <a href="../../methodology.html">Scoring rules</a>.</p>
+   <p>No ranked row.</p>
+   </section>
+#+end_export

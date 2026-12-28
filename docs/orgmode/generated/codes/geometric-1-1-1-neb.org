@@ -1,0 +1,24 @@
+#+TITLE: geomeTRIC 1.1.1 NEB
+#+OPTIONS: toc:nil num:nil author:nil
+
+#+begin_export rst
+.. raw:: html
+
+   <section class="bench" id="code-geometric-1-1-1-neb">
+   <p>geomeTRIC 1.1.1 NEB is used for molecular saddle search. geomeTRIC 1.1.1 ElasticBand on an 11-image Cartesian band.</p>
+   <h3>Versions</h3>
+   <div class="bench-scroll"><table class="bench-sortable">
+   <caption>Registry pins for this code.</caption>
+   <thead><tr><th>Role</th><th>Ref</th><th>Commit</th><th>Source</th></tr></thead><tbody>
+   <tr>
+   <td data-label="Role">molecular saddle search</td>
+   <td data-label="Ref">1.1.1</td>
+   <td data-label="Commit">f657e69bae9c</td>
+   <td data-label="Source"><a href="https://github.com/leeping/geomeTRIC">https://github.com/leeping/geomeTRIC</a></td>
+   </tr>
+   </tbody></table></div>
+   <h3>Results</h3>
+   <p>Ranked rows for this code, one version and one method on each row. PAR-2 counts a finished run as the calls it used and a failed run as twice the cap. An archived row shows the average it published, and its PAR-2 applies that rule to the failures the entry records. <a href="../../methodology.html">Scoring rules</a>.</p>
+   <p>No ranked row.</p>
+   </section>
+#+end_export

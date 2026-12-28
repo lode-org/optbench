@@ -5,9 +5,9 @@
 .. raw:: html
 
    <section class="bench plate-suite">
-   <p>Saddle search compares 1 problem.</p><ul class="suite-facts"><li>Pt heptamer island</li></ul>
+   <p>Saddle search compares 3 problems.</p><ul class="suite-facts"><li>Hermes 500 saddles</li><li>Pt heptamer island</li><li>Transition1x perturbation holdout</li></ul>
    <div class="stat-row stat-row-2">
-   <div class="stat"><span class="k">Problems</span><span class="v num">1</span></div>
+   <div class="stat"><span class="k">Problems</span><span class="v num">3</span></div>
    <div class="stat"><span class="k">Codes</span><span class="v num">4</span></div>
    </div>
    <h2>Charts</h2>
@@ -71,12 +71,25 @@
    <caption>Problems in this suite.</caption>
    <thead><tr><th>Problem</th><th>System</th><th>Atoms</th><th>Runs</th></tr></thead><tbody>
    <tr>
+   <th scope="row" data-label="Problem"><a href="saddle-search/hermes-500.html">Hermes 500 saddles</a></th>
+   <td data-label="System">UMA-S-1.1</td>
+   <td class="num" data-label="Atoms">—</td>
+   <td class="num" data-label="Runs">500</td>
+   </tr>
+   <tr>
    <th scope="row" data-label="Problem"><a href="saddle-search/pt-island.html">Pt heptamer island</a></th>
    <td data-label="System">Morse</td>
    <td class="num" data-label="Atoms">343</td>
    <td class="num" data-label="Runs">—<sup>1</sup></td>
    </tr>
+   <tr>
+   <th scope="row" data-label="Problem"><a href="saddle-search/transition1x.html">Transition1x perturbation holdout</a></th>
+   <td data-label="System">UMA-S-1.1</td>
+   <td class="num" data-label="Atoms">—</td>
+   <td class="num" data-label="Runs">4</td>
+   </tr>
    </tbody></table></div>
+   <p class="bench-note">A dash means the problem file does not state an atom count.</p>
    <p class="bench-note"><sup>1</sup> The problem file does not state a run count, and the ranked rows do not agree. They record 1 on eOn; 2 on eOn; 16 on ASE, Sella; 4763 on rgsaddle; 7336 on rgsaddle; 8798 on rgsaddle; 13038 on rgsaddle; 18171 on rgsaddle; 20000 on rgsaddle.</p>
    </section>
 #+end_export
@@ -86,5 +99,7 @@
    :hidden:
    :maxdepth: 1
 
+   saddle-search/hermes-500
    saddle-search/pt-island
+   saddle-search/transition1x
 #+end_export

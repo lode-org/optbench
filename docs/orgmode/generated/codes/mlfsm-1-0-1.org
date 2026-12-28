@@ -1,0 +1,24 @@
+#+TITLE: mlfsm 1.0.1
+#+OPTIONS: toc:nil num:nil author:nil
+
+#+begin_export rst
+.. raw:: html
+
+   <section class="bench" id="code-mlfsm-1-0-1">
+   <p>mlfsm 1.0.1 is used for recorded saddle search. mlfsm 1.0.1 freezing string.</p>
+   <h3>Versions</h3>
+   <div class="bench-scroll"><table class="bench-sortable">
+   <caption>Registry pins for this code.</caption>
+   <thead><tr><th>Role</th><th>Ref</th><th>Commit</th><th>Source</th></tr></thead><tbody>
+   <tr>
+   <td data-label="Role">recorded saddle search</td>
+   <td data-label="Ref">v1.0.1</td>
+   <td data-label="Commit">339bf13a6f12</td>
+   <td data-label="Source"><a href="https://github.com/thegomeslab/ML-FSM">https://github.com/thegomeslab/ML-FSM</a></td>
+   </tr>
+   </tbody></table></div>
+   <h3>Results</h3>
+   <p>Ranked rows for this code, one version and one method on each row. PAR-2 counts a finished run as the calls it used and a failed run as twice the cap. An archived row shows the average it published, and its PAR-2 applies that rule to the failures the entry records. <a href="../../methodology.html">Scoring rules</a>.</p>
+   <p>No ranked row.</p>
+   </section>
+#+end_export

@@ -1,0 +1,34 @@
+#+TITLE: Transition1x perturbation holdout
+#+OPTIONS: toc:nil num:nil author:nil
+
+#+begin_export rst
+.. raw:: html
+
+   <section class="bench" id="transition1x" data-problem="saddle-search/transition1x">
+   <div class="stat-row">
+   <div class="stat"><span class="k">System</span><span class="v">UMA-S-1.1</span></div>
+   <div class="stat"><span class="k">Atoms</span><span class="v num">—<sup>1</sup></span></div>
+   <div class="stat"><span class="k">Runs</span><span class="v num">4</span></div>
+   <div class="stat"><span class="k">Cap</span><span class="v">10000 force calls</span></div>
+   </div>
+   <p class="bench-note"><sup>1</sup> The problem file does not state an atom count.</p>
+   <p class="bench-note">4. Four reactions per seed, four displacements at each of three amplitude fractions.</p>
+   <p class="metric-line">The main metric is Force calls. <a href="../../../methodology.html">Scoring rules</a>.</p>
+   <h2>Leaderboard</h2>
+   <div class="bench-scroll">
+   <table class="bench-sortable leader" data-bench="leader">
+   <caption>The rank and the bar follow the ranking cost. Best is the fewest calls in the problem's unit on the row with the lowest ranking cost. When no minimum is stored and the unit is force calls, Best keeps the ranking cost. When no minimum is stored and the unit is a non-call unit, such as an escape rate, Best is blank. Median is the median count of calls in the problem's unit on that row. Median is blank when the row stored no call median, and when the row records failures and stores no penalised median. A shorter bar is a lower cost on the log scale for that problem. Select a column heading to sort.</caption>
+   <thead><tr><th title="Order by the ranking cost. The bar uses that cost.">Rank</th><th>Code</th><th title="Settings recorded for the best row of this code.">Tuning</th><th title="Fewest calls in the problem&#x27;s unit on the row with the lowest ranking cost. When no minimum is stored and the unit is force calls, Best keeps the ranking cost. When no minimum is stored and the unit is a non-call unit, such as an escape rate, Best is blank. The bar follows the ranking cost.">Best</th><th title="Median count of calls in the problem&#x27;s unit on that row. The cell is blank when the row stored no call median, and when the row records failures and stores no penalised median.">Median</th><th title="Share of runs that finished.">Success</th><th title="Mean cost of the runs. A failure counts as twice the cap.">PAR-2</th></tr></thead><tbody>
+   <tr><td colspan="7">No ranked row.</td></tr>
+   </tbody></table></div>
+   <p class="bench-note">The tables below list every ranked row, by method family and overall.</p>
+   <p class="bench-gaps">No run is committed for this problem.</p>
+   <h3>Overall</h3>
+   <div class="bench-scroll">
+   <table class="bench-sortable" data-board-table="ranked" data-problem="saddle-search/transition1x">
+   <caption>One row is one code, one version, and one method. A lower cost is better. PAR-2 counts a finished run as the calls it used and a failed run as twice the cap. Rank starts again for each cap, because a different cap is a different failure budget. An archived row shows the average it published, and its PAR-2 applies that rule to the failures the entry records. Hessians is the mean analytic Hessian count. FD calls is that count times one force call per coordinate.</caption>
+   <thead><tr><th>Row</th><th>Tuning</th><th>Family</th><th>Family rank</th><th>Unit</th><th>PAR-2</th><th>Cap</th><th>Published</th><th>Median calls</th><th>Mean calls</th><th>Hessians</th><th>FD calls</th><th>Failures</th><th>Runs</th></tr></thead><tbody>
+   <tr><td colspan="14">No ranked row.</td></tr>
+   </tbody></table></div>
+   </section>
+#+end_export

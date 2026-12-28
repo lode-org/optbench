@@ -1,0 +1,24 @@
+#+TITLE: CatLearn 0.6.2 ML-NEB
+#+OPTIONS: toc:nil num:nil author:nil
+
+#+begin_export rst
+.. raw:: html
+
+   <section class="bench" id="code-catlearn-0-6-2-ml-neb">
+   <p>CatLearn 0.6.2 ML-NEB is used for molecular saddle search. CatLearn 0.6.2, tag v0.6.2.</p>
+   <h3>Versions</h3>
+   <div class="bench-scroll"><table class="bench-sortable">
+   <caption>Registry pins for this code.</caption>
+   <thead><tr><th>Role</th><th>Ref</th><th>Commit</th><th>Source</th></tr></thead><tbody>
+   <tr>
+   <td data-label="Role">molecular saddle search</td>
+   <td data-label="Ref">0.6.2</td>
+   <td data-label="Commit">9cb27125e7ca</td>
+   <td data-label="Source"><a href="https://github.com/SUNCAT-Center/CatLearn">https://github.com/SUNCAT-Center/CatLearn</a></td>
+   </tr>
+   </tbody></table></div>
+   <h3>Results</h3>
+   <p>Ranked rows for this code, one version and one method on each row. PAR-2 counts a finished run as the calls it used and a failed run as twice the cap. An archived row shows the average it published, and its PAR-2 applies that rule to the failures the entry records. <a href="../../methodology.html">Scoring rules</a>.</p>
+   <p>No ranked row.</p>
+   </section>
+#+end_export

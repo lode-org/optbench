@@ -31,6 +31,14 @@
    <p class="bench-gaps">A run short of the full set stays off the ranked table.</p><p class="bench-gaps">Files with no per-start harness record stay off the ranked table.</p>
    <p><a href="generated/suites/minimization/morse-bulk.html">Family tables, overall table, and performance profile</a>.</p>
    <h2 id="suite-saddle-search">Saddle search</h2>
+   <h3>Hermes 500 saddles</h3>
+   <div class="bench-scroll">
+   <table data-board-table="headline" data-problem="saddle-search/hermes-500">
+   <thead><tr><th>Row</th><th>Tuning</th><th>Family</th><th>Family rank</th><th>Unit</th><th>PAR-2</th><th>Cap</th><th>Published</th><th>Median calls</th><th>Mean calls</th><th>Hessians</th><th>FD calls</th><th>Failures</th><th>Runs</th></tr></thead><tbody>
+   <tr><td colspan="14">No ranked row.</td></tr>
+   </tbody></table></div>
+   <p class="bench-gaps">No run is committed for this problem.</p>
+   <p><a href="generated/suites/saddle-search/hermes-500.html">Family tables, overall table, and performance profile</a>.</p>
    <h3>Pt heptamer island</h3>
    <div class="winner"><p class="winner-name">ASE (3.29.0) · Dimer</p><p class="winner-score"><small>PAR-2</small>915.438</p></div>
    <div class="bench-scroll">
@@ -40,6 +48,14 @@
    </tbody></table></div>
    <p class="bench-gaps">Eon rows are not yet on the harness counter.</p><p class="bench-gaps">eOn rows are off the ranked table.</p><p class="bench-gaps">A run short of the full set stays off the ranked table.</p><p class="bench-gaps">Files with no per-start harness record stay off the ranked table.</p>
    <p><a href="generated/suites/saddle-search/pt-island.html">Family tables, overall table, and performance profile</a>.</p>
+   <h3>Transition1x perturbation holdout</h3>
+   <div class="bench-scroll">
+   <table data-board-table="headline" data-problem="saddle-search/transition1x">
+   <thead><tr><th>Row</th><th>Tuning</th><th>Family</th><th>Family rank</th><th>Unit</th><th>PAR-2</th><th>Cap</th><th>Published</th><th>Median calls</th><th>Mean calls</th><th>Hessians</th><th>FD calls</th><th>Failures</th><th>Runs</th></tr></thead><tbody>
+   <tr><td colspan="14">No ranked row.</td></tr>
+   </tbody></table></div>
+   <p class="bench-gaps">No run is committed for this problem.</p>
+   <p><a href="generated/suites/saddle-search/transition1x.html">Family tables, overall table, and performance profile</a>.</p>
    <h2 id="suite-double-ended-saddle-search">Double-ended saddle search</h2>
    <h3>Baker-Chan reactions</h3>
    <div class="winner"><p class="winner-name">GPRidge (1.5.1) · band and dimer linalg_mode=default</p><p class="winner-score"><small>PAR-2</small>41</p></div>

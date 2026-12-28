@@ -1,0 +1,24 @@
+#+TITLE: Sella 2.6.0 molecular
+#+OPTIONS: toc:nil num:nil author:nil
+
+#+begin_export rst
+.. raw:: html
+
+   <section class="bench" id="code-sella-2-6-0-molecular">
+   <p>Sella 2.6.0 molecular is used for molecular saddle search. Sella 2.6.0 order-one internal-coordinate search on ASE 3.26.0.</p>
+   <h3>Versions</h3>
+   <div class="bench-scroll"><table class="bench-sortable">
+   <caption>Registry pins for this code.</caption>
+   <thead><tr><th>Role</th><th>Ref</th><th>Commit</th><th>Source</th></tr></thead><tbody>
+   <tr>
+   <td data-label="Role">molecular saddle search</td>
+   <td data-label="Ref">2.6.0</td>
+   <td data-label="Commit">6cfb60cdb100</td>
+   <td data-label="Source"><a href="https://github.com/zadorlab/sella">https://github.com/zadorlab/sella</a></td>
+   </tr>
+   </tbody></table></div>
+   <h3>Results</h3>
+   <p>Ranked rows for this code, one version and one method on each row. PAR-2 counts a finished run as the calls it used and a failed run as twice the cap. An archived row shows the average it published, and its PAR-2 applies that rule to the failures the entry records. <a href="../../methodology.html">Scoring rules</a>.</p>
+   <p>No ranked row.</p>
+   </section>
+#+end_export

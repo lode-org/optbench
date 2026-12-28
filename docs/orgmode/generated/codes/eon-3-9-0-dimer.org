@@ -1,0 +1,24 @@
+#+TITLE: eOn 3.9.0 dimer
+#+OPTIONS: toc:nil num:nil author:nil
+
+#+begin_export rst
+.. raw:: html
+
+   <section class="bench" id="code-eon-3-9-0-dimer">
+   <p>eOn 3.9.0 dimer is used for molecular saddle search. eOn v3.9.0 improved dimer with rgpot 3.8.0 ebe4346d770cc1fa0b4ccfe2bfbfad20ed70232d as the UMA engine.</p>
+   <h3>Versions</h3>
+   <div class="bench-scroll"><table class="bench-sortable">
+   <caption>Registry pins for this code.</caption>
+   <thead><tr><th>Role</th><th>Ref</th><th>Commit</th><th>Source</th></tr></thead><tbody>
+   <tr>
+   <td data-label="Role">molecular saddle search</td>
+   <td data-label="Ref">v3.9.0</td>
+   <td data-label="Commit">05c0205de191</td>
+   <td data-label="Source"><a href="https://github.com/TheochemUI/eon">https://github.com/TheochemUI/eon</a></td>
+   </tr>
+   </tbody></table></div>
+   <h3>Results</h3>
+   <p>Ranked rows for this code, one version and one method on each row. PAR-2 counts a finished run as the calls it used and a failed run as twice the cap. An archived row shows the average it published, and its PAR-2 applies that rule to the failures the entry records. <a href="../../methodology.html">Scoring rules</a>.</p>
+   <p>No ranked row.</p>
+   </section>
+#+end_export
