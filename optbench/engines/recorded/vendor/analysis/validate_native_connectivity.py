@@ -6,7 +6,6 @@ Each branch goes through optbench run. The driver calls rgsaddle_irc_step.
 from __future__ import annotations
 
 import argparse
-import ctypes
 import hashlib
 import json
 import os
@@ -17,8 +16,11 @@ import time
 import numpy as np
 
 REPRO = Path(__file__).resolve().parents[1]
-SOURCE = Path(os.environ.get("GPR_SOURCE_ROOT", REPRO.parent / "gpr_optim"))
-sys.path.insert(0, str(SOURCE / "bench/baselines"))
+sys.path.insert(0, str(REPRO / "scripts"))
+from build_validation_native import default_source_root  # noqa: E402
+
+SOURCE = Path(os.environ.get("GPR_SOURCE_ROOT") or default_source_root(REPRO))
+sys.path.insert(0, str(REPRO / "h2h/string_panel"))
 sys.path.insert(0, str(SOURCE / "scripts"))
 sys.path.insert(0, str(REPRO / "umaRuns/workflow/scripts"))
 
@@ -41,106 +43,14 @@ def branch_is_minimum(report, saddle_energy, force_tolerance):
     force = report["max_force_eV_per_A"]
     energy = report["energy_eV"]
     return bool(np.isfinite(force) and np.isfinite(energy)
-                and force <= force_tolerance and report["n_imaginary"] == 0
+                and 0.0 <= force <= force_tolerance and report["n_imaginary"] == 0
+                and report.get("n_unresolved_vibrational_modes") == 0
                 and energy < saddle_energy)
 
 
+import native_certificate
+from native_certificate import trace_branch
 from native_acceptance import native_connectivity_accepted as connectivity_accepted
-
-
-def trace_branch(surface, saddle, masses, mode, library, *, direction=0,
-                 dx=0.1, force_tolerance=0.0514221, max_steps=500):
-    """Drive the owned IRC session; the callback evaluates the true surface.
-
-    The library refuses a configuration of another ABI major, so the
-    configuration states the major of the loaded library. Minor 0 selects the
-    step of the published records: the energy minimum on the mass-weighted
-    sphere of radius ``dx`` about the last point.
-    """
-    from baker_irc_rg import IrcConfig, Version, Report, SurfaceFn, load_lib
-
-    x = np.ascontiguousarray(saddle, dtype=np.float64).reshape(-1)
-    m = np.ascontiguousarray(masses, dtype=np.float64).reshape(-1)
-    v = np.ascontiguousarray(mode, dtype=np.float64).reshape(-1)
-    if (not m.size or x.size != 3 * m.size or v.size != x.size
-            or not all(np.isfinite(a).all() for a in (x, m, v))
-            or np.any(m <= 0) or np.linalg.norm(v) == 0
-            or direction not in (0, 1) or max_steps < 1
-            or not np.isfinite(dx) or dx <= 0
-            or not np.isfinite(force_tolerance) or force_tolerance <= 0):
-        raise ValueError("invalid IRC geometry, masses, mode, or controls")
-    lib = load_lib(Path(library))
-    lib.rgsaddle_abi_version.restype = ctypes.c_int
-    major = lib.rgsaddle_abi_version() >> 16
-    config = IrcConfig(version=Version(major, 0), flags=0, dx=dx,
-                       force_tol=force_tolerance, force_gate=2,
-                       max_move=0.2, max_inner=10, kind=0, direction=direction)
-    calls = 0
-    callback_errors = []
-
-    def evaluate(position):
-        nonlocal calls
-        calls += 1
-        energy, gradient = surface(position.reshape(-1, 3))
-        gradient = np.asarray(gradient, dtype=float).reshape(-1)
-        if gradient.size != x.size or not np.isfinite(energy) or not np.isfinite(gradient).all():
-            raise ValueError("non-finite or malformed true-surface result")
-        return float(energy), gradient
-
-    def callback(_user, request_pointer):
-        try:
-            request = request_pointer.contents
-            if request.version.major != major or request.n_atoms != m.size or request.n_images < 1:
-                raise ValueError("invalid rgsaddle surface request")
-            count = int(request.n_images)
-            positions = np.ctypeslib.as_array(request.positions, shape=(count * x.size,))
-            gradients = np.ctypeslib.as_array(request.gradients, shape=(count * x.size,))
-            for index in range(count):
-                start = index * x.size
-                energy, gradient = evaluate(positions[start:start + x.size].copy())
-                request.energies[index] = energy
-                gradients[start:start + x.size] = gradient
-            return 0
-        except Exception as error:
-            callback_errors.append(error)
-            return -1
-
-    native_surface = SurfaceFn(callback)
-    double_pointer = ctypes.POINTER(ctypes.c_double)
-    session = lib.rgsaddle_irc_create(
-        ctypes.byref(config), m.size, x.ctypes.data_as(double_pointer),
-        m.ctypes.data_as(double_pointer), v.ctypes.data_as(double_pointer))
-    if not session:
-        raise RuntimeError("rgsaddle IRC creation failed")
-    path = []
-    report = Report()
-    try:
-        for step in range(1, max_steps + 1):
-            status = lib.rgsaddle_irc_step(session, native_surface, None, ctypes.byref(report))
-            if callback_errors:
-                raise RuntimeError(f"IRC oracle failed: {callback_errors[0]}") from callback_errors[0]
-            if status != 0:
-                raise RuntimeError(f"rgsaddle IRC step failed: {status}")
-            position = np.empty_like(x)
-            if lib.rgsaddle_irc_position(session, position.ctypes.data_as(double_pointer)) != 0:
-                raise RuntimeError("rgsaddle IRC position failed")
-            energy, gradient = evaluate(position)
-            force = float(np.linalg.norm(gradient.reshape(-1, 3), axis=1).max())
-            path.append({"step": step, "positions_A": position.reshape(-1, 3).tolist(),
-                         "energy_eV": energy, "max_force_eV_per_A": force,
-                         "arc_sqrt_amu_A": float(report.curvature),
-                         "native_status": int(report.status), "oracle_calls": calls})
-            if report.status == 1:
-                break
-        # Forces are minus the gradient. The certificate reads them back.
-        forces = (-np.asarray(gradient, dtype=float)).reshape(-1, 3)
-        return {"positions_A": path[-1]["positions_A"], "energy_eV": energy,
-                "max_force_eV_per_A": force,
-                "forces_eV_per_A": forces.tolist(),
-                "native_converged": report.status == 1,
-                "outer_steps": len(path), "oracle_calls": calls, "path": path}
-    finally:
-        lib.rgsaddle_irc_free(session)
 
 
 def launch_irc(panel, reaction, request, output):
@@ -195,7 +105,7 @@ def reuse_measured_endpoint(calculator, atoms, branch):
         raise ValueError("the branch minimum has no usable energy or forces")
     positions = np.asarray(branch["positions_A"], dtype=float).reshape(len(atoms), 3)
     if not np.array_equal(atoms.positions, positions):
-        atoms.set_positions(positions)
+        atoms.set_positions(positions, apply_constraint=False)
     calculator.results = {"energy": energy, "forces": np.array(forces, copy=True)}
     calculator.atoms = atoms.copy()
 
@@ -204,7 +114,8 @@ def certify_branch_endpoint(calculator, atoms, branch):
     """Certify the minimum the branch measured, without a second center call."""
     from validate_saddle import analyze_saddle
 
-    atoms.set_positions(np.asarray(branch["positions_A"], dtype=float))
+    atoms.set_positions(
+        np.asarray(branch["positions_A"], dtype=float), apply_constraint=False)
     reuse_measured_endpoint(calculator, atoms, branch)
     return analyze_saddle(atoms, displacement=0.01, frequency_tolerance=50.)
 
@@ -216,14 +127,102 @@ def has_frozen_atoms(atoms):
                for constraint in atoms.constraints)
 
 
+def provider_total(cell, saved):
+    """Require measured driver costs or a fingerprinted gallery entry."""
+    from native_oracle_cost import PUBLICATION, reconcile_evaluations
+    if (cell / "band/gprn.log").is_file():
+        return reconcile_evaluations(cell, saved)["total"]
+    if saved["runtime"]["source_revision"] == PUBLICATION:
+        import csv
+        with (REPRO / "analysis/primary-costs.csv").open() as stream:
+            entries = [row for row in csv.DictReader(stream)
+                       if (row["panel"], row["label"]) == (saved["case"]["set"], saved["case"]["label"])]
+        if len(entries) != 1 or entries[0]["result_sha256"] != digest(cell / "result.json"):
+            raise ValueError("the gallery result does not match its provider ledger")
+        return int(entries[0]["total"])
+    raise ValueError("missing driver logs for the connectivity cost ledger")
+
+
+def reaction_accepted(report):
+    """An index-one path must descend to two distinct, assigned minima."""
+    match = report.get("endpoint_comparison", {})
+    return bool(connectivity_accepted(report) and match.get("connected") is True
+                and match.get("ambiguous") is False and match.get("unresolved") is False)
+
+
+def launch_origin(measured, positions, masses, library, dx, saved, remeasure):
+    """Select a single origin for both branches without changing the deposit."""
+    from native_acceptance import native_saddle_accepted, saddle_force_key
+
+    if not native_saddle_accepted(dict(saved, validation=measured.report),
+                                  reference_energy_rule="diagnostic"):
+        raise ValueError("saddle force/index certificate could not be reproduced")
+    modes = measured.mass_weighted_modes
+    shift = native_certificate.launch_shift(
+        masses, measured.forces, measured.curvatures, modes, library, dx=dx)
+    origin = positions + shift
+    key = saddle_force_key(saved)
+    evidence = {
+        "method": "bounded_vibrational_newton",
+        "input_positions_A": positions.tolist(), "positions_A": origin.tolist(),
+        "shift_A": shift.tolist(), "masses_amu": masses.tolist(),
+        "force_key": key, "forces_eV_per_A": measured.forces.tolist(),
+        "curvatures_eV_per_A2_amu": measured.curvatures.tolist(),
+        "mass_weighted_modes": modes.tolist(),
+    }
+    certificate = measured.report
+    if np.any(shift):
+        candidate = remeasure(origin.copy())
+        if (not native_saddle_accepted(dict(saved, validation=candidate),
+                                       reference_energy_rule="diagnostic")
+                or not candidate[key] < certificate[key]):
+            raise ValueError("IRC launch correction did not reduce the force at an index-one saddle")
+        certificate = evidence["certificate"] = candidate
+    return origin, certificate, evidence
+
+
+def check_endpoint(branch, label, position, columns, output, calculator, remeasure):
+    """Keep the full measured stencil and the centre and mode probe ledger."""
+    if label not in ("forward", "reverse") or "initial_endpoint" in branch:
+        raise ValueError("unexpected endpoint measurement")
+    if "endpoint" in branch:
+        previous = branch["endpoint"]
+        if not previous["n_imaginary"] and not previous["n_unresolved_vibrational_modes"]:
+            raise ValueError("an accepted end must not be remeasured")
+        branch["initial_endpoint"] = {
+            "certificate": previous,
+            "positions_A": branch["relaxed_positions_A"],
+            "columns_sha256": branch["columns_sha256"],
+            "validation_oracle_calls": branch["validation_oracle_calls"],
+        }
+    attempt = int("initial_endpoint" in branch)
+    raw = np.asarray(columns, dtype="<f8", order="C")
+    if raw.shape != (position.size, position.size) or not np.isfinite(raw).all():
+        raise ValueError("invalid raw Cartesian columns")
+    path = output / f"{label}-{attempt}.f64"
+    path.write_bytes(raw.tobytes())
+    branch["columns_sha256"] = digest(path)
+    # Keep the centre independent even if the calculator last visited it.
+    before = calculator.oracle_calls
+    calculator.reset()
+    endpoint = remeasure(position, cartesian_columns=raw)
+    calls = calculator.oracle_calls - before
+    if calls != 1 + endpoint.get("index_refinement", {}).get("measurements", 0):
+        raise ValueError("endpoint centre and mode probe ledger disagree")
+    branch["validation_oracle_calls"] = branch.get("validation_oracle_calls", 0) + calls
+    branch["endpoint"] = endpoint
+    branch["relaxed_positions_A"] = position.tolist()
+    return bool(endpoint["n_imaginary"] == 0 and endpoint["n_unresolved_vibrational_modes"] == 0)
+
+
 def run_connectivity(cell, data, build, output, *, dx=0.1, max_steps=500):
     from ase.io import read
-    from baker_irc_rg import assign_baker
+    from gpridge import _core
     from native_acceptance import native_saddle_accepted
     from oracle_stencil import OracleStencilCalculator
     from rgpot_uma_calculator import UmaEngineCalculator
     from run_native_case import write_positions
-    from validate_saddle import analyze_saddle
+    from validate_saddle import measure_saddle, _live_refinement_evaluator
 
     cell, data, build, output = map(Path, (cell, data, build, output))
     saved = json.loads((cell / "result.json").read_text())
@@ -234,6 +233,10 @@ def run_connectivity(cell, data, build, output, *, dx=0.1, max_steps=500):
         raise FileExistsError(output / "connectivity.json")
     spec = saved["case"]
     force_tolerance = saved["settings"]["force_tolerance"]
+    for name in ("reactant.con", "product.con"):
+        path = Path(spec["endpoints"]) / name
+        if digest(data / path) != spec["input_sha256"][str(path)]:
+            raise ValueError(f"connectivity endpoint differs from the search input: {name}")
     model = data / spec["model"]
     if digest(model) != spec["sha256"]:
         raise ValueError("connectivity potential differs from the search potential")
@@ -244,12 +247,14 @@ def run_connectivity(cell, data, build, output, *, dx=0.1, max_steps=500):
     atoms = read(saddle_path)
     if has_frozen_atoms(atoms):
         raise ValueError("this molecular IRC certificate requires all atoms free")
-    report = {"schema_version": 1, "status": "running", "passed": False,
+    report = {"schema_version": 5, "endpoint_method": "shared_cartesian_recheck",
+              "status": "running", "passed": False,
               "case": spec, "source_result": str(cell / "result.json"),
               "source_result_sha256": digest(cell / "result.json"),
               "search_source_revision": saved["runtime"]["source_revision"],
               "search_calls": saved.get("search_calls"), "search_wall_s": saved.get("search_wall_s"),
-              "input_total_oracle_calls": saved.get("total_oracle_calls"),
+              "retained_total_oracle_calls": saved["total_oracle_calls"],
+              "input_total_oracle_calls": provider_total(cell, saved),
               "oracle_calls": 0, "force_tolerance_eV_per_A": force_tolerance,
               "frequency_tolerance_cm_inv": 50., "hessian_displacement_A": 0.01,
               "path_energy_tolerance_eV": 1.e-8,
@@ -258,8 +263,8 @@ def run_connectivity(cell, data, build, output, *, dx=0.1, max_steps=500):
               "provenance": {str(path): digest(path) for path in
                              (Path(__file__), SOURCE / "scripts/validate_saddle.py",
                               SOURCE / "scripts/rgpot_uma_calculator.py",
-                              SOURCE / "bench/baselines/baker_irc_rg.py",
-                              library, engine, schema, saddle_path, model)},
+                              Path(native_certificate.__file__),
+                              Path(_core.__file__), library, engine, schema, saddle_path, model)},
               "branches": {}}
     start = time.monotonic()
     calculator = None
@@ -270,6 +275,8 @@ def run_connectivity(cell, data, build, output, *, dx=0.1, max_steps=500):
                                          spin=spec["spin"], task=spec["task"])
         stencil = cell / "saddle/oracle-stencil.json"
         if stencil.is_file():
+            if digest(stencil) != saved["validation_run"]["stencil_sha256"]:
+                raise ValueError("stored saddle stencil differs from the validated one")
             retained = OracleStencilCalculator(stencil)
             if not np.any(atoms.cell.array):
                 atoms.set_cell(retained.cell)
@@ -277,16 +284,44 @@ def run_connectivity(cell, data, build, output, *, dx=0.1, max_steps=500):
             report["retained_stencil_sha256"] = digest(stencil)
         else:
             atoms.calc = calculator
-        certificate = analyze_saddle(atoms, displacement=0.01, frequency_tolerance=50.)
-        if certificate["n_imaginary"] != 1 or certificate["max_force_eV_per_A"] > force_tolerance:
-            raise ValueError("saddle force/index certificate could not be reproduced")
-        mode = np.asarray(certificate["imaginary_modes_cartesian"][0])
-        report["saddle"] = certificate
-        saddle = atoms.positions.copy()
+        # A soft positive mode can require extra displacements. Evaluate
+        # those on a distinct live copy so the archived stencil stays intact.
+        probes = atoms.copy()
+        probes.calc = calculator
+        measured = measure_saddle(
+            atoms, displacement=report["hessian_displacement_A"],
+            frequency_tolerance=report["frequency_tolerance_cm_inv"],
+            refinement_evaluator=_live_refinement_evaluator(probes),
+        )
+        report["saddle"] = measured.report
+        before = calculator.oracle_calls
         atoms.calc = calculator
 
+        def remeasure(origin, *, cartesian_columns=None):
+            atoms.set_positions(origin, apply_constraint=False)
+            return measure_saddle(
+                atoms, cartesian_columns=cartesian_columns,
+                displacement=report["hessian_displacement_A"],
+                frequency_tolerance=report["frequency_tolerance_cm_inv"],
+                refinement_evaluator=_live_refinement_evaluator(atoms),
+            ).report
+
+        saddle, certificate, launch = launch_origin(
+            measured, atoms.positions.copy(), atoms.get_masses(), library, dx, saved, remeasure)
+        report["launch"] = launch
+        launch["input_oracle_calls"] = before
+        launch["recheck_oracle_calls"] = calculator.oracle_calls - before
+        report["saddle_oracle_calls"] = calculator.oracle_calls
+        if "certificate" in launch:
+            write_positions(saddle_path, saddle, output / "launch.con")
+        mode = np.asarray(certificate["imaginary_modes_cartesian"][0])
+
+        def evaluate(position):
+            atoms.set_positions(position, apply_constraint=False)
+            calculator.calculate(atoms)
+            return calculator.results["energy"], -calculator.results["forces"].reshape(-1).copy()
+
         for direction, label in ((0, "forward"), (1, "reverse")):
-            before = calculator.oracle_calls
             request = {
                 "surface": "uma",
                 "direction": direction,
@@ -308,29 +343,63 @@ def run_connectivity(cell, data, build, output, *, dx=0.1, max_steps=500):
             }
             branch = launch_irc(spec.get("set", "baker"), spec["label"], request,
                                 output / f"{label}.irc.json")
-            branch["endpoint"] = certify_branch_endpoint(calculator, atoms, branch)
-            branch["certified_minimum"] = branch_is_minimum(
-                branch["endpoint"], certificate["energy_eV"], force_tolerance)
             trace_calls = int(branch["oracle_calls"])
-            validation = calculator.oracle_calls - before
             branch["trace_oracle_calls"] = trace_calls
-            branch["validation_oracle_calls"] = validation
-            branch["oracle_calls"] = trace_calls + validation
             traced += trace_calls
             branch["highest_path_energy_above_saddle_eV"] = max(
                 point["energy_eV"] - certificate["energy_eV"] for point in branch["path"])
             report["branches"][label] = branch
-            write_positions(saddle_path, np.asarray(branch["positions_A"]), output / f"{label}.con")
             report["oracle_calls"] = calculator.oracle_calls + traced
             report["wall_s"] = time.monotonic() - start
             dump(output / "progress.json", report)
+
         endpoints = data / spec["endpoints"]
-        forward, reverse = (report["branches"][label] for label in ("forward", "reverse"))
-        report["endpoint_comparison"] = assign_baker(
-            np.asarray(forward["positions_A"]), np.asarray(reverse["positions_A"]),
-            read(endpoints / "reactant.con").positions, read(endpoints / "product.con").positions)
-        report["endpoint_comparison"]["role"] = "diagnostic; input atom identities retained"
-        report["passed"] = connectivity_accepted(report)
+        reactant, product = (read(endpoints / name) for name in ("reactant.con", "product.con"))
+        for end in (reactant, product):
+            if not np.array_equal(end.numbers, atoms.numbers) or has_frozen_atoms(end):
+                raise ValueError("the path and both deposits require the same free atom order")
+
+        def gradient_at(position):
+            energy, gradient = evaluate(position)
+            return energy, gradient.reshape(-1, 3)
+
+        before = calculator.oracle_calls
+        branches = report["branches"]
+
+        def check_minimum(label, xyz, columns):
+            return check_endpoint(branches[label], label, xyz, columns, output, calculator, remeasure)
+
+        comparison = _core.assess_traced_irc(
+            gradient_at, atoms.numbers.tolist(), atoms.get_masses(), saddle,
+            reactant.positions, product.positions,
+            np.asarray(branches["forward"]["positions_A"]),
+            np.asarray(branches["reverse"]["positions_A"]),
+            force_tolerance, report["hessian_displacement_A"], check_minimum=check_minimum,
+        )
+        extra = sum(branch["validation_oracle_calls"] for branch in branches.values())
+        matching_calls = calculator.oracle_calls - before - extra
+        if (comparison["oracle_calls"] != matching_calls
+                or sum(comparison[k] for k in ("deposit_calls", "forward_calls",
+                                               "reverse_calls", "energy_calls")) != matching_calls):
+            raise ValueError("the endpoint matcher and provider disagree on calls")
+        for label in ("reactant", "product", "forward", "reverse"):
+            comparison[label] = comparison[label].tolist()
+        report["endpoint_comparison"] = comparison
+        report["matching_oracle_calls"] = matching_calls
+        for label, branch in branches.items():
+            position = np.asarray(comparison[label])
+            if position.tobytes() != np.asarray(branch["relaxed_positions_A"]).tobytes():
+                raise ValueError("the assigned endpoint differs from the measured geometry")
+            branch["certified_minimum"] = branch_is_minimum(
+                branch["endpoint"], certificate["energy_eV"], force_tolerance)
+            branch["oracle_calls"] = branch["trace_oracle_calls"] + branch["validation_oracle_calls"]
+            write_positions(saddle_path, position, output / f"{label}.con")
+        total = (report["saddle_oracle_calls"] + matching_calls
+                 + sum(branch["oracle_calls"] for branch in branches.values()))
+        if calculator.oracle_calls + traced != total:
+            raise ValueError("the provider and the IRC cost ledger disagree")
+        report["downhill_minima"] = connectivity_accepted(report)
+        report["passed"] = reaction_accepted(report)
         report["status"] = "finished"
         return report
     except Exception as error:

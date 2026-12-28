@@ -132,8 +132,8 @@ def test_the_kept_driver_starts_without_a_campaign_root(tmp_path: Path):
     assert "--request" in done.stdout
 
 
-def test_the_kept_driver_reads_the_source_its_request_names(tmp_path: Path):
-    """A branch finds baker_irc_rg in the request's source with no GPR_SOURCE_ROOT."""
+def test_the_kept_driver_opens_the_library_its_request_names(tmp_path: Path):
+    """A branch opens the library the request names, with no GPR_SOURCE_ROOT."""
     import os
     import subprocess
     import sys
@@ -143,30 +143,8 @@ def test_the_kept_driver_reads_the_source_its_request_names(tmp_path: Path):
     template = load_template(ROOT, TEMPLATE)
     tree = launch_root(tmp_path / "work", None)
     driver = tree / protocol_of(template)["driver"]
+    library = tmp_path / "librgsaddle.so"
     source = tmp_path / "source"
-    baselines = source / "bench" / "baselines"
-    baselines.mkdir(parents=True)
-    (baselines / "baker_irc_rg.py").write_text(
-        "class IrcConfig:\n"
-        "    pass\n"
-        "\n"
-        "\n"
-        "class Version:\n"
-        "    pass\n"
-        "\n"
-        "\n"
-        "class Report:\n"
-        "    pass\n"
-        "\n"
-        "\n"
-        "class SurfaceFn:\n"
-        "    pass\n"
-        "\n"
-        "\n"
-        "def load_lib(path):\n"
-        "    raise RuntimeError('source from request')\n",
-        encoding="utf-8",
-    )
     request = tmp_path / "request.json"
     request.write_text(json.dumps({
         "surface": "well",
@@ -177,7 +155,7 @@ def test_the_kept_driver_reads_the_source_its_request_names(tmp_path: Path):
         "positions_A": [[0.0, 0.0, 0.0], [0.7, 0.0, 0.0]],
         "masses_amu": [1.0, 1.0],
         "mode_cartesian": [1.0, 0.0, 0.0, 0.0, 0.0, 0.0],
-        "library": str(tmp_path / "librgsaddle.so"),
+        "library": str(library),
         "source_root": str(source),
     }), encoding="utf-8")
     environment = {key: value for key, value in os.environ.items() if key != "GPR_SOURCE_ROOT"}
@@ -192,5 +170,27 @@ def test_the_kept_driver_reads_the_source_its_request_names(tmp_path: Path):
         env=environment,
     )
     assert done.returncode != 0
-    assert "source from request" in done.stderr
+    assert str(library) in done.stderr
+    assert "cannot open shared object file" in done.stderr
     assert "No module named 'baker_irc_rg'" not in done.stderr
+
+
+def test_the_kept_certificate_names_apply_constraint():
+    """The kept tracer places a branch minimum without the ASE constraint default."""
+    import ast
+
+    path = ROOT / "optbench/engines/recorded/vendor/analysis/validate_native_connectivity.py"
+    tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+    found = 0
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Call):
+            continue
+        func = node.func
+        if not isinstance(func, ast.Attribute) or func.attr != "set_positions":
+            continue
+        found += 1
+        flags = {item.arg: item.value for item in node.keywords}
+        assert "apply_constraint" in flags, f"{path.name}:{node.lineno}"
+        assert isinstance(flags["apply_constraint"], ast.Constant)
+        assert flags["apply_constraint"].value is False
+    assert found == 4
