@@ -1,0 +1,124 @@
+"""A stored link into the recorded cell never lets the GPU trace write the record."""
+
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPT = ROOT / "optbench/engines/recorded/vendor/scripts/diagnose_native_gpu_signal.py"
+CELL = "campaign/baker/01_hcn"
+KEEP = {"keep/band": f"{CELL}/band"}
+PROGRAM = """#!/usr/bin/env python3
+import sys
+from pathlib import Path
+for flag, word in zip(sys.argv, sys.argv[1:]):
+    if flag == "--write":
+        Path(word).parent.mkdir(parents=True, exist_ok=True)
+        Path(word).write_text("wrote", encoding="utf-8")
+"""
+DEBUGGER = """#!/bin/sh
+while [ "$1" != "--args" ]; do shift; done
+shift
+exec "$@"
+"""
+
+# Each case gives the links, and for each stored word the file it has to write.
+# Words and links are relative to the test directory, except words that start with "..".
+CASES = {
+    "file link beside a shortcut reference": (
+        {**KEEP, "saddle.con": f"{CELL}/saddle/out.con"},
+        {"keep/band/out.con": "band/out.con", "saddle.con": "saddle/out.con"},
+        "keep/band", "build"),
+    "cell file link beside a shortcut reference": (
+        {**KEEP, "in.con": f"{CELL}/reactant.con"},
+        {"keep/band/out.con": "band/out.con", "in.con": "reactant.con"},
+        "keep/band", "build"),
+    "two shortcuts and a file of the cell": (
+        {**KEEP, "keep/saddle": f"{CELL}/saddle"},
+        {"keep/band/out.con": "band/out.con", "keep/saddle/out.con": "saddle/out.con",
+         f"{CELL}/reactant.con": "reactant.con"},
+        "keep/band", "build"),
+    "two shortcuts and the plain reference": (
+        {**KEEP, "tight": f"{CELL}/saddle"},
+        {"keep/band/out.con": "band/out.con", "tight/out.con": "saddle/out.con"},
+        f"{CELL}/band", "build"),
+    "climb out of a directory inside the band": (
+        {"deep": f"{CELL}/band/images/sub"},
+        {"deep/../out.con": "band/images/out.con",
+         "../../../../deep/../../out.con": "band/out.con"},
+        f"{CELL}/band", "build"),
+    "climb out of a saddle shortcut": (
+        {"tight": f"{CELL}/saddle"},
+        {"tight/../band/out.con": "band/out.con",
+         "../../../../tight/../reactant.con": "reactant.con"},
+        f"{CELL}/band", "build"),
+    "linked band with files beside its target": (
+        {f"{CELL}/band": "scratch/band"},
+        {f"{CELL}/band/out.con": "band/out.con", f"{CELL}/reactant.con": "reactant.con",
+         "scratch/a.con": None, "scratch/b.con": None},
+        f"{CELL}/band", "build"),
+    "linked band with the program beside its target": (
+        {f"{CELL}/band": "scratch/band"},
+        {f"{CELL}/band/out.con": "band/out.con"},
+        f"{CELL}/band", "scratch"),
+    "climb out of a linked band beside a shortcut reference": (
+        {f"{CELL}/band": "scratch/band", **KEEP},
+        {"keep/band/../reactant.con": "reactant.con", f"{CELL}/saddle/out.con": "saddle/out.con"},
+        "keep/band", "build"),
+    "climb out of a linked band with the target as reference": (
+        {f"{CELL}/band": "scratch/band", "hcn": f"{CELL}/band"},
+        {"hcn/../saddle/out.con": "saddle/out.con", f"{CELL}/reactant.con": "reactant.con"},
+        "scratch/band", "build"),
+    "linked band and saddle with the target as reference": (
+        {f"{CELL}/band": "scratch/band", f"{CELL}/saddle": "scratch/saddle"},
+        {f"{CELL}/band/out.con": "band/out.con", f"{CELL}/saddle/out.con": "saddle/out.con",
+         "../reactant.con": "reactant.con"},
+        "scratch/band", "build"),
+}
+
+
+def _script(path: Path, text: str) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+    path.chmod(0o755)
+    return path
+
+
+@pytest.mark.parametrize("name", CASES)
+def test_a_link_to_the_record_writes_the_fresh_cell(tmp_path: Path, name: str) -> None:
+    """The replay writes each file below its own output and leaves the record."""
+    root = tmp_path.resolve()
+    links, words, reference, build = CASES[name]
+    for stage in ("band", "saddle"):
+        if f"{CELL}/{stage}" not in links:
+            (root / CELL / stage).mkdir(parents=True)
+    for link, target in links.items():
+        if not target.endswith(".con"):
+            (root / target).mkdir(parents=True, exist_ok=True)
+        (root / link).parent.mkdir(parents=True, exist_ok=True)
+        (root / link).symlink_to(root / target)
+    (root / CELL / "band/images/sub").mkdir(parents=True, exist_ok=True)
+    records = [root / CELL / path for path in (
+        "band/out.con", "band/images/out.con", "saddle/out.con", "reactant.con")]
+    for record in records:
+        record.write_text("recorded", encoding="utf-8")
+    program = _script(root / build / "gprn", PROGRAM)
+    stored = [str(program), "--mlflow-store", "mlruns", "--mlflow-experiment", "board"]
+    for word in words:
+        stored += ["--write", word if word.startswith("..") else f"{root}/{word}"]
+    (root / CELL / "band/gprn.argv.json").write_text(json.dumps(stored), encoding="utf-8")
+    fresh = root / "fresh"
+    command = [str(SCRIPT), "--argv", str(root / reference / "gprn.argv.json"),
+               "--output", str(fresh), "--debugger", str(_script(root / "debugger", DEBUGGER))]
+    done = subprocess.run([sys.executable, "-I", *command], cwd=root, capture_output=True,
+                          text=True, check=False)
+    assert done.returncode == 0, done.stderr
+    assert [record.read_text(encoding="utf-8") for record in records] == ["recorded"] * 4
+    for word, landed in words.items():
+        path = fresh / landed if landed else root / word
+        assert path.read_text(encoding="utf-8") == "wrote"
