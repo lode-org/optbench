@@ -199,6 +199,23 @@ def test_a_missing_gprn_is_still_recorded(tmp_path: Path):
     assert benchmark.with_suffix(".v2.json").is_file()
 
 
+def test_a_band_stopped_at_the_outer_limit_is_not_a_success(tmp_path: Path):
+    program = _gprn(
+        tmp_path / "runtime" / "gprn",
+        "#!/bin/sh\necho 'Oracle calls (to convergence): 22'\ntouch history.con band.h5\nexit 2\n",
+    )
+    cell = _cell(tmp_path, [str(program), "--max-iterations", "4"], tmp_path / "replay")
+    benchmark = tmp_path / "benchmark.dat"
+    summary = run(ROOT, PROBLEM, TEMPLATE, output=benchmark, cell=cell)
+    start = _start(benchmark)
+    assert summary["nfailed"] == 1
+    assert start["success"] is start["converged"] is False
+    assert start["failure"] == "wrong_stationary"
+    assert start["returncode"] == 2
+    assert start["force_calls"] == 22
+    assert start["history_written"] is True
+
+
 def test_a_missing_oracle_count_is_not_stored_as_zero(tmp_path: Path):
     output_dir = tmp_path / "replay"
     output_dir.mkdir()

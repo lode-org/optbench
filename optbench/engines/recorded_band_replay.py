@@ -186,10 +186,15 @@ def run(
     history = (destination / "history.con").is_file() and (destination / "band.h5").is_file()
     unchanged = _unchanged(spec.get("input_sha256") or {})
     recorded_code = 124 if timed_out else int(code if code is not None else 1)
-    ok = (not timed_out) and recorded_code in (0, 2) and history and unchanged
+    # gprn exits with 2 for a band that did not converge. That replay is complete.
+    complete = (not timed_out) and recorded_code in (0, 2) and history and unchanged
+    ok = complete and recorded_code == 0
     if ok:
         failure = None
         stop = "band replay finished"
+    elif complete:
+        failure = "wrong_stationary"
+        stop = "gprn exited 2, the band is not converged"
     elif timed_out:
         failure = "wall"
         stop = "child exceeded the OptBench budget"
