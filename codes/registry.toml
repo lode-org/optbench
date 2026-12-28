@@ -462,6 +462,123 @@ commit = "f657e69bae9c81bf7a23e7375db98502ca5c8c30"
 committed = "2026-05-18"
 note = "geomeTRIC 1.1.1, tag 1.1.1, built from that commit. Minimization uses the custom engine and the trust-radius optimizer in Cartesian and TRIC coordinates. The harness potential is the spec Lennard-Jones or Morse kernel. TRIC bonds are the two nearest Cartesian neighbors. The covalent-radius graph is not used: the builder treats any pair inside 1 Angstrom as bonded, which on a compressed Lennard-Jones start produces a primitive G matrix that does not finish, and the Morse first shell asks for a matrix of about a tebibyte. A coordinate rebuild keeps the stored neighbor list; the library call would otherwise rediscover covalent bonds. Lennard-Jones atoms are labeled H so Schlegel's guess Hessian stays positive near sigma. Morse atoms are Pt."
 
+[[code]]
+id = "gpridge-v1.6.0"
+name = "GPRidge v1.6.0 molecular"
+role = "molecular saddle search"
+repository = "https://github.com/TheochemUI/gpridge"
+ref = "v1.6.0"
+commit = "aa8b77a609b1e3c67f5877c79307d26897cf6e72"
+committed = "2026-12-25"
+note = "GPRidge v1.6.0 built with the pixi scalapack toolchain and -Dwith_tests=true. codes/gpridge-v1.6.0/build_gpridge.py builds it."
+
+[[code]]
+id = "catlearn"
+name = "CatLearn 0.6.2 ML-NEB"
+role = "molecular saddle search"
+repository = "https://github.com/SUNCAT-Center/CatLearn"
+ref = "0.6.2"
+commit = "9cb27125e7ca7f15c6fbd57f73847314e3cacf87"
+committed = "2020-03-25"
+note = "CatLearn 0.6.2, tag v0.6.2. The molecular engine runs ML-NEB on ASE 3.26.0."
+
+[[code]]
+id = "optim-molecular"
+name = "OPTIM molecular"
+role = "molecular saddle search"
+repository = "https://www-wales.ch.cam.ac.uk/svn.tar.bz2"
+ref = "svn.tar.bz2"
+commit = "4903b8ee817716e3d9ceb760fa4a651326e6618f98ae9d5cb5933a3f582d3183"
+committed = "2026-12-25"
+archive_bytes = 122840760
+archive_sha256 = "4903b8ee817716e3d9ceb760fa4a651326e6618f98ae9d5cb5933a3f582d3183"
+svnrev = "2ea38118e0b3f3ce73174d4ccbb99d0c78b0969b"
+note = "Wales svn.tar.bz2, 122840760 bytes, sha256 4903b8ee817716e3d9ceb760fa4a651326e6618f98ae9d5cb5933a3f582d3183, OPTIM SVNREV 2ea38118e0b3f3ce73174d4ccbb99d0c78b0969b. OPTIMIZETS and BFGSTS refine the band image inside OPTIM."
+
+[[code]]
+id = "eon-v3.9.0-neb"
+name = "eOn 3.9.0 climbing-image NEB"
+role = "molecular saddle search"
+repository = "https://github.com/TheochemUI/eon"
+ref = "v3.9.0"
+commit = "05c0205de1918527d72c6ab01142cfbf013a75b1"
+committed = "2026-12-23"
+rgpot_version = "3.8.0"
+rgpot_commit = "ebe4346d770cc1fa0b4ccfe2bfbfad20ed70232d"
+note = "eOn v3.9.0 with rgpot 3.8.0 ebe4346d770cc1fa0b4ccfe2bfbfad20ed70232d as the UMA engine. The client runs serially on one CPU."
+
+[[code]]
+id = "eon-v3.9.0-dimer"
+name = "eOn 3.9.0 dimer"
+role = "molecular saddle search"
+repository = "https://github.com/TheochemUI/eon"
+ref = "v3.9.0"
+commit = "05c0205de1918527d72c6ab01142cfbf013a75b1"
+committed = "2026-12-23"
+rgpot_version = "3.8.0"
+rgpot_commit = "ebe4346d770cc1fa0b4ccfe2bfbfad20ed70232d"
+note = "eOn v3.9.0 improved dimer with rgpot 3.8.0 ebe4346d770cc1fa0b4ccfe2bfbfad20ed70232d as the UMA engine. The client runs serially on one CPU."
+
+[[code]]
+id = "sella-2.6.0-molecular"
+name = "Sella 2.6.0 molecular"
+role = "molecular saddle search"
+repository = "https://github.com/zadorlab/sella"
+ref = "2.6.0"
+commit = "6cfb60cdb100a146c3c6f0587d5308b247aa8010"
+committed = "2026-09-02"
+note = "Sella 2.6.0 order-one internal-coordinate search on ASE 3.26.0."
+
+[[code]]
+id = "ase-3.26.0"
+name = "ASE 3.26.0 dimer"
+role = "molecular saddle search"
+repository = "https://gitlab.com/ase/ase"
+ref = "3.26.0"
+commit = "6c965f46a9449cbea275a6cc11fefb82da7df4bf"
+committed = "2025-08-12"
+note = "ASE 3.26.0 MinModeAtoms dimer with every DimerControl option named."
+
+[[code]]
+id = "pysisyphus-1.0.0-prfo"
+name = "pysisyphus 1.0.0 P-RFO"
+role = "molecular saddle search"
+repository = "https://github.com/eljost/pysisyphus"
+ref = "1.0.0"
+commit = "e531f04cd1a53ea9c0432070c543449f8007d6a2"
+committed = "2025-08-31"
+note = "pysisyphus 1.0.0 RSPRFOptimizer on Cartesian coordinates."
+
+[[code]]
+id = "pysisyphus-1.0.0-dimer"
+name = "pysisyphus 1.0.0 dimer"
+role = "molecular saddle search"
+repository = "https://github.com/eljost/pysisyphus"
+ref = "1.0.0"
+commit = "e531f04cd1a53ea9c0432070c543449f8007d6a2"
+committed = "2025-08-31"
+note = "pysisyphus 1.0.0 Dimer calculator translated by LBFGS."
+
+[[code]]
+id = "geometric-1.1.1-ts"
+name = "geomeTRIC 1.1.1 transition state"
+role = "molecular saddle search"
+repository = "https://github.com/leeping/geomeTRIC"
+ref = "1.1.1"
+commit = "f657e69bae9c81bf7a23e7375db98502ca5c8c30"
+committed = "2026-05-18"
+note = "geomeTRIC 1.1.1 transition-state optimizer in delocalized internal coordinates."
+
+[[code]]
+id = "geometric-1.1.1-neb"
+name = "geomeTRIC 1.1.1 NEB"
+role = "molecular saddle search"
+repository = "https://github.com/leeping/geomeTRIC"
+ref = "1.1.1"
+commit = "f657e69bae9c81bf7a23e7375db98502ca5c8c30"
+committed = "2026-05-18"
+note = "geomeTRIC 1.1.1 ElasticBand on an 11-image Cartesian band."
+
 [[template]]
 id = "sella-0.1.1/lj38-loweig"
 code = "sella-0.1.1"
@@ -986,4 +1103,180 @@ code = "sella"
 problem = "saddle-search/pt-island"
 profile = "tuned"
 task = "sella-search"
+ranked = false
+
+[[template]]
+id = "gpridge/molecular-gpridge-baker-chan"
+code = "gpridge-v1.6.0"
+problem = "double-ended-saddle-search/baker-chan"
+profile = "molecular"
+task = "gpridge"
+ranked = false
+
+[[template]]
+id = "gpridge/molecular-gpridge-birkholz-schlegel"
+code = "gpridge-v1.6.0"
+problem = "double-ended-saddle-search/birkholz-schlegel"
+profile = "molecular"
+task = "gpridge"
+ranked = false
+
+[[template]]
+id = "catlearn/molecular-catlearn-baker-chan"
+code = "catlearn"
+problem = "double-ended-saddle-search/baker-chan"
+profile = "molecular"
+task = "catlearn"
+ranked = false
+
+[[template]]
+id = "catlearn/molecular-catlearn-birkholz-schlegel"
+code = "catlearn"
+problem = "double-ended-saddle-search/birkholz-schlegel"
+profile = "molecular"
+task = "catlearn"
+ranked = false
+
+[[template]]
+id = "optim/molecular-optim-baker-chan"
+code = "optim-molecular"
+problem = "double-ended-saddle-search/baker-chan"
+profile = "molecular"
+task = "optim"
+ranked = false
+
+[[template]]
+id = "optim/molecular-optim-birkholz-schlegel"
+code = "optim-molecular"
+problem = "double-ended-saddle-search/birkholz-schlegel"
+profile = "molecular"
+task = "optim"
+ranked = false
+
+[[template]]
+id = "eon/molecular-eon-neb-baker-chan"
+code = "eon-v3.9.0-neb"
+problem = "double-ended-saddle-search/baker-chan"
+profile = "molecular"
+task = "eon_neb"
+ranked = false
+
+[[template]]
+id = "eon/molecular-eon-neb-birkholz-schlegel"
+code = "eon-v3.9.0-neb"
+problem = "double-ended-saddle-search/birkholz-schlegel"
+profile = "molecular"
+task = "eon_neb"
+ranked = false
+
+[[template]]
+id = "eon/molecular-eon-dimer-baker-chan"
+code = "eon-v3.9.0-dimer"
+problem = "double-ended-saddle-search/baker-chan"
+profile = "molecular"
+task = "eon_dimer"
+ranked = false
+
+[[template]]
+id = "eon/molecular-eon-dimer-birkholz-schlegel"
+code = "eon-v3.9.0-dimer"
+problem = "double-ended-saddle-search/birkholz-schlegel"
+profile = "molecular"
+task = "eon_dimer"
+ranked = false
+
+[[template]]
+id = "sella/molecular-sella-baker-chan"
+code = "sella-2.6.0-molecular"
+problem = "double-ended-saddle-search/baker-chan"
+profile = "molecular"
+task = "sella"
+ranked = false
+
+[[template]]
+id = "sella/molecular-sella-birkholz-schlegel"
+code = "sella-2.6.0-molecular"
+problem = "double-ended-saddle-search/birkholz-schlegel"
+profile = "molecular"
+task = "sella"
+ranked = false
+
+[[template]]
+id = "ase/molecular-ase-dimer-baker-chan"
+code = "ase-3.26.0"
+problem = "double-ended-saddle-search/baker-chan"
+profile = "molecular"
+task = "ase_dimer"
+ranked = false
+
+[[template]]
+id = "ase/molecular-ase-dimer-birkholz-schlegel"
+code = "ase-3.26.0"
+problem = "double-ended-saddle-search/birkholz-schlegel"
+profile = "molecular"
+task = "ase_dimer"
+ranked = false
+
+[[template]]
+id = "pysisyphus/molecular-pysis-prfo-baker-chan"
+code = "pysisyphus-1.0.0-prfo"
+problem = "double-ended-saddle-search/baker-chan"
+profile = "molecular"
+task = "pysis_prfo"
+ranked = false
+
+[[template]]
+id = "pysisyphus/molecular-pysis-prfo-birkholz-schlegel"
+code = "pysisyphus-1.0.0-prfo"
+problem = "double-ended-saddle-search/birkholz-schlegel"
+profile = "molecular"
+task = "pysis_prfo"
+ranked = false
+
+[[template]]
+id = "pysisyphus/molecular-pysis-dimer-baker-chan"
+code = "pysisyphus-1.0.0-dimer"
+problem = "double-ended-saddle-search/baker-chan"
+profile = "molecular"
+task = "pysis_dimer"
+ranked = false
+
+[[template]]
+id = "pysisyphus/molecular-pysis-dimer-birkholz-schlegel"
+code = "pysisyphus-1.0.0-dimer"
+problem = "double-ended-saddle-search/birkholz-schlegel"
+profile = "molecular"
+task = "pysis_dimer"
+ranked = false
+
+[[template]]
+id = "geometric/molecular-geometric-ts-baker-chan"
+code = "geometric-1.1.1-ts"
+problem = "double-ended-saddle-search/baker-chan"
+profile = "molecular"
+task = "geometric_ts"
+ranked = false
+
+[[template]]
+id = "geometric/molecular-geometric-ts-birkholz-schlegel"
+code = "geometric-1.1.1-ts"
+problem = "double-ended-saddle-search/birkholz-schlegel"
+profile = "molecular"
+task = "geometric_ts"
+ranked = false
+
+[[template]]
+id = "geometric/molecular-geometric-neb-baker-chan"
+code = "geometric-1.1.1-neb"
+problem = "double-ended-saddle-search/baker-chan"
+profile = "molecular"
+task = "geometric_neb"
+ranked = false
+
+[[template]]
+id = "geometric/molecular-geometric-neb-birkholz-schlegel"
+code = "geometric-1.1.1-neb"
+problem = "double-ended-saddle-search/birkholz-schlegel"
+profile = "molecular"
+task = "geometric_neb"
 ranked = false

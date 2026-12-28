@@ -1,0 +1,25 @@
+id = "sella/molecular-sella-birkholz-schlegel"
+code = "sella-2.6.0-molecular"
+code_version = "2.6.0"
+commit = "6cfb60cdb100a146c3c6f0587d5308b247aa8010"
+engine = "molecular-sella"
+tuning = "stock"
+ranked = false
+counter = "harness"
+comparable = true
+algorithm = "Sella"
+problem = "double-ended-saddle-search/birkholz-schlegel"
+note = "Sella 2.6.0 order-one internal-coordinate search on ASE 3.26.0. OptBench launches each cell, holds the 600 s wall, counts the force calls and writes benchmark.dat, benchmark.starts.jsonl and benchmark.v2.json."
+
+[molecular]
+arm = "sella"
+wall_s = 600
+force_stop_eV_A = 0.0514
+force_norm = "max_force_on_atom"
+threads = 1
+seeds = [1, 2, 3, 4, 5, 6]
+start_displacement_A = 0.01
+potential = "uma"
+model = "uma-s-1p1"
+task = "omol"
+ase_version = "3.26.0"

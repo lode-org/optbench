@@ -1,0 +1,33 @@
+id = "eon/molecular-eon-dimer-birkholz-schlegel"
+code = "eon-v3.9.0-dimer"
+code_version = "3.9.0"
+commit = "05c0205de1918527d72c6ab01142cfbf013a75b1"
+engine = "molecular-eon-dimer"
+tuning = "stock"
+ranked = false
+counter = "harness"
+comparable = true
+algorithm = "dimer"
+problem = "double-ended-saddle-search/birkholz-schlegel"
+note = "eOn v3.9.0 improved dimer with rgpot 3.8.0 ebe4346d770cc1fa0b4ccfe2bfbfad20ed70232d as the UMA engine. The client runs serially on one CPU. OptBench launches each cell, holds the 600 s wall, counts the force calls and writes benchmark.dat, benchmark.starts.jsonl and benchmark.v2.json."
+
+[molecular]
+arm = "eon_dimer"
+wall_s = 600
+force_stop_eV_A = 0.0514
+force_norm = "max_force_on_atom"
+threads = 1
+seeds = [1, 2, 3, 4, 5, 6]
+start_displacement_A = 0.01
+potential = "uma"
+model = "uma-s-1p1"
+task = "omol"
+ase_version = "3.26.0"
+
+[molecular.eon]
+release = "v3.9.0"
+rgpot = "3.8.0"
+rgpot_commit = "ebe4346d770cc1fa0b4ccfe2bfbfad20ed70232d"
+parallel = false
+single_threaded_client = true
+convergence_metric = "max_atom"

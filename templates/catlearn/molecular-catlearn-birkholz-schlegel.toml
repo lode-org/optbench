@@ -1,0 +1,25 @@
+id = "catlearn/molecular-catlearn-birkholz-schlegel"
+code = "catlearn"
+code_version = "0.6.2"
+commit = "9cb27125e7ca7f15c6fbd57f73847314e3cacf87"
+engine = "molecular-catlearn"
+tuning = "stock"
+ranked = false
+counter = "harness"
+comparable = true
+algorithm = "ML-NEB"
+problem = "double-ended-saddle-search/birkholz-schlegel"
+note = "CatLearn 0.6.2, tag v0.6.2. The molecular engine runs ML-NEB on ASE 3.26.0. OptBench launches each cell, holds the 600 s wall, counts the force calls and writes benchmark.dat, benchmark.starts.jsonl and benchmark.v2.json."
+
+[molecular]
+arm = "catlearn"
+wall_s = 600
+force_stop_eV_A = 0.0514
+force_norm = "max_force_on_atom"
+threads = 1
+seeds = [1, 2, 3, 4, 5, 6]
+start_displacement_A = 0.01
+potential = "uma"
+model = "uma-s-1p1"
+task = "omol"
+ase_version = "3.26.0"

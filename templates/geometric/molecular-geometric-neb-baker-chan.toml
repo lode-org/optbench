@@ -1,0 +1,25 @@
+id = "geometric/molecular-geometric-neb-baker-chan"
+code = "geometric-1.1.1-neb"
+code_version = "1.1.1"
+commit = "f657e69bae9c81bf7a23e7375db98502ca5c8c30"
+engine = "molecular-geometric-neb"
+tuning = "stock"
+ranked = false
+counter = "harness"
+comparable = true
+algorithm = "geomeTRIC NEB"
+problem = "double-ended-saddle-search/baker-chan"
+note = "geomeTRIC 1.1.1 ElasticBand on an 11-image Cartesian band. OptBench launches each cell, holds the 600 s wall, counts the force calls and writes benchmark.dat, benchmark.starts.jsonl and benchmark.v2.json."
+
+[molecular]
+arm = "geometric_neb"
+wall_s = 600
+force_stop_eV_A = 0.0514
+force_norm = "max_force_on_atom"
+threads = 1
+seeds = [1, 2, 3, 4, 5, 6]
+start_displacement_A = 0.01
+potential = "uma"
+model = "uma-s-1p1"
+task = "omol"
+ase_version = "3.26.0"

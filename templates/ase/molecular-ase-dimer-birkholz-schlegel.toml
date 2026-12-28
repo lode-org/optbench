@@ -1,0 +1,25 @@
+id = "ase/molecular-ase-dimer-birkholz-schlegel"
+code = "ase-3.26.0"
+code_version = "3.26.0"
+commit = "6c965f46a9449cbea275a6cc11fefb82da7df4bf"
+engine = "molecular-ase-dimer"
+tuning = "stock"
+ranked = false
+counter = "harness"
+comparable = true
+algorithm = "dimer"
+problem = "double-ended-saddle-search/birkholz-schlegel"
+note = "ASE 3.26.0 MinModeAtoms dimer with every DimerControl option named. OptBench launches each cell, holds the 600 s wall, counts the force calls and writes benchmark.dat, benchmark.starts.jsonl and benchmark.v2.json."
+
+[molecular]
+arm = "ase_dimer"
+wall_s = 600
+force_stop_eV_A = 0.0514
+force_norm = "max_force_on_atom"
+threads = 1
+seeds = [1, 2, 3, 4, 5, 6]
+start_displacement_A = 0.01
+potential = "uma"
+model = "uma-s-1p1"
+task = "omol"
+ase_version = "3.26.0"

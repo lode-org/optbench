@@ -1,0 +1,29 @@
+id = "optim/molecular-optim-baker-chan"
+code = "optim-molecular"
+code_version = "svn-2ea38118"
+commit = "4903b8ee817716e3d9ceb760fa4a651326e6618f98ae9d5cb5933a3f582d3183"
+engine = "molecular-optim"
+tuning = "stock"
+ranked = false
+counter = "harness"
+comparable = true
+algorithm = "OPTIM NEWNEB BFGSTS"
+problem = "double-ended-saddle-search/baker-chan"
+note = "Wales svn.tar.bz2, 122840760 bytes, sha256 4903b8ee817716e3d9ceb760fa4a651326e6618f98ae9d5cb5933a3f582d3183, OPTIM SVNREV 2ea38118e0b3f3ce73174d4ccbb99d0c78b0969b. OPTIMIZETS and BFGSTS refine the band image inside OPTIM. OptBench launches each cell, holds the 600 s wall, counts the force calls and writes benchmark.dat, benchmark.starts.jsonl and benchmark.v2.json."
+
+[molecular]
+arm = "optim"
+wall_s = 600
+force_stop_eV_A = 0.0514
+force_norm = "max_force_on_atom"
+threads = 1
+seeds = [1, 2, 3, 4, 5, 6]
+start_displacement_A = 0.01
+potential = "uma"
+model = "uma-s-1p1"
+task = "omol"
+ase_version = "3.26.0"
+
+[molecular.optim]
+refine_inside_optim = true
+refinement = "OPTIMIZETS BFGSTS"

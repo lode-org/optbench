@@ -1,0 +1,34 @@
+id = "gpridge/molecular-gpridge-birkholz-schlegel"
+code = "gpridge-v1.6.0"
+code_version = "1.6.0"
+commit = "aa8b77a609b1e3c67f5877c79307d26897cf6e72"
+engine = "molecular-gpridge"
+tuning = "stock"
+ranked = false
+counter = "harness"
+comparable = true
+algorithm = "GP-NEB"
+problem = "double-ended-saddle-search/birkholz-schlegel"
+note = "GPRidge v1.6.0 built with the pixi scalapack toolchain and -Dwith_tests=true. codes/gpridge-v1.6.0/build_gpridge.py builds it. OptBench launches each cell, holds the 600 s wall, counts the force calls and writes benchmark.dat, benchmark.starts.jsonl and benchmark.v2.json."
+
+[molecular]
+arm = "gpridge"
+wall_s = 600
+force_stop_eV_A = 0.0514
+force_norm = "max_force_on_atom"
+threads = 1
+seeds = [1, 2, 3, 4, 5, 6]
+start_displacement_A = 0.01
+potential = "uma"
+model = "uma-s-1p1"
+task = "omol"
+ase_version = "3.26.0"
+
+[molecular.gpridge]
+release = "v1.6.0"
+irc_certificate = false
+convergence_force_norm = "max_force_on_atom"
+published_band_engine = "dest-lbfgs"
+band_engine = "rg-lbfgs"
+toolchain = "pixi scalapack"
+meson_with_tests = true

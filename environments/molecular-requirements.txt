@@ -1,0 +1,13 @@
+# Python releases for the molecular OptBench engines.
+# torch is the CPU wheel: torch==2.8.0+cpu from https://download.pytorch.org/whl/cpu
+numpy==2.2.6
+ase==3.26.0
+sella==2.6.0
+pysisyphus==1.0.0
+geometric==1.1.1
+scipy==1.18.1
+catlearn==0.6.2
+pycapnp==2.2.4
+readcon-chemfiles==0.26.1
+featomic==0.6.7
+# gpridge_arm parses a gprn CON spec v4 frame with its own reader.

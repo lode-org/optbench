@@ -1,0 +1,25 @@
+id = "pysisyphus/molecular-pysis-dimer-baker-chan"
+code = "pysisyphus-1.0.0-dimer"
+code_version = "1.0.0"
+commit = "e531f04cd1a53ea9c0432070c543449f8007d6a2"
+engine = "molecular-pysis-dimer"
+tuning = "stock"
+ranked = false
+counter = "harness"
+comparable = true
+algorithm = "dimer"
+problem = "double-ended-saddle-search/baker-chan"
+note = "pysisyphus 1.0.0 Dimer calculator translated by LBFGS. OptBench launches each cell, holds the 600 s wall, counts the force calls and writes benchmark.dat, benchmark.starts.jsonl and benchmark.v2.json."
+
+[molecular]
+arm = "pysis_dimer"
+wall_s = 600
+force_stop_eV_A = 0.0514
+force_norm = "max_force_on_atom"
+threads = 1
+seeds = [1, 2, 3, 4, 5, 6]
+start_displacement_A = 0.01
+potential = "uma"
+model = "uma-s-1p1"
+task = "omol"
+ase_version = "3.26.0"
