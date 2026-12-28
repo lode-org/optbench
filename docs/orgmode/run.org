@@ -125,6 +125,7 @@ and gfortran.
 
 =force_calls= is the mean over the accepted starts. =force_calls_spent= is the
 sum over all starts, so the calls of a rejected start stay visible.
+A run that states no count leaves =force_calls_spent= out of =benchmark.dat=.
 =benchmark.v2.json= names the NumPy release, because it can change a count.
 The eOn band of =01_hcn= takes 1152 calls with NumPy 2.2.6, the pinned release,
 and 1440 with NumPy 2.5.4.
