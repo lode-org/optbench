@@ -78,7 +78,7 @@ def test_every_molecular_and_recorded_template_has_a_registry_row():
         for item in list_templates(ROOT)
         if str(item.get("engine", "")).startswith(("molecular-", "recorded-"))
     ]
-    assert len(routed) == 56
+    assert len(routed) == 57
     for template in routed:
         row = rows[template["id"]]
         assert row["code"] == template["code"]

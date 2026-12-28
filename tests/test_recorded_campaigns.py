@@ -58,6 +58,7 @@ CAMPAIGNS = (
     "native-band-replay",
     "native-irc",
     "reference-refinement",
+    "native-replay",
 )
 
 
@@ -245,6 +246,68 @@ def test_a_reference_refinement_counts_its_search(tmp_path: Path, monkeypatch, p
     assert start["failure"] == (None if passed else "wrong_stationary")
     assert start["force_calls"] == 37
     assert start["force_norm"] == 0.004
+
+
+def _replay(tmp_path: Path, program: str, body: str, *options: str) -> tuple:
+    """One native-replay cell. The recorded command is a small shell script."""
+    folder = tmp_path / "saddle"
+    folder.mkdir()
+    native = folder / "record.json"
+    argv = ["--program", program, "--log", "search.log", "--record", str(native)]
+    argv += [*options, "--", "sh", "-c", body]
+    cell = tmp_path / "cell.json"
+    cell.write_text(
+        json.dumps(
+            {
+                "campaign": "native-replay",
+                "argv": argv,
+                "cwd": str(folder),
+                "native_output": str(native),
+            }
+        )
+    )
+    output = tmp_path / "record" / "benchmark.dat"
+    template = load_template(ROOT, "recorded/native-replay")
+    code = 0
+    try:
+        run(ROOT, template["problems"][1], template["id"], output=output, cell=cell)
+    except SystemExit as stopped:
+        code = stopped.code
+    return code, json.loads(output.with_suffix(".starts.jsonl").read_text()), folder
+
+
+@pytest.mark.parametrize(
+    ("program", "line"),
+    [("gprd", "Oracle calls (dimer total)"), ("gprn", "Oracle calls (to convergence)")],
+)
+def test_a_native_replay_states_the_printed_total(tmp_path: Path, program: str, line: str):
+    body = f"echo 'oracle_calls=9'; echo 'Converged: yes'; echo '{line}: 117'"
+    code, start, folder = _replay(tmp_path, program, body)
+    assert code == 0
+    assert start["success"] is True
+    assert start["force_calls"] == 117
+    assert start["panel"] == "double-ended-saddle-search/birkholz-schlegel"
+    assert (folder / "search.log").read_text().endswith(f"{line}: 117\n")
+
+
+def test_a_native_replay_without_a_total_states_no_count(tmp_path: Path):
+    # A diagnostic library ends the program at the operator it captures.
+    code, start, _ = _replay(tmp_path, "gprn", "echo 'oracle_calls=9'; exit 86")
+    assert code == 86
+    assert start["success"] is False
+    assert start["force_calls"] is None
+    assert start["force_calls_stated"] is False
+
+
+def test_a_native_replay_keeps_the_time_of_every_line(tmp_path: Path):
+    body = "echo first; sleep 0.3; echo second; echo 'Converged: no'; exit 2"
+    code, start, folder = _replay(tmp_path, "gprn", body, "--events", "events.jsonl")
+    assert code == 2
+    assert start["failure"] == "wrong_stationary"
+    events = [json.loads(line) for line in (folder / "events.jsonl").read_text().splitlines()]
+    assert [event["line"] for event in events] == ["first", "second", "Converged: no"]
+    assert events[1]["seconds"] - events[0]["seconds"] > 0.2
+    assert (folder / "search.log").read_text() == "first\nsecond\nConverged: no\n"
 
 
 def test_a_printed_record_is_kept(tmp_path: Path, monkeypatch):
