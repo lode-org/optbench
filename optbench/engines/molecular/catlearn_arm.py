@@ -473,8 +473,16 @@ def run_catlearn(reactant, product, base, charge, spin, seed, work: Path, panel:
     env = thread_env()
     env[CHILD_ENV] = "1"
     env["OPTBENCH_CATLEARN_WALL_S"] = str(int(WALL_S))
+    # The child unpickles the calculator, so it needs every import path
+    # the parent used, including a test module that is not the repo root.
+    entries = []
+    for entry in list(sys.path) + env.get("PYTHONPATH", "").split(os.pathsep):
+        if entry and entry not in entries:
+            entries.append(entry)
     root = str(Path(__file__).resolve().parents[3])
-    env["PYTHONPATH"] = root if not env.get("PYTHONPATH") else root + os.pathsep + env["PYTHONPATH"]
+    if root not in entries:
+        entries.insert(0, root)
+    env["PYTHONPATH"] = os.pathsep.join(entries)
     started = time.monotonic()
     code, _stdout, stderr, timed_out = run_bounded(
         [sys.executable, "-m", "optbench.engines.molecular.catlearn_arm", str(work)],
