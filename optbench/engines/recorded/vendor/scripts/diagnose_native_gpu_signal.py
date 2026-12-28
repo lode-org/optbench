@@ -146,12 +146,15 @@ def recorded_band(argv: list[str], reference: Path) -> Path:
         return score, score
 
     def in_own_stage(files: list[Path], cell: Path) -> bool:
-        """Tell whether a word opens a file in a stage that no other place leads to.
+        """Tell whether a word opens a file in a stage that no other cell leads to.
 
         The stage can be a link, so the file is found by the directory that the stage leads to.
         A link in that directory counts where it lies, as in a stage that is no link.
+        A shortcut to the whole cell is the same cell, so it takes no stage from it.
         """
-        shared = {os.path.realpath(other / stage) for other in cells - {cell} for stage in stages}
+        real = os.path.realpath(cell)
+        others = [other for other in cells if os.path.realpath(other) != real]
+        shared = {os.path.realpath(other / stage) for other in others for stage in stages}
         own = {os.path.realpath(cell / stage) for stage in stages} - shared
         return files[-1].is_file() and any(
             path.is_relative_to(root) for path in files for root in own)

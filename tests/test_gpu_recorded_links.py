@@ -378,6 +378,37 @@ CASES = {
          "scratch/min01/result.json": {"case": {"set": "heptamer", "label": "min01"}}},
         {"scratch/min01/new.con": None, f"{CELL}/saddle/out.con": "saddle/out.con"},
         "scratch/min01/band", "build"),
+    "shortcut to the cell and a band that a neighbour shares": (
+        {f"{CELL}/band": "scratch/min01/band",
+         "ext/case": CELL,
+         "scratch/min01/result.json": {"case": {"set": "heptamer", "label": "min01"}}},
+        {"ext/case/saddle/out.con": "saddle/out.con", "ext/case/band/out.con": "band/out.con"},
+        "scratch/min01/band", "build"),
+    "shortcut to the cell and a real saddle file": (
+        {f"{CELL}/band": "scratch/min01/band",
+         "ext/case": CELL,
+         "scratch/min01/result.json": {"case": {"set": "heptamer", "label": "min01"}}},
+        {"ext/case/saddle/out.con": "saddle/out.con"},
+        "scratch/min01/band", "build"),
+    "shortcut to the cell and a linked saddle file": (
+        {f"{CELL}/band": "scratch/min01/band",
+         f"{CELL}/saddle": "scratch/cell-saddle",
+         "ext/case": CELL,
+         "scratch/min01/result.json": {"case": {"set": "heptamer", "label": "min01"}}},
+        {"ext/case/saddle/out.con": "saddle/out.con"},
+        "scratch/min01/band", "build"),
+    "shortcut to the cell and a named file beside the target": (
+        {f"{CELL}/band": "scratch/band", f"{CELL}/saddle": "private/saddle",
+         "ext/case": CELL, "scratch/other.con": None,
+         "scratch/result.json": {"case": {"set": "baker", "label": "01_hcn"}}},
+        {"scratch/other.con": None, "ext/case/saddle/out.con": "saddle/out.con"},
+        "scratch/band", "build"),
+    "shortcut to the cell beside a placed copy of the case": (
+        {f"{CELL}/band": "scratch/baker/01_hcn/band",
+         "ext/case": CELL,
+         "scratch/baker/01_hcn/result.json": {"case": {"set": "baker", "label": "01_hcn"}}},
+        {"ext/case/saddle/out.con": "saddle/out.con"},
+        "scratch/baker/01_hcn/band", "build"),
     "missing name in the cell and a file of the linked band": (
         {**LINKED, "scratch/result.json": {"case": {"set": "baker", "label": "01_hcn"}}},
         {f"{CELL}/new.con": "new.con", f"{CELL}/band/out.con": "band/out.con"},
@@ -436,6 +467,11 @@ RECORD_ONLY = (
     "linked saddle file and a missing name in a label folder",
     "linked saddle file of the cell and a named file beside the target",
     "linked saddle with a link to its file and a missing name in a label folder",
+    "shortcut to the cell and a band that a neighbour shares",
+    "shortcut to the cell and a real saddle file",
+    "shortcut to the cell and a linked saddle file",
+    "shortcut to the cell and a named file beside the target",
+    "shortcut to the cell beside a placed copy of the case",
     "missing name in the cell and a file of the linked band",
     "link into the target and a note beside a shortcut with a record",
     "missing name on the target and a band file",
@@ -531,6 +567,10 @@ def test_the_command_tells_a_cell_without_a_case_record(tmp_path: Path, name: st
     "linked saddle file and a missing name in a label folder",
     "linked saddle file of the cell and a named file beside the target",
     "linked saddle with a link to its file and a missing name in a label folder",
+    "shortcut to the cell and a band that a neighbour shares",
+    "shortcut to the cell and a real saddle file",
+    "shortcut to the cell and a linked saddle file",
+    "shortcut to the cell and a named file beside the target",
     "missing name in the cell and a file of the linked band",
     "link into the target and a note beside a shortcut with a record",
 ])
@@ -555,6 +595,9 @@ def test_a_cell_that_lost_its_saddle_keeps_its_reactant(tmp_path: Path, name: st
     "missing name on the target and a band file",
     "linked saddle file and a missing name in a label folder",
     "linked saddle with a link to its file and a missing name in a label folder",
+    "shortcut to the cell and a band that a neighbour shares",
+    "shortcut to the cell and a real saddle file",
+    "shortcut to the cell and a linked saddle file",
 ])
 def test_a_renamed_cell_with_its_case_record_stays_the_recorded_cell(
         tmp_path: Path, name: str) -> None:
