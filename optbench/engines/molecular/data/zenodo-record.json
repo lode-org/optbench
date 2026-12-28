@@ -1,0 +1,236 @@
+{
+  "id": 22872984,
+  "doi": "10.5281/zenodo.22872984",
+  "url": "https://zenodo.org/records/22872984",
+  "status": "published",
+  "archive": {
+    "filename": "gpr_optim-jcim-repro-2026.09.21.2.tar.gz",
+    "url": "https://zenodo.org/records/22872984/files/gpr_optim-jcim-repro-2026.09.21.2.tar.gz?download=1",
+    "bytes": 1454531924,
+    "sha256": "990539f4dcd84bb8f2b0e92d20e872b01693b22c868e72da1fc850b8e8f45432",
+    "md5": "md5:f20f4a20cd32a1335adb9d8ebdbf45e7"
+  },
+  "workflow_tag": "jcim-repro-2026.09.21.2",
+  "source_tag": "jcim-method-c555918f7",
+  "rgsaddle_tag": "jcim-runtime-3caeb38",
+  "uploaded_files_verified": true,
+  "file_count": 5,
+  "published_metadata": {
+    "resource_type": {
+      "id": "dataset",
+      "title": {
+        "de": "Datensatz",
+        "en": "Dataset"
+      }
+    },
+    "creators": [
+      {
+        "person_or_org": {
+          "type": "personal",
+          "name": "Goswami, Rohit",
+          "given_name": "Rohit",
+          "family_name": "Goswami"
+        },
+        "affiliations": [
+          {
+            "name": "SURF B.V.; Science Institute, University of Iceland"
+          }
+        ]
+      },
+      {
+        "person_or_org": {
+          "type": "personal",
+          "name": "Masterov, Maxim",
+          "given_name": "Maxim",
+          "family_name": "Masterov"
+        },
+        "affiliations": [
+          {
+            "name": "SURF B.V."
+          }
+        ]
+      },
+      {
+        "person_or_org": {
+          "type": "personal",
+          "name": "Kamath, Satish",
+          "given_name": "Satish",
+          "family_name": "Kamath"
+        },
+        "affiliations": [
+          {
+            "name": "SURF B.V."
+          }
+        ]
+      },
+      {
+        "person_or_org": {
+          "type": "personal",
+          "name": "Peña-Torres, Alejandro",
+          "given_name": "Alejandro",
+          "family_name": "Peña-Torres"
+        },
+        "affiliations": [
+          {
+            "name": "Icelandic Research e-Infrastructure; Science Institute, University of Iceland"
+          }
+        ]
+      },
+      {
+        "person_or_org": {
+          "type": "personal",
+          "name": "Vishart, Andreas Lynge",
+          "given_name": "Andreas Lynge",
+          "family_name": "Vishart"
+        },
+        "affiliations": [
+          {
+            "name": "Department of Energy Conversion and Storage, Technical University of Denmark"
+          }
+        ]
+      },
+      {
+        "person_or_org": {
+          "type": "personal",
+          "name": "Bligaard, Thomas",
+          "given_name": "Thomas",
+          "family_name": "Bligaard"
+        },
+        "affiliations": [
+          {
+            "name": "Department of Energy Conversion and Storage, Technical University of Denmark"
+          }
+        ]
+      },
+      {
+        "person_or_org": {
+          "type": "personal",
+          "name": "Jónsson, Hannes",
+          "given_name": "Hannes",
+          "family_name": "Jónsson"
+        },
+        "affiliations": [
+          {
+            "name": "Faculty of Physical Sciences; Science Institute, University of Iceland"
+          }
+        ]
+      }
+    ],
+    "title": "Gaussian process accelerated saddle searches: fixed molecular panels and performance evidence for gpridge",
+    "publisher": "Zenodo",
+    "publication_date": "2026-09-21",
+    "subjects": [
+      {
+        "subject": "Gaussian process regression"
+      },
+      {
+        "subject": "nudged elastic band"
+      },
+      {
+        "subject": "dimer"
+      },
+      {
+        "subject": "saddle point search"
+      },
+      {
+        "subject": "reproducibility"
+      },
+      {
+        "subject": "MPI strong scaling"
+      }
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/TheochemUI/gpr_optim/tree/jcim-method-c555918f7",
+        "scheme": "url",
+        "relation_type": {
+          "id": "requires",
+          "title": {
+            "de": "Setzt voraus",
+            "en": "Requires"
+          }
+        }
+      },
+      {
+        "identifier": "https://github.com/OmniPotentRPC/rgsaddle/tree/jcim-runtime-3caeb38",
+        "scheme": "url",
+        "relation_type": {
+          "id": "requires",
+          "title": {
+            "de": "Setzt voraus",
+            "en": "Requires"
+          }
+        }
+      },
+      {
+        "identifier": "https://github.com/HaoZeke/gpr_optim_repro/tree/jcim-repro-2026.09.21.2",
+        "scheme": "url",
+        "relation_type": {
+          "id": "issupplementto",
+          "title": {
+            "de": "Ergänzt",
+            "en": "Is supplement to"
+          }
+        }
+      },
+      {
+        "identifier": "10.5281/zenodo.12735424",
+        "scheme": "doi",
+        "relation_type": {
+          "id": "isderivedfrom",
+          "title": {
+            "de": "Wird abgeleitet von",
+            "en": "Is derived from"
+          }
+        }
+      },
+      {
+        "identifier": "10.5281/zenodo.21871139",
+        "scheme": "doi",
+        "relation_type": {
+          "id": "requires",
+          "title": {
+            "de": "Setzt voraus",
+            "en": "Requires"
+          }
+        }
+      },
+      {
+        "identifier": "10.5281/zenodo.21430807",
+        "scheme": "doi",
+        "relation_type": {
+          "id": "requires",
+          "title": {
+            "de": "Setzt voraus",
+            "en": "Requires"
+          }
+        }
+      }
+    ],
+    "version": "2026.09.21.2",
+    "rights": [
+      {
+        "title": {
+          "en": "Component-specific licenses"
+        },
+        "description": {
+          "en": "First-party scripts and GP software: MIT. Bundled dependencies and input datasets: their included licenses. Compiled UMA packages: FAIR Chemistry License v1 (May 14, 2025) and FAIR Chemistry Acceptable Use Policy. No blanket relicensing applies. See LICENSE and analysis/publication/UMA-LICENSE.txt and UMA-USE-POLICY.txt in the archive."
+        }
+      }
+    ],
+    "description": "<p>Scientific reproducibility archive for gpridge Gaussian process accelerated saddle searches. The archive contains workflows, exact external inputs, tagged software, the native runtime, measured observation stores, complete retained run records, and figure inputs and generators. Manuscripts and correspondence are excluded.</p>\n<p>The fixed GP-OIE-CINEB Baker–Chan panel has 24/24 independently certified index-one saddles, with complete pipelines at most 34.669 s. The band-seeded GPRD Birkholz–Schlegel panel has 20/20 measured-force successes within a shared 900 s per-case allowance and 18/20 independent index-one certificates. The maximum atomic force threshold is 0.0514221 eV/Å. DACP2 and Grignard are force-converged without a retained independent certificate. The data do not establish a 120 s bound for all twenty cases.</p>\n<p>The oracle is UMA-S-1.1 on the omol task through rgpot CPU AOTInductor packages. These are model-evaluation timings, not DFT timings. All 44 compiled potential packages and 218 exact external inputs are included. Every qualifying Birkholz geometry and force array matches a true observation in the retained readcon-db stores.</p>\n<p>The fixed-build MPI study includes twelve trans-butadiene searches at 1, 2, 4 and 8 ranks. Every trial uses 70 search, 61 validation and one reference evaluation. Median complete-pipeline time changes from 6.157 to 4.482 s (1.37×); validation changes from 1.817 to 0.644 s (2.82×). Separate calibration and GPU operator controls retain their own provenance. GPU operator speedup is not an end-to-end search speedup.</p>\n<p>MANIFEST.json inventories 24,541 payload files by size and SHA-256. The 1,454,531,924-byte archive has SHA-256 990539f4dcd84bb8f2b0e92d20e872b01693b22c868e72da1fc850b8e8f45432. The extracted archive has been verified and replayed on a fresh output directory: HCN certifies index one with 30 search calls and 50 total calls. Figure generation uses chemparseplot 1.11.0 and rgpycrumbs 1.10.10.</p>\n<p>Licenses are component-specific: first-party software is MIT, dependencies retain their included licenses, and compiled UMA model packages retain the FAIR Chemistry License v1 and acceptable-use policy. This record does not relicense the model packages. See the license files and publication guide inside the archive. Evidence is empirical for these molecular panels; it does not prove global convergence or transfer to other oracle classes.</p>",
+    "additional_descriptions": [
+      {
+        "description": "Component-specific licenses apply; the archive includes all relevant license texts. The record-level license does not replace or broaden them. Software and workflow provenance is pinned to immutable tags. Paper prose changes do not create data versions.",
+        "type": {
+          "id": "notes",
+          "title": {
+            "de": "Anmerkungen",
+            "en": "Notes"
+          }
+        }
+      }
+    ]
+  },
+  "public_access_verified": true
+}

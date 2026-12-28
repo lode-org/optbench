@@ -70,12 +70,20 @@ def run(
     work: Path | None = None,
     limit: int = 0,
     resume: bool = False,
+    reaction: str | None = None,
+    seed: int | None = None,
 ) -> None:
-    """Run one problem template and write benchmark.dat."""
+    """Run one problem template and write benchmark.dat.
+
+    --reaction and --seed pick one molecular cell.
+    """
     from optbench.campaign import load_template
     from optbench.campaign import run as run_campaign
 
     loaded = load_template(root, template)
+    narrowed = reaction is not None or seed is not None
+    if narrowed and not str(loaded["engine"]).startswith("molecular-"):
+        raise SystemExit("--reaction and --seed select cells of a molecular template")
     if loaded["engine"] == "rgsaddle-band" or (
         loaded["engine"] == "geodesic" and loaded.get("backend") == "rgsaddle"
     ):
@@ -113,6 +121,8 @@ def run(
             work=work,
             limit=limit,
             resume=resume,
+            reaction=reaction,
+            seed=seed,
         )
     calls = summary.get("force_calls")
     print(

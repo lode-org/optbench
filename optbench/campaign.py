@@ -383,8 +383,13 @@ def run(
     work: Path | None = None,
     limit: int = 0,
     resume: bool = False,
+    reaction: str | None = None,
+    seed: int | None = None,
 ) -> dict:
     template = load_template(root, template_name)
+    molecular = str(template["engine"]).startswith("molecular-")
+    if (reaction is not None or seed is not None) and not molecular:
+        raise ValueError("--reaction and --seed select cells of a molecular template")
     if template["engine"] == "noise":
         from .runners.noise_min import run_template
 
@@ -675,6 +680,18 @@ def run(
     from .engines import find as find_engine
 
     plugged = find_engine(str(template["engine"]))
+    if plugged is not None and molecular:
+        return plugged.run(
+            root,
+            problem_name,
+            template_name,
+            output=output,
+            workers=workers,
+            work=work,
+            limit=limit,
+            reaction=reaction,
+            seed=seed,
+        )
     if plugged is not None:
         stated = template.get("problem")
         if stated and stated != problem_name:
