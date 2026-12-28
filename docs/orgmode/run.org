@@ -118,6 +118,11 @@ The native codes need their binaries as well:
 | eOn 3.9.0 | =codes/eon-v3.9.0/build_eon.py= | =EON_CLIENT=, =EON_ENGINE= |
 | Wales OPTIM | =codes/optim-molecular/build_optim.py= | =OPTIM_BIN= |
 
+The GPRidge recipe needs pixi. The eOn recipe needs Meson, Ninja, a Rust
+toolchain, Eigen 3 and Cap'n Proto 1.4.0. It finds the last with
+=pkg-config=, and =capnp= must be on the =PATH=. The OPTIM recipe needs CMake
+and gfortran.
+
 =force_calls= is the mean over the accepted starts. =force_calls_spent= is the
 sum over all starts, so the calls of a rejected start stay visible.
 =benchmark.v2.json= names the NumPy release, because it can change a count.
