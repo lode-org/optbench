@@ -64,8 +64,12 @@ def cell_spellings(argv: list[str], cell: Path, recorded_cwd: Path) -> list[str]
     return found
 
 
-def replace_cell(text: str, spellings: list[str], output: str) -> str:
-    """Replace one cell prefix. A longer sibling path is not a cell path."""
+def replace_cell(text: str, spellings: list[str], output: str, recorded_cwd: Path) -> str:
+    """Replace one cell prefix. A longer sibling path is not a cell path.
+
+    The replay runs in the fresh band. A relative path that leaves the cell
+    becomes the absolute path it named from the recorded band.
+    """
     if not isinstance(text, str):
         return text
     for spelling in spellings:
@@ -78,11 +82,12 @@ def replace_cell(text: str, spellings: list[str], output: str) -> str:
             return lead + output
         prefix = spelling + "/"
         if text.startswith(prefix):
-            rest = text[len(prefix):]
-            # ".." climbs out of the cell, as in ../../01_hcn_extra.
-            if ".." in rest.split("/"):
-                continue
-            return lead + output + "/" + rest
+            rest = text[len(prefix):].lstrip("/")
+            # A leading ".." leaves the cell, as in ../../01_hcn_extra.
+            if os.path.normpath(rest).split("/")[0] != "..":
+                return lead + output + "/" + rest
+            if not Path(body).is_absolute():
+                return lead + str((recorded_cwd / body / rest).resolve())
     return text
 
 def main():
@@ -100,7 +105,8 @@ def main():
     start = next(i for i, value in enumerate(command) if Path(value).name in ("gprn", "gprd"))
     command = command[start:]
     spellings = cell_spellings(command, args.argv.parent.parent, args.argv.parent)
-    command = [replace_cell(value, spellings, str(args.output)) for value in command]
+    command = [replace_cell(value, spellings, str(args.output), args.argv.parent)
+               for value in command]
     (args.output / "band").mkdir()
     (args.output / "saddle").mkdir()
     program = Path(command[0])

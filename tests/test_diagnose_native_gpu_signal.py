@@ -161,6 +161,7 @@ def test_a_relative_longer_sibling_is_not_rewritten(tmp_path: Path):
     reactant = cell / "reactant.con"
     reactant.write_text("reactant\n", encoding="utf-8")
     sibling = "../../01_hcn_extra/reactant.con"
+    named = str(tmp_path / "campaign" / "baker" / "01_hcn_extra" / "reactant.con")
     program, debugger = _tools(tmp_path)
     stored = [
         str(program),
@@ -178,12 +179,12 @@ def test_a_relative_longer_sibling_is_not_rewritten(tmp_path: Path):
         (tmp_path / "fresh" / "inputs.json").read_text(encoding="utf-8")
     )["command"]
     assert command[command.index("--reactant") + 1] == str(tmp_path / "fresh" / "reactant.con")
-    assert ("--side=" + sibling) in command
-    assert sibling in command
+    assert ("--side=" + named) in command
+    assert named in command
 
 
 def test_a_relative_stored_word_is_read_from_the_band(tmp_path: Path):
-    """A relative word is read from the band, and a path that leaves stays."""
+    """A relative word is read from the band, also when it leaves the cell."""
     tmp_path = tmp_path.resolve()
     cell = tmp_path / "campaign" / "baker" / "01_hcn"
     band = cell / "band"
@@ -213,7 +214,7 @@ def test_a_relative_stored_word_is_read_from_the_band(tmp_path: Path):
         (tmp_path / "fresh" / "inputs.json").read_text(encoding="utf-8")
     )["command"]
     assert command[command.index("--reactant") + 1] == str(fresh)
-    assert command[command.index("--mlflow-store") + 1] == "../../mlruns"
+    assert command[command.index("--mlflow-store") + 1] == str(cell.parent / "mlruns")
 
 
 def test_a_flag_value_rewrites_its_value_only(tmp_path: Path):
@@ -262,3 +263,46 @@ def test_a_flag_value_rewrites_its_value_only(tmp_path: Path):
     )["command"]
     assert "--reactant=" + str(sibling) in command
     assert "--product=" + str(fresh) in command
+
+
+def test_a_relative_sibling_keeps_the_file_it_named(tmp_path: Path):
+    """A relative path out of the cell must not follow the fresh band."""
+    tmp_path = tmp_path.resolve()
+    cell = tmp_path / "campaign" / "baker" / "01_hcn"
+    band = cell / "band"
+    band.mkdir(parents=True)
+    reactant = cell / "reactant.con"
+    reactant.write_text("reactant\n", encoding="utf-8")
+    sibling = tmp_path / "campaign" / "baker" / "01_hcn_extra" / "reactant.con"
+    sibling.parent.mkdir(parents=True)
+    sibling.write_text("sibling\n", encoding="utf-8")
+    _ignored, debugger = _tools(tmp_path)
+    program = tmp_path / "gprn"
+    program.write_text(
+        "#!/usr/bin/env python3\n"
+        "import sys\n"
+        "for word in sys.argv[1:]:\n"
+        "    if word.startswith(('--reactant=', '--output=')):\n"
+        "        open(word.split('=', 1)[1], 'w', encoding='utf-8').write('wrote')\n",
+        encoding="utf-8",
+    )
+    program.chmod(0o755)
+    stored = [
+        str(program),
+        "--reactant=../reactant.con",
+        "--output=../../01_hcn_extra/reactant.con",
+        "--mlflow-experiment",
+        "board",
+    ]
+    (band / "gprn.argv.json").write_text(json.dumps(stored), encoding="utf-8")
+    fresh = tmp_path / "fresh"
+    done = _run(tmp_path, str(band / "gprn.argv.json"), str(fresh), debugger)
+    assert done.returncode == 0, done.stderr
+    assert reactant.read_text(encoding="utf-8") == "reactant\n"
+    assert (fresh / "reactant.con").read_text(encoding="utf-8") == "wrote"
+    assert sibling.read_text(encoding="utf-8") == "wrote"
+    assert not (tmp_path / "01_hcn_extra").exists()
+    command = json.loads((fresh / "inputs.json").read_text(encoding="utf-8"))["command"]
+    assert f"--reactant={fresh / 'reactant.con'}" in command
+    assert f"--output={sibling}" in command
+    assert command[command.index("--mlflow-experiment") + 1] == "board"
