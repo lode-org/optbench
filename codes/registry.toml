@@ -1620,3 +1620,11 @@ problem = "double-ended-saddle-search/baker-chan"
 profile = "recorded"
 task = "public-dlfind"
 ranked = false
+
+[[template]]
+id = "recorded/native-band-replay"
+code = "gpridge-recorded-c555918f7"
+problem = "double-ended-saddle-search/baker-chan"
+profile = "recorded"
+task = "native-band-replay"
+ranked = false

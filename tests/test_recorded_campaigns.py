@@ -54,6 +54,7 @@ CAMPAIGNS = (
     "am1-search",
     "binary-search",
     "public-dlfind",
+    "native-band-replay",
 )
 
 

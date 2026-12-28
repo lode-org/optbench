@@ -50,6 +50,7 @@ from . import (
     recorded_fsm_guess,
     recorded_slate_thread_scaling,
     recorded_t1x_perturb,
+    recorded_band_replay,
 )
 
 _MODULES = (
@@ -87,6 +88,7 @@ _MODULES = (
     recorded_fsm_guess,
     recorded_slate_thread_scaling,
     recorded_t1x_perturb,
+    recorded_band_replay,
 )
 ENGINES = {module.ENGINE: module for module in _MODULES}
 

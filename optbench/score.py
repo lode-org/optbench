@@ -415,6 +415,7 @@ def score_v2(
     Each record has ``force_calls`` and ``success``. When ``cap`` is
     ``None`` every record must be a success, and ``par_applied`` is false.
     That is the Pt-island per-search sample: the problem states no cap.
+    A missing count is ``None``. It is not scored as zero calls.
     """
     if not records:
         raise ValueError("records is empty")
@@ -424,7 +425,13 @@ def score_v2(
         success = bool(record["success"])
         if success:
             successes += 1
-        costs.append(penalised_cost(float(record["force_calls"]), success, cap, factor))
+        raw = record["force_calls"]
+        if raw is None:
+            if cap is None:
+                raise ValueError("a record leaves the force count unstated")
+            costs.append(float(factor * cap))
+        else:
+            costs.append(penalised_cost(float(raw), success, cap, factor))
     starts = len(records)
     low, high = rate_interval(successes, starts)
     summary = distribution_summary(costs, resamples=resamples, seed=seed)
@@ -432,7 +439,11 @@ def score_v2(
     failed = starts - successes
     if sum(tally.values()) != failed:
         raise RuntimeError("failure classes dropped a start")
-    finished = [float(record["force_calls"]) for record in records if record["success"]]
+    finished = [
+        float(record["force_calls"])
+        for record in records
+        if record["success"] and record["force_calls"] is not None
+    ]
     summary.update(
         {
             "scoring": "par2-bootstrap",

@@ -52,6 +52,7 @@ def test_named_engines_are_in_the_table():
         "recorded-fsm-guess",
         "recorded-slate-thread-scaling",
         "recorded-t1x-perturb",
+        "recorded-band-replay",
     ]
     assert find("eon") is None
     assert find("rgsaddle-band") is None
@@ -202,6 +203,7 @@ def test_new_templates_match_a_problem_stop():
         "recorded/am1-search",
         "recorded/binary-search",
         "recorded/public-dlfind",
+        "recorded/native-band-replay",
     }
     found = []
     for template in list_templates(ROOT):

@@ -274,7 +274,8 @@ def _number(value: float) -> str:
 def _dat(records: list[dict], template: dict, *, images: int | None, comment: str,
          counter: str = "harness") -> str:
     successes = [row for row in records if row["success"]]
-    calls = [int(row["force_calls"]) for row in successes]
+    calls = [int(row["force_calls"]) for row in successes if row["force_calls"] is not None]
+    stated = [int(row["force_calls"]) for row in records if row["force_calls"] is not None]
     lines = [line for line in comment.strip().splitlines() if line]
     if calls:
         lines.append(f"force_calls {_number(round(statistics.fmean(calls)))}")
@@ -285,9 +286,9 @@ def _dat(records: list[dict], template: dict, *, images: int | None, comment: st
             per_image = [count / images for count in calls]
             lines.append(f"force_calls_per_image {_number(round(statistics.fmean(per_image)))}")
             lines.append("call_unit total")
-    lines.append(f"force_calls_spent {sum(int(row['force_calls']) for row in records)}")
-    lines.append(f"successes {len(calls)}")
-    lines.append(f"nfailed {len(records) - len(calls)}")
+    lines.append(f"force_calls_spent {sum(stated)}")
+    lines.append(f"successes {len(successes)}")
+    lines.append(f"nfailed {len(records) - len(successes)}")
     lines.append(f"n {len(records)}")
     lines.append(f"transition_states {sum(1 for row in records if row.get('hessian_index') == 1)}")
     lines.append(f"code {template['code']}")
@@ -346,11 +347,13 @@ def write_campaign(
         ],
         settings["cap"],
     )
-    successes = [int(row["force_calls"]) for row in stamped if row["success"]]
-    spent = sum(int(row["force_calls"]) for row in stamped)
+    accepted = [row for row in stamped if row["success"]]
+    successes = [int(row["force_calls"]) for row in accepted if row["force_calls"] is not None]
+    stated = [int(row["force_calls"]) for row in stamped if row["force_calls"] is not None]
+    spent = sum(stated)
     success_only = {
-        "successes": len(successes),
-        "nfailed": len(stamped) - len(successes),
+        "successes": len(accepted),
+        "nfailed": len(stamped) - len(accepted),
         "n": len(stamped),
         "transition_states": sum(1 for row in stamped if row.get("hessian_index") == 1),
     }
