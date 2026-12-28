@@ -105,3 +105,28 @@ def test_a_branch_without_a_count_leaves_the_spent_line_unstated(tmp_path: Path,
     assert start["force_calls"] is None
     assert start["force_calls_stated"] is False
     assert "force_calls_spent" not in text
+
+
+def test_the_kept_driver_starts_without_a_campaign_root(tmp_path: Path):
+    import subprocess
+    import sys
+
+    from optbench.engines.recorded.campaign import launch_root
+
+    template = load_template(ROOT, TEMPLATE)
+    tree = launch_root(tmp_path / "work", None)
+    assert not any(path.is_symlink() for path in tree.rglob("*"))
+    driver = tree / protocol_of(template)["driver"]
+    tracer = driver.parent / "validate_native_connectivity.py"
+    kept = ROOT / "optbench/engines/recorded/vendor/analysis/validate_native_connectivity.py"
+    assert tracer.read_bytes() == kept.read_bytes()
+    done = subprocess.run(
+        [sys.executable, "-I", str(driver), "--help"],
+        cwd=tree,
+        capture_output=True,
+        text=True,
+        timeout=60,
+        check=False,
+    )
+    assert done.returncode == 0, done.stderr
+    assert "--request" in done.stdout
