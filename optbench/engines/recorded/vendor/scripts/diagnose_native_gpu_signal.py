@@ -69,6 +69,7 @@ def recorded_band(argv: list[str], reference: Path) -> Path:
     Such a place on the way of the reference comes before one that only the command names.
     Between cells with a case record that way does not count, and the label breaks a tie.
     There a file in a stage that only one of them holds counts like a file beside it.
+    A stage that is a link still holds that file.
     A name that is not there does that only beside a file or a linked stage.
     The folders in the command come next, then what else exists, then files of its own.
     A path with a parent step counts only when it opens a real file.
@@ -145,11 +146,14 @@ def recorded_band(argv: list[str], reference: Path) -> Path:
         return score, score
 
     def in_own_stage(files: list[Path], cell: Path) -> bool:
-        """Tell whether a word opens a file in a stage that no other place leads to."""
+        """Tell whether a word opens a file in a stage that no other place leads to.
+
+        The stage can be a link, so the file is found by the directory that the stage leads to.
+        A link in that directory counts where it lies, as in a stage that is no link.
+        """
         shared = {os.path.realpath(other / stage) for other in cells - {cell} for stage in stages}
-        return files[-1].is_file() and any(
-            path.is_relative_to(cell / stage) for path in files for stage in stages
-            if os.path.realpath(cell / stage) not in shared)
+        own = {os.path.realpath(cell / stage) for stage in stages} - shared
+        return files[-1].is_file() and any(path.is_relative_to(root) for path in files for root in own)
 
     def rank(place: Path) -> tuple[int, ...]:
         """Return what speaks for a place, the strongest point first."""
