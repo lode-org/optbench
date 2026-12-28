@@ -1,0 +1,56 @@
+id = "recorded/ase-cineb-heptamer"
+code = "ase-3.26.0"
+code_version = "3.26.0"
+commit = "6c965f46a9449cbea275a6cc11fefb82da7df4bf"
+engine = "recorded-ase-cineb"
+tuning = "recorded"
+ranked = false
+counter = "harness"
+comparable = false
+algorithm = "ASE-CI-NEB"
+problem = "neb/Pt-heptamer"
+problems = ["neb/Pt-heptamer"]
+note = "Plain ASE climbing-image NEB on the Pt(111) heptamer from config/ase_cineb_heptamer.yaml."
+
+[recorded]
+wall_margin_s = 900
+force_stop_eV_A = 0.01
+force_norm = "interior_image_free_atom_l2"
+threads = 1
+pin_threads = false
+seeds = [0]
+start_displacement_A = 0.0
+potential = "morse_pt"
+model = "morse_pt"
+task = "morse"
+campaign = "ase-cineb-heptamer"
+driver = "umaRuns/workflow/scripts/ase_cineb_campaign.py"
+wall_s = 1800
+subcommand = ["execute"]
+source_config = "umaRuns/config/ase_cineb_heptamer.yaml"
+
+[recorded.options]
+
+[recorded.numerics]
+force_l2 = 0.01
+stop = "interior_image_free_atom_l2"
+interior_images = 8
+spring = 5.0
+tangent = "improvedtangent"
+initial_path = "linear"
+optimizer = "LBFGS"
+max_move = 0.2
+call_cap = 10000
+search_timeout_s = 1500
+pairs = 13
+
+[recorded.ase]
+neb_parallel = false
+neb_remove_rotation_and_translation = false
+neb_allow_shared_calculator = false
+interpolate_mic = true
+interpolate_apply_constraint = true
+lbfgs_memory = 100
+lbfgs_damping = 1.0
+lbfgs_alpha = 70.0
+lbfgs_use_line_search = false

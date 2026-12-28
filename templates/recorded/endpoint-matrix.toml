@@ -1,0 +1,69 @@
+id = "recorded/endpoint-matrix"
+code = "gpridge-recorded-c2f545383"
+code_version = "c2f545383"
+commit = "c2f54538307d974ddd79c25081b4c3549396462a"
+engine = "recorded-endpoint-matrix"
+tuning = "recorded"
+ranked = false
+counter = "harness"
+comparable = false
+algorithm = "endpoint-matrix"
+problem = "double-ended-saddle-search/baker-chan"
+problems = ["double-ended-saddle-search/baker-chan", "double-ended-saddle-search/birkholz-schlegel"]
+note = "Endpoint matrix from config/baker24_uma.yaml and config/birkholz_uma.yaml. Each arm keeps the options its config states. The cell wall is 2700 s."
+
+[recorded]
+wall_margin_s = 900
+force_stop_eV_A = 0.0514221
+force_norm = "max_force_on_atom"
+threads = 1
+pin_threads = false
+seeds = [42]
+start_displacement_A = 0.0
+potential = "uma"
+model = "uma-s-1p1"
+task = "omol"
+campaign = "endpoint-matrix"
+driver = "umaRuns/workflow/scripts/run_matrix_cell.py"
+wall_s = 2700
+subcommand = []
+source_config = "umaRuns/config/baker24_uma.yaml"
+
+[recorded.options]
+"--nebmode" = "gp_oie"
+"--use-mmf" = "false"
+"--nimages" = 18
+"--model" = "uma-s-1p1"
+"--task" = "omol"
+"--fmax" = 0.0514221
+"--hyper-mode" = "scg"
+"--spring-constant" = "5.0"
+"--learn-noise" = "false"
+"--ls-prior" = "true"
+"--seed" = 42
+"--adaptive-prune" = "true"
+"--band-engine" = "internal-lbfgs"
+"--hssvd-solver" = "true"
+"--blas-coretype" = "Haswell"
+"--linalg-threads" = 1
+"--prune-max" = 0
+"--box" = 25.0
+"--charge" = 0
+"--spin" = 1
+"--timeout" = 2700
+
+[recorded.ase]
+eigenmode_method = "dimer"
+f_rot_min = 0.1
+f_rot_max = 1.0
+max_num_rot = 1
+trial_angle_rad = 0.7853981633974483
+trial_trans_step = 0.001
+maximum_translation = 0.1
+cg_translation = true
+use_central_forces = true
+dimer_separation = 0.0001
+extrapolate_forces = false
+gauss_std = 0.1
+order = 1
+displace_mic = true

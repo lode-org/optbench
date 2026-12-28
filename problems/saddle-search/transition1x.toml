@@ -1,0 +1,65 @@
+id = "saddle-search/transition1x"
+title = "Transition1x perturbation holdout"
+suite = "saddle-search"
+problem = "transition1x"
+contract = "stated"
+remark = "Transition states drawn from Transition1x. Each drawn transition state is optimized again on the campaign potential, and displaced copies of it start single-ended searches. The dataset is fetched and is not stored in this tree. The cell file of a recorded campaign names the draw and the displacement it runs."
+
+[potential]
+kind = "uma"
+model = "uma-s-1p1"
+task = "omol"
+pbc = [false, false, false]
+
+[sample]
+starts = 4
+geometry = "data/transition1x/transition1x.h5"
+starts_basis = "Four reactions per seed, four displacements at each of three amplitude fractions."
+
+[input]
+directory = "inputs/molecular/transition1x"
+source = "https://ndownloader.figshare.com/files/36035789"
+
+[convergence]
+norm = "max_force_on_atom"
+force_norm = 0.0514221
+force_unit = "eV/Angstrom"
+max_force_calls = 10000
+
+[metrics]
+required = ["force_calls", "force_calls_max", "force_calls_median", "force_calls_min", "nfailed"]
+
+[scoring.half_even]
+label = "half-even"
+rule = "2014 half-even mean of the starts under the cap. Failures are left out of that mean. The row keeps that mean as its published number."
+
+[scoring.v2]
+version = "par2-bootstrap"
+par_factor = 2
+bootstrap_resamples = 2000
+bootstrap_seed = 20261015
+counter = "harness"
+required = [
+  "schema",
+  "counter",
+  "force_calls",
+  "success",
+  "failure",
+  "comparable",
+  "code",
+  "code_version",
+  "commit",
+  "tuning",
+  "par2_mean",
+  "median",
+  "median_low",
+  "median_high",
+  "rate_low",
+  "rate_high",
+  "n",
+  "nfailed",
+  "n_cap",
+  "n_wrong_stationary",
+  "n_divergence",
+  "n_crash",
+]

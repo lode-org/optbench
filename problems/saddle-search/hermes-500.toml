@@ -1,0 +1,66 @@
+id = "saddle-search/hermes-500"
+title = "Hermes 500 saddles"
+suite = "saddle-search"
+problem = "hermes-500"
+contract = "stated"
+remark = "The 500 Hermes saddle geometries, singlets and doublets. Each start is one geometry. The geometries are fetched from the Journal of Chemical Theory and Computation 2022 supporting information and are not stored in this tree. The cell file of a recorded campaign names the geometry it runs."
+
+[potential]
+kind = "uma"
+model = "uma-s-1p1"
+task = "omol"
+pbc = [false, false, false]
+
+[sample]
+starts = 500
+geometry = "data/hermes500/{singlets,doublets}/*.xyz"
+starts_basis = "The Hermes 500 set from doi 10.1021/acs.jctc.2c00395."
+
+[input]
+directory = "inputs/molecular/hermes-500"
+source = "https://doi.org/10.1021/acs.jctc.2c00395"
+fetch = "scripts/fetch_hermes500.py"
+
+[convergence]
+norm = "max_force_on_atom"
+force_norm = 0.0514221
+force_unit = "eV/Angstrom"
+max_force_calls = 10000
+
+[metrics]
+required = ["force_calls", "force_calls_max", "force_calls_median", "force_calls_min", "nfailed"]
+
+[scoring.half_even]
+label = "half-even"
+rule = "2014 half-even mean of the starts under the cap. Failures are left out of that mean. The row keeps that mean as its published number."
+
+[scoring.v2]
+version = "par2-bootstrap"
+par_factor = 2
+bootstrap_resamples = 2000
+bootstrap_seed = 20261015
+counter = "harness"
+required = [
+  "schema",
+  "counter",
+  "force_calls",
+  "success",
+  "failure",
+  "comparable",
+  "code",
+  "code_version",
+  "commit",
+  "tuning",
+  "par2_mean",
+  "median",
+  "median_low",
+  "median_high",
+  "rate_low",
+  "rate_high",
+  "n",
+  "nfailed",
+  "n_cap",
+  "n_wrong_stationary",
+  "n_divergence",
+  "n_crash",
+]

@@ -35,6 +35,21 @@ from . import (
     pykmc_search,
     pysis_search,
     tsase_search,
+    recorded_string_mlfsm,
+    recorded_string_fsm,
+    recorded_string_pygsm_de,
+    recorded_string_pygsm_se,
+    recorded_endpoint_matrix,
+    recorded_native_boards,
+    recorded_public_baselines,
+    recorded_birkholz_dimer,
+    recorded_classical_baselines,
+    recorded_ase_cineb,
+    recorded_hermes_h2h,
+    recorded_hermes_uma,
+    recorded_fsm_guess,
+    recorded_slate_thread_scaling,
+    recorded_t1x_perturb,
 )
 
 _MODULES = (
@@ -57,6 +72,21 @@ _MODULES = (
     molecular_pysis_dimer,
     molecular_geometric_ts,
     molecular_geometric_neb,
+    recorded_string_mlfsm,
+    recorded_string_fsm,
+    recorded_string_pygsm_de,
+    recorded_string_pygsm_se,
+    recorded_endpoint_matrix,
+    recorded_native_boards,
+    recorded_public_baselines,
+    recorded_birkholz_dimer,
+    recorded_classical_baselines,
+    recorded_ase_cineb,
+    recorded_hermes_h2h,
+    recorded_hermes_uma,
+    recorded_fsm_guess,
+    recorded_slate_thread_scaling,
+    recorded_t1x_perturb,
 )
 ENGINES = {module.ENGINE: module for module in _MODULES}
 

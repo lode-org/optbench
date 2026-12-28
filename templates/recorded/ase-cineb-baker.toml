@@ -1,0 +1,61 @@
+id = "recorded/ase-cineb-baker"
+code = "gpridge-recorded-aa40deec3"
+code_version = "aa40deec3"
+commit = "aa40deec3110f019082e2f439fa2f2b703907baa"
+engine = "recorded-ase-cineb"
+tuning = "recorded"
+ranked = false
+counter = "harness"
+comparable = false
+algorithm = "ASE-CI-NEB"
+problem = "double-ended-saddle-search/baker-chan"
+problems = ["double-ended-saddle-search/baker-chan"]
+note = "Plain ASE climbing-image NEB on Baker-Chan from config/ase_cineb_baker.yaml."
+
+[recorded]
+wall_margin_s = 900
+force_stop_eV_A = 0.0514221
+force_norm = "max_force_on_atom"
+threads = 2
+pin_threads = false
+seeds = [0]
+start_displacement_A = 0.0
+potential = "uma"
+model = "uma-s-1p1"
+task = "omol"
+campaign = "ase-cineb-baker"
+driver = "umaRuns/workflow/scripts/ase_cineb_campaign.py"
+wall_s = 3600
+subcommand = ["execute"]
+source_config = "umaRuns/config/ase_cineb_baker.yaml"
+
+[recorded.options]
+
+[recorded.numerics]
+fmax = 0.0514221
+stop = "climbing_image_max_atomic_force"
+interior_images = 18
+spring = 5.0
+tangent = "improvedtangent"
+initial_path = "idpp"
+optimizer = "FIRE"
+max_iterations = 1000
+molecular_box_A = 25.0
+search_timeout_s = 2400
+validation_timeout_s = 540
+
+[recorded.ase]
+neb_parallel = false
+neb_remove_rotation_and_translation = false
+neb_allow_shared_calculator = false
+interpolate_mic = false
+fire_dt = 0.1
+fire_maxstep = 0.2
+fire_dtmax = 1.0
+fire_nmin = 5
+fire_finc = 1.1
+fire_fdec = 0.5
+fire_astart = 0.1
+fire_fa = 0.99
+fire_a = 0.1
+fire_downhill_check = false

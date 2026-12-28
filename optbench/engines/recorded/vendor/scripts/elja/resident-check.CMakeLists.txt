@@ -1,0 +1,68 @@
+cmake_minimum_required(VERSION 3.22)
+project(gpridge_backend_checks LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+find_package(Kokkos 5.2.2 REQUIRED)
+find_package(KokkosKernels 5.2.2 REQUIRED)
+find_package(Eigen3 REQUIRED NO_MODULE)
+find_package(GTest REQUIRED)
+find_package(Threads REQUIRED)
+add_library(backend_support STATIC
+  ${GPR_SOURCE_ROOT}/gpr/linalg/KokkosBackend.cpp
+  ${GPR_SOURCE_ROOT}/gpr/linalg/KokkosMolecularPosterior.cpp
+  ${GPR_SOURCE_ROOT}/gpr/linalg/TeamFactor.cpp
+  ${GPR_SOURCE_ROOT}/gpr/linalg/CanonicalTileKernels.cpp
+  ${GPR_SOURCE_ROOT}/gpr/linalg/LinalgThreads.cpp
+  ${GPR_SOURCE_ROOT}/gpr/linalg/LocalExecutor.cpp)
+target_include_directories(backend_support PUBLIC ${GPR_SOURCE_ROOT})
+target_link_libraries(backend_support PUBLIC Eigen3::Eigen Threads::Threads Kokkos::kokkos Kokkos::kokkoskernels)
+target_compile_definitions(backend_support PUBLIC GPR_LINALG_KOKKOS EIGEN_NO_CUDA EIGEN_NO_HIP KOKKOS_DEPENDENCE)
+# The backend header takes its execution and memory kinds from the build,
+# as the Meson build passes them from the Kokkos device list.
+set(GPR_KOKKOS_EXECUTION Serial)
+set(GPR_KOKKOS_MEMORY Host)
+if(Kokkos_ENABLE_CUDA)
+  find_package(CUDAToolkit REQUIRED)
+  target_link_libraries(backend_support PUBLIC CUDA::cusolver)
+  set(GPR_KOKKOS_EXECUTION Cuda)
+  set(GPR_KOKKOS_MEMORY CudaDevice)
+endif()
+if(Kokkos_ENABLE_HIP)
+  find_package(rocsolver REQUIRED CONFIG)
+  target_link_libraries(backend_support PUBLIC roc::rocsolver)
+  set(GPR_KOKKOS_EXECUTION Hip)
+  set(GPR_KOKKOS_MEMORY HipDevice)
+endif()
+target_compile_definitions(backend_support PUBLIC
+  GPR_KOKKOS_EXECUTION_KIND=${GPR_KOKKOS_EXECUTION}
+  GPR_KOKKOS_MEMORY_KIND=${GPR_KOKKOS_MEMORY})
+add_executable(backend_check
+  ${GPR_SOURCE_ROOT}/tests/gpr/linalg/EigenBackendTest.cpp
+  ${GPR_SOURCE_ROOT}/tests/gpr/linalg/KokkosBackendTest.cpp
+  ${GPR_SOURCE_ROOT}/tests/gpr/linalg/KokkosResidentTest.cpp
+  ${GPR_SOURCE_ROOT}/tests/gpr/linalg/KokkosPosteriorTest.cpp
+  ${GPR_SOURCE_ROOT}/tests/gpr/linalg/KokkosJointKernelTest.cpp
+  ${GPR_SOURCE_ROOT}/tests/gpr/linalg/KokkosMolecularPosteriorTest.cpp)
+# At revisions before the pow2 test keeps its device loop in a free
+# function, nvcc rejects that file; a host build still checks it.
+if(NOT Kokkos_ENABLE_CUDA OR GPR_POW2_DEVICE_TEST)
+  target_sources(backend_check PRIVATE
+    ${GPR_SOURCE_ROOT}/tests/gpr/linalg/KokkosPow2ScaleTest.cpp)
+endif()
+target_link_libraries(backend_check PRIVATE backend_support GTest::gtest_main)
+add_executable(lifetime_check ${GPR_SOURCE_ROOT}/tests/gpr/linalg/KokkosLifetimeProbe.cpp)
+target_link_libraries(lifetime_check PRIVATE backend_support)
+enable_testing()
+add_test(NAME backend COMMAND backend_check --gtest_output=xml:backend-check.xml)
+add_test(NAME lifetime COMMAND lifetime_check)
+set_tests_properties(backend lifetime PROPERTIES TIMEOUT 120)
+
+add_executable(resident_lifetime_check ${GPR_SOURCE_ROOT}/tests/gpr/linalg/KokkosResidentLifetimeProbe.cpp)
+target_link_libraries(resident_lifetime_check PRIVATE backend_support)
+add_test(NAME resident_lifetime COMMAND resident_lifetime_check)
+set_tests_properties(resident_lifetime PROPERTIES TIMEOUT 120)
+add_executable(bench_dense_backend ${GPR_SOURCE_ROOT}/benchmarks/bench_dense_backend.cpp)
+target_link_libraries(bench_dense_backend PRIVATE backend_support)
+
+add_executable(bench_molecular_posterior ${GPR_SOURCE_ROOT}/benchmarks/bench_molecular_posterior.cpp)
+target_link_libraries(bench_molecular_posterior PRIVATE backend_support)

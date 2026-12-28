@@ -1,0 +1,68 @@
+diff --git a/pyGSM/_version.py b/pyGSM/_version.py
+index dbda468..74f4488 100644
+--- a/pyGSM/_version.py
++++ b/pyGSM/_version.py
+@@ -1 +1 @@
+-__version__ = "1.0.0+681.g3b920bb.dirty"
++__version__ = "1.0.0+0.g1b4d5a5.dirty"
+diff --git a/pyGSM/coordinate_systems/internal_coordinates.py b/pyGSM/coordinate_systems/internal_coordinates.py
+index 3ef78f7..668b303 100644
+--- a/pyGSM/coordinate_systems/internal_coordinates.py
++++ b/pyGSM/coordinate_systems/internal_coordinates.py
+@@ -140,7 +140,7 @@ class InternalCoordinates(object):
+         """
+         global CacheWarning
+         t0 = time.time()
+-        xhash = hash(xyz.tostring())
++        xhash = hash(xyz.tobytes())
+         ht = time.time() - t0
+         if xhash in self.stored_wilsonB:
+             ans = self.stored_wilsonB[xhash]
+diff --git a/pyGSM/coordinate_systems/primitive_internals.py b/pyGSM/coordinate_systems/primitive_internals.py
+index 8fac0a9..6740223 100644
+--- a/pyGSM/coordinate_systems/primitive_internals.py
++++ b/pyGSM/coordinate_systems/primitive_internals.py
+@@ -342,7 +342,7 @@ class PrimitiveInternalCoordinates(InternalCoordinates):
+         """
+         global CacheWarning
+         t0 = time.time()
+-        xhash = hash(xyz.tostring())
++        xhash = hash(xyz.tobytes())
+         ht = time.time() - t0
+         if xhash in self.stored_wilsonB:
+             # print(" returning stored")
+diff --git a/pyGSM/molecule/molecule.py b/pyGSM/molecule/molecule.py
+index 9d489a9..419bcf8 100644
+--- a/pyGSM/molecule/molecule.py
++++ b/pyGSM/molecule/molecule.py
+@@ -384,7 +384,7 @@ class Molecule(object):
+         M = self.total_mass_au
+         xyz1 = self.xyz.copy()
+         xyz1 -= com
+-        return np.sum(self.atomic_mass[i]*np.dot(x, x) for i, x in enumerate(xyz1))/M
++        return sum(self.atomic_mass[i]*np.dot(x, x) for i, x in enumerate(xyz1))/M
+ 
+     @property
+     def geometry(self):
+diff --git a/pyGSM/utilities/math_utils.py b/pyGSM/utilities/math_utils.py
+index fa25c79..bd5f941 100644
+--- a/pyGSM/utilities/math_utils.py
++++ b/pyGSM/utilities/math_utils.py
+@@ -158,7 +158,7 @@ def conjugate_orthogonalize(vecs, G, numCvecs=0):
+     count = numCvecs
+     for v in vecs[:, numCvecs:].T:
+         # w = v - np.sum( np.dot(v,b)*b  for b in basis.T)
+-        w = v - np.sum(ov(v, b)*b/ov(b, b) for b in basis[:, :count].T)
++        w = v - sum((ov(v, b)*b/ov(b, b) for b in basis[:, :count].T), start=np.zeros_like(v))
+         # A =np.linalg.multi_dot([w[:,np.newaxis].T,G,w[:,np.newaxis]])
+         # wnorm = np.sqrt(ov(w[:,np.newaxis],w[:,np.newaxis]))
+         wnorm = np.sqrt(ov(w, w))
+@@ -196,7 +196,7 @@ def orthogonalize(vecs, numCvecs=0):
+     # count=numCvecs-1
+     count = 0
+     for v in vecs.T:
+-        w = v - np.sum(np.dot(v, b)*b for b in basis.T)
++        w = v - sum((np.dot(v, b)*b for b in basis.T), start=np.zeros_like(v))
+         wnorm = np.linalg.norm(w)
+         # print("wnorm {} count {}".format(wnorm,count))
+         if wnorm > 1e-3 and (abs(w) > 1e-6).any():

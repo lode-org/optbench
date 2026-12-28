@@ -579,6 +579,96 @@ commit = "f657e69bae9c81bf7a23e7375db98502ca5c8c30"
 committed = "2026-05-18"
 note = "geomeTRIC 1.1.1 ElasticBand on an 11-image Cartesian band."
 
+[[code]]
+id = "mlfsm-1.0.1"
+name = "mlfsm 1.0.1"
+role = "recorded saddle search"
+repository = "https://github.com/thegomeslab/ML-FSM"
+ref = "v1.0.1"
+commit = "339bf13a6f12763283a8d17087578dd07f570268"
+committed = "2026-04-07"
+note = "mlfsm 1.0.1 freezing string. The string panel and the FSM guess campaign use this release."
+
+[[code]]
+id = "pygsm-1b4d5a5"
+name = "pyGSM 1b4d5a5"
+role = "recorded saddle search"
+repository = "https://github.com/ZimmermanGroup/pyGSM"
+ref = "1b4d5a5"
+commit = "1b4d5a5557a61adc6a3df7405d6b7255b1fa4865"
+committed = "2026-08-13"
+note = "pyGSM at 1b4d5a5 with the NumPy 2 patch h2h/string_panel/pygsm-numpy2.patch."
+
+[[code]]
+id = "gpridge-recorded-c555918f7"
+name = "GPRidge c555918f7"
+role = "recorded saddle search"
+repository = "https://github.com/TheochemUI/gpridge"
+ref = "c555918f7"
+commit = "c555918f7d32c24ec1f1f142b3a27186c49647a0"
+committed = "2026-09-20"
+note = "The GPRidge revision recorded by the native paper boards."
+
+[[code]]
+id = "gpridge-recorded-c2f545383"
+name = "GPRidge c2f545383"
+role = "recorded saddle search"
+repository = "https://github.com/TheochemUI/gpridge"
+ref = "c2f545383"
+commit = "c2f54538307d974ddd79c25081b4c3549396462a"
+committed = "2026-10-04"
+note = "The GPRidge revision named by the Elja runtime of the endpoint matrix."
+
+[[code]]
+id = "gpridge-recorded-09ddf9b43"
+name = "GPRidge 09ddf9b43"
+role = "recorded saddle search"
+repository = "https://github.com/TheochemUI/gpridge"
+ref = "09ddf9b43"
+commit = "09ddf9b43c5e4d1cebb136b667d72a862a8871c8"
+committed = "2026-10-20"
+note = "The GPRidge revision recorded by the public Gaussian-process baselines."
+
+[[code]]
+id = "eon-recorded-094df5bb"
+name = "eOn 3.5.0 094df5bb"
+role = "recorded saddle search"
+repository = "https://github.com/TheochemUI/eon"
+ref = "094df5bb"
+commit = "094df5bbbee74f4a30359cef0827ac6cdf74d220"
+committed = "2026-10-04"
+note = "The eOn 3.5.0 client recorded by the classical baselines."
+
+[[code]]
+id = "gpridge-recorded-aa40deec3"
+name = "GPRidge aa40deec3"
+role = "recorded saddle search"
+repository = "https://github.com/TheochemUI/gpridge"
+ref = "aa40deec3"
+commit = "aa40deec3110f019082e2f439fa2f2b703907baa"
+committed = "2026-11-13"
+note = "The source revision recorded by the ASE climbing-image NEB campaign."
+
+[[code]]
+id = "gpridge-recorded-d3ceeec3"
+name = "GPRidge d3ceeec3"
+role = "recorded saddle search"
+repository = "https://github.com/TheochemUI/gpridge"
+ref = "d3ceeec3"
+commit = "d3ceeec3f556c9c2c4bb60fabe44e80837ff4a93"
+committed = "2026-11-19"
+note = "The GPRidge revision recorded by the SLATE thread-scaling campaign."
+
+[[code]]
+id = "gpridge-recorded-0f6c47f8"
+name = "GPRidge 0f6c47f8"
+role = "recorded saddle search"
+repository = "https://github.com/TheochemUI/gpridge"
+ref = "0f6c47f8"
+commit = "0f6c47f8dd8b55eefb5ae771f978ff4c6d080c8c"
+committed = "2026-11-14"
+note = "The GPRidge revision recorded by the Transition1x perturbation holdout."
+
 [[template]]
 id = "sella-0.1.1/lj38-loweig"
 code = "sella-0.1.1"
@@ -1279,4 +1369,252 @@ code = "geometric-1.1.1-neb"
 problem = "double-ended-saddle-search/birkholz-schlegel"
 profile = "molecular"
 task = "geometric_neb"
+ranked = false
+
+[[template]]
+id = "recorded/ase-cineb-baker"
+code = "gpridge-recorded-aa40deec3"
+problem = "double-ended-saddle-search/baker-chan"
+profile = "recorded"
+task = "ase-cineb-baker"
+ranked = false
+
+[[template]]
+id = "recorded/ase-cineb-heptamer"
+code = "ase-3.26.0"
+problem = "neb/Pt-heptamer"
+profile = "recorded"
+task = "ase-cineb-heptamer"
+ranked = false
+
+[[template]]
+id = "recorded/birkholz-band"
+code = "gpridge-recorded-c2f545383"
+problem = "double-ended-saddle-search/birkholz-schlegel"
+profile = "recorded"
+task = "birkholz-band"
+ranked = false
+
+[[template]]
+id = "recorded/birkholz-dimer"
+code = "gpridge-recorded-c2f545383"
+problem = "double-ended-saddle-search/birkholz-schlegel"
+profile = "recorded"
+task = "birkholz-dimer"
+ranked = false
+
+[[template]]
+id = "recorded/classical-baselines"
+code = "eon-recorded-094df5bb"
+problem = "double-ended-saddle-search/baker-chan"
+profile = "recorded"
+task = "classical-baselines"
+ranked = false
+
+[[template]]
+id = "recorded/endpoint-matrix"
+code = "gpridge-recorded-c2f545383"
+problem = "double-ended-saddle-search/baker-chan"
+profile = "recorded"
+task = "endpoint-matrix"
+ranked = false
+
+[[template]]
+id = "recorded/fsm-guess"
+code = "mlfsm-1.0.1"
+problem = "double-ended-saddle-search/baker-chan"
+profile = "recorded"
+task = "fsm-guess"
+ranked = false
+
+[[template]]
+id = "recorded/hermes-h2h-probe"
+code = "gpridge-recorded-c555918f7"
+problem = "saddle-search/hermes-500"
+profile = "recorded"
+task = "hermes-h2h-probe"
+ranked = false
+
+[[template]]
+id = "recorded/hermes-h2h-xtb"
+code = "gpridge-recorded-c555918f7"
+problem = "saddle-search/hermes-500"
+profile = "recorded"
+task = "hermes-h2h-xtb"
+ranked = false
+
+[[template]]
+id = "recorded/hermes-h2h"
+code = "gpridge-recorded-c555918f7"
+problem = "saddle-search/hermes-500"
+profile = "recorded"
+task = "hermes-h2h"
+ranked = false
+
+[[template]]
+id = "recorded/hermes-uma"
+code = "gpridge-recorded-c555918f7"
+problem = "saddle-search/hermes-500"
+profile = "recorded"
+task = "hermes-uma"
+ranked = false
+
+[[template]]
+id = "recorded/native-cell"
+code = "gpridge-recorded-c555918f7"
+problem = "double-ended-saddle-search/baker-chan"
+profile = "recorded"
+task = "native-cell"
+ranked = false
+
+[[template]]
+id = "recorded/native-plan"
+code = "gpridge-recorded-c555918f7"
+problem = "double-ended-saddle-search/baker-chan"
+profile = "recorded"
+task = "native-plan"
+ranked = false
+
+[[template]]
+id = "recorded/public-baselines"
+code = "gpridge-recorded-09ddf9b43"
+problem = "double-ended-saddle-search/baker-chan"
+profile = "recorded"
+task = "public-baselines"
+ranked = false
+
+[[template]]
+id = "recorded/slate-thread-scaling"
+code = "gpridge-recorded-d3ceeec3"
+problem = "double-ended-saddle-search/baker-chan"
+profile = "recorded"
+task = "slate-thread-scaling"
+ranked = false
+
+[[template]]
+id = "recorded/string-fsm"
+code = "mlfsm-1.0.1"
+problem = "double-ended-saddle-search/baker-chan"
+profile = "recorded"
+task = "string-fsm"
+ranked = false
+
+[[template]]
+id = "recorded/string-mlfsm"
+code = "mlfsm-1.0.1"
+problem = "double-ended-saddle-search/baker-chan"
+profile = "recorded"
+task = "string-mlfsm"
+ranked = false
+
+[[template]]
+id = "recorded/string-pygsm-de"
+code = "pygsm-1b4d5a5"
+problem = "double-ended-saddle-search/baker-chan"
+profile = "recorded"
+task = "string-pygsm-de"
+ranked = false
+
+[[template]]
+id = "recorded/string-pygsm-se"
+code = "pygsm-1b4d5a5"
+problem = "double-ended-saddle-search/baker-chan"
+profile = "recorded"
+task = "string-pygsm-se"
+ranked = false
+
+[[template]]
+id = "recorded/t1x-reference"
+code = "gpridge-recorded-0f6c47f8"
+problem = "saddle-search/transition1x"
+profile = "recorded"
+task = "t1x-reference"
+ranked = false
+
+[[template]]
+id = "recorded/t1x-search"
+code = "gpridge-recorded-0f6c47f8"
+problem = "saddle-search/transition1x"
+profile = "recorded"
+task = "t1x-search"
+ranked = false
+
+[[template]]
+id = "recorded/native-case"
+code = "gpridge-recorded-c555918f7"
+problem = "double-ended-saddle-search/baker-chan"
+profile = "recorded"
+task = "native-case"
+ranked = false
+
+[[template]]
+id = "recorded/native-launch"
+code = "gpridge-recorded-c555918f7"
+problem = "double-ended-saddle-search/baker-chan"
+profile = "recorded"
+task = "native-launch"
+ranked = false
+
+[[template]]
+id = "recorded/public-mlneb"
+code = "catlearn"
+problem = "double-ended-saddle-search/baker-chan"
+profile = "recorded"
+task = "public-mlneb"
+ranked = false
+
+[[template]]
+id = "recorded/public-aenet"
+code = "gpridge-recorded-09ddf9b43"
+problem = "double-ended-saddle-search/baker-chan"
+profile = "recorded"
+task = "public-aenet"
+ranked = false
+
+[[template]]
+id = "recorded/public-gpatom-neb"
+code = "gpridge-recorded-09ddf9b43"
+problem = "double-ended-saddle-search/baker-chan"
+profile = "recorded"
+task = "public-gpatom-neb"
+ranked = false
+
+[[template]]
+id = "recorded/public-gpatom-aidts"
+code = "gpridge-recorded-09ddf9b43"
+problem = "double-ended-saddle-search/baker-chan"
+profile = "recorded"
+task = "public-gpatom-aidts"
+ranked = false
+
+[[template]]
+id = "recorded/public-gpr-calculator"
+code = "gpridge-recorded-09ddf9b43"
+problem = "double-ended-saddle-search/baker-chan"
+profile = "recorded"
+task = "public-gpr-calculator"
+ranked = false
+
+[[template]]
+id = "recorded/am1-search"
+code = "gpridge-recorded-c2f545383"
+problem = "double-ended-saddle-search/baker-chan"
+profile = "recorded"
+task = "am1-search"
+ranked = false
+
+[[template]]
+id = "recorded/binary-search"
+code = "gpridge-recorded-c2f545383"
+problem = "double-ended-saddle-search/baker-chan"
+profile = "recorded"
+task = "binary-search"
+ranked = false
+
+[[template]]
+id = "recorded/public-dlfind"
+code = "gpridge-recorded-09ddf9b43"
+problem = "double-ended-saddle-search/baker-chan"
+profile = "recorded"
+task = "public-dlfind"
 ranked = false

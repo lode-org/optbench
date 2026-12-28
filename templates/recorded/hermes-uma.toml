@@ -1,0 +1,38 @@
+id = "recorded/hermes-uma"
+code = "gpridge-recorded-c555918f7"
+code_version = "c555918f7"
+commit = "c555918f7d32c24ec1f1f142b3a27186c49647a0"
+engine = "recorded-hermes-uma"
+tuning = "recorded"
+ranked = false
+counter = "harness"
+comparable = false
+algorithm = "GP-dimer"
+problem = "saddle-search/hermes-500"
+problems = ["saddle-search/hermes-500"]
+note = "Hermes 500 GP dimer on UMA from config/hermes500_uma.yaml. The force cut is 0.01 eV/A."
+
+[recorded]
+wall_margin_s = 900
+force_stop_eV_A = 0.01
+force_norm = "max_force_on_atom"
+threads = 8
+pin_threads = false
+seeds = [0]
+start_displacement_A = 0.0
+potential = "uma"
+model = "uma-s-1p1"
+task = "omol"
+campaign = "hermes-uma"
+driver = "umaRuns/workflow/scripts/run_hermes_cell.py"
+wall_s = 14400
+subcommand = []
+source_config = "umaRuns/config/hermes500_uma.yaml"
+
+[recorded.options]
+"--kind" = "gp"
+"--task" = "omol"
+"--fmax" = 0.01
+"--active-set" = 0
+"--blas-coretype" = "Haswell"
+"--timeout" = 14400

@@ -1,0 +1,51 @@
+id = "recorded/birkholz-band"
+code = "gpridge-recorded-c2f545383"
+code_version = "c2f545383"
+commit = "c2f54538307d974ddd79c25081b4c3549396462a"
+engine = "recorded-birkholz-dimer"
+tuning = "recorded"
+ranked = false
+counter = "harness"
+comparable = false
+algorithm = "GP-NEB"
+problem = "double-ended-saddle-search/birkholz-schlegel"
+problems = ["double-ended-saddle-search/birkholz-schlegel"]
+note = "Loose Birkholz-Schlegel band that places the barrier top for the dimer."
+
+[recorded]
+wall_margin_s = 900
+force_stop_eV_A = 0.5
+force_norm = "max_force_on_atom"
+threads = 4
+pin_threads = false
+seeds = [42]
+start_displacement_A = 0.0
+potential = "uma"
+model = "uma-s-1p1"
+task = "omol"
+campaign = "birkholz-band"
+driver = "umaRuns/workflow/scripts/recorded_gprn_band.py"
+wall_s = 14400
+subcommand = []
+source_config = "umaRuns/config/birkholz_uma.yaml"
+
+[recorded.options]
+
+[recorded.band]
+nimages = 11
+converged_force = 0.5
+max_iterations = 200
+climbing_image = true
+idpp = true
+sidpp = true
+sidpp_geodesic = true
+nebmode = "gp_aie"
+use_mmf = false
+potential = "uma"
+gp_model_profile = "gprd_zbl"
+gp_zbl_prior_mean = true
+seed_full_chain = true
+geometric_spring = false
+spring_constant = 5.0
+gp_adaptive_prune = true
+linalg_threads = 4

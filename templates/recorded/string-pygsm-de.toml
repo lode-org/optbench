@@ -1,0 +1,56 @@
+id = "recorded/string-pygsm-de"
+code = "pygsm-1b4d5a5"
+code_version = "1.0.0+0.g1b4d5a5"
+commit = "1b4d5a5557a61adc6a3df7405d6b7255b1fa4865"
+engine = "recorded-string-pygsm-de"
+tuning = "recorded"
+ranked = false
+counter = "harness"
+comparable = false
+algorithm = "pyGSM-DE"
+problem = "double-ended-saddle-search/baker-chan"
+problems = ["double-ended-saddle-search/baker-chan", "double-ended-saddle-search/birkholz-schlegel"]
+note = "String panel double-ended growing string. Eleven nodes, three optimization steps, eigenvector-follow climb only. The search cap is 600 s."
+
+[recorded]
+wall_margin_s = 900
+force_stop_eV_A = 0.0514221
+force_norm = "max_force_on_atom"
+threads = 1
+pin_threads = true
+seeds = [0, 1, 2, 3, 4, 5]
+start_displacement_A = 0.02
+potential = "uma"
+model = "uma-s-1p1"
+task = "omol"
+driver = "h2h/string_panel/run_one.py"
+wall_s = 600
+strict_seeds = true
+subcommand = []
+campaign = "string-pygsm-de"
+
+[recorded.options]
+"--method" = "pygsm-de"
+"--backend" = "uma"
+
+[recorded.method]
+conv_tol = 0.0005
+conv_gmax = 100.0
+conv_ediff = 100.0
+add_node_tol = 0.1
+mp_cores = 1
+interp_method = "DLC"
+line_search = "NoLineSearch"
+dmax = 0.1
+multiplicity = 1
+search_cap_s = 600
+numpy2_patch = "h2h/string_panel/pygsm-numpy2.patch"
+nodes = 11
+growth_opt_steps = 3
+outer_iterations = 100
+rtype = 1
+opt_climb = true
+update_hess_in_bg = false
+
+[recorded.environment]
+H2H_SEARCH_CAP = "600"

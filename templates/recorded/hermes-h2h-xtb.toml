@@ -1,0 +1,64 @@
+id = "recorded/hermes-h2h-xtb"
+code = "gpridge-recorded-c555918f7"
+code_version = "c555918f7"
+commit = "c555918f7d32c24ec1f1f142b3a27186c49647a0"
+engine = "recorded-hermes-h2h"
+tuning = "recorded"
+ranked = false
+counter = "harness"
+comparable = false
+algorithm = "hermes-h2h"
+problem = "saddle-search/hermes-500"
+problems = ["saddle-search/hermes-500"]
+note = "Hermes 500 asv timing on GFN2-xTB. One thread, 600 s, seed 0."
+
+[recorded]
+wall_margin_s = 900
+force_stop_eV_A = 0.0514221
+force_norm = "max_force_on_atom"
+threads = 1
+pin_threads = true
+seeds = [0]
+start_displacement_A = 0.05
+potential = "gfn2-xtb"
+model = "gfn2-xtb"
+task = "gfn2"
+campaign = "hermes-h2h-xtb"
+driver = "umaRuns/workflow/scripts/hermes_h2h.py"
+wall_s = 600
+subcommand = ["run"]
+
+[recorded.options]
+"--calculator" = "gfn2-xtb"
+"--model" = "uma-s-1p1"
+"--task" = "omol"
+"--charge" = 0
+"--fmax" = 0.0514221
+"--wall-s" = 600
+"--sella-steps" = 2000
+"--dimer-steps" = 500
+"--eon-steps" = 1000
+"--eonclient" = "eonclient"
+"--gprd" = "gprd"
+
+[recorded.method]
+arms = ["gpridge", "sella", "ase_dimer", "eon_dimer"]
+seed_mode_shift_A = 0.05
+hessian_step_A = 0.01
+frequency_tolerance_cm = 50.0
+
+[recorded.ase]
+eigenmode_method = "dimer"
+f_rot_min = 0.1
+f_rot_max = 1.0
+max_num_rot = 1
+trial_angle_rad = 0.7853981633974483
+trial_trans_step = 0.001
+maximum_translation = 0.1
+cg_translation = true
+use_central_forces = true
+dimer_separation = 0.0001
+extrapolate_forces = false
+gauss_std = 0.1
+order = 1
+displace_mic = true

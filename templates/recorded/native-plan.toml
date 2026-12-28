@@ -1,0 +1,49 @@
+id = "recorded/native-plan"
+code = "gpridge-recorded-c555918f7"
+code_version = "c555918f7"
+commit = "c555918f7d32c24ec1f1f142b3a27186c49647a0"
+engine = "recorded-native-boards"
+tuning = "recorded"
+ranked = false
+counter = "harness"
+comparable = false
+algorithm = "native-board-plan"
+problem = "double-ended-saddle-search/baker-chan"
+problems = ["double-ended-saddle-search/baker-chan", "double-ended-saddle-search/birkholz-schlegel"]
+note = "Freezes a native board from config/elja_boards.yaml. OptBench's copy of the launcher freezes OptBench's campaign scripts."
+
+[recorded]
+wall_margin_s = 900
+force_stop_eV_A = 0.0514221
+force_norm = "max_force_on_atom"
+threads = 8
+pin_threads = false
+seeds = [42]
+start_displacement_A = 0.0
+potential = "uma"
+model = "uma-s-1p1"
+task = "omol"
+campaign = "native-plan"
+driver = "scripts/launch_native_campaign.py"
+wall_s = 14400
+subcommand = ["--prepare-only"]
+source_config = "umaRuns/config/elja_boards.yaml"
+
+[recorded.options]
+"--mpi-ranks" = 4
+"--cpu-slots-per-rank" = 2
+
+[recorded.board]
+baker_flags = ["--sidpp-geodesic", "--no-ci-index-certificate"]
+birkholz_flags = ["--sidpp-geodesic", "--dimer-index-recovery"]
+baker_stage_timeout_s = 14400
+baker_case_timeout_s = 0
+birkholz_stage_timeout_s = 900
+birkholz_case_timeout_s = 900
+band_engine = "dest-lbfgs"
+band_images = 18
+band_mode = "gp_oie"
+hyperparameter_mode = "rgmin:lbfgs"
+spring_constant = 5.0
+linalg_threads = 2
+kernel_threads = 1

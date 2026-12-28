@@ -1,0 +1,48 @@
+id = "recorded/classical-baselines"
+code = "eon-recorded-094df5bb"
+code_version = "3.5.0"
+commit = "094df5bbbee74f4a30359cef0827ac6cdf74d220"
+engine = "recorded-classical-baselines"
+tuning = "recorded"
+ranked = false
+counter = "harness"
+comparable = false
+algorithm = "eon-classical"
+problem = "double-ended-saddle-search/baker-chan"
+problems = ["double-ended-saddle-search/baker-chan", "double-ended-saddle-search/birkholz-schlegel"]
+note = "Classical eOn baselines from config/eon_classical.yaml on eOn 3.5.0."
+
+[recorded]
+wall_margin_s = 900
+force_stop_eV_A = 0.0514221
+force_norm = "max_force_on_atom"
+threads = 8
+pin_threads = false
+seeds = [706253457]
+start_displacement_A = 0.1
+potential = "uma"
+model = "uma-s-1p1"
+task = "omol"
+campaign = "classical-baselines"
+driver = "umaRuns/workflow/scripts/eon_classical.py"
+wall_s = 1800
+subcommand = ["execute"]
+source_config = "umaRuns/config/eon_classical.yaml"
+
+[recorded.options]
+"--timeout" = 1200
+
+[recorded.numerics]
+fmax = 0.0514221
+convergence_metric = "max_atom"
+images = 18
+max_iterations = 1000
+max_move = 0.1
+spring = 5.0
+ew_ksp_min = 0.5
+ew_ksp_max = 5.0
+random_seed = 706253457
+molecular_box_A = 25.0
+displace_magnitude = 0.1
+validation_displacement_A = 0.01
+validation_timeout_s = 7200

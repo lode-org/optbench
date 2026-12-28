@@ -1,0 +1,50 @@
+id = "recorded/birkholz-dimer"
+code = "gpridge-recorded-c2f545383"
+code_version = "c2f545383"
+commit = "c2f54538307d974ddd79c25081b4c3549396462a"
+engine = "recorded-birkholz-dimer"
+tuning = "recorded"
+ranked = false
+counter = "harness"
+comparable = false
+algorithm = "GP-dimer"
+problem = "double-ended-saddle-search/birkholz-schlegel"
+problems = ["double-ended-saddle-search/birkholz-schlegel"]
+note = "Birkholz-Schlegel single-ended dimer from config/birkholz_uma.yaml. The cell wall is 43200 s."
+
+[recorded]
+wall_margin_s = 900
+force_stop_eV_A = 0.0514221
+force_norm = "max_force_on_atom"
+threads = 8
+pin_threads = false
+seeds = [42]
+start_displacement_A = 0.0
+potential = "uma"
+model = "uma-s-1p1"
+task = "omol"
+campaign = "birkholz-dimer"
+driver = "umaRuns/workflow/scripts/run_hermes_cell.py"
+wall_s = 43200
+subcommand = []
+source_config = "umaRuns/config/birkholz_uma.yaml"
+
+[recorded.options]
+"--arm" = "gp_dimer"
+"--kind" = "gp"
+"--driver" = "gprd"
+"--active-set" = 0
+"--blas-coretype" = "Haswell"
+"--task" = "omol"
+"--fmax" = 0.0514221
+"--charge" = 0
+"--spin" = 1
+"--timeout" = 43200
+
+[recorded.dimer]
+final_convergence_force = 0.0514221
+convergence_force_norm = "maxForceOnAtom"
+dimer_separation = 0.01
+method_rotation = "lbfgs"
+method_translation = "lbfgs"
+params = "umaRuns/params/birkholz_dimer.toml"

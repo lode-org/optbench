@@ -1,0 +1,40 @@
+id = "recorded/t1x-search"
+code = "gpridge-recorded-0f6c47f8"
+code_version = "0f6c47f8"
+commit = "0f6c47f8dd8b55eefb5ae771f978ff4c6d080c8c"
+engine = "recorded-t1x-perturb"
+tuning = "recorded"
+ranked = false
+counter = "harness"
+comparable = false
+algorithm = "GP-dimer"
+problem = "saddle-search/transition1x"
+problems = ["saddle-search/transition1x"]
+note = "One displaced Transition1x dimer search."
+
+[recorded]
+wall_margin_s = 900
+force_stop_eV_A = 0.0514221
+force_norm = "max_force_on_atom"
+threads = 1
+pin_threads = true
+seeds = [0, 1, 2]
+start_displacement_A = 0.0
+potential = "uma"
+model = "uma-s-1p1"
+task = "omol"
+driver = "umaRuns/workflow/scripts/t1x_perturb.py"
+wall_s = 7200
+source_config = "umaRuns/config/t1x_perturb.yaml"
+campaign = "t1x-search"
+subcommand = ["search"]
+
+[recorded.options]
+"--fmax" = 0.0514221
+
+[recorded.holdout]
+n_reactions = 4
+k_displacements = 4
+amplitude_fractions = ["1/16", "1/8", "1/4"]
+gpridge_revision = "0f6c47f8dd8b55eefb5ae771f978ff4c6d080c8c"
+dataset_url = "https://ndownloader.figshare.com/files/36035789"
