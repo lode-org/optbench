@@ -29,6 +29,7 @@ exec "$@"
 
 # Each case gives the links, and for each stored word the file it has to write.
 # Words and links are relative to the test directory, except words that start with "..".
+# A link without a target is a plain file there, and a word without one stays where it is.
 CASES = {
     "file link beside a shortcut reference": (
         {**KEEP, "saddle.con": f"{CELL}/saddle/out.con"},
@@ -79,6 +80,83 @@ CASES = {
         {f"{CELL}/band/out.con": "band/out.con", f"{CELL}/saddle/out.con": "saddle/out.con",
          "../reactant.con": "reactant.con"},
         "scratch/band", "build"),
+    "shortcut to a linked band and a saddle file": (
+        {f"{CELL}/band": "scratch/run", f"{CELL}/saddle": "scratch/tight",
+         "b.con": f"{CELL}/saddle/out.con", "campaign/baker/c.con": f"{CELL}/reactant.con",
+         "hcn": f"{CELL}/band/images", "keep/band": f"{CELL}/band"},
+        {"b.con": "saddle/out.con", "../../../../campaign/baker/c.con": "reactant.con"},
+        "keep/band", "build"),
+    "shortcut to linked stages and the plain cell": (
+        {f"{CELL}/band": "scratch/band", f"{CELL}/saddle": "scratch/tight",
+         "b.con": "inputs/in.con", "campaign/baker/c.con": f"{CELL}/band/out.con",
+         "ext/deep": f"{CELL}/band/images/sub", "case": CELL,
+         "campaign/baker/run": f"{CELL}/band", "keep/band": f"{CELL}/band",
+         "keep/saddle": f"{CELL}/saddle"},
+        {"keep/saddle/../out.con": "out.con",
+         "../../../../campaign/baker/01_hcn/band/new.con": "band/new.con",
+         "../../../../campaign/baker/01_hcn/reactant.con": "reactant.con",
+         f"{CELL}/reactant.con": "reactant.con"},
+        "keep/band", "build"),
+    "linked stages and a link to the reactant": (
+        {f"{CELL}/band": "scratch/band", f"{CELL}/saddle": "scratch/tight",
+         "ext/a.con": f"{CELL}/reactant.con", "imgs": f"{CELL}/saddle",
+         "campaign/baker/run": f"{CELL}/saddle"},
+        {"campaign/baker/run/reactant.con": "saddle/reactant.con",
+         "ext/a.con": "reactant.con", "campaign/baker/run/out.con": "saddle/out.con",
+         "imgs/../reactant.con": "reactant.con"},
+        f"{CELL}/band", "build"),
+    "plain cell named directly beside an outside shortcut": (
+        {f"{CELL}/saddle": "scratch/tight", "b.con": f"{CELL}/band/out.con",
+         "campaign/baker/c.con": f"{CELL}/reactant.con", "case": CELL,
+         "keep/band": f"{CELL}/band", "keep/saddle": f"{CELL}/saddle"},
+        {"../../../../b.con": "band/out.con", "keep/saddle/../reactant.con": "reactant.con",
+         "campaign/baker/c.con": "reactant.con"},
+        f"{CELL}/band", "build"),
+    "target as reference and a shortcut to the cell": (
+        {f"{CELL}/band": "scratch/band", "ext/deep": CELL,
+         "keep/band": f"{CELL}/band", "keep/saddle": f"{CELL}/saddle"},
+        {"ext/deep/reactant.con": "reactant.con", "keep/saddle/../reactant.con": "reactant.con"},
+        "scratch/band", "build"),
+    "file link beside an outside shortcut": (
+        {"keep/band": f"{CELL}/band", "keep/saddle": f"{CELL}/saddle",
+         "keep/note.txt": f"{CELL}/reactant.con"},
+        {f"{CELL}/reactant.con": "reactant.con", "keep/saddle/../band/out.con": "band/out.con"},
+        f"{CELL}/band", "build"),
+    "file beside an outside shortcut": (
+        {**KEEP, "keep/saddle": f"{CELL}/saddle", "keep/note.con": None},
+        {"keep/note.con": None, "keep/band/out.con": "band/out.con",
+         f"{CELL}/new.con": "new.con"},
+        f"{CELL}/band", "build"),
+    "file link to the cell and a file beside an outside shortcut": (
+        {**KEEP, "keep/saddle": f"{CELL}/saddle", "keep/note.con": None,
+         "ext/a.con": f"{CELL}/reactant.con"},
+        {"keep/note.con": None, "ext/a.con": "reactant.con"},
+        f"{CELL}/band", "build"),
+    "file beside the target and the target as reference": (
+        {f"{CELL}/band": "scratch/band", f"{CELL}/saddle": "scratch/saddle",
+         "scratch/note.con": None, "b.con": f"{CELL}/reactant.con"},
+        {"b.con": "reactant.con", f"{CELL}/band/out.con": "band/out.con"},
+        "scratch/band", "build"),
+    "file beside a shortcut reference": (
+        {**KEEP, "keep/saddle": f"{CELL}/saddle", "keep/note.con": None},
+        {f"{CELL}/reactant.con": "reactant.con", "keep/saddle/../band/new.con": "band/new.con"},
+        "keep/band", "build"),
+    "file that an earlier wrong replay left": (
+        {"a/b/c/keep/band": f"{CELL}/band", "a/b/c/keep/saddle": f"{CELL}/saddle",
+         "a/campaign/baker/01_hcn/band/new.con": None},
+        {"../../../../campaign/baker/01_hcn/band/new.con": "band/new.con",
+         f"{CELL}/reactant.con": "reactant.con"},
+        "a/b/c/keep/band", "build"),
+    "shortcut to the cell and a relative link": (
+        {**KEEP, "keep/saddle": f"{CELL}/saddle", "ext/deep": CELL,
+         "b.con": f"{CELL}/saddle/out.con"},
+        {"ext/deep/band/out.con": "band/out.con", "../../../../b.con": "saddle/out.con"},
+        "keep/band", "build"),
+    "relative paths and a shortcut reference": (
+        {f"{CELL}/band": "scratch/run", **KEEP, "keep/saddle": f"{CELL}/saddle"},
+        {"../../../../campaign/baker/01_hcn/saddle/../band/out.con": "band/out.con",
+         "../../../../campaign/baker/01_hcn/reactant.con": "reactant.con"},
+        "keep/band", "build"),
 }
 
 
@@ -98,9 +176,12 @@ def test_a_link_to_the_record_writes_the_fresh_cell(tmp_path: Path, name: str) -
         if f"{CELL}/{stage}" not in links:
             (root / CELL / stage).mkdir(parents=True)
     for link, target in links.items():
+        (root / link).parent.mkdir(parents=True, exist_ok=True)
+        if target is None:
+            (root / link).write_text("input", encoding="utf-8")
+            continue
         if not target.endswith(".con"):
             (root / target).mkdir(parents=True, exist_ok=True)
-        (root / link).parent.mkdir(parents=True, exist_ok=True)
         (root / link).symlink_to(root / target)
     (root / CELL / "band/images/sub").mkdir(parents=True, exist_ok=True)
     records = [root / CELL / path for path in (

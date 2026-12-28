@@ -30,60 +30,65 @@ def _split_word(word: str) -> tuple[str, str]:
     return flag + equals, body
 
 
+def _hops(path: Path) -> list[Path]:
+    """Return each place left on the way to path by a link or "..", and then the real path."""
+    here, parts, left = Path("/"), list(reversed(path.parts)), []
+    while parts:
+        part = parts.pop()
+        if part == "..":
+            left.append(here)
+            here = here.parent
+            continue
+        here /= part
+        if os.path.islink(here) and len(left) < 99:
+            left.append(here)
+            parts += reversed(here.readlink().parts)
+            here = here.parent
+    return [*left, here]
+
+
 def recorded_band(argv: list[str], reference: Path) -> Path:
     """Return the band or saddle directory of the cell where the command ran.
 
     That directory can be a link, and so can the way to it, so several places can hold it.
-    The cell is the place that also holds another file of the command.
-    If none or several do, the reference decides when the command names it.
-    The first place in the command comes next, and then the reference alone.
+    The cell holds both stages, and the folders in the command exist as seen from there.
+    The command also names a file beside the stages, first of all one that is there.
+    Such a place on the way of the reference comes before one that only the command names.
+    What else exists as seen from a place comes next, then files of its own.
+    A shortcut to a whole cell comes last, and otherwise the reference decides.
     """
     stages = ("band", "saddle")
+    skipped = (*stages, "gprn", "gprd")
     ran_in = {os.path.realpath(reference.parent), os.path.dirname(os.path.realpath(reference))}
+    bodies = [body for body in (_split_word(word)[1] for word in argv) if body]
 
-    def holding(folders):
-        return [Path(folder).resolve() / stage for folder in folders for stage in stages
-                if os.path.realpath(os.path.join(folder, stage)) in ran_in]
+    def holding(path: Path) -> list[Path]:
+        """Return the stages of the run nearest to each place on the way to path."""
+        found = []
+        for hop in _hops(path):
+            way = [hop, *hop.parents]
+            around = ([folder / stage for stage in stages
+                       if os.path.realpath(folder / stage) in ran_in] for folder in way)
+            found += sorted(next(filter(None, around), []), key=lambda place: place not in way)
+        return found
 
-    named = []
-    opened = []
-    for word in argv:
-        body = _split_word(word)[1]
-        if not os.path.isabs(body):
-            continue
-        prefixes = list(_prefixes(body))
-        through = [index for index, prefix in enumerate(prefixes)
-                   if os.path.realpath(prefix) in ran_in]
-        named += holding(prefixes[through[-1] + 1:] if through else prefixes)
-        path = Path(os.path.realpath(body))
-        # A step out of the band leads to its cell, whichever place that is.
-        # The program can lie anywhere, also beside the target of a linked band.
-        if not (through or path.name in ("gprn", "gprd") or any(map(path.is_relative_to, ran_in))):
-            opened.append(path)
-    spelled = Path(os.path.abspath(reference)).parent
-    spelled = spelled.parent.resolve() / spelled.name
-    places = [spelled, *named] if spelled in named else list(named)
-    places += [place for place in (spelled, reference.resolve().parent)
-               if place.name in stages and os.path.realpath(place) in ran_in]
-    places += [place for path in opened for place in holding(path.parents)]
-    # A path in the band or saddle of a named place can also lie beside the target of a link.
-    clear = [path for path in opened if not any(_in_stage(place, path) for place in named)]
-    cells = [place for place in places if any(_beside(place, path, places) for path in clear)]
-    cells += [place for place in places if any(_in_stage(place, path) for path in opened)]
-    return (cells or places or [reference.resolve().parent])[0]
+    def rank(place: Path) -> tuple[int, ...]:
+        """Return what speaks for a place, the strongest point first."""
+        cell = place.parent
+        opened = [_hops(_stored_path(body, place))[-1] for body in bodies]
+        beside = max((1 + path.is_file() for path in opened
+                      if path.parent == cell and path.name not in skipped), default=0)
+        files = any(path.is_file() and not path.is_symlink() and path.name not in skipped
+                    for path in cell.iterdir())
+        return (all(os.path.exists(cell / stage) for stage in stages),
+                sum(os.path.isdir(path.parent) for path in opened),
+                beside if place in spelled else 0, beside,
+                sum(map(os.path.exists, opened)), files, not cell.is_symlink())
 
-
-def _in_stage(place: Path, path: Path) -> bool:
-    """Is path in the band or saddle of the cell around place?"""
-    return any(path.is_relative_to(os.path.realpath(place.parent / stage))
-               for stage in ("band", "saddle"))
-
-
-def _beside(place: Path, path: Path, places: list[Path]) -> bool:
-    """Is path in the directory around place, and no closer to one of the other places?"""
-    cell = place.parent
-    return path.is_relative_to(cell) and not any(
-        len(os.path.commonpath((path, other.parent))) > len(str(cell)) for other in places)
+    spelled = holding(Path.cwd() / reference)
+    named = [place for body in bodies if os.path.isabs(body) for place in holding(Path(body))]
+    order = [place for place in spelled if place in named] + spelled + named
+    return max(dict.fromkeys(order), key=rank, default=reference.resolve().parent)
 
 
 def _stages(recorded_cwd: Path) -> dict[Path, Path]:
