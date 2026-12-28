@@ -1196,6 +1196,40 @@ task = "sella-search"
 ranked = false
 
 [[template]]
+id = "ase/molecular-ase-dimer-baker-chan"
+code = "ase-3.26.0"
+problem = "double-ended-saddle-search/baker-chan"
+profile = "molecular"
+task = "ase_dimer"
+ranked = false
+
+[[template]]
+id = "ase/molecular-ase-dimer-birkholz-schlegel"
+code = "ase-3.26.0"
+problem = "double-ended-saddle-search/birkholz-schlegel"
+profile = "molecular"
+task = "ase_dimer"
+ranked = false
+
+[[template]]
+id = "sella/molecular-sella-baker-chan"
+code = "sella-2.6.0-molecular"
+problem = "double-ended-saddle-search/baker-chan"
+profile = "molecular"
+task = "sella"
+ranked = false
+
+[[template]]
+id = "sella/molecular-sella-birkholz-schlegel"
+code = "sella-2.6.0-molecular"
+problem = "double-ended-saddle-search/birkholz-schlegel"
+profile = "molecular"
+task = "sella"
+ranked = false
+
+# handwritten rows of the other molecular arms and of the recorded campaigns
+
+[[template]]
 id = "gpridge/molecular-gpridge-baker-chan"
 code = "gpridge-v1.6.0"
 problem = "double-ended-saddle-search/baker-chan"
@@ -1273,38 +1307,6 @@ code = "eon-v3.9.0-dimer"
 problem = "double-ended-saddle-search/birkholz-schlegel"
 profile = "molecular"
 task = "eon_dimer"
-ranked = false
-
-[[template]]
-id = "sella/molecular-sella-baker-chan"
-code = "sella-2.6.0-molecular"
-problem = "double-ended-saddle-search/baker-chan"
-profile = "molecular"
-task = "sella"
-ranked = false
-
-[[template]]
-id = "sella/molecular-sella-birkholz-schlegel"
-code = "sella-2.6.0-molecular"
-problem = "double-ended-saddle-search/birkholz-schlegel"
-profile = "molecular"
-task = "sella"
-ranked = false
-
-[[template]]
-id = "ase/molecular-ase-dimer-baker-chan"
-code = "ase-3.26.0"
-problem = "double-ended-saddle-search/baker-chan"
-profile = "molecular"
-task = "ase_dimer"
-ranked = false
-
-[[template]]
-id = "ase/molecular-ase-dimer-birkholz-schlegel"
-code = "ase-3.26.0"
-problem = "double-ended-saddle-search/birkholz-schlegel"
-profile = "molecular"
-task = "ase_dimer"
 ranked = false
 
 [[template]]

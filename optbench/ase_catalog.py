@@ -5,6 +5,10 @@ from this module. A default row is the library constructor. An adjusted
 row is the archived OptBench script when one exists. The template id
 keeps its previous suffix.
 
+The molecular Sella and ASE dimer templates share those two folders.
+``molecular_specs`` holds them, because they pin ASE 3.26.0 and state a
+``[molecular]`` protocol instead of an optimizer table.
+
 ``write_all`` rewrites the generated ``[[template]]`` tables in
 ``codes/registry.toml``. A handwritten block after those tables stays.
 """
@@ -774,6 +778,72 @@ def all_specs() -> list[dict]:
     )
 
 
+MOLECULAR_ASE_VERSION = "3.26.0"
+MOLECULAR_ASE_COMMIT = "6c965f46a9449cbea275a6cc11fefb82da7df4bf"
+_MOLECULAR_PANELS = ("baker-chan", "birkholz-schlegel")
+_MOLECULAR_NOTE = (
+    "OptBench launches each cell, holds the 600 s wall, counts the force calls and "
+    "writes benchmark.dat, benchmark.starts.jsonl and benchmark.v2.json."
+)
+
+
+def molecular_specs() -> list[dict]:
+    """The molecular Sella and ASE dimer arms on both reaction panels."""
+    arms = (
+        {
+            "folder": "ase",
+            "slug": "molecular-ase-dimer",
+            "code": "ase-3.26.0",
+            "code_version": MOLECULAR_ASE_VERSION,
+            "commit": MOLECULAR_ASE_COMMIT,
+            "algorithm": "dimer",
+            "arm": "ase_dimer",
+            "note": "ASE 3.26.0 MinModeAtoms dimer with every DimerControl option named.",
+        },
+        {
+            "folder": "sella",
+            "slug": "molecular-sella",
+            "code": "sella-2.6.0-molecular",
+            "code_version": SELLA_VERSION,
+            "commit": SELLA_COMMIT,
+            "algorithm": "Sella",
+            "arm": "sella",
+            "note": "Sella 2.6.0 order-one internal-coordinate search on ASE 3.26.0.",
+        },
+    )
+    return [
+        {
+            "id": f"{arm['folder']}/{arm['slug']}-{panel}",
+            "code": arm["code"],
+            "code_version": arm["code_version"],
+            "commit": arm["commit"],
+            "engine": arm["slug"],
+            "tuning": "stock",
+            "ranked": False,
+            "counter": "harness",
+            "comparable": True,
+            "algorithm": arm["algorithm"],
+            "problem": f"double-ended-saddle-search/{panel}",
+            "note": f"{arm['note']} {_MOLECULAR_NOTE}",
+            "molecular": {
+                "arm": arm["arm"],
+                "wall_s": 600,
+                "force_stop_eV_A": 0.0514,
+                "force_norm": "max_force_on_atom",
+                "threads": 1,
+                "seeds": [1, 2, 3, 4, 5, 6],
+                "start_displacement_A": 0.01,
+                "potential": "uma",
+                "model": "uma-s-1p1",
+                "task": "omol",
+                "ase_version": MOLECULAR_ASE_VERSION,
+            },
+        }
+        for arm in arms
+        for panel in _MOLECULAR_PANELS
+    ]
+
+
 def _toml_scalar(value: object) -> str:
     if isinstance(value, bool):
         return "true" if value else "false"
@@ -833,6 +903,14 @@ def render_toml(spec: dict) -> str:
     return "\n".join(lines).rstrip() + "\n"
 
 
+def render_molecular(spec: dict) -> str:
+    """One molecular template, in the key order of the other molecular arms."""
+    lines = [f"{key} = {_toml_scalar(value)}" for key, value in spec.items() if key != "molecular"]
+    lines.append("")
+    _write_table(lines, "molecular", spec["molecular"])
+    return "\n".join(lines).rstrip() + "\n"
+
+
 _TEMPLATE_MARK = "# generated ASE and Sella templates"
 
 
@@ -861,7 +939,7 @@ def _trailing_registry(after_mark: str) -> str:
     return "\n".join(lines[index:]).strip()
 
 
-def _registry_templates(specs: list[dict]) -> str:
+def _registry_templates(specs: list[dict], molecular: list[dict]) -> str:
     lines = [_TEMPLATE_MARK, ""]
     for spec in specs:
         lines.extend(
@@ -872,6 +950,19 @@ def _registry_templates(specs: list[dict]) -> str:
                 f"problem = {_toml_scalar(spec['problem'])}",
                 f"profile = {_toml_scalar(spec['profile'])}",
                 f"task = {_toml_scalar(spec['task'])}",
+                f"ranked = {_toml_scalar(spec['ranked'])}",
+                "",
+            ]
+        )
+    for spec in molecular:
+        lines.extend(
+            [
+                "[[template]]",
+                f"id = {_toml_scalar(spec['id'])}",
+                f"code = {_toml_scalar(spec['code'])}",
+                f"problem = {_toml_scalar(spec['problem'])}",
+                'profile = "molecular"',
+                f"task = {_toml_scalar(spec['molecular']['arm'])}",
                 f"ranked = {_toml_scalar(spec['ranked'])}",
                 "",
             ]
@@ -894,11 +985,14 @@ def _replace_text(path: Path, text: str) -> None:
 def write_all(root: Path) -> list[Path]:
     """Write ``templates/ase`` and ``templates/sella`` from the catalog."""
     specs = all_specs()
+    molecular = molecular_specs()
+    texts = [(spec["id"], render_toml(spec)) for spec in specs]
+    texts += [(spec["id"], render_molecular(spec)) for spec in molecular]
     written: list[Path] = []
-    for spec in specs:
-        path = root / "templates" / f"{spec['id']}.toml"
+    for ident, text in texts:
+        path = root / "templates" / f"{ident}.toml"
         path.parent.mkdir(parents=True, exist_ok=True)
-        _replace_text(path, render_toml(spec))
+        _replace_text(path, text)
         written.append(path)
     expected = {path.resolve() for path in written}
     for folder in ("ase", "sella"):
@@ -915,7 +1009,7 @@ def write_all(root: Path) -> list[Path]:
         trailer = _trailing_registry(after)
     else:
         head, trailer = text, ""
-    body = head.rstrip() + "\n\n" + _registry_templates(specs).rstrip()
+    body = head.rstrip() + "\n\n" + _registry_templates(specs, molecular).rstrip()
     if trailer:
         body += "\n\n" + trailer
     _replace_text(registry, body + "\n")

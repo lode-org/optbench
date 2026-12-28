@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import tomllib
 from pathlib import Path
 
 import numpy as np
@@ -66,6 +67,22 @@ def test_every_arm_is_a_pin_and_a_template_on_both_problems():
         assert block["start_displacement_A"] == 0.01
         seen.add((arm, template["problem"]))
     assert seen == {(arm, problem) for arm in RELEASES for problem in PROBLEMS}
+
+
+def test_every_molecular_and_recorded_template_has_a_registry_row():
+    registry = tomllib.loads((ROOT / "codes" / "registry.toml").read_text(encoding="utf-8"))
+    rows = {row["id"]: row for row in registry["template"]}
+    assert len(rows) == len(registry["template"])
+    routed = [
+        item
+        for item in list_templates(ROOT)
+        if str(item.get("engine", "")).startswith(("molecular-", "recorded-"))
+    ]
+    assert len(routed) == 53
+    for template in routed:
+        row = rows[template["id"]]
+        assert row["code"] == template["code"]
+        assert row["problem"] == template["problem"]
 
 
 def test_reaction_inputs_cover_both_sets():

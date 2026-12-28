@@ -20,7 +20,18 @@ def test_geometric_templates_match_the_pin():
     assert pinned["commit"] == COMMIT
     assert pinned["name"] == "geomeTRIC"
     assert pinned["ref"] == "1.1.1"
-    found = [row for row in list_templates(ROOT) if str(row["id"]).startswith("geometric/")]
+    every = [row for row in list_templates(ROOT) if str(row["id"]).startswith("geometric/")]
+    molecular = [row for row in every if str(row["engine"]).startswith("molecular-geometric-")]
+    assert {row["id"] for row in molecular} == {
+        "geometric/molecular-geometric-neb-baker-chan",
+        "geometric/molecular-geometric-neb-birkholz-schlegel",
+        "geometric/molecular-geometric-ts-baker-chan",
+        "geometric/molecular-geometric-ts-birkholz-schlegel",
+    }
+    for template in molecular:
+        assert template["commit"] == COMMIT
+        assert template["code_version"] == "1.1.1"
+    found = [row for row in every if row not in molecular]
     assert {row["id"] for row in found} == {
         "geometric/lj38-cart",
         "geometric/lj38-tric",

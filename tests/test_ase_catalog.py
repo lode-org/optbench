@@ -2,7 +2,7 @@ import shutil
 import tomllib
 from pathlib import Path
 
-from optbench.ase_catalog import OPTIMIZERS, all_specs, write_all
+from optbench.ase_catalog import OPTIMIZERS, all_specs, molecular_specs, write_all
 from optbench.campaign import load_template
 from optbench.site import campaign_problem
 
@@ -43,7 +43,7 @@ def test_templates_match_the_catalog_and_registry(tmp_path):
     for folder in ("ase", "sella"):
         shutil.copytree(ROOT / "templates" / folder, tmp_path / "templates" / folder)
     written = write_all(tmp_path)
-    assert len(written) == len(specs)
+    assert len(written) == len(specs) + len(molecular_specs())
     committed = {
         path.relative_to(ROOT) for folder in ("ase", "sella") for path in (ROOT / "templates" / folder).glob("*.toml")
     }
@@ -86,8 +86,24 @@ def test_templates_match_the_catalog_and_registry(tmp_path):
     assert "0.1.1" in sella_code["note"]
     assert "different pin" in sella_code["note"]
     templates = {row["id"] for row in registry["template"]}
-    assert {spec["id"] for spec in specs} <= templates
+    assert {spec["id"] for spec in specs + molecular_specs()} <= templates
     assert campaign_problem("sella-2.6.0-ts-lj38") == "tsopt/LJ38"
+
+
+def test_the_catalog_writes_the_molecular_sella_and_dimer_templates():
+    specs = molecular_specs()
+    assert [spec["id"] for spec in specs] == [
+        "ase/molecular-ase-dimer-baker-chan",
+        "ase/molecular-ase-dimer-birkholz-schlegel",
+        "sella/molecular-sella-baker-chan",
+        "sella/molecular-sella-birkholz-schlegel",
+    ]
+    registry = tomllib.loads((ROOT / "codes" / "registry.toml").read_text(encoding="utf-8"))
+    commits = {row["id"]: row["commit"] for row in registry["code"]}
+    for spec in specs:
+        loaded = load_template(ROOT, spec["id"])
+        assert {key: loaded[key] for key in spec} == spec
+        assert commits[spec["code"]] == spec["commit"]
 
 
 def test_write_all_keeps_the_block_after_the_generated_templates(tmp_path):

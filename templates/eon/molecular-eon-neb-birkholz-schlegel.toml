@@ -3,6 +3,7 @@ code = "eon-v3.9.0-neb"
 code_version = "3.9.0"
 commit = "05c0205de1918527d72c6ab01142cfbf013a75b1"
 engine = "molecular-eon-neb"
+kernel = "client"
 tuning = "stock"
 ranked = false
 counter = "harness"
