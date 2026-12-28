@@ -110,6 +110,36 @@ def test_gpridge_command_is_the_published_release_protocol(tmp_path: Path):
     assert "dest-lbfgs" not in argv
 
 
+def test_the_gpridge_recipe_installs_cbindgen_before_it_builds(monkeypatch, tmp_path: Path):
+    from molecular_fixture import load_builder
+
+    recipe = load_builder("gpridge-v1.6.0", "build_gpridge.py")
+    source = tmp_path / "src"
+    source.mkdir()
+    (source / "pixi.toml").write_text(
+        "[feature.scalapack.tasks.build-scalapack-real]\ncmd = \"meson -Dwith_tests=true\"\n",
+        encoding="utf-8",
+    )
+    tasks = []
+
+    def fake(argv, **_options):
+        if argv[1] != "run":
+            return
+        tasks.append(argv[argv.index("scalapack") + 1])
+        if tasks[-1] == "build-scalapack-real":
+            engine = source / "build-scalapack-real/subprojects/rgpot/CppCore/rgpot/UmaPot"
+            engine.mkdir(parents=True)
+            for path in (source / "build-scalapack-real/gprn", source / "build-scalapack-real/gprd"):
+                path.write_bytes(b"")
+            (engine / "libuma_engine.so").write_bytes(b"")
+
+    monkeypatch.setattr(recipe, "checkout", lambda where: where)
+    monkeypatch.setattr(recipe.subprocess, "run", fake)
+    recipe.build(tmp_path, 1)
+    assert tasks == ["install-cbindgen", "build-scalapack-real"]
+    assert "GPR_UMA_ENGINE=" in (tmp_path / "env.sh").read_text(encoding="utf-8")
+
+
 def test_eon_client_is_serial_on_the_atomic_force():
     from optbench.engines.molecular.eon_arm import eon_ini
 

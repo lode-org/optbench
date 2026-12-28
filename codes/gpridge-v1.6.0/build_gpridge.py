@@ -13,6 +13,7 @@ TAG = "v1.6.0"
 COMMIT = "aa8b77a609b1e3c67f5877c79307d26897cf6e72"
 PIXI_ENV = "scalapack"
 PIXI_TASK = "build-scalapack-real"
+CBINDGEN_TASK = "install-cbindgen"
 BUILD_DIR = "build-scalapack-real"
 MESON_TESTS = "-Dwith_tests=true"
 
@@ -58,17 +59,19 @@ def build(prefix: Path, jobs: int) -> Path:
         check=True,
         env=env,
     )
-    subprocess.run(
-        [
-            "pixi", "run",
-            "--manifest-path", str(source / "pixi.toml"),
-            "--environment", PIXI_ENV,
-            PIXI_TASK,
-        ],
-        check=True,
-        env=env,
-        cwd=source,
-    )
+    # The build task calls cbindgen and does not install it itself.
+    for name in (CBINDGEN_TASK, PIXI_TASK):
+        subprocess.run(
+            [
+                "pixi", "run",
+                "--manifest-path", str(source / "pixi.toml"),
+                "--environment", PIXI_ENV,
+                name,
+            ],
+            check=True,
+            env=env,
+            cwd=source,
+        )
     build_dir = source / BUILD_DIR
     for name in ("gprn", "gprd"):
         if not (build_dir / name).is_file():
