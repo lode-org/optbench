@@ -6,6 +6,7 @@ import json
 import os
 import sys
 import time
+from importlib import metadata
 from pathlib import Path
 
 from optbench.campaign import load_template, resolve_problem
@@ -255,6 +256,23 @@ def select(found: list[dict], seeds: list[int], reaction: str | None, seed: int 
     return chosen, picked
 
 
+def package_versions() -> dict:
+    """Installed releases that enter the arithmetic of a cell.
+
+    The eOn band of 01_hcn takes 1152 calls under NumPy 2.2.6 and 1440 under
+    NumPy 2.5.4. The two releases superpose the product 2.2e-16 A apart, and
+    the initial path of eOn amplifies that. Only the release tells the two
+    records apart.
+    """
+    found = {}
+    for name in ("numpy", "scipy", "ase", "torch"):
+        try:
+            found[name] = metadata.version(name)
+        except metadata.PackageNotFoundError:
+            found[name] = None
+    return found
+
+
 def run(
     root: Path,
     problem_name: str,
@@ -321,6 +339,7 @@ def run(
             "potential": "uma",
             "model": "uma-s-1p1",
             "task": "omol",
+            "packages": package_versions(),
         },
         images=None,
         comment=(

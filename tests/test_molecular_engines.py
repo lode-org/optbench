@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 from optbench.campaign import list_templates, load_template, resolve_problem, run
@@ -186,6 +187,9 @@ def test_optbench_run_dispatches_one_molecular_cell(monkeypatch, tmp_path: Path)
     assert json.loads(starts[0])["force_calls"] == 4
     score = json.loads(output.with_suffix(".v2.json").read_text(encoding="utf-8"))
     assert score["schema"] == "optbench.score/v2"
+    packages = score["provenance"]["parameters"]["packages"]
+    assert packages["numpy"] == np.__version__
+    assert set(packages) == {"numpy", "scipy", "ase", "torch"}
 
 
 def test_a_relative_root_gives_each_cell_absolute_inputs(monkeypatch, tmp_path: Path):
