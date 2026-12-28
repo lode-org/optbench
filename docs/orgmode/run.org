@@ -92,6 +92,38 @@ uv run optbench/sella_lj38.py \
   --version 2.6.0
 #+end_src
 
+Baker-Chan and Birkholz-Schlegel molecular saddle searches use the traced
+UMA-S-1.1 packages, one thread and one worker. A template names one released
+code, such as =sella/molecular-sella-baker-chan=. This runs one reaction and
+one seed. Without =--reaction= and =--seed= it runs the whole panel:
+
+#+begin_src sh
+uv venv --python 3.12 "$WORKDIR/molecular"
+. "$WORKDIR/molecular/bin/activate"
+uv pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+uv pip install -r environments/molecular-requirements.txt -e .
+export OPTBENCH_UMA_DIR=/path/to/data/uma
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python -m optbench run double-ended-saddle-search/baker-chan \
+  sella/molecular-sella-baker-chan \
+  --reaction 01_hcn --seed 1 --output benchmark.dat
+#+end_src
+
+=OPTBENCH_UMA_DIR= holds =baker24_fr/01_hcn.pt2= and the other packages.
+The native codes need their binaries as well:
+
+| Code | Recipe | Variables |
+|------+--------+-----------|
+| GPRidge 1.6.0 | =codes/gpridge-v1.6.0/build_gpridge.py= | source the =env.sh= it writes |
+| eOn 3.9.0 | =codes/eon-v3.9.0/build_eon.py= | =EON_CLIENT=, =EON_ENGINE= |
+| Wales OPTIM | =codes/optim-molecular/build_optim.py= | =OPTIM_BIN= |
+
+=force_calls= is the mean over the accepted starts. =force_calls_spent= is the
+sum over all starts, so the calls of a rejected start stay visible.
+=benchmark.v2.json= names the NumPy release, because it can change a count.
+The eOn band of =01_hcn= takes 1152 calls with NumPy 2.2.6, the pinned release,
+and 1440 with NumPy 2.5.4.
+
 Pt-heptamer L-BFGS, thirteen Morse bands:
 
 #+begin_src sh
