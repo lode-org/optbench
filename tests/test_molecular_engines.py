@@ -188,6 +188,32 @@ def test_optbench_run_dispatches_one_molecular_cell(monkeypatch, tmp_path: Path)
     assert score["schema"] == "optbench.score/v2"
 
 
+def test_a_relative_root_gives_each_cell_absolute_inputs(monkeypatch, tmp_path: Path):
+    launched = []
+
+    def fake_cell(job):
+        launched.append(job)
+        return campaign.crash_record(job["name"], job["reaction"], job["seed"], 4, 1.0, "stub")
+
+    monkeypatch.setattr(campaign, "run_cell", fake_cell)
+    monkeypatch.setattr("optbench.engines.molecular.availability.reason", lambda arm: None)
+    monkeypatch.setattr(campaign, "uma_package", lambda reaction: tmp_path / "m.pt2")
+    monkeypatch.chdir(ROOT)
+    run(
+        Path("."),
+        PROBLEMS[0],
+        "sella/molecular-sella-baker-chan",
+        output=tmp_path / "benchmark.dat",
+        workers=1,
+        work=tmp_path / "work",
+        reaction="01_hcn",
+        seed=1,
+    )
+    folder = Path(launched[0]["reaction"]["folder"])
+    assert folder.is_absolute()
+    assert folder.is_relative_to(ROOT)
+
+
 def test_rejected_starts_keep_their_calls_in_the_summary(monkeypatch, tmp_path: Path):
     calls = {1: 40, 2: 62, 3: 50, 4: 7, 5: 11, 6: 13}
 

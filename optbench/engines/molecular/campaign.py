@@ -269,7 +269,8 @@ def run(
 ) -> dict:
     if int(workers) != 1:
         raise ValueError("molecular campaigns run serially; workers must be 1")
-    root = Path(root)
+    # A cell runs in its own folder, so its input paths cannot stay relative.
+    root = Path(root).resolve()
     problem = resolve_problem(root, problem_name)
     template = load_template(root, template_name)
     stated = template.get("problem")
