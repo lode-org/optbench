@@ -59,3 +59,7 @@ fire_astart = 0.1
 fire_fa = 0.99
 fire_a = 0.1
 fire_downhill_check = false
+
+[recorded.result]
+force_calls = ["search_calls", "calls"]
+max_force = ["validation.crest_fmax"]

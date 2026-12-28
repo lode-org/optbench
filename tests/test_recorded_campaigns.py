@@ -7,7 +7,16 @@ from pathlib import Path
 
 from optbench.campaign import list_templates, load_template, resolve_problem
 from optbench.engines import ENGINES
-from optbench.engines.recorded.campaign import VENDOR, driver_argv, launch_root, protocol_of
+from optbench.engines.recorded.campaign import (
+    VENDOR,
+    driver_argv,
+    force_calls,
+    launch_root,
+    protocol_of,
+    result_fields,
+    run,
+    stated_number,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 CAMPAIGNS = (
@@ -107,3 +116,53 @@ def test_launch_root_uses_the_optbench_drivers(tmp_path: Path):
     assert (campaign / "scripts" / "native_cell.py").read_text() == "campaign copy" + chr(10)
     assert (root / "data" / "input.txt").read_text() == "data" + chr(10)
     json.dumps({"ok": True})
+
+
+def test_result_fields_exist_in_the_drivers():
+    sources = "\n".join(
+        path.read_text(encoding="utf-8", errors="replace")
+        for path in sorted(VENDOR.rglob("*"))
+        if path.suffix in (".py", ".sh")
+    )
+    for template in _recorded().values():
+        for paths in result_fields(template).values():
+            for path in paths:
+                for key in path.split("."):
+                    assert f'"{key}"' in sources, (template["id"], path)
+
+
+def test_a_tolerance_is_not_reported_as_the_force(tmp_path: Path):
+    fields = result_fields(load_template(ROOT, "recorded/string-fsm"))
+    solved = {"fmax_eV_A": 0.0514221, "fmax_achieved": 0.0093, "force_calls": 95}
+    assert stated_number(solved, fields["max_force"]) == 0.0093
+    assert force_calls(solved, fields["force_calls"], tmp_path) == 95
+    failed = {"fmax_eV_A": 0.0514221, "fmax_achieved": None, "force_calls": 12}
+    assert stated_number(failed, fields["max_force"]) is None
+
+
+def test_nested_and_total_counts_are_read(tmp_path: Path):
+    for name, record, count in (
+        ("classical-baselines", {"calls": {"total": 60, "search": 41}}, 60),
+        ("fsm-guess", {"fsm_wrapper_calls": 70, "total_wrapper_calls": 95}, 95),
+        ("birkholz-dimer", {"calls": 30, "band_calls": 50, "total_calls": 80}, 80),
+        ("native-case", {"search_calls": None, "validation": {"calls": 19}}, None),
+    ):
+        fields = result_fields(load_template(ROOT, f"recorded/{name}"))
+        assert force_calls(record, fields["force_calls"], tmp_path) == count
+
+
+def test_a_driver_without_a_count_says_so(tmp_path: Path):
+    native = tmp_path / "record.json"
+    argv = ["--binary", "/bin/true", "--log", str(tmp_path / "log"), "--record", str(native)]
+    cell = tmp_path / "cell.json"
+    cell.write_text(
+        json.dumps({"campaign": "binary-search", "argv": argv, "native_output": str(native)})
+    )
+    template = load_template(ROOT, "recorded/binary-search")
+    output = tmp_path / "benchmark.dat"
+    run(ROOT, template["problems"][0], template["id"], output=output, cell=cell)
+    assert "The driver states no force-call count." in output.read_text()
+    start = json.loads(output.with_suffix(".starts.jsonl").read_text())
+    assert start["success"] is True
+    assert start["force_calls_stated"] is False
+    assert start["force_norm"] is None

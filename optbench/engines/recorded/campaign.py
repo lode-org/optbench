@@ -11,6 +11,7 @@ campaign's own output stays where the driver wrote it.
 from __future__ import annotations
 
 import json
+import math
 import os
 import shutil
 import sys
@@ -22,17 +23,8 @@ from optbench.engines.common import registry_pin, require_pin, write_campaign
 from optbench.engines.molecular.subprocess_budget import THREAD_NAMES, run_bounded
 
 VENDOR = Path(__file__).resolve().parent / "vendor"
-_CALL_KEYS = (
-    "force_calls",
-    "oracle_calls",
-    "search_calls",
-    "calls",
-    "total_calls",
-    "n_calls",
-    "evaluations",
-)
-_SUCCESS_KEYS = ("accepted", "converged", "ok", "success", "solved")
-_FORCE_KEYS = ("fmax_atom_eV_A", "fmax_eV_A", "final_fmax", "fmax")
+_SUCCESS_KEYS = ("accepted", "certificate_pass", "converged", "ok", "success", "solved")
+RESULT_KEYS = ("force_calls", "max_force")
 
 
 def _toml_text(value) -> str:
@@ -68,6 +60,18 @@ def protocol_of(template: dict) -> dict:
     if not driver.is_file():
         raise FileNotFoundError(f"{template['id']} driver {block['driver']} is not in OptBench")
     return dict(block)
+
+
+def result_fields(template: dict) -> dict[str, list[str]]:
+    """Where the driver's output states a count and a force. Dots enter a table.
+
+    An empty list means the driver does not state the value. A field of the
+    output that holds the requested tolerance is never a measured force.
+    """
+    table = (template.get("recorded") or {}).get("result")
+    if not isinstance(table, dict) or sorted(table) != sorted(RESULT_KEYS):
+        raise ValueError(f"{template['id']} recorded.result needs {', '.join(RESULT_KEYS)}")
+    return {key: [str(path) for path in table[key]] for key in RESULT_KEYS}
 
 
 def _overlay(source: Path, target: Path) -> None:
@@ -128,15 +132,14 @@ def driver_argv(block: dict, cell: dict) -> list[str]:
     return argv
 
 
-def _walk(node, keys: tuple[str, ...]):
-    if isinstance(node, dict):
-        for key in keys:
-            if key in node and node[key] is not None:
-                return node[key]
-        for value in node.values():
-            found = _walk(value, keys)
-            if found is not None:
-                return found
+def stated_number(record: dict, paths: list[str]) -> float | None:
+    """The first finite number the output holds at one of the paths."""
+    for path in paths:
+        node = record
+        for key in path.split("."):
+            node = node.get(key) if isinstance(node, dict) else None
+        if isinstance(node, (int, float)) and not isinstance(node, bool) and math.isfinite(node):
+            return node
     return None
 
 
@@ -150,10 +153,10 @@ def native_record(path: Path | None) -> dict:
     return data if isinstance(data, dict) else {}
 
 
-def force_calls(record: dict, work: Path) -> int:
-    """Calls the driver finished. Nothing is evaluated again."""
-    value = _walk(record, _CALL_KEYS)
-    if isinstance(value, (int, float)) and not isinstance(value, bool):
+def force_calls(record: dict, paths: list[str], work: Path) -> int | None:
+    """Calls the driver finished, or None when it states none."""
+    value = stated_number(record, paths)
+    if value is not None:
         return int(value)
     for name in ("optbench-calls.ledger", "oracle_calls.txt", "search_calls.txt"):
         ledger = work / name
@@ -164,7 +167,7 @@ def force_calls(record: dict, work: Path) -> int:
                     return int(float(lines[-1]))
                 except ValueError:
                     continue
-    return 0
+    return None
 
 
 def succeeded(record: dict, code: int | None) -> bool:
@@ -217,6 +220,7 @@ def run(
     pin = registry_pin(root, str(template["code"]))
     require_pin(template, pin)
     block = protocol_of(template)
+    fields = result_fields(template)
     spec = json.loads(Path(cell).read_text(encoding="utf-8"))
     if str(spec.get("campaign")) != str(block["campaign"]):
         raise ValueError(f"{cell} is the {spec.get('campaign')} campaign, not {block['campaign']}")
@@ -248,7 +252,7 @@ def run(
     sys.stderr.write(stderr)
     (base / "child.log").write_text(stdout + stderr, encoding="utf-8")
     record = native_record(native)
-    calls = force_calls(record, base)
+    calls = force_calls(record, fields["force_calls"], base)
     ok = (not timed_out) and succeeded(record, code)
     if ok:
         failure = None
@@ -258,21 +262,21 @@ def run(
         failure = "crash"
     else:
         failure = "wrong_stationary"
-    force = _walk(record, _FORCE_KEYS)
     start = {
         "schema": "optbench.start/v2",
         "start": f"{label}-seed-{value}",
         "reaction": label,
         "panel": problem["id"],
         "seed": value,
-        "force_calls": calls,
+        "force_calls": 0 if calls is None else calls,
+        "force_calls_stated": calls is not None,
         "verify_calls": 0,
         "counter": "harness",
         "comparable": bool(template.get("comparable", False)),
         "success": ok,
         "failure": failure,
         "reasons": [] if failure is None else [failure],
-        "force_norm": force if isinstance(force, (int, float)) else None,
+        "force_norm": stated_number(record, fields["max_force"]),
         "hessian_index": None,
         "expected_index": 1,
         "converged": ok,
@@ -309,6 +313,7 @@ def run(
         comment=(
             f"Recorded {block['campaign']} on {problem['id']}. "
             f"Wall {wall:g} s. Force stop {block['force_stop_eV_A']} eV/A."
+            + ("" if calls is not None else " The driver states no force-call count.")
         ),
         counter="harness",
     )

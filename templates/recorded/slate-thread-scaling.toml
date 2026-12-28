@@ -40,3 +40,7 @@ rounds = 20
 linalg_mode = "library"
 exclusive = true
 shell_threads = 1
+
+[recorded.result]
+force_calls = ["calls_to_convergence"]
+max_force = ["true_force_eV_A"]

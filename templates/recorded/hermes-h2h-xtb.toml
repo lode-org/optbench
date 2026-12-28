@@ -62,3 +62,7 @@ extrapolate_forces = false
 gauss_std = 0.1
 order = 1
 displace_mic = true
+
+[recorded.result]
+force_calls = ["calls"]
+max_force = ["fmax_eV_A"]

@@ -46,3 +46,7 @@ molecular_box_A = 25.0
 displace_magnitude = 0.1
 validation_displacement_A = 0.01
 validation_timeout_s = 7200
+
+[recorded.result]
+force_calls = ["calls.total"]
+max_force = ["acceptance.force"]

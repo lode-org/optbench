@@ -40,3 +40,7 @@ band_images = 18
 band_mode = "gp_oie"
 force_norm = "max_force_on_atom"
 seed = 42
+
+[recorded.result]
+force_calls = []
+max_force = []

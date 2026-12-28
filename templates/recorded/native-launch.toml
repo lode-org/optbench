@@ -29,3 +29,7 @@ driver = "scripts/launch_native_campaign.py"
 wall_s = 3600
 
 [recorded.options]
+
+[recorded.result]
+force_calls = []
+max_force = []

@@ -29,3 +29,7 @@ driver = "umaRuns/workflow/scripts/run_dlfind_gprts.sh"
 wall_s = 2700
 
 [recorded.options]
+
+[recorded.result]
+force_calls = ["calls", "calls_server"]
+max_force = ["validation.fmax"]

@@ -54,3 +54,7 @@ lbfgs_memory = 100
 lbfgs_damping = 1.0
 lbfgs_alpha = 70.0
 lbfgs_use_line_search = false
+
+[recorded.result]
+force_calls = ["search_calls", "calls"]
+max_force = []

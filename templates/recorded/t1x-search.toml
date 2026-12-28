@@ -38,3 +38,7 @@ k_displacements = 4
 amplitude_fractions = ["1/16", "1/8", "1/4"]
 gpridge_revision = "0f6c47f8dd8b55eefb5ae771f978ff4c6d080c8c"
 dataset_url = "https://ndownloader.figshare.com/files/36035789"
+
+[recorded.result]
+force_calls = ["search_calls"]
+max_force = []

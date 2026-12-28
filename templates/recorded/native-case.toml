@@ -30,3 +30,7 @@ wall_s = 14400
 
 [recorded.options]
 "--timeout" = 14400
+
+[recorded.result]
+force_calls = ["search_calls"]
+max_force = ["validation.max_force_eV_per_A"]

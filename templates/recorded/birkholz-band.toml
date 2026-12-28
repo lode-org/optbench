@@ -49,3 +49,7 @@ geometric_spring = false
 spring_constant = 5.0
 gp_adaptive_prune = true
 linalg_threads = 4
+
+[recorded.result]
+force_calls = []
+max_force = []

@@ -33,3 +33,7 @@ wall_s = 2700
 "--fmax" = 0.0514221
 "--wall-s" = 2700
 "--steps" = 200
+
+[recorded.result]
+force_calls = ["calls"]
+max_force = ["validation.fmax"]

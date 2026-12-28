@@ -36,3 +36,7 @@ source_config = "umaRuns/config/hermes500_uma.yaml"
 "--active-set" = 0
 "--blas-coretype" = "Haswell"
 "--timeout" = 14400
+
+[recorded.result]
+force_calls = ["total_calls", "calls"]
+max_force = []

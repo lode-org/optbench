@@ -60,3 +60,7 @@ extrapolate_forces = false
 gauss_std = 0.1
 order = 1
 displace_mic = true
+
+[recorded.result]
+force_calls = ["total_wrapper_calls"]
+max_force = ["ts_fmax_eV_A"]

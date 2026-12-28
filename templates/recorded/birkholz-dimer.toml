@@ -48,3 +48,7 @@ dimer_separation = 0.01
 method_rotation = "lbfgs"
 method_translation = "lbfgs"
 params = "umaRuns/params/birkholz_dimer.toml"
+
+[recorded.result]
+force_calls = ["total_calls", "calls"]
+max_force = []

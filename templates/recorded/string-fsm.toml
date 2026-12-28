@@ -55,3 +55,7 @@ interpolate_mic = false
 
 [recorded.environment]
 H2H_SEARCH_CAP = "600"
+
+[recorded.result]
+force_calls = ["force_calls"]
+max_force = ["fmax_achieved"]

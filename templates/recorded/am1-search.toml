@@ -29,3 +29,7 @@ driver = "umaRuns/workflow/scripts/recorded_binary.py"
 wall_s = 14400
 
 [recorded.options]
+
+[recorded.result]
+force_calls = []
+max_force = []

@@ -47,3 +47,7 @@ hyperparameter_mode = "rgmin:lbfgs"
 spring_constant = 5.0
 linalg_threads = 2
 kernel_threads = 1
+
+[recorded.result]
+force_calls = []
+max_force = []

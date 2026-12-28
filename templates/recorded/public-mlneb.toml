@@ -34,3 +34,7 @@ wall_s = 2700
 "--wall-s" = 2700
 "--steps" = 400
 "--ml-steps" = 400
+
+[recorded.result]
+force_calls = ["search_calls", "calls"]
+max_force = ["validation.crest_fmax"]
