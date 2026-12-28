@@ -117,6 +117,11 @@ CASES = {
          "keep/band": f"{CELL}/band", "keep/saddle": f"{CELL}/saddle"},
         {"ext/deep/reactant.con": "reactant.con", "keep/saddle/../reactant.con": "reactant.con"},
         "scratch/band", "build"),
+    "linked stages with the target as reference and a shortcut to the cell": (
+        {f"{CELL}/band": "scratch/band", f"{CELL}/saddle": "scratch/saddle", "ext/deep": CELL,
+         "keep/band": f"{CELL}/band", "keep/saddle": f"{CELL}/saddle"},
+        {"ext/deep/reactant.con": "reactant.con", "keep/saddle/../reactant.con": "reactant.con"},
+        "scratch/band", "build"),
     "file link beside an outside shortcut": (
         {"keep/band": f"{CELL}/band", "keep/saddle": f"{CELL}/saddle",
          "keep/note.txt": f"{CELL}/reactant.con"},

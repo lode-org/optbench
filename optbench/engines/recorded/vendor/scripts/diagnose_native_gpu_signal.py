@@ -76,8 +76,10 @@ def recorded_band(argv: list[str], reference: Path) -> Path:
         """Return what speaks for a place, the strongest point first."""
         cell = place.parent
         opened = [_hops(_stored_path(body, place))[-1] for body in bodies]
-        beside = max((1 + path.is_file() for path in opened
-                      if path.parent == cell and path.name not in skipped), default=0)
+        # A step out of a stage leads to the cell of any place, so there only a real file counts.
+        beside = max((1 + path.is_file() for body, path in zip(bodies, opened)
+                      if path.parent == cell and path.name not in skipped
+                      and (path.is_file() or ".." not in Path(body).parts)), default=0)
         files = any(path.is_file() and not path.is_symlink() and path.name not in skipped
                     for path in cell.iterdir())
         return (all(os.path.exists(cell / stage) for stage in stages),
