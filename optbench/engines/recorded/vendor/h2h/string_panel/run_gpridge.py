@@ -378,7 +378,7 @@ def write_dimer_params(dest: Path, box: float) -> Path:
     sys.path.insert(0, "/src/gpridge-src/scripts")
     from prepare_petmad_assets import populate_message_from_toml
     schema = capnp.load("/src/gpridge-src/schema/gprd_params.capnp")
-    toml = Path(__file__).resolve().parents[1] / "umaRuns/params/paper_c555918f7.toml"
+    toml = Path(__file__).resolve().parents[2] / "umaRuns/params/paper_c555918f7.toml"
     parameters = tomllib.loads(toml.read_text())
     parameters["cellDimensions"] = [box, 0.0, 0.0, 0.0, box, 0.0, 0.0, 0.0, box]
     parameters["problem"]["finalConvergenceForce"] = 0.0514221
