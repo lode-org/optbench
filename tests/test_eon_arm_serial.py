@@ -15,7 +15,7 @@ import pytest
 from ase import Atoms
 from ase.io import read, write
 
-from molecular_fixture import RadialSaddle
+from molecular_fixture import RadialSaddle, needs
 from optbench.engines.molecular.eon_arm import (
     eon_engine,
     eon_env,
@@ -117,6 +117,7 @@ def test_eon_ini_is_serial_and_writes_movies_every_iteration():
         assert text.count("climbing_image_band_slack = 10.0\n") == (job == "neb")
 
 
+@needs("torch")
 def test_client_env_has_one_thread_and_the_torch_libraries(monkeypatch):
     import torch
 
@@ -160,6 +161,7 @@ run_eon_dimer(*pair, base, 0, 1, 1, Path("dimer"), "baker")
 """
 
 
+@needs("torch")
 def test_a_client_that_outlives_its_parent_keeps_the_cpu_lock(tmp_path):
     client = _client(tmp_path, "3.9.0 (05c0205d)", "echo $$ > client.pid\nexec sleep 40\n")
     (tmp_path / "libuma_engine.so").write_bytes(b"")
@@ -167,7 +169,9 @@ def test_a_client_that_outlives_its_parent_keeps_the_cpu_lock(tmp_path):
         os.environ,
         EON_CLIENT=str(client),
         EON_ENGINE=str(tmp_path / "libuma_engine.so"),
-        PYTHONPATH=os.pathsep.join([str(ROOT), os.environ.get("PYTHONPATH", "")]),
+        PYTHONPATH=os.pathsep.join(
+            [str(ROOT), str(ROOT / "tests"), os.environ.get("PYTHONPATH", "")]
+        ),
         TMPDIR=str(tmp_path),
     )
     parent = subprocess.Popen([sys.executable, "-c", _CELL], cwd=tmp_path, env=env)
@@ -220,6 +224,7 @@ def test_dimer_mode_rows_are_the_displacements_of_the_pos_con_atoms(tmp_path):
 
 
 
+@needs("torch")
 @pytest.mark.parametrize("job", ["neb", "dimer"])
 def test_wall_killed_cell_scores_the_last_whole_movie_frame(tmp_path, monkeypatch, job):
     frames = _frames(tmp_path / "frames.con")
@@ -242,6 +247,7 @@ def test_wall_killed_cell_scores_the_last_whole_movie_frame(tmp_path, monkeypatc
     assert not (work / "results.dat").exists()
 
 
+@needs("torch")
 def test_wall_without_a_counter_scores_the_movie_over_a_final_saddle(tmp_path, monkeypatch):
     frames = _frames(tmp_path / "frames.con")
     (tmp_path / "start.con").write_text("".join(frames.splitlines(keepends=True)[:13]))
@@ -259,6 +265,7 @@ def test_wall_without_a_counter_scores_the_movie_over_a_final_saddle(tmp_path, m
     assert row["accepted"] is True
 
 
+@needs("torch")
 def test_wall_killed_cell_without_geometry_is_an_eon_wall(tmp_path, monkeypatch):
     base = _cell(tmp_path, monkeypatch, _client(tmp_path, "3.9.0 (05c0205d)", "sleep 30\n"))
     monkeypatch.setattr("optbench.engines.molecular.eon_arm.WALL_S", 2)
@@ -271,6 +278,7 @@ def test_wall_killed_cell_without_geometry_is_an_eon_wall(tmp_path, monkeypatch)
     assert row["fmax_eV_A"] is None
 
 
+@needs("torch")
 def test_finished_cell_without_a_counter_is_refused_and_not_a_wall(tmp_path, monkeypatch):
     _frames(tmp_path / "frames.con")
     body = f"cp {tmp_path / 'frames.con'} neb_maximage.con\nexit 0\n"
@@ -283,6 +291,7 @@ def test_finished_cell_without_a_counter_is_refused_and_not_a_wall(tmp_path, mon
     assert row["accepted"] is False
 
 
+@needs("torch")
 def test_a_failed_eon_cell_keeps_the_calls_it_spent(tmp_path, monkeypatch):
     body = "printf '12 force_calls_neb\\n' > results.dat\nexit 1\n"
     base = _cell(tmp_path, monkeypatch, _client(tmp_path, "3.9.0 (05c0205d)", body))
@@ -294,6 +303,7 @@ def test_a_failed_eon_cell_keeps_the_calls_it_spent(tmp_path, monkeypatch):
     assert "eOn wrote no sp.con" in row["stop_reason"]
 
 
+@needs("torch")
 def test_finished_cell_keeps_the_search_counter_and_the_final_saddle(tmp_path, monkeypatch):
     frames = _frames(tmp_path / "frames.con")
     saddle = "".join(frames.splitlines(keepends=True)[13:])

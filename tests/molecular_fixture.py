@@ -6,6 +6,7 @@ import importlib.util
 from pathlib import Path
 
 import numpy as np
+import pytest
 from ase.calculators.calculator import Calculator, all_changes
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -40,3 +41,13 @@ def load_builder(folder: str, name: str):
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
+
+
+def needs(package: str):
+    """Skip a test only where ``package`` is not installed.
+
+    The locked environment has none of the molecular arms.
+    """
+    return pytest.mark.skipif(
+        importlib.util.find_spec(package) is None, reason=f"{package} is not installed"
+    )

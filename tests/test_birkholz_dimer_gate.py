@@ -23,7 +23,7 @@ import pytest
 from ase import Atoms
 from ase.calculators.calculator import Calculator, all_changes
 
-from molecular_fixture import RadialSaddle
+from molecular_fixture import RadialSaddle, needs
 from optbench.engines.molecular.gpridge_arm import native_certificate_calls, run_gpridge
 
 
@@ -1062,6 +1062,7 @@ _SECTIONS = {
 }
 
 
+@needs("readcon")
 @pytest.mark.parametrize("source", ["endpoint", "midpoint", *_SECTIONS])
 def test_a_scored_con_keeps_the_symbols_of_its_atoms(tmp_path, source):
     import readcon

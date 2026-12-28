@@ -9,6 +9,7 @@ from pathlib import Path
 import numpy as np
 from ase import Atoms
 
+from molecular_fixture import needs
 from optbench.engines.molecular.catlearn_arm import (
     CATLEARN_IMAGES,
     CATLEARN_SPRING_EV_A2,
@@ -224,6 +225,7 @@ def test_eon_dimer_direction_matches_species_grouped_pos_con(tmp_path):
         _write_geometries("dimer", reactant, product, tmp_path, 30.0)
 
 
+@needs("torch")
 def test_eon_scores_only_the_saddle_this_attempt_wrote(tmp_path, monkeypatch):
     from ase.io import write
 
@@ -770,6 +772,7 @@ def test_catlearn_keeps_the_clock_when_the_run_raises(tmp_path, monkeypatch):
     assert "surrogate stopped" in row["stop_reason"]
 
 
+@needs("catlearn")
 def test_catlearn_force_loop_stores_scalars():
     from optbench.engines.molecular import catlearn_arm
 
@@ -1013,6 +1016,7 @@ def test_the_catlearn_child_bills_only_calls_that_returned(tmp_path, monkeypatch
                 assert row["fmax_eV_A"] is None, name
 
 
+@needs("catlearn")
 def test_a_real_catlearn_child_does_not_bill_a_raised_call(tmp_path, monkeypatch):
     from optbench.engines.molecular.catlearn_arm import SEARCH_LEDGER, run_catlearn
 
@@ -1064,6 +1068,7 @@ def test_a_crashed_catlearn_child_is_not_rescored(tmp_path, monkeypatch):
     assert row["stop_reason"] == "RuntimeError: CatLearn child exit -9"
 
 
+@needs("catlearn")
 def test_a_real_crashed_catlearn_child_keeps_its_search_calls(tmp_path, monkeypatch):
     from optbench.engines.molecular.catlearn_arm import run_catlearn
 
@@ -1221,6 +1226,7 @@ def test_objects_inside_a_whole_frame_do_not_take_its_place(tmp_path):
             assert kept.positions.tobytes() == frame.positions.tobytes(), count
 
 
+@needs("catlearn")
 def test_catlearn_returns_a_row_on_the_analytical_saddle(tmp_path, monkeypatch):
     from optbench.engines.molecular import catlearn_arm
     from molecular_fixture import RadialSaddle
@@ -1823,6 +1829,7 @@ def test_eon_writes_the_package_box(tmp_path):
     assert np.allclose(guess.cell.lengths(), [30.0, 30.0, 30.0])
 
 
+@needs("torch")
 def test_eon_and_gpridge_pass_explicit_ase_cell_and_io_options(tmp_path, monkeypatch):
     import ase.io
     from ase import Atoms as AseAtoms

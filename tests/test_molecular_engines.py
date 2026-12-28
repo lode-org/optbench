@@ -287,7 +287,7 @@ def test_child_env_keeps_an_existing_pythonpath(monkeypatch, tmp_path: Path):
     monkeypatch.setenv("PYTHONPATH", "/already")
     env = campaign.child_env(tmp_path)
     root, previous = env["PYTHONPATH"].split(os.pathsep, 1)
-    assert root.endswith("optbench")
+    assert Path(root) == ROOT
     assert previous == "/already"
 
 

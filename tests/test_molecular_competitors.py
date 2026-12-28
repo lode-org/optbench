@@ -1,6 +1,8 @@
 """Protocol pieces that do not need the traced UMA packages."""
-from pathlib import Path
+import os
+import subprocess
 import sys
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -54,6 +56,7 @@ def test_acceptance_uses_the_native_rule(tmp_path):
 
 
 def test_sella_records_in_process_time(tmp_path):
+    pytest.importorskip("sella")
     from ase.calculators.calculator import Calculator, all_changes
     from optbench.engines.molecular.arms import run_sella
 
@@ -122,6 +125,46 @@ def test_pin_one_thread_shrinks_a_loaded_blas_pool():
     assert max(_blas_pool_sizes()) == 1
 
 
+def test_pin_one_thread_leaves_scipy_svd_usable():
+    """Torch's libgomp must not own the LAPACK symbols SciPy loads next."""
+    script = """
+from optbench.engines.molecular.protocol import pin_one_thread
+pin_one_thread()
+from scipy.linalg import svdvals
+import numpy as np
+print(float(svdvals(np.eye(3))[0]))
+"""
+    env = os.environ.copy()
+    env["PYTHONPATH"] = str(ROOT)
+    done = subprocess.run(
+        [sys.executable, "-c", script],
+        check=True,
+        capture_output=True,
+        text=True,
+        env=env,
+        timeout=60,
+    )
+    assert done.stdout.strip().startswith("1")
+
+
+def test_counting_calculator_constructs_on_ase_326():
+    """ASE 3.26 reads a positional Calculator argument as a restart path."""
+    from optbench.engines.molecular.protocol import CountingCalculator
+
+    class Base:
+        def __init__(self):
+            self.results = {}
+
+        def calculate(self, atoms=None, properties=None, system_changes=None):
+            self.results = {"energy": 0.0, "forces": [[0.0, 0.0, 0.0]]}
+
+    counter = CountingCalculator(Base())
+    atoms = Atoms("H", positions=[[0.0, 0.0, 0.0]])
+    atoms.calc = counter.calc
+    assert atoms.get_potential_energy() == 0.0
+    assert counter.n_calls == 1
+
+
 @pytest.mark.parametrize("last", ["center", "endpoint"])
 def test_a_cached_endpoint_is_not_scored_as_the_center(last):
     """A dimer evaluates its endpoints through the calculator of its center."""
@@ -151,7 +194,9 @@ def test_a_cached_endpoint_is_not_scored_as_the_center(last):
 def test_geometric_neb_scores_the_optimized_band(tmp_path, monkeypatch):
     """A minimum band, so the search returns without the UMA packages.
 
-    The base arm records the starting image and about one pass of forces.
+    The middle atom of the product is moved, so the eleven images differ.
+    Equal images share one cached force call, and the count is then no pass.
+    One pass is 11 calls, and the stepped band adds more.
     """
     pytest.importorskip("geometric")
     from ase.calculators.calculator import Calculator, all_changes
@@ -223,6 +268,7 @@ def test_geometric_neb_scores_the_optimized_band(tmp_path, monkeypatch):
     monkeypatch.setattr(geometric_neb, "OptimizeChain", recording_optimize)
     reactant = Atoms("H3", positions=[[0.0, 0.0, 0.0], [1.1, 0.0, 0.0], [2.2, 0.0, 0.0]])
     product = reactant.copy()
+    product.positions[1, 1] = 0.6
     row = run_geometric_neb(reactant, product, Valley(), 0, 1, 1, tmp_path, "baker")
     assert "traceback" not in row
     assert row["wall_s"] < 60
