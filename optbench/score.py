@@ -402,6 +402,19 @@ def distribution_summary(
     return summary
 
 
+COST_KEYS = (
+    "mean",
+    "median",
+    "median_low",
+    "median_high",
+    "q25",
+    "q75",
+    "iqr",
+    "iqr_low",
+    "iqr_high",
+)
+
+
 def score_v2(
     records: list[dict],
     cap: int | None,
@@ -415,7 +428,9 @@ def score_v2(
     Each record has ``force_calls`` and ``success``. When ``cap`` is
     ``None`` every record must be a success, and ``par_applied`` is false.
     That is the Pt-island per-search sample: the problem states no cap.
-    A missing count is ``None``. It is not scored as zero calls.
+    A missing count is ``None``. That start stays in ``n``, in the success
+    rate and in the failure tally. It has no cost, so the cost statistics
+    leave it out and ``n_unscored`` counts it.
     """
     if not records:
         raise ValueError("records is empty")
@@ -426,15 +441,18 @@ def score_v2(
         if success:
             successes += 1
         raw = record["force_calls"]
-        if raw is None:
-            if cap is None:
-                raise ValueError("a record leaves the force count unstated")
-            costs.append(float(factor * cap))
-        else:
+        if raw is not None:
             costs.append(penalised_cost(float(raw), success, cap, factor))
+        elif cap is None and not success:
+            raise ValueError("a failure needs a cap")
     starts = len(records)
+    unscored = starts - len(costs)
     low, high = rate_interval(successes, starts)
-    summary = distribution_summary(costs, resamples=resamples, seed=seed)
+    if costs:
+        summary = distribution_summary(costs, resamples=resamples, seed=seed)
+    else:
+        summary = dict.fromkeys(COST_KEYS)
+        summary.update({"bootstrap_resamples": resamples, "bootstrap_seed": seed})
     tally = failure_tally(records, cap)
     failed = starts - successes
     if sum(tally.values()) != failed:
@@ -447,6 +465,8 @@ def score_v2(
     summary.update(
         {
             "scoring": "par2-bootstrap",
+            "n": starts,
+            **({"n_unscored": unscored} if unscored else {}),
             "successes": successes,
             "nfailed": failed,
             "success_rate": successes / starts,

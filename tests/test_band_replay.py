@@ -141,6 +141,9 @@ def test_the_timeout_is_the_optbench_budget(tmp_path: Path, monkeypatch):
     assert start["wall_s"] < 8
     assert _provenance(benchmark)["machine"]["node"] == "unspecified"
     assert _provenance(benchmark)["parameters"]["timeout_s"] == 1
+    score = json.loads(benchmark.with_suffix(".v2.json").read_text(encoding="utf-8"))["score"]
+    assert score["par2_mean"] is None
+    assert score["n_wall"] == score["nfailed"] == score["n"] == score["n_unscored"] == 1
 
 
 def test_a_changed_recorded_input_is_not_accepted(tmp_path: Path):

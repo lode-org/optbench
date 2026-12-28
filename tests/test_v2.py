@@ -8,6 +8,30 @@ from optbench.v2 import parse_repetitions
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def test_a_start_without_a_count_has_no_cost():
+    stated = [
+        {"force_calls": 40, "success": True, "failure": None},
+        {"force_calls": 9, "success": False, "failure": "crash"},
+    ]
+    unstated = [
+        {"force_calls": None, "success": True, "failure": None},
+        {"force_calls": None, "success": False, "failure": "wall"},
+    ]
+    alone = score_v2(stated, cap=100, resamples=50, seed=7)
+    mixed = score_v2(stated + unstated, cap=100, resamples=50, seed=7)
+    costs = ("mean", "median", "median_low", "median_high", "q25", "q75", "iqr", "par2_mean", "success_only_mean")
+    for name in costs:
+        assert mixed[name] == alone[name], name
+    assert alone["par2_mean"] == 120.0
+    assert "n_unscored" not in alone
+    assert (mixed["n"], mixed["n_unscored"], mixed["successes"], mixed["nfailed"]) == (4, 2, 2, 2)
+    assert (mixed["n_crash"], mixed["n_wall"], mixed["success_rate"]) == (1, 1, 0.5)
+
+    none = score_v2(unstated, cap=100, resamples=50, seed=7)
+    assert all(none[name] is None for name in costs)
+    assert (none["n"], none["n_unscored"], none["nfailed"]) == (2, 2, 1)
+
+
 def test_wilson_locks_the_published_counts():
     full_low, full_high = rate_interval(1000, 1000)
     quickmin_low, quickmin_high = rate_interval(975, 1000)

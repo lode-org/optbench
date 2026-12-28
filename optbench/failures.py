@@ -75,8 +75,8 @@ def failure_of(record: dict, cap: int | None) -> str | None:
     label = record.get("failure")
     if label in CLASSES:
         return str(label)
-    calls = float(record["force_calls"])
-    if cap is not None and calls >= cap:
+    calls = record["force_calls"]
+    if cap is not None and calls is not None and float(calls) >= cap:
         return "cap"
     return "divergence"
 
