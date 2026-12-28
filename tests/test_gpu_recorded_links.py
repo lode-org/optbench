@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "optbench/engines/recorded/vendor/scripts/diagnose_native_gpu_signal.py"
 CELL = "campaign/baker/01_hcn"
 KEEP = {"keep/band": f"{CELL}/band"}
+LINKED = {f"{CELL}/band": "scratch/band", f"{CELL}/saddle": "scratch/saddle"}
 PROGRAM = """#!/usr/bin/env python3
 import sys
 from pathlib import Path
@@ -162,6 +163,38 @@ CASES = {
         {"../../../../campaign/baker/01_hcn/saddle/../band/out.con": "band/out.con",
          "../../../../campaign/baker/01_hcn/reactant.con": "reactant.con"},
         "keep/band", "build"),
+    "parent step into a folder beside the scratch target": (
+        {**LINKED, "scratch/notes/marker": "inputs/in.con"},
+        {"../notes/new.con": "notes/new.con", f"{CELL}/reactant.con": "reactant.con"},
+        "scratch/band", "build"),
+    "parent step to a file beside the scratch target": (
+        {**LINKED, "scratch/side/notes.con": None},
+        {"../side/notes.con": "side/notes.con", f"{CELL}/reactant.con": "reactant.con",
+         f"{CELL}/band/out.con": "band/out.con"},
+        f"{CELL}/band", "build"),
+    "reactant is a link to a file in another directory": (
+        {**LINKED, "coords/r.con": None, f"{CELL}/reactant.con": "coords/r.con"},
+        {f"{CELL}/reactant.con": "reactant.con", f"{CELL}/band/out.con": "band/out.con"},
+        "scratch/band", "build"),
+    "reactant is a link and a parent step beside the target": (
+        {**LINKED, "coords/r.con": None, f"{CELL}/reactant.con": "coords/r.con",
+         "scratch/extra/note.con": None},
+        {f"{CELL}/reactant.con": "reactant.con", "../extra/new.con": "extra/new.con"},
+        "scratch/band", "build"),
+    "reactant is a link to a file beside the target": (
+        {**LINKED, "scratch/r.con": None, f"{CELL}/reactant.con": "scratch/r.con",
+         f"{CELL}/product.con": None},
+        {f"{CELL}/reactant.con": "reactant.con", f"{CELL}/product.con": "product.con"},
+        "scratch/band", "build"),
+    "outside link to a reactant that is a link": (
+        {**LINKED, "coords/r.con": None, f"{CELL}/reactant.con": "coords/r.con",
+         "b.con": f"{CELL}/reactant.con"},
+        {"b.con": "reactant.con", f"{CELL}/band/out.con": "band/out.con"},
+        f"{CELL}/band", "build"),
+    "link beside the target to the reactant and the plain reference": (
+        {**LINKED, "scratch/a.con": f"{CELL}/reactant.con"},
+        {"scratch/a.con": "reactant.con", f"{CELL}/reactant.con": "reactant.con"},
+        f"{CELL}/band", "build"),
 }
 
 

@@ -47,14 +47,22 @@ def _hops(path: Path) -> list[Path]:
     return [*left, here]
 
 
+def _files_named(path: Path) -> list[Path]:
+    """Return each link to a file on the way to path, and then the file itself."""
+    *left, end = _hops(path)
+    return [*(hop for hop in left if hop.is_symlink() and not hop.is_dir()), end]
+
+
 def recorded_band(argv: list[str], reference: Path) -> Path:
     """Return the band or saddle directory of the cell where the command ran.
 
     That directory can be a link, and so can the way to it, so several places can hold it.
-    The cell holds both stages, and the folders in the command exist as seen from there.
-    The command also names a file beside the stages, first of all one that is there.
+    The cell holds both stages.
+    The command names a file beside the stages, a real file before a name.
+    A link to a file counts where the command names it.
     Such a place on the way of the reference comes before one that only the command names.
-    What else exists as seen from a place comes next, then files of its own.
+    The folders in the command come next, then what else exists, then files of its own.
+    A path with a parent step counts only when it opens a real file.
     A shortcut to a whole cell comes last, and otherwise the reference decides.
     """
     stages = ("band", "saddle")
@@ -72,24 +80,48 @@ def recorded_band(argv: list[str], reference: Path) -> Path:
             found += sorted(next(filter(None, around), []), key=lambda place: place not in way)
         return found
 
+    def complete(cell: Path) -> bool:
+        return all(os.path.exists(cell / stage) for stage in stages)
+
+    def beside(files: list[Path], cell: Path) -> tuple[int, int]:
+        """Score a file that a word names beside the stages, alone and with where a link leads.
+
+        A real file scores 3 and a name 1.
+        """
+        found = [path.parent for path in files
+                 if path.parent in cells and path.name not in skipped]
+        real = files[-1].is_file()
+        if found[:1] != [cell]:
+            return 0, 2 * (real and cell in found)
+        if not real:
+            return 1, 1
+        # A link to a file of another cell says less, unless it joins the way of the reference.
+        others = set(found) - {cell}
+        joins = cell not in on_way and bool(others & on_way)
+        score = 3 + joins - bool(others - on_way)
+        return score, score
+
     def rank(place: Path) -> tuple[int, ...]:
         """Return what speaks for a place, the strongest point first."""
         cell = place.parent
-        opened = [_hops(_stored_path(body, place))[-1] for body in bodies]
-        # A step out of a stage leads to the cell of any place, so there only a real file counts.
-        beside = max((1 + path.is_file() for body, path in zip(bodies, opened)
-                      if path.parent == cell and path.name not in skipped
-                      and (path.is_file() or ".." not in Path(body).parts)), default=0)
-        files = any(path.is_file() and not path.is_symlink() and path.name not in skipped
-                    for path in cell.iterdir())
-        return (all(os.path.exists(cell / stage) for stage in stages),
-                sum(os.path.isdir(path.parent) for path in opened),
-                beside if place in spelled else 0, beside,
-                sum(map(os.path.exists, opened)), files, not cell.is_symlink())
+        words = [_files_named(_stored_path(body, place)) for body in bodies]
+        counted = [files for body, files in zip(bodies, words, strict=True)
+                   if files[-1].is_file() or ".." not in Path(body).parts]
+        alone, score = map(max, zip((0, 0), *(beside(files, cell) for files in counted)))
+        own = any(path.is_file() and not path.is_symlink() and path.name not in skipped
+                  for path in cell.iterdir())
+        return (complete(cell),
+                alone if cell in on_way else 0, score,
+                sum(os.path.isdir(files[-1].parent) for files in counted),
+                sum(os.path.exists(files[-1]) for files in counted),
+                own, not cell.is_symlink())
 
     spelled = holding(Path.cwd() / reference)
     named = [place for body in bodies if os.path.isabs(body) for place in holding(Path(body))]
     order = [place for place in spelled if place in named] + spelled + named
+    on_way = {place.parent for place in spelled}
+    cells = {place.parent for place in order}
+    cells = set(filter(complete, cells)) or cells
     return max(dict.fromkeys(order), key=rank, default=reference.resolve().parent)
 
 
@@ -207,13 +239,16 @@ def _leave_record(word: str, recorded_cwd: Path, output: Path) -> str:
     if not os.path.isabs(body) or opened.is_relative_to(os.path.realpath(output)):
         return word
     cell = recorded_cwd.parent
-    found = []
-    for place in (recorded_cwd, cell / "band", cell / "saddle", cell):
-        target = os.path.realpath(place)
-        if opened.is_relative_to(target):
-            fresh = output / place.relative_to(cell) / opened.relative_to(target)
-            found.append((len(target), str(fresh)))
-    return flag + max(found, key=lambda item: item[0])[1] if found else word
+    for path in _files_named(Path(body)):
+        found = []
+        for place in (recorded_cwd, cell / "band", cell / "saddle", cell):
+            target = os.path.realpath(place)
+            if path.is_relative_to(target):
+                fresh = output / place.relative_to(cell) / path.relative_to(target)
+                found.append((len(target), str(fresh)))
+        if found:
+            return flag + max(found, key=lambda item: item[0])[1]
+    return word
 
 
 def replay_command(argv: list[str], recorded_cwd: Path, output: Path) -> list[str]:
