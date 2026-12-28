@@ -7,6 +7,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "optbench" / "engines" / "recorded" / "vendor" / "scripts" / "diagnose_native_gpu_signal.py"
 
@@ -369,3 +371,48 @@ def test_a_parent_step_inside_the_band_lands_in_the_fresh_cell(tmp_path: Path):
     assert not (band / "band.con").exists()
     command = json.loads((fresh / "inputs.json").read_text(encoding="utf-8"))["command"]
     assert command[command.index("--reactant") + 1] == str(fresh / "band" / "band.con")
+
+
+@pytest.mark.parametrize("shortcut", ["keep/band", "hcn"])
+def test_a_shortcut_to_the_band_lands_in_the_fresh_cell(tmp_path: Path, shortcut: str):
+    """The stored command names the cell, not the place of a link to its band."""
+    tmp_path = tmp_path.resolve()
+    cell = tmp_path / "campaign" / "baker" / "01_hcn"
+    band = cell / "band"
+    band.mkdir(parents=True)
+    reactant = cell / "reactant.con"
+    reactant.write_text("reactant\n", encoding="utf-8")
+    link = tmp_path / shortcut
+    link.parent.mkdir(exist_ok=True)
+    link.symlink_to(band)
+    program, debugger = _tools(tmp_path)
+    _record(band, program, reactant)
+    fresh = tmp_path / "fresh"
+    done = _run(tmp_path, str(link / "gprn.argv.json"), str(fresh), debugger)
+    assert done.returncode == 0, done.stderr
+    assert reactant.read_text(encoding="utf-8") == "reactant\n"
+    assert (fresh / "reactant.con").read_text(encoding="utf-8") == "wrote"
+    command = json.loads((fresh / "inputs.json").read_text(encoding="utf-8"))["command"]
+    assert command[0] == str(program)
+
+
+def test_the_target_of_a_linked_band_is_not_written(tmp_path: Path):
+    """The target names the band too, in the reference and in a stored word."""
+    tmp_path = tmp_path.resolve()
+    cell = tmp_path / "campaign" / "baker" / "01_hcn"
+    cell.mkdir(parents=True)
+    target = tmp_path / "scratch" / "run"
+    target.mkdir(parents=True)
+    recorded = target / "band.con"
+    recorded.write_text("recorded\n", encoding="utf-8")
+    (cell / "band").symlink_to(target)
+    program, debugger = _tools(tmp_path)
+    stored = [str(program), "--reactant", str(recorded), "--product=" + str(cell / "product.con")]
+    (target / "gprn.argv.json").write_text(json.dumps(stored), encoding="utf-8")
+    fresh = tmp_path / "fresh"
+    done = _run(cell / "band", "gprn.argv.json", str(fresh), debugger)
+    assert done.returncode == 0, done.stderr
+    assert recorded.read_text(encoding="utf-8") == "recorded\n"
+    assert (fresh / "band" / "band.con").read_text(encoding="utf-8") == "wrote"
+    command = json.loads((fresh / "inputs.json").read_text(encoding="utf-8"))["command"]
+    assert f"--product={fresh / 'product.con'}" in command

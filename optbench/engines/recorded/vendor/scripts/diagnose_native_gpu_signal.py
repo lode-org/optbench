@@ -20,34 +20,47 @@ def _prefixes(word: str):
         text = stripped[:cut]
 
 
-def recorded_band(reference: Path) -> tuple[Path, Path]:
-    """Return the recorded cell and the band directory the reference names.
+def recorded_band(argv: list[str], reference: Path) -> Path:
+    """Return the band or saddle directory of the cell where the command ran.
 
-    A parent step in the reference is normalized.
-    A link above the cell is resolved.
-    A link that is the band directory itself stays in place.
-    The cell is then the directory above that band.
+    That directory can be a link, and so can the way to it.
+    The cell is then the directory that the stored command names above it.
+    A command that names no cell leaves the directory that the reference names.
     """
-    named = Path(os.path.abspath(reference))
-    cell = named.parent.parent.resolve()
-    return cell, cell / named.parent.name
+    stages = ("band", "saddle")
+    ran_in = {os.path.realpath(reference.parent), os.path.dirname(os.path.realpath(reference))}
+    named = []
+    for word in argv:
+        if not isinstance(word, str):
+            continue
+        body = word.split("=", 1)[-1] if word.startswith("-") else word
+        if os.path.isabs(body):
+            named += [Path(prefix).resolve() / stage for prefix in _prefixes(body)
+                      for stage in stages
+                      if os.path.realpath(os.path.join(prefix, stage)) in ran_in]
+    spelled = Path(os.path.abspath(reference)).parent
+    spelled = spelled.parent.resolve() / spelled.name
+    if named:
+        return spelled if spelled in named else named[0]
+    if spelled.name in stages and os.path.realpath(spelled) in ran_in:
+        return spelled
+    return reference.resolve().parent
 
 
 def _stored_path(text: str, recorded_cwd: Path) -> Path:
-    """Resolve one stored path from the recorded band directory.
+    """Follow a stored path from the directory where the command ran.
 
-    A relative path is joined to that band before any link is followed.
-    A link that is the band directory itself does not move the cell.
+    A step out of that directory leads to its cell, also when it is a link.
     """
-    candidate = Path(text)
-    if candidate.is_absolute():
-        return candidate.resolve()
-    lexical = Path(os.path.normpath(os.path.join(str(recorded_cwd), text)))
-    band = Path(os.path.normpath(str(recorded_cwd)))
-    if lexical == band or band in lexical.parents:
-        tail = lexical.relative_to(band)
-        return band.parent.resolve() / band.name / tail
-    return lexical.resolve()
+    here = recorded_cwd
+    for part in Path(text).parts:
+        if part != "..":
+            here = here / part
+        elif here != recorded_cwd and here.is_symlink():
+            here = here.resolve().parent
+        else:
+            here = here.parent
+    return here.resolve()
 
 
 def cell_spellings(argv: list[str], cell: Path, recorded_cwd: Path) -> list[str]:
@@ -121,24 +134,33 @@ def replace_cell(text: str, spellings: list[str], output: str, recorded_cwd: Pat
     return text
 
 
+def replay_command(argv: list[str], recorded_cwd: Path, output: Path) -> list[str]:
+    """Rewrite the stored command so that it writes below output.
+
+    A word that names the target of a linked directory names the cell too.
+    """
+    target = recorded_cwd.resolve()
+    if target != recorded_cwd:
+        spellings = cell_spellings(argv, target, recorded_cwd)
+        argv = [replace_cell(word, spellings, str(recorded_cwd), recorded_cwd) for word in argv]
+    spellings = cell_spellings(argv, recorded_cwd.parent, recorded_cwd)
+    return [replace_cell(word, spellings, str(output), recorded_cwd) for word in argv]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--argv", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--debugger", required=True)
     args = parser.parse_args()
-    # A parent step or a link in the reference is resolved so it matches the
-    # cell. A link below the output root stays in the recorded spelling.
-    cell, recorded_cwd = recorded_band(args.argv)
-    args.argv = args.argv.resolve()
     args.output = args.output.resolve()
     args.output.mkdir(parents=True, exist_ok=False)
     command = json.loads(args.argv.read_text())
     start = next(i for i, value in enumerate(command) if Path(value).name in ("gprn", "gprd"))
     command = command[start:]
-    spellings = cell_spellings(command, cell, recorded_cwd)
-    command = [replace_cell(value, spellings, str(args.output), recorded_cwd)
-               for value in command]
+    command = replay_command(command, recorded_band(command, args.argv), args.output)
+    # A linked band directory hides the cell once the reference is resolved.
+    args.argv = args.argv.resolve()
     (args.output / "band").mkdir()
     (args.output / "saddle").mkdir()
     program = Path(command[0])
