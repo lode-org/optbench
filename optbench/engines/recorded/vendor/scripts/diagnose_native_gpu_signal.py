@@ -78,7 +78,11 @@ def replace_cell(text: str, spellings: list[str], output: str) -> str:
             return lead + output
         prefix = spelling + "/"
         if text.startswith(prefix):
-            return lead + output + "/" + text[len(prefix):]
+            rest = text[len(prefix):]
+            # ".." climbs out of the cell, as in ../../01_hcn_extra.
+            if ".." in rest.split("/"):
+                continue
+            return lead + output + "/" + rest
     return text
 
 def main():

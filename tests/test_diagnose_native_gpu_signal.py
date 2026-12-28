@@ -150,3 +150,33 @@ def test_a_longer_sibling_of_the_cell_is_not_rewritten(tmp_path: Path):
         (tmp_path / "fresh" / "inputs.json").read_text(encoding="utf-8")
     )["command"]
     assert command[command.index("--reactant") + 1] == str(sibling)
+
+
+def test_a_relative_longer_sibling_is_not_rewritten(tmp_path: Path):
+    """A cell spelling of .. must not consume a sibling that climbs further."""
+    tmp_path = tmp_path.resolve()
+    cell = tmp_path / "campaign" / "baker" / "01_hcn"
+    band = cell / "band"
+    band.mkdir(parents=True)
+    reactant = cell / "reactant.con"
+    reactant.write_text("reactant\n", encoding="utf-8")
+    sibling = "../../01_hcn_extra/reactant.con"
+    program, debugger = _tools(tmp_path)
+    stored = [
+        str(program),
+        "--reactant",
+        "../reactant.con",
+        "--side=" + sibling,
+        sibling,
+    ]
+    (band / "gprn.argv.json").write_text(json.dumps(stored), encoding="utf-8")
+    done = _run(tmp_path, str(band / "gprn.argv.json"), str(tmp_path / "fresh"), debugger)
+    assert done.returncode == 0, done.stderr
+    assert reactant.read_text(encoding="utf-8") == "reactant\n"
+    assert (tmp_path / "fresh" / "reactant.con").read_text(encoding="utf-8") == "wrote"
+    command = json.loads(
+        (tmp_path / "fresh" / "inputs.json").read_text(encoding="utf-8")
+    )["command"]
+    assert command[command.index("--reactant") + 1] == str(tmp_path / "fresh" / "reactant.con")
+    assert ("--side=" + sibling) in command
+    assert sibling in command
