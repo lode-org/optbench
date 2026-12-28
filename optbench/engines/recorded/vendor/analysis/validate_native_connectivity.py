@@ -154,8 +154,8 @@ def launch_irc(panel, reaction, request, output):
         sys.path.insert(0, str(root))
     from h2h.optbench_recorded import launch
 
-    # The branch is traced by this file as the repository has it, not by a
-    # frozen copy of it, so the two must be the same.
+    # OptBench imports its own copy of this tracer.
+    # A frozen copy that is not the campaign file does not start.
     tracer = root / "analysis" / Path(__file__).name
     if tracer.read_bytes() != Path(__file__).read_bytes():
         raise RuntimeError(f"{__file__} is not the copy that traces the branch, {tracer}")

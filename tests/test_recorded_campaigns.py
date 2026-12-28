@@ -218,12 +218,37 @@ def test_a_native_board_cell_has_the_verdict_of_its_case(tmp_path: Path, monkeyp
         f"native.write_text(json.dumps({record!r}))\n"
     )
     template = _stand_in(tmp_path, monkeypatch, "native-cell", body)
+    assert protocol_of(template)["revision"] == ["runtime.source_revision"]
     start = _start(tmp_path, template, native, [str(native)])
     assert start["success"] is passed
     assert start["failure"] == (None if passed else "wrong_stationary")
     assert start["force_calls"] == 41
     assert start["force_norm"] == 0.012
     # The template names the recorded campaign build, not the build of this cell.
+    output = tmp_path / "record" / "benchmark.dat"
+    assert "The native build is revision 3ddd83b77." in output.read_text()
+    assert '"native_revision": "3ddd83b77"' in output.with_suffix(".v2.json").read_text()
+
+
+def test_a_native_case_records_the_revision_of_its_build(tmp_path: Path, monkeypatch):
+    # The case template names the revision of the build that wrote the record.
+    native = tmp_path / "case" / "result.json"
+    record = {
+        "passed": True,
+        "status": "finished",
+        "search_calls": 24,
+        "validation": {"max_force_eV_per_A": 0.047},
+        "runtime": {"source_revision": "3ddd83b77"},
+    }
+    body = (
+        "native = Path(sys.argv[1])\nnative.parent.mkdir()\n"
+        f"native.write_text(json.dumps({record!r}))\n"
+    )
+    template = _stand_in(tmp_path, monkeypatch, "native-case", body)
+    assert protocol_of(template)["revision"] == ["runtime.source_revision"]
+    start = _start(tmp_path, template, native, [str(native)])
+    assert start["success"] is True
+    assert start["force_calls"] == 24
     output = tmp_path / "record" / "benchmark.dat"
     assert "The native build is revision 3ddd83b77." in output.read_text()
     assert '"native_revision": "3ddd83b77"' in output.with_suffix(".v2.json").read_text()
