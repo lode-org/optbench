@@ -132,8 +132,11 @@ def trace_branch(surface, saddle, masses, mode, library, *, direction=0,
                          "native_status": int(report.status), "oracle_calls": calls})
             if report.status == 1:
                 break
+        # Forces are minus the gradient. The certificate reads them back.
+        forces = (-np.asarray(gradient, dtype=float)).reshape(-1, 3)
         return {"positions_A": path[-1]["positions_A"], "energy_eV": energy,
                 "max_force_eV_per_A": force,
+                "forces_eV_per_A": forces.tolist(),
                 "native_converged": report.status == 1,
                 "outer_steps": len(path), "oracle_calls": calls, "path": path}
     finally:
@@ -176,6 +179,34 @@ def launch_irc(panel, reaction, request, output):
     if not output.is_file():
         raise RuntimeError("intrinsic reaction coordinate wrote no branch")
     return json.loads(output.read_text(encoding="utf-8"))
+
+
+def reuse_measured_endpoint(calculator, atoms, branch):
+    """The branch already evaluated this minimum. Do not evaluate it again.
+
+    Each branch runs in its own process, so this process has not seen the
+    geometry. The certificate reads the energy and the forces first. Those
+    two reads used to be one new call per branch.
+    """
+    forces = np.asarray(branch["forces_eV_per_A"], dtype=float)
+    energy = float(branch["energy_eV"])
+    if (forces.shape != (len(atoms), 3) or not np.isfinite(energy)
+            or not np.isfinite(forces).all()):
+        raise ValueError("the branch minimum has no usable energy or forces")
+    positions = np.asarray(branch["positions_A"], dtype=float).reshape(len(atoms), 3)
+    if not np.array_equal(atoms.positions, positions):
+        atoms.set_positions(positions)
+    calculator.results = {"energy": energy, "forces": np.array(forces, copy=True)}
+    calculator.atoms = atoms.copy()
+
+
+def certify_branch_endpoint(calculator, atoms, branch):
+    """Certify the minimum the branch measured, without a second center call."""
+    from validate_saddle import analyze_saddle
+
+    atoms.set_positions(np.asarray(branch["positions_A"], dtype=float))
+    reuse_measured_endpoint(calculator, atoms, branch)
+    return analyze_saddle(atoms, displacement=0.01, frequency_tolerance=50.)
 
 
 def has_frozen_atoms(atoms):
@@ -277,8 +308,7 @@ def run_connectivity(cell, data, build, output, *, dx=0.1, max_steps=500):
             }
             branch = launch_irc(spec.get("set", "baker"), spec["label"], request,
                                 output / f"{label}.irc.json")
-            atoms.set_positions(branch["positions_A"])
-            branch["endpoint"] = analyze_saddle(atoms, displacement=0.01, frequency_tolerance=50.)
+            branch["endpoint"] = certify_branch_endpoint(calculator, atoms, branch)
             branch["certified_minimum"] = branch_is_minimum(
                 branch["endpoint"], certificate["energy_eV"], force_tolerance)
             trace_calls = int(branch["oracle_calls"])
