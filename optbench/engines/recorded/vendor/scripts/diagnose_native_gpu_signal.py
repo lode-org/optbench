@@ -153,7 +153,8 @@ def recorded_band(argv: list[str], reference: Path) -> Path:
         """
         shared = {os.path.realpath(other / stage) for other in cells - {cell} for stage in stages}
         own = {os.path.realpath(cell / stage) for stage in stages} - shared
-        return files[-1].is_file() and any(path.is_relative_to(root) for path in files for root in own)
+        return files[-1].is_file() and any(
+            path.is_relative_to(root) for path in files for root in own)
 
     def rank(place: Path) -> tuple[int, ...]:
         """Return what speaks for a place, the strongest point first."""
