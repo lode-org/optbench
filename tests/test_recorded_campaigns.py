@@ -56,6 +56,7 @@ CAMPAIGNS = (
     "binary-search",
     "public-dlfind",
     "native-band-replay",
+    "native-irc",
 )
 
 

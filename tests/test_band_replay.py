@@ -230,14 +230,14 @@ def test_a_missing_oracle_count_is_not_stored_as_zero(tmp_path: Path):
     text = benchmark.read_text(encoding="utf-8")
     assert summary["successes"] == 1
     assert summary["force_calls"] is None
-    assert summary["force_calls_spent"] == 0
+    assert summary["force_calls_spent"] is None
     assert start["success"] is True
     assert start["force_calls"] is None
     assert start["force_calls_stated"] is False
     starts = benchmark.with_suffix(".starts.jsonl").read_text(encoding="utf-8")
     assert '"force_calls": null' in starts
     assert "\nforce_calls " not in text
-    assert "force_calls_spent 0\n" in text
+    assert "force_calls_spent" not in text
 
 
 def test_a_program_other_than_gprn_is_refused(tmp_path: Path):

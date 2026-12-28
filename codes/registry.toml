@@ -1628,3 +1628,11 @@ problem = "double-ended-saddle-search/baker-chan"
 profile = "recorded"
 task = "native-band-replay"
 ranked = false
+
+[[template]]
+id = "recorded/native-irc"
+code = "gpridge-recorded-c555918f7"
+problem = "double-ended-saddle-search/baker-chan"
+profile = "recorded"
+task = "native-irc"
+ranked = false

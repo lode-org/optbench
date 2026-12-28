@@ -286,7 +286,8 @@ def _dat(records: list[dict], template: dict, *, images: int | None, comment: st
             per_image = [count / images for count in calls]
             lines.append(f"force_calls_per_image {_number(round(statistics.fmean(per_image)))}")
             lines.append("call_unit total")
-    lines.append(f"force_calls_spent {sum(stated)}")
+    if stated:
+        lines.append(f"force_calls_spent {sum(stated)}")
     lines.append(f"successes {len(successes)}")
     lines.append(f"nfailed {len(records) - len(successes)}")
     lines.append(f"n {len(records)}")
@@ -350,7 +351,7 @@ def write_campaign(
     accepted = [row for row in stamped if row["success"]]
     successes = [int(row["force_calls"]) for row in accepted if row["force_calls"] is not None]
     stated = [int(row["force_calls"]) for row in stamped if row["force_calls"] is not None]
-    spent = sum(stated)
+    spent = sum(stated) if stated else None
     success_only = {
         "successes": len(accepted),
         "nfailed": len(stamped) - len(accepted),
