@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import subprocess
 import sys
@@ -24,10 +25,11 @@ READS_THE_CELL = {
 PROGRAM = """#!/usr/bin/env python3
 import sys
 from pathlib import Path
-for flag, word in zip(sys.argv, sys.argv[1:]):
-    if flag == "--write":
-        Path(word).parent.mkdir(parents=True, exist_ok=True)
-        Path(word).write_text("wrote", encoding="utf-8")
+words = [word for flag, word in zip(sys.argv, sys.argv[1:]) if flag == "--write"]
+words += [word.partition("=")[2] for word in sys.argv if word.startswith("--write=")]
+for word in words:
+    Path(word).parent.mkdir(parents=True, exist_ok=True)
+    Path(word).write_text("wrote", encoding="utf-8")
 """
 DEBUGGER = """#!/bin/sh
 while [ "$1" != "--args" ]; do shift; done
@@ -37,6 +39,7 @@ exec "$@"
 
 # Each case gives the links, and for each stored word the file it has to write.
 # Words and links are relative to the test directory, except words that start with "..".
+# A word can carry its own flag, as in --write=<path>.
 # A link without a target is a plain file there, and a word without one stays where it is.
 # A link to a JSON object is a file that holds it.
 CASES = {
@@ -497,6 +500,25 @@ CASES = {
         {f"{OTHER}/saddle/images/new.con": None, f"{OTHER}/new.con": None,
          f"{CELL}/saddle/out.con": "saddle/out.con"},
         f"{CELL}/band", "build"),
+    "direct name of a linked file in the saddle": (
+        {"coords/note.con": None, f"{CELL}/saddle/out.con": "coords/out.con"},
+        {"coords/out.con": "saddle/out.con", "coords/note.con": None},
+        f"{CELL}/band", "build"),
+    "direct name of a linked file in the band": (
+        {"coords/note.con": None, f"{CELL}/band/out.con": "coords/out.con",
+         f"{CELL}/band/images/out.con": "coords/7.con"},
+        {"coords/out.con": "band/out.con", "coords/7.con": "band/images/out.con"},
+        f"{CELL}/band", "build"),
+    "relative name of a linked file": (
+        {"coords/note.con": None, f"{CELL}/saddle/out.con": "coords/out.con"},
+        {"../../../../coords/out.con": "saddle/out.con"},
+        f"{CELL}/band", "build"),
+    "flag with the name of a linked file": (
+        {"coords/note.con": None, f"{CELL}/saddle/out.con": "coords/out.con",
+         f"{CELL}/band/out.con": "coords/band.con"},
+        {"--write=coords/out.con": "saddle/out.con",
+         "--write=../../../../coords/band.con": "band/out.con"},
+        f"{CELL}/band", "build"),
     "linked file in a linked folder in the saddle": (
         {f"{CELL}/saddle/images": "coords/images", "far/note.con": None,
          "coords/images/out.con": "far/out.con",
@@ -508,6 +530,11 @@ CASES = {
          "coords/images/out.con": "far/out.con"},
         {"../../../../coords/images/out.con": "band/images/out.con"},
         f"{CELL}/band", "build"),
+    "direct name of a linked file in a linked folder": (
+        {f"{CELL}/saddle/images": "coords/images", "far/note.con": None,
+         "coords/images/out.con": "far/out.con"},
+        {"far/out.con": "saddle/images/out.con", "far/note.con": None},
+        f"{CELL}/band", "build"),
     "links to one file in a linked folder": (
         {f"{CELL}/saddle/images": "coords/images", "far/r.con": None,
          "coords/images/a.con": "far/r.con", "coords/images/b.con": "far/r.con",
@@ -515,6 +542,55 @@ CASES = {
         {"coords/images/a.con": "saddle/images/a.con",
          "coords/images/b.con": "saddle/images/b.con",
          "coords/images/c.con": "saddle/images/c.con"},
+        f"{CELL}/band", "build"),
+    "circle of links in a linked folder and a linked file": (
+        {f"{CELL}/saddle/images": "coords/images", "coords/note.con": None,
+         "coords/images/loop.con": "coords/images/loop.con",
+         f"{CELL}/band/out.con": "coords/out.con"},
+        {"coords/images/loop.con/new.con": "saddle/images/loop.con/new.con",
+         "coords/out.con": "band/out.con"},
+        f"{CELL}/band", "build"),
+    "linked file that leads to another link": (
+        {"store/note.con": None, "coords/out.con": "store/out.con",
+         f"{CELL}/saddle/out.con": "coords/out.con", f"{CELL}/band/out.con": "store/band.con",
+         "ext/b.con": "store/band.con"},
+        {"coords/out.con": "saddle/out.con", "ext/b.con": "band/out.con"},
+        f"{CELL}/band", "build"),
+    "missing files that both stages link to": (
+        {"coords/note.con": None,
+         f"{CELL}/band/images/a.con": "coords/a.con", f"{CELL}/saddle/a.con": "coords/a.con",
+         f"{CELL}/saddle/b.con": "coords/b.con", f"{CELL}/band/b.con": "coords/b.con"},
+        {"coords/a.con": "saddle/a.con", "coords/b.con": "band/b.con"},
+        f"{CELL}/band", "build"),
+    "linked folder and a linked file beside it": (
+        {f"{CELL}/saddle/images": "coords/images", "coords/note.con": None,
+         f"{CELL}/band/a.con": "coords/images/out.con", f"{CELL}/band/b.con": "coords/b.con"},
+        {"coords/images/out.con": "saddle/images/out.con", "coords/b.con": "band/b.con"},
+        f"{CELL}/band", "build"),
+    "linked file in a folder that both stages link to": (
+        {f"{CELL}/band/old/images": "coords/images", f"{CELL}/saddle/images": "coords/images",
+         "far/note.con": None, "coords/images/out.con": "far/out.con"},
+        {"far/out.con": "saddle/images/out.con"},
+        f"{CELL}/band", "build"),
+    "linked files of another case": (
+        {f"{OTHER}/saddle/near.con": None, f"{OTHER}/in.con": None, "coords/note.con": None,
+         f"{CELL}/saddle/near.con": f"{OTHER}/saddle/near.con",
+         f"{CELL}/saddle/in.con": f"{OTHER}/in.con", f"{CELL}/saddle/out.con": "coords/out.con",
+         f"{OTHER}/result.json": {"case": {"set": "heptamer", "label": "min01"}}},
+        {f"{OTHER}/saddle/near.con": None, f"{OTHER}/in.con": None,
+         "coords/out.con": "saddle/out.con"},
+        f"{CELL}/band", "build"),
+    "linked file in the linked saddle of another case": (
+        {f"{OTHER}/saddle": "scratch/tight", "coords/note.con": None,
+         f"{CELL}/saddle/near.con": f"{OTHER}/saddle/near.con",
+         f"{CELL}/saddle/out.con": "coords/out.con",
+         f"{OTHER}/result.json": {"case": {"set": "heptamer", "label": "min01"}}},
+        {"scratch/tight/near.con": None, "coords/out.con": "saddle/out.con"},
+        f"{CELL}/band", "build"),
+    "link to the program and a linked file": (
+        {f"{CELL}/saddle/gprn": "build/gprn", "coords/note.con": None,
+         f"{CELL}/saddle/out.con": "coords/out.con"},
+        {"coords/out.con": "saddle/out.con"},
         f"{CELL}/band", "build"),
     "file beside the cell and links above the cell and its stages": (
         {f"{CELL}/band": "scratch/band", f"{CELL}/band/up": "scratch",
@@ -630,7 +706,7 @@ def _replay(root: Path, name: str, cell: str = CELL, stored: str | None = CELL) 
         if not isinstance(target, str):
             (root / link).write_text(json.dumps(target) if target else "input", encoding="utf-8")
             continue
-        if not target.endswith((".con", ".json")):
+        if not target.endswith((".con", ".json", "/gprn")):
             (root / target).mkdir(parents=True, exist_ok=True)
         (root / link).symlink_to(root / target)
     (root / cell / "band/images/sub").mkdir(parents=True, exist_ok=True)
@@ -646,7 +722,9 @@ def _replay(root: Path, name: str, cell: str = CELL, stored: str | None = CELL) 
     program = _script(root / build / "gprn", PROGRAM)
     argv = [str(program), "--mlflow-store", "mlruns", "--mlflow-experiment", "board"]
     for word in words:
-        argv += ["--write", word if word.startswith("..") else f"{root}/{word}"]
+        flag, equals, body = word.rpartition("=")
+        path = body if body.startswith("..") else f"{root}/{body}"
+        argv += [flag + equals + path] if flag else ["--write", path]
     (root / cell / "band/gprn.argv.json").write_text(json.dumps(argv), encoding="utf-8")
     fresh = root / "fresh"
     command = [str(SCRIPT), "--argv", str(root / reference / "gprn.argv.json"),
@@ -706,7 +784,10 @@ def test_the_command_tells_a_cell_without_a_case_record(tmp_path: Path, name: st
     "direct name of a linked folder in the band",
     "direct name of a linked folder in a linked folder",
     "direct name of a linked folder of another case",
+    "direct name of a linked file in the saddle",
+    "direct name of a linked file in the band",
     "linked file in a linked folder in the saddle",
+    "linked files of another case",
 ])
 def test_a_moved_cell_keeps_its_reactant_when_the_target_holds_the_record(
         tmp_path: Path, name: str) -> None:
@@ -741,9 +822,32 @@ def test_a_cell_that_lost_its_saddle_keeps_its_reactant(tmp_path: Path, name: st
     "direct name of a linked folder in the band",
     "direct name of a linked folder in a linked folder",
     "direct name of a linked folder of another case",
+    "direct name of a linked file in the saddle",
+    "direct name of a linked file in the band",
     "linked file in a linked folder in the saddle",
+    "linked files of another case",
 ])
 def test_a_renamed_cell_with_its_case_record_stays_the_recorded_cell(
         tmp_path: Path, name: str) -> None:
     """The files in the command find a cell that lost its label, also beside a label folder."""
     _replay(tmp_path.resolve(), name, "moved/old", "campaign/baker/01_hcn")
+
+
+def test_a_circle_of_links_stays_beside_a_linked_file(tmp_path: Path) -> None:
+    """A link that leads into a circle opens no file, so the replay gives it no place."""
+    root = tmp_path.resolve()
+    links = {f"{CELL}/saddle/images": "coords/images", f"{CELL}/saddle/out.con": "coords/out.con",
+             f"{CELL}/saddle/self.con": "far/self.con", f"{CELL}/band/a.con": "far/a.con",
+             "coords/images/b.con": "far/b.con", "far/self.con": "far/self.con",
+             "far/a.con": "far/b.con", "far/b.con": "far/a.con"}
+    for folder in (f"{CELL}/band", f"{CELL}/saddle", "coords/images", "far"):
+        (root / folder).mkdir(parents=True)
+    for link, target in links.items():
+        (root / link).symlink_to(root / target)
+    spec = importlib.util.spec_from_file_location("replayed", SCRIPT)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    names = ("far/self.con", "far/a.con", "far/b.con", "coords/images/b.con", "coords/out.con")
+    argv = ["/gprn", *(f"{root}/{name}" for name in names)]
+    done = module.replay_command(argv, root / CELL / "band", root / "fresh")
+    assert done == [*argv[:-1], f"{root}/fresh/saddle/out.con"]

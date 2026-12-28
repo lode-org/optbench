@@ -302,35 +302,46 @@ def replace_cell(text: str, spellings: list[str], output: str, recorded_cwd: Pat
     return text
 
 
-def _linked_folders(recorded_cwd: Path) -> list[tuple[Path, Path]]:
-    """Return each linked folder in the band and the saddle with the directory it leads to.
+def _stages_on_the_way(link: Path) -> list[Path]:
+    """Return the stages of each cell with a case record that the way of a link passes."""
+    holders = [folder for hop in _hops(link) for folder in hop.parents if _case_record(folder)]
+    return [(folder / stage).resolve() for folder in holders for stage in ("band", "saddle")]
 
+
+def _stage_links(recorded_cwd: Path) -> tuple[list[tuple[Path, Path]], dict[Path, list[Path]]]:
+    """Return the linked folders and the linked files in the band and the saddle.
+
+    Each folder comes with the directory it leads to. The files are listed by the file behind them.
     A folder below a linked folder can be a link too. Each such directory is read once.
     A link that leads to the cell or a stage, or above one of them, is not such a folder.
     Neither is a link into a stage of another cell with a case record.
+    A link to a file that is not there yet counts. A device or a circle of links does not.
     The stage where the command ran comes first, and names come in their own order.
     """
     cell = recorded_cwd.parent
     waiting = [recorded_cwd, cell / "band", cell / "saddle"]
     homes = [path.resolve() for path in (cell, *waiting)]
-    read, found = set(), []
+    read, folders, files = set(), [], {}
     for top in waiting:
         if top.resolve() in read:
             continue
         read.add(top.resolve())
-        for directory, names, _files in os.walk(top):
-            names[:] = [] if _case_record(Path(directory)) else sorted(names)
+        for directory, names, rest in os.walk(top):
+            if _case_record(Path(directory)):
+                names.clear()
+                continue
+            names.sort()
             for link in filter(Path.is_symlink, [Path(directory) / name for name in names]):
                 target = link.resolve()
-                holders = [folder for hop in _hops(link) for folder in hop.parents
-                           if _case_record(folder)]
-                taken = [(folder / stage).resolve()
-                         for folder in holders for stage in ("band", "saddle")]
                 if not (any(home.is_relative_to(target) for home in homes)
-                        or any(map(target.is_relative_to, taken))):
-                    found.append((link, target))
+                        or any(map(target.is_relative_to, _stages_on_the_way(link)))):
+                    folders.append((link, target))
                     waiting.append(link)
-    return found
+            for link in filter(Path.is_symlink, [Path(directory) / name for name in sorted(rest)]):
+                target = Path(os.path.realpath(link))
+                if target.is_file() or not os.path.lexists(target):
+                    files.setdefault(target, []).append(link)
+    return folders, files
 
 
 def _below_folders(path: Path, cell: Path, folders: list[tuple[Path, Path]]) -> list[Path]:
@@ -343,15 +354,16 @@ def _below_folders(path: Path, cell: Path, folders: list[tuple[Path, Path]]) -> 
     return places
 
 
-def _leave_record(word: str, recorded_cwd: Path, output: Path,
-                  folders: list[tuple[Path, Path]]) -> str:
+def _leave_record(word: str, recorded_cwd: Path, output: Path, folders: list[tuple[Path, Path]],
+                  linked_files: dict[Path, list[Path]]) -> str:
     """Move a path that opens a recorded file to the same place below output.
 
     A link to one recorded file, or to a directory inside the band, names no cell.
     The deepest recorded directory gives the place.
     A file below a linked folder in a stage counts where that link lies, after the file itself.
     The link to the stage itself does not count that way.
-    The target of a linked folder comes last. A link to a file in it keeps its own name there.
+    The target of a linked folder comes next. A link to a file in it keeps its own name there.
+    The target of a linked file comes last, and goes where that link goes.
     The shortest path from the cell gives the place.
     The program stays, and so does a file of another cell with a case record.
     """
@@ -388,6 +400,14 @@ def _leave_record(word: str, recorded_cwd: Path, output: Path,
         below = _below_folders(path, cell, folders)
         if below:
             return flag + str(output / min(below, key=lambda place: len(place.parts)))
+    below = []
+    for link in linked_files.get(opened, []):
+        if not any(map(opened.is_relative_to, _stages_on_the_way(link))):
+            # Another linked folder can give the same link a shorter path.
+            real = Path(os.path.realpath(link.parent)) / link.name
+            below += [link.relative_to(cell), *_below_folders(real, cell, folders)]
+    if below and not any(map(_case_record, opened.parents)):
+        return flag + str(output / min(below, key=lambda place: len(place.parts)))
     return word
 
 
@@ -400,13 +420,13 @@ def replay_command(argv: list[str], recorded_cwd: Path, output: Path) -> list[st
     A path that still opens a recorded file is moved last.
     """
     cell = recorded_cwd.parent
-    folders = _linked_folders(recorded_cwd)
+    folders, linked_files = _stage_links(recorded_cwd)
     for target, stage in _stages(recorded_cwd).items():
         spellings = cell_spellings(argv, target, recorded_cwd)
         argv = [replace_cell(word, spellings, str(stage), recorded_cwd) for word in argv]
     spellings = cell_spellings(argv, cell, recorded_cwd)
     argv = [replace_cell(word, spellings, str(output), recorded_cwd) for word in argv]
-    return [_leave_record(word, recorded_cwd, output, folders) for word in argv]
+    return [_leave_record(word, recorded_cwd, output, folders, linked_files) for word in argv]
 
 
 def main():
