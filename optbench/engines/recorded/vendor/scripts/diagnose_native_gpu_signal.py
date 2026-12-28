@@ -306,15 +306,25 @@ def _leave_record(word: str, recorded_cwd: Path, output: Path) -> str:
 
     A link to one recorded file, or to a directory inside the band, names no cell.
     The deepest recorded directory gives the place.
+    A file below a linked folder in a stage counts where that link lies, after the file itself.
+    The link to the stage itself does not count that way.
     """
     flag, body = _split_word(word)
     opened = Path(os.path.realpath(body))
     if not os.path.isabs(body) or opened.is_relative_to(os.path.realpath(output)):
         return word
     cell = recorded_cwd.parent
-    for path in _files_named(_hops(Path(body))):
+    stages = (recorded_cwd, cell / "band", cell / "saddle")
+    trail = _hops(Path(body))
+    files, linked = _files_named(trail), []
+    for hop in filter(Path.is_symlink, reversed(trail[:-1])):
+        real = os.path.realpath(hop)
+        below = [path.relative_to(real) for path in files + linked if path.is_relative_to(real)]
+        linked = [*(hop / path for path in below[:1]), *linked]
+    named = [*((path, (*stages, cell)) for path in files), *((path, stages) for path in linked)]
+    for path, places in named:
         found = []
-        for place in (recorded_cwd, cell / "band", cell / "saddle", cell):
+        for place in places:
             target = os.path.realpath(place)
             if path.is_relative_to(target):
                 fresh = output / place.relative_to(cell) / path.relative_to(target)

@@ -439,6 +439,28 @@ CASES = {
         {"scratch/min01/saddle/images/out.con": "saddle/images/out.con",
          f"{CELL}/saddle/out.con": "saddle/out.con"},
         "scratch/min01/band", "build"),
+    "shortcut to a linked folder in the saddle": (
+        {f"{CELL}/saddle": "scratch/cell-saddle",
+         f"{CELL}/saddle/images": "coords/images",
+         "coords/images/out.con": None,
+         "ext/images": f"{CELL}/saddle/images"},
+        {"ext/images/out.con": "saddle/images/out.con",
+         "ext/images/new.con": "saddle/images/new.con"},
+        f"{CELL}/band", "build"),
+    "shortcut to a folder that is linked twice": (
+        {f"{CELL}/saddle/images": "coords/images",
+         "coords/images/images": "far/images", "far/images/out.con": None,
+         "ext/images": f"{CELL}/saddle/images"},
+        {"ext/images/images/out.con": "saddle/images/images/out.con"},
+        f"{CELL}/band", "build"),
+    "shortcut to a linked folder and a missing name in a label folder": (
+        {f"{CELL}/band": "scratch/min01/band",
+         f"{CELL}/saddle/images": "coords/images",
+         "coords/images/out.con": None,
+         "ext/images": f"{CELL}/saddle/images",
+         "scratch/min01/result.json": {"case": {"set": "heptamer", "label": "min01"}}},
+        {"scratch/min01/new.con": None, "ext/images/out.con": "saddle/images/out.con"},
+        "scratch/min01/band", "build"),
     "missing name in the cell and a file of the linked band": (
         {**LINKED, "scratch/result.json": {"case": {"set": "baker", "label": "01_hcn"}}},
         {f"{CELL}/new.con": "new.con", f"{CELL}/band/out.con": "band/out.con"},
@@ -506,6 +528,7 @@ RECORD_ONLY = (
     "linked saddle with a linked folder and a missing name in a label folder",
     "shortcut to the cell and a linked folder in its saddle",
     "linked folder of another case in the saddle",
+    "shortcut to a linked folder and a missing name in a label folder",
     "missing name in the cell and a file of the linked band",
     "link into the target and a note beside a shortcut with a record",
     "missing name on the target and a band file",
@@ -610,6 +633,7 @@ def test_the_command_tells_a_cell_without_a_case_record(tmp_path: Path, name: st
     "linked saddle with a linked folder and a missing name in a label folder",
     "shortcut to the cell and a linked folder in its saddle",
     "linked folder of another case in the saddle",
+    "shortcut to a linked folder and a missing name in a label folder",
     "missing name in the cell and a file of the linked band",
     "link into the target and a note beside a shortcut with a record",
 ])
@@ -641,6 +665,7 @@ def test_a_cell_that_lost_its_saddle_keeps_its_reactant(tmp_path: Path, name: st
     "linked saddle with a linked folder and a missing name in a label folder",
     "shortcut to the cell and a linked folder in its saddle",
     "linked folder of another case in the saddle",
+    "shortcut to a linked folder and a missing name in a label folder",
 ])
 def test_a_renamed_cell_with_its_case_record_stays_the_recorded_cell(
         tmp_path: Path, name: str) -> None:
