@@ -526,3 +526,127 @@ def test_a_stored_link_into_the_cell_is_not_written(tmp_path: Path, stored: str,
     assert done.returncode == 0, done.stderr
     assert [record.read_text(encoding="utf-8") for record in records] == ["recorded\n"] * 3
     assert (fresh / landed).read_text(encoding="utf-8") == "wrote"
+
+def _writing_program(path: Path) -> None:
+    path.write_text(
+        "#!/usr/bin/env python3\n"
+        "import sys\n"
+        "from pathlib import Path\n"
+        "args = sys.argv\n"
+        "for flag in ('--output', '--reactant'):\n"
+        "    if flag not in args:\n"
+        "        continue\n"
+        "    destination = Path(args[args.index(flag) + 1])\n"
+        "    destination.parent.mkdir(parents=True, exist_ok=True)\n"
+        "    destination.write_text('wrote', encoding='utf-8')\n",
+        encoding="utf-8",
+    )
+    path.chmod(0o755)
+
+
+@pytest.mark.parametrize(
+    ("stored", "landed"),
+    [
+        ("{root}/latest.con", "band/out.con"),
+        ("{root}/imgs/out.con", "band/images/out.con"),
+        ("../../../../ext/latest.con", "band/out.con"),
+        ("{root}/saddle.con", "saddle/out.con"),
+    ],
+)
+def test_a_link_to_a_recorded_file_is_not_written(tmp_path: Path, stored: str, landed: str):
+    """A link to one recorded file, or to a directory inside the band, keeps the record."""
+    tmp_path = tmp_path.resolve()
+    cell = tmp_path / "campaign" / "baker" / "01_hcn"
+    band = cell / "band"
+    band.mkdir(parents=True)
+    (band / "images").mkdir()
+    (cell / "saddle").mkdir()
+    records = [band / "out.con", band / "images" / "out.con", cell / "saddle" / "out.con"]
+    for record in records:
+        record.write_text("recorded\n", encoding="utf-8")
+    (tmp_path / "latest.con").symlink_to(band / "out.con")
+    (tmp_path / "imgs").symlink_to(band / "images")
+    (tmp_path / "saddle.con").symlink_to(cell / "saddle" / "out.con")
+    external = tmp_path / "ext"
+    external.mkdir()
+    (external / "latest.con").symlink_to(band / "out.con")
+    program, debugger = _tools(tmp_path)
+    _writing_program(program)
+    command = [
+        str(program),
+        "--reactant",
+        stored.format(root=tmp_path),
+        "--mlflow-experiment",
+        "board",
+    ]
+    (band / "gprn.argv.json").write_text(json.dumps(command), encoding="utf-8")
+    fresh = tmp_path / "fresh"
+    done = _run(tmp_path, str(band / "gprn.argv.json"), str(fresh), debugger)
+    assert done.returncode == 0, done.stderr
+    assert [record.read_text(encoding="utf-8") for record in records] == ["recorded\n"] * 3
+    assert (fresh / landed).read_text(encoding="utf-8") == "wrote"
+    traced = json.loads((fresh / "inputs.json").read_text(encoding="utf-8"))["command"]
+    assert traced[traced.index("--mlflow-experiment") + 1] == "board"
+
+
+def test_a_shortcut_reference_keeps_the_real_cell(tmp_path: Path):
+    """The plain cell wins when the reference is a shortcut and the command names both."""
+    tmp_path = tmp_path.resolve()
+    cell = tmp_path / "campaign" / "baker" / "01_hcn"
+    band = cell / "band"
+    band.mkdir(parents=True)
+    recorded = band / "out.con"
+    recorded.write_text("recorded\n", encoding="utf-8")
+    reactant = cell / "reactant.con"
+    reactant.write_text("reactant\n", encoding="utf-8")
+    link = tmp_path / "keep" / "band"
+    link.parent.mkdir()
+    link.symlink_to(band)
+    program, debugger = _tools(tmp_path)
+    _writing_program(program)
+    command = [
+        str(program),
+        "--output",
+        str(link / "out.con"),
+        "--reactant",
+        str(reactant),
+    ]
+    (band / "gprn.argv.json").write_text(json.dumps(command), encoding="utf-8")
+    fresh = tmp_path / "fresh"
+    done = _run(tmp_path, str(link / "gprn.argv.json"), str(fresh), debugger)
+    assert done.returncode == 0, done.stderr
+    assert recorded.read_text(encoding="utf-8") == "recorded\n"
+    assert reactant.read_text(encoding="utf-8") == "reactant\n"
+    assert (fresh / "band" / "out.con").read_text(encoding="utf-8") == "wrote"
+    assert (fresh / "reactant.con").read_text(encoding="utf-8") == "wrote"
+
+
+def test_a_linked_band_named_band_keeps_the_cell(tmp_path: Path):
+    """A band that is a link still names its cell when the target is also called band."""
+    tmp_path = tmp_path.resolve()
+    cell = tmp_path / "campaign" / "baker" / "01_hcn"
+    cell.mkdir(parents=True)
+    target = tmp_path / "scratch" / "band"
+    target.mkdir(parents=True)
+    recorded = target / "out.con"
+    recorded.write_text("recorded\n", encoding="utf-8")
+    (cell / "band").symlink_to(target)
+    reactant = cell / "reactant.con"
+    reactant.write_text("reactant\n", encoding="utf-8")
+    program, debugger = _tools(tmp_path)
+    _writing_program(program)
+    command = [
+        str(program),
+        "--output",
+        str(target / "out.con"),
+        "--reactant",
+        str(reactant),
+    ]
+    (target / "gprn.argv.json").write_text(json.dumps(command), encoding="utf-8")
+    fresh = tmp_path / "fresh"
+    done = _run(tmp_path, str(cell / "band" / "gprn.argv.json"), str(fresh), debugger)
+    assert done.returncode == 0, done.stderr
+    assert recorded.read_text(encoding="utf-8") == "recorded\n"
+    assert reactant.read_text(encoding="utf-8") == "reactant\n"
+    assert (fresh / "band" / "out.con").read_text(encoding="utf-8") == "wrote"
+    assert (fresh / "reactant.con").read_text(encoding="utf-8") == "wrote"

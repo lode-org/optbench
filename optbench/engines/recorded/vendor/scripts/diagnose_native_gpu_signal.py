@@ -41,25 +41,95 @@ def recorded_band(argv: list[str], reference: Path) -> Path:
     spelled = Path(os.path.abspath(reference)).parent
     spelled = spelled.parent.resolve() / spelled.name
     if named:
+        # A shortcut and the plain band can both be named. The reference
+        # spelling is the shortcut. Paths beside the plain band name its cell.
+        if spelled in named and spelled.is_symlink():
+            return _band_with_the_cell(named, spelled, argv)
         return spelled if spelled in named else named[0]
     if spelled.name in stages and os.path.realpath(spelled) in ran_in:
         return spelled
     return reference.resolve().parent
 
 
+def _word_body(word: str) -> str | None:
+    """The path stored in one command word, without its flag name."""
+    if not isinstance(word, str) or not word:
+        return None
+    if word.startswith("-"):
+        if "=" not in word:
+            return None
+        body = word.split("=", 1)[1]
+        return body or None
+    return word
+
+
+def _lex_inside(path: Path, root: Path) -> bool:
+    """True when path is root or a path under it, without following links."""
+    try:
+        path.relative_to(root)
+    except ValueError:
+        return False
+    return True
+
+
+def _paths_beside_band(band: Path, argv: list[str]) -> int:
+    """Stored absolute paths that sit in the cell and not in the band."""
+    cell = band.parent
+    count = 0
+    for word in argv:
+        body = _word_body(word)
+        if body is None or not os.path.isabs(body):
+            continue
+        path = Path(body)
+        if _lex_inside(path, cell) and not _lex_inside(path, band):
+            count += 1
+    return count
+
+
+def _band_with_the_cell(named: list[Path], spelled: Path, argv: list[str]) -> Path:
+    """The spelling of this band whose cell holds the stored paths.
+
+    A tie keeps the reference spelling. That is the linked band itself when
+    every stored path sits inside the band.
+    """
+    try:
+        target = spelled.resolve()
+    except (OSError, RuntimeError):
+        return spelled
+    same: list[Path] = []
+    seen: set[str] = set()
+    for path in named:
+        try:
+            if path.resolve() != target:
+                continue
+        except (OSError, RuntimeError):
+            continue
+        key = str(path)
+        if key in seen:
+            continue
+        seen.add(key)
+        same.append(path)
+    if len(same) <= 1:
+        return spelled
+    best = max(_paths_beside_band(path, argv) for path in same)
+    tied = [path for path in same if _paths_beside_band(path, argv) == best]
+    if spelled in tied:
+        return spelled
+    return tied[0]
+
+
 def _stored_path(text: str, recorded_cwd: Path) -> Path:
     """Follow a stored path from the directory where the command ran.
 
     A step out of that directory leads to its cell, also when it is a link.
+    A step out of a linked saddle keeps the names the path spells.
     """
     here = recorded_cwd
     for part in Path(text).parts:
-        if part != "..":
-            here = here / part
-        elif here != recorded_cwd and here.is_symlink():
-            here = here.resolve().parent
-        else:
+        if part == "..":
             here = here.parent
+        elif part not in ("", "."):
+            here = here / part
     return here
 
 
@@ -134,12 +204,64 @@ def replace_cell(text: str, spellings: list[str], output: str, recorded_cwd: Pat
     return text
 
 
+def relocate_interior(word: str, recorded_cwd: Path) -> str:
+    """Spell a path that resolves inside the band, the saddle, or the cell.
+
+    A link to one recorded file, or to a directory inside the band, has no
+    prefix equal to those directories. Leaving that spelling writes the record.
+    A word that already sits in the cell, including a bare experiment name,
+    stays for the prefix rewrite.
+    """
+    if not isinstance(word, str) or not word:
+        return word
+    lead = ""
+    body = word
+    if word.startswith("-"):
+        if "=" not in word:
+            return word
+        name, body = word.split("=", 1)
+        lead = name + "="
+        if not body:
+            return word
+    lexical = _stored_path(body, recorded_cwd)
+    try:
+        resolved = lexical.resolve()
+    except (OSError, RuntimeError):
+        return word
+    cell = recorded_cwd.parent
+    pairs: list[tuple[Path, Path]] = []
+    seen: set[Path] = set()
+    for root in (recorded_cwd, cell / "band", cell / "saddle", cell):
+        try:
+            real = root.resolve()
+        except (OSError, RuntimeError):
+            continue
+        if real in seen:
+            continue
+        seen.add(real)
+        pairs.append((real, root))
+    for _real, root in pairs:
+        if _lex_inside(lexical, root):
+            return word
+    pairs.sort(key=lambda item: len(item[0].parts), reverse=True)
+    for real, root in pairs:
+        try:
+            relative = resolved.relative_to(real)
+        except ValueError:
+            continue
+        if relative == Path("."):
+            return lead + str(root)
+        return lead + str(root / relative)
+    return word
+
+
 def replay_command(argv: list[str], recorded_cwd: Path, output: Path) -> list[str]:
     """Rewrite the stored command so that it writes below output.
 
     A word that names the target of a linked directory names the cell too.
     A shortcut link to the band or the saddle is written as that directory
     first, because a band command stores paths in both.
+    A link that resolves inside one of those directories is spelled there too.
     """
     cell = recorded_cwd.parent
     # Both names can lead to one directory. The name where the command ran wins.
@@ -147,9 +269,9 @@ def replay_command(argv: list[str], recorded_cwd: Path, output: Path) -> list[st
     for target, stage in stages.items():
         spellings = cell_spellings(argv, target, recorded_cwd)
         argv = [replace_cell(word, spellings, str(stage), recorded_cwd) for word in argv]
+    argv = [relocate_interior(word, recorded_cwd) for word in argv]
     spellings = cell_spellings(argv, cell, recorded_cwd)
     return [replace_cell(word, spellings, str(output), recorded_cwd) for word in argv]
-
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
