@@ -416,3 +416,78 @@ def test_the_target_of_a_linked_band_is_not_written(tmp_path: Path):
     assert (fresh / "band" / "band.con").read_text(encoding="utf-8") == "wrote"
     command = json.loads((fresh / "inputs.json").read_text(encoding="utf-8"))["command"]
     assert f"--product={fresh / 'product.con'}" in command
+
+
+def test_a_stored_shortcut_to_the_band_is_not_written(tmp_path: Path):
+    """A stored shortcut names the recorded band and must not receive the trace."""
+    tmp_path = tmp_path.resolve()
+    cell = tmp_path / "campaign" / "baker" / "01_hcn"
+    band = cell / "band"
+    band.mkdir(parents=True)
+    recorded = band / "band.con"
+    recorded.write_text("recorded\n", encoding="utf-8")
+    reactant = cell / "reactant.con"
+    reactant.write_text("reactant\n", encoding="utf-8")
+    link = tmp_path / "keep" / "band"
+    link.parent.mkdir()
+    link.symlink_to(band)
+    program, debugger = _tools(tmp_path)
+    program.write_text(
+        "#!/usr/bin/env python3\n"
+        "import sys\n"
+        "args = sys.argv\n"
+        "for flag in ('--output', '--reactant'):\n"
+        "    if flag not in args:\n"
+        "        continue\n"
+        "    open(args[args.index(flag) + 1], 'w', encoding='utf-8').write('wrote')\n",
+        encoding="utf-8",
+    )
+    stored = [str(program), "--output", str(link / "band.con"), "--reactant", str(reactant)]
+    (band / "gprn.argv.json").write_text(json.dumps(stored), encoding="utf-8")
+    fresh = tmp_path / "fresh"
+    done = _run(tmp_path, str(band / "gprn.argv.json"), str(fresh), debugger)
+    assert done.returncode == 0, done.stderr
+    assert recorded.read_text(encoding="utf-8") == "recorded\n"
+    assert reactant.read_text(encoding="utf-8") == "reactant\n"
+    assert (fresh / "band" / "band.con").read_text(encoding="utf-8") == "wrote"
+    assert (fresh / "reactant.con").read_text(encoding="utf-8") == "wrote"
+    command = json.loads((fresh / "inputs.json").read_text(encoding="utf-8"))["command"]
+    assert command[command.index("--output") + 1] == str(fresh / "band" / "band.con")
+    assert command[command.index("--reactant") + 1] == str(fresh / "reactant.con")
+
+
+@pytest.mark.parametrize("reference", ["recorded", "shortcut"])
+def test_a_shortcut_stored_in_the_command_is_not_written(tmp_path: Path, reference: str):
+    """An absolute path through a link of another name still writes the fresh band."""
+    tmp_path = tmp_path.resolve()
+    cell = tmp_path / "campaign" / "baker" / "01_hcn"
+    band = cell / "band"
+    band.mkdir(parents=True)
+    recorded = band / "band.con"
+    recorded.write_text("recorded\n", encoding="utf-8")
+    shortcut = tmp_path / "hcn"
+    shortcut.symlink_to(band)
+    sibling = tmp_path / "hcn_extra" / "band.con"
+    sibling.parent.mkdir()
+    program, debugger = _tools(tmp_path)
+    stored = [
+        str(program),
+        "--reactant",
+        str(shortcut / "band.con"),
+        "--product=" + str(cell / "product.con"),
+        "--side",
+        str(sibling),
+    ]
+    (band / "gprn.argv.json").write_text(json.dumps(stored), encoding="utf-8")
+    argv_path = band / "gprn.argv.json"
+    if reference == "shortcut":
+        argv_path = shortcut / "gprn.argv.json"
+    fresh = tmp_path / "fresh"
+    done = _run(tmp_path, str(argv_path), str(fresh), debugger)
+    assert done.returncode == 0, done.stderr
+    assert recorded.read_text(encoding="utf-8") == "recorded\n"
+    assert (fresh / "band" / "band.con").read_text(encoding="utf-8") == "wrote"
+    command = json.loads((fresh / "inputs.json").read_text(encoding="utf-8"))["command"]
+    assert command[command.index("--reactant") + 1] == str(fresh / "band" / "band.con")
+    assert f"--product={fresh / 'product.con'}" in command
+    assert command[command.index("--side") + 1] == str(sibling)

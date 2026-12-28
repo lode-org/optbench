@@ -138,11 +138,11 @@ def replay_command(argv: list[str], recorded_cwd: Path, output: Path) -> list[st
     """Rewrite the stored command so that it writes below output.
 
     A word that names the target of a linked directory names the cell too.
+    A shortcut link that names this band is written as the band first, so
+    the cell rewrite does not leave the recorded file in place.
     """
-    target = recorded_cwd.resolve()
-    if target != recorded_cwd:
-        spellings = cell_spellings(argv, target, recorded_cwd)
-        argv = [replace_cell(word, spellings, str(recorded_cwd), recorded_cwd) for word in argv]
+    spellings = cell_spellings(argv, recorded_cwd.resolve(), recorded_cwd)
+    argv = [replace_cell(word, spellings, str(recorded_cwd), recorded_cwd) for word in argv]
     spellings = cell_spellings(argv, recorded_cwd.parent, recorded_cwd)
     return [replace_cell(word, spellings, str(output), recorded_cwd) for word in argv]
 
