@@ -952,7 +952,7 @@ def run_native_band(args, config, spec, cell, record, common, runtime_manifest,
 def run_case(args, config, spec, cell, record):
     from native_inputs import validate_native_inputs
 
-    validate_native_inputs(args.data, [spec])
+    inputs = validate_native_inputs(args.data, [spec])
     args.campaign_config = config
     potential = campaign_potential(config)
 
@@ -963,7 +963,7 @@ def run_case(args, config, spec, cell, record):
         )
 
     model = args.data / spec["model"]
-    if digest(model) != spec["sha256"]:
+    if inputs[str(model)] != spec["sha256"]:
         raise ValueError("model checksum differs from the campaign manifest")
     # The independent validation evaluates on the CPU in its own process. A
     # cell whose search uses a package traced for another device names the
@@ -971,12 +971,12 @@ def run_case(args, config, spec, cell, record):
     validation_model = model
     if "validation_model" in spec:
         validation_model = args.data / spec["validation_model"]
-        if digest(validation_model) != spec["validation_sha256"]:
+        if inputs[str(validation_model)] != spec["validation_sha256"]:
             raise ValueError(
                 "validation model checksum differs from the campaign manifest")
     endpoint = args.data / spec["endpoints"]
     reactant, product = endpoint / "reactant.con", endpoint / "product.con"
-    record["inputs"] = {str(path): digest(path) for path in (model, reactant, product)}
+    record["inputs"] = inputs
     record["binaries"] = {name: digest(args.build / name) for name in ("gprn", "gprd")}
     runtime = args.build / "runtime.json"
     if not runtime.is_file():
@@ -1059,7 +1059,6 @@ def run_case(args, config, spec, cell, record):
     record["dimer_kappa_beta"] = kappa_beta
     if config.get("pair_environment_types", True) and spec.get("environment_types"):
         environment_types = args.data / spec["environment_types"]
-        record["inputs"][str(environment_types)] = digest(environment_types)
         common.extend(["--gp-environment-types", environment_types])
     band = cell / "band"
     band.mkdir(exist_ok=True)
@@ -1220,7 +1219,8 @@ def run_case(args, config, spec, cell, record):
         dump_json(cell / "result.json", record)
     report = record["validation"]
     reference = args.data / spec["reference"]
-    record["inputs"][str(reference)] = digest(reference)
+    if record["inputs"][str(reference)] != digest(reference):
+        raise ValueError("reference geometry changed during the search")
     atoms = read(reference)
     # Every oracle evaluated in this process is on the CPU.
     calculator = oracle_calculator(config, spec, validation_model, engine)

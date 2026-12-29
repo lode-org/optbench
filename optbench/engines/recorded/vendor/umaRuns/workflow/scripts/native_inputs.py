@@ -37,7 +37,8 @@ def verify_runtime_hashes(root: Path, files: dict) -> None:
             raise ValueError(f"native runtime changed: {name}")
 
 
-def validate_native_inputs(data: Path, cases: list[dict]) -> None:
+def validate_native_inputs(data: Path, cases: list[dict]) -> dict[str, str]:
+    """Return the measured digests of every input, including inactive case data."""
     missing = [
         f"{case['label']}: {path}"
         for case in cases
@@ -49,18 +50,23 @@ def validate_native_inputs(data: Path, cases: list[dict]) -> None:
             "native campaign inputs are missing:\n" + "\n".join(missing)
         )
 
+    measured = {}
     for case in cases:
         paths = {path.relative_to(data).as_posix(): path
                  for path in native_input_paths(data, case)}
+        for path in paths.values():
+            if str(path) not in measured:
+                with path.open("rb") as stream:
+                    measured[str(path)] = hashlib.file_digest(stream, "sha256").hexdigest()
         for name, expected in case.get("input_sha256", {}).items():
             if name not in paths:
                 raise ValueError(f"{case['label']}: checksum names an unknown input: {name}")
-            with paths[name].open("rb") as stream:
-                actual = hashlib.file_digest(stream, "sha256").hexdigest()
+            actual = measured[str(paths[name])]
             if actual != expected:
                 raise ValueError(
                     f"{case['label']}: input checksum differs: {name}; "
                     f"expected {expected}, got {actual}")
+    return measured
 
 
 def prepare_resume_execution(record: dict, execution: dict) -> None:
