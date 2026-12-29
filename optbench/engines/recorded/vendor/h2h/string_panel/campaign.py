@@ -10,13 +10,22 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 CASES = Path(os.environ.get("H2H_CASES", "/src/panel/cases.json"))
-LOGS = Path(os.environ["H2H_LOGS"])
-OUT = Path(os.environ["H2H_OUT"])
-WORK = Path(os.environ["H2H_WORK"])
-PY = Path(os.environ["H2H_PYTHON"])
+LOGS: Path | None = None
+OUT: Path | None = None
+WORK: Path | None = None
+PY: Path | None = None
 METHODS = ("mlfsm", "fsm", "pygsm-de", "pygsm-se", "gpridge")
 SEEDS = (0, 1, 2, 3, 4, 5)
 OPTBENCH_SEEDS = (1, 2, 3, 4, 5, 6)
+
+
+def _path(given: Path | None, name: str) -> Path:
+    if given is not None:
+        return given
+    raw = os.environ.get(name)
+    if not raw:
+        raise RuntimeError(f"{name} is unset")
+    return Path(raw)
 
 
 def done(path: Path) -> bool:
@@ -37,12 +46,16 @@ def done(path: Path) -> bool:
 
 
 def one(job):
+    logs = _path(LOGS, "H2H_LOGS")
+    out_root = _path(OUT, "H2H_OUT")
+    work_root = _path(WORK, "H2H_WORK")
+    py = _path(PY, "H2H_PYTHON")
     case, method, seed = job
     system = case["system"]
     safe = system.replace("/", "__")
-    out = OUT / method / safe / f"s{seed}.json"
-    log = LOGS / method / safe / f"s{seed}.log"
-    work = WORK / method / safe / f"s{seed}"
+    out = out_root / method / safe / f"s{seed}.json"
+    log = logs / method / safe / f"s{seed}.log"
+    work = work_root / method / safe / f"s{seed}"
     if done(out):
         return system, method, seed, "skipped"
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -73,7 +86,7 @@ def one(job):
     env["PYTHONHASHSEED"] = str(seed)
     runner = ROOT / ("optbench_gpridge.py" if method == "gpridge" else "run_one.py")
     command = [
-        str(PY), str(runner),
+        str(py), str(runner),
         "--cases", str(CASES),
         "--system", system,
         "--seed", str(seed),
@@ -95,6 +108,7 @@ def main() -> int:
     os.environ.setdefault("OMP_NUM_THREADS", "1")
     os.environ.setdefault("MKL_NUM_THREADS", "1")
     os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+    out_root = _path(OUT, "H2H_OUT")
     cases = json.loads(CASES.read_text())
     jobs = [
         (case, method, seed)
@@ -102,7 +116,10 @@ def main() -> int:
         for method in METHODS
         for seed in (OPTBENCH_SEEDS if method == "gpridge" else SEEDS)
     ]
-    pending = [job for job in jobs if not done(OUT / job[1] / job[0]["system"].replace("/", "__") / f"s{job[2]}.json")]
+    pending = [
+        job for job in jobs
+        if not done(out_root / job[1] / job[0]["system"].replace("/", "__") / f"s{job[2]}.json")
+    ]
     print(f"jobs {len(jobs)} pending {len(pending)} workers 1", flush=True)
     print(f"OMP_NUM_THREADS={os.environ.get('OMP_NUM_THREADS', '')}", flush=True)
     failed = 0
