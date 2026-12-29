@@ -20,6 +20,23 @@ base=${EON_SVN_URL:-https://theory.cm.utexas.edu/svn/eon/!svn/bc/2549}
 
 digest() { sha256sum "$1" | cut -d' ' -f1; }
 
+# Some curl versions in the build matrix predate --retry-all-errors.
+# Keep the same five retries for every transport or HTTP failure.
+fetch_file() {
+  local url=$1 part=$2 attempt status
+  for ((attempt = 0; attempt <= 5; attempt++)); do
+    if curl -fsS -o "$part" "$url"; then
+      return 0
+    else
+      status=$?
+    fi
+    if ((attempt < 5)); then
+      sleep 2
+    fi
+  done
+  return "$status"
+}
+
 fetched=0
 kept=0
 skipped=0
@@ -35,7 +52,7 @@ while read -r sha size mode path; do
     continue
   fi
   mkdir -p "$(dirname "$file")"
-  curl -fsS --retry 5 --retry-all-errors --retry-delay 2 -o "$file.part" "$base/$path"
+  fetch_file "$base/$path" "$file.part"
   got_size=$(stat -c %s "$file.part")
   got_sha=$(digest "$file.part")
   if [[ $got_size != "$size" || $got_sha != "$sha" ]]; then
