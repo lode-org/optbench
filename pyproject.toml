@@ -53,7 +53,10 @@ packages = ["optbench"]
 "optbench/extpot_bridge.c" = "optbench/extpot_bridge.c"
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = [
+    "tests",
+    "optbench/engines/recorded/vendor/h2h/string_panel/test_drivers.py",
+]
 addopts = "-q"
 
 [tool.uv]
