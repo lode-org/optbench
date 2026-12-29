@@ -900,7 +900,6 @@ class RunOneTests(unittest.TestCase):
             root = Path(tmp)
             cases = root / "cases.json"
             write_cases(cases, [hcn_case()])
-            out = root / "out.json"
             work = root / "work"
             saddle = run_one.read_con(str(HCN_R))
 
@@ -922,6 +921,7 @@ class RunOneTests(unittest.TestCase):
                 "fmax_achieved": 0.01, "n_imag": 1, "n_unresolved": 0,
             }
             for method, runner in (("mlfsm", "run_fsm"), ("fsm", "run_fsm"), ("pygsm-de", "run_pygsm"), ("pygsm-se", "run_pygsm")):
+                out = root / f"out-{method}.json"
                 argv = [
                     "run_one.py", "--cases", str(cases), "--system", "baker/01_hcn",
                     "--method", method, "--seed", "0", "--out", str(out),
@@ -936,6 +936,7 @@ class RunOneTests(unittest.TestCase):
                         mock.patch.dict(sys.modules, {"check": mock.Mock(judge=lambda *a, **k: verdict)}):
                     self.assertEqual(run_one.main(), 0)
             verdict["connectivity"] = None
+            out = root / "out-fsm-plain.json"
             argv = [
                 "run_one.py", "--cases", str(cases), "--system", "baker/01_hcn",
                 "--method", "fsm", "--seed", "0", "--out", str(out),
@@ -953,24 +954,29 @@ class RunOneTests(unittest.TestCase):
             case["reactant"] = str(root / "missing.con")
             cases = root / "cases.json"
             write_cases(cases, [case])
-            argv = [
-                "run_one.py", "--cases", str(cases), "--system", "baker/01_hcn",
-                "--method", "fsm", "--seed", "1", "--out", str(root / "out.json"),
-                "--work", str(root / "work"), "--backend", "emt",
-            ]
-            with mock.patch.object(sys, "argv", argv):
+
+            def fsm_argv(out):
+                return [
+                    "run_one.py", "--cases", str(cases), "--system", "baker/01_hcn",
+                    "--method", "fsm", "--seed", "1", "--out", str(out),
+                    "--work", str(root / "work"), "--backend", "emt",
+                ]
+
+            with mock.patch.object(sys, "argv", fsm_argv(root / "out-missing.json")):
                 self.assertEqual(run_one.main(), 1)
             case["reactant"] = str(HCN_R)
             write_cases(cases, [case])
-            with mock.patch.object(sys, "argv", argv), \
+            fault = root / "out-read-fault.json"
+            with mock.patch.object(sys, "argv", fsm_argv(fault)), \
                     mock.patch.object(run_one, "read_con", side_effect=RuntimeError("cpp_fused_index_select")):
                 self.assertEqual(run_one.main(), 1)
-            record = json.loads((root / "out.json").read_text())
+            record = json.loads(fault.read_text())
             self.assertTrue(record["harness_fault"])
             write_cases(cases, [hcn_case()])
+            during = root / "out-string-fault.json"
             argv = [
                 "run_one.py", "--cases", str(cases), "--system", "baker/01_hcn",
-                "--method", "mlfsm", "--seed", "2", "--out", str(root / "out.json"),
+                "--method", "mlfsm", "--seed", "2", "--out", str(during),
                 "--work", str(root / "work2"), "--backend", "emt",
             ]
 
@@ -980,7 +986,7 @@ class RunOneTests(unittest.TestCase):
             with mock.patch.object(sys, "argv", argv), \
                     mock.patch.object(run_one, "run_fsm", boom):
                 self.assertEqual(run_one.main(), 1)
-            record = json.loads((root / "out.json").read_text())
+            record = json.loads(during.read_text())
             self.assertTrue(record["harness_fault"])
             self.assertIsNotNone(record["growth_calls"])
 
