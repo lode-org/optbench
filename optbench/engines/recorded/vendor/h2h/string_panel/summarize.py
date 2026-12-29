@@ -10,11 +10,12 @@ from pathlib import Path
 
 import numpy as np
 
-OUT = Path(os.environ["H2H_OUT"])
-TABLE = Path(os.environ["H2H_TABLE"])
-SUMMARY = Path(os.environ["H2H_SUMMARY"])
-MISS = Path(os.environ["H2H_MISS"])
-CASES = json.loads(Path("/src/panel/cases.json").read_text())
+OUT: Path | None = None
+TABLE: Path | None = None
+SUMMARY: Path | None = None
+MISS: Path | None = None
+CASES: list | None = None
+PANEL_CASES = "/src/panel/cases.json"
 METHODS = ("mlfsm", "fsm", "pygsm-de", "pygsm-se", "gpridge")
 STRINGS = ("mlfsm", "fsm", "pygsm-de", "pygsm-se")
 COLUMNS = [
@@ -38,11 +39,28 @@ def median_iqr(values):
     return med, iqr
 
 
+def _path(given: Path | None, name: str) -> Path:
+    if given is not None:
+        return given
+    raw = os.environ.get(name)
+    if not raw:
+        raise RuntimeError(f"{name} is unset")
+    return Path(raw)
+
+
+def _cases() -> list:
+    if CASES is not None:
+        return CASES
+    path = Path(os.environ.get("H2H_CASES") or PANEL_CASES)
+    return json.loads(path.read_text())
+
+
 def load_rows():
+    out = _path(OUT, "H2H_OUT")
     rows = []
-    if not OUT.exists():
+    if not out.exists():
         return rows
-    for path in sorted(OUT.rglob("s*.json")):
+    for path in sorted(out.rglob("s*.json")):
         try:
             row = json.loads(path.read_text())
         except json.JSONDecodeError:
@@ -66,8 +84,11 @@ def num(value):
 
 
 def main():
+    table = _path(TABLE, "H2H_TABLE")
+    summary = _path(SUMMARY, "H2H_SUMMARY")
+    miss = _path(MISS, "H2H_MISS")
+    cases = _cases()
     rows = load_rows()
-    table = TABLE
     with table.open("w", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=COLUMNS, extrasaction="ignore")
         writer.writeheader()
@@ -137,7 +158,12 @@ def main():
     lines.append("## Coverage")
     lines.append("")
     attempted = {(row.get("method"), row.get("system"), row.get("seed")) for row in rows}
-    expected = {(method, case["system"], seed) for method in METHODS for case in CASES for seed in range(6)}
+    expected = {
+        (method, case["system"], seed)
+        for method in METHODS
+        for case in cases
+        for seed in range(6)
+    }
     missing = sorted(expected - attempted)
     if missing:
         lines.append(f"{len(missing)} scheduled runs have no result record.")
@@ -193,7 +219,6 @@ def main():
         walls = " ".join(f"{row['wall_without_model_load_s']:.17g}" for row in good if isinstance(row.get("wall_without_model_load_s"), (int, float)))
         lines.append(f"{method} force_calls {calls}")
         lines.append(f"{method} wall_without_model_load_s {walls}")
-    miss = MISS
     if miss.exists():
         lines.append("")
         lines.append("## v4 gpridge misses, root cause")
@@ -205,7 +230,7 @@ def main():
             cell, seed, kind, cause = parts[0], parts[1], parts[2], parts[-1]
             lines.append(f"| {cell} | {seed} | {kind} | {cause} |")
     lines.append("")
-    SUMMARY.write_text("\n".join(lines) + "\n")
+    summary.write_text("\n".join(lines) + "\n")
     print(f"rows {len(rows)} csv {table}")
 
 

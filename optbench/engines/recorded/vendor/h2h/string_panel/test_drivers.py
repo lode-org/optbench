@@ -292,9 +292,12 @@ class SummarizeTests(unittest.TestCase):
                     mock.patch.object(summarize, "MISS", root / "nope.tsv"), \
                     mock.patch.object(summarize, "CASES", [hcn_case()]):
                 summarize.main()
+            cases = root / "cases.json"
+            write_cases(cases, [hcn_case()])
             saved = {key: os.environ.get(key) for key in (
-                "H2H_OUT", "H2H_TABLE", "H2H_SUMMARY", "H2H_MISS")}
+                "H2H_CASES", "H2H_OUT", "H2H_TABLE", "H2H_SUMMARY", "H2H_MISS")}
             os.environ.update({
+                "H2H_CASES": str(cases),
                 "H2H_OUT": str(out),
                 "H2H_TABLE": str(root / "table.csv"),
                 "H2H_SUMMARY": str(root / "entry.md"),
@@ -309,6 +312,19 @@ class SummarizeTests(unittest.TestCase):
                     else:
                         os.environ[key] = value
             self.assertTrue((root / "entry.md").is_file())
+
+    def test_missing_cases_stop_the_summary(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            with mock.patch.dict(os.environ, {"H2H_CASES": str(root / "none.json")}), \
+                    mock.patch.object(summarize, "OUT", root / "results"), \
+                    mock.patch.object(summarize, "TABLE", root / "results.csv"), \
+                    mock.patch.object(summarize, "SUMMARY", root / "SUMMARY.md"), \
+                    mock.patch.object(summarize, "MISS", root / "nope.tsv"), \
+                    mock.patch.object(summarize, "CASES", None):
+                with self.assertRaises(FileNotFoundError):
+                    summarize.main()
+            self.assertFalse((root / "SUMMARY.md").exists())
 
 
 class GpridgeTests(unittest.TestCase):
