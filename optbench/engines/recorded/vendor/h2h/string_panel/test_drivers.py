@@ -6,6 +6,9 @@ freezing-string, and pyGSM drivers on the EMT potential.
 """
 from __future__ import annotations
 
+import functools
+import importlib
+import importlib.util
 import json
 import os
 import runpy
@@ -32,6 +35,66 @@ import summarize  # noqa: E402
 HCN_R = Path("/src/panel/endpoints/baker/01_hcn/reactant.con")
 HCN_P = Path("/src/panel/endpoints/baker/01_hcn/product.con")
 HCN_S = Path("/src/panel/saddles/baker__01_hcn.con")
+GPRIDGE_SRC = Path("/src/gpridge-src")
+CALC_DIR = Path(os.environ.get("GPR_CALC_DIR", str(GPRIDGE_SRC / "scripts")))
+
+
+ATOM_IMPORTS = ("ase.calculators.emt", "readcon")
+DRIVER_IMPORTS = ATOM_IMPORTS + (
+    "mlfsm",
+    "mlfsm.cos",
+    "mlfsm.geom",
+    "mlfsm.opt",
+    "geometric",
+    "pyGSM",
+    "pyGSM.coordinate_systems.primitive_internals",
+    "pyGSM.coordinate_systems.slots",
+    "pyGSM.coordinate_systems.topology",
+    "pyGSM.utilities.elements",
+)
+PYGSM_IMPORTS = ATOM_IMPORTS + (
+    "pyGSM.coordinate_systems.delocalized_coordinates",
+    "pyGSM.coordinate_systems.primitive_internals",
+    "pyGSM.coordinate_systems.topology",
+    "pyGSM.growing_string_methods",
+    "pyGSM.level_of_theories.ase",
+    "pyGSM.molecule",
+    "pyGSM.optimizers.eigenvector_follow",
+    "pyGSM.potential_energy_surfaces",
+    "pyGSM.utilities.elements",
+)
+
+
+def import_or_skip(name):
+    try:
+        importlib.import_module(name)
+    except ImportError as error:
+        absent = error.name or name
+        cause = error.__cause__ or error.__context__
+        while isinstance(cause, ImportError):
+            if cause.name:
+                absent = cause.name
+            cause = cause.__cause__ or cause.__context__
+        raise unittest.SkipTest(f"missing dependencies: {absent} (importing {name})") from error
+
+
+def needs(files=(), env=(), modules=(), imports=()):
+    missing = [str(path) for path in files if not Path(path).is_file()]
+    missing += [name for name in env if not os.environ.get(name)]
+    missing += [name for name in modules if importlib.util.find_spec(name) is None]
+    if missing or not imports:
+        return unittest.skipIf(bool(missing), "missing dependencies: " + ", ".join(missing))
+
+    def guard(test):
+        @functools.wraps(test)
+        def guarded(*args, **kwargs):
+            for name in imports:
+                import_or_skip(name)
+            return test(*args, **kwargs)
+
+        return guarded
+
+    return guard
 
 
 def hcn_case(system="baker/01_hcn", label="01_hcn", which="baker"):
@@ -55,7 +118,46 @@ def write_cases(path: Path, rows):
     path.write_text(json.dumps(rows))
 
 
+class GuardTests(unittest.TestCase):
+    def test_a_failed_import_skips_the_guarded_test(self):
+        ran = []
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "h2h_guard_present.py").write_text("import h2h_guard_absent\n")
+            (root / "h2h_guard_broken.py").write_text("raise ValueError('broken')\n")
+            (root / "h2h_guard_fallback.py").write_text(
+                "try:\n    import h2h_guard_inner\n"
+                "except ImportError:\n    import h2h_guard_outer\n")
+            (root / "h2h_guard_chained.py").write_text(
+                "try:\n    import h2h_guard_inner\n"
+                "except ImportError as error:\n"
+                "    raise ImportError('outer', name='h2h_guard_outer') from error\n")
+            with mock.patch.object(sys, "path", [tmp, *sys.path]), \
+                    mock.patch.dict(sys.modules):
+                self.assertIsNotNone(importlib.util.find_spec("h2h_guard_present"))
+                test = needs(imports=("h2h_guard_present",))(lambda: ran.append(1))
+                with self.assertRaises(unittest.SkipTest) as caught:
+                    test()
+                self.assertIn("h2h_guard_absent", str(caught.exception))
+                self.assertEqual(ran, [])
+                for name in ("h2h_guard_fallback", "h2h_guard_chained"):
+                    chained = needs(imports=(name,))(lambda: ran.append(1))
+                    with self.assertRaises(unittest.SkipTest) as caught:
+                        chained()
+                    self.assertEqual(
+                        str(caught.exception),
+                        f"missing dependencies: h2h_guard_inner (importing {name})")
+                    self.assertEqual(ran, [])
+                broken = needs(imports=("h2h_guard_broken",))(lambda: ran.append(1))
+                with self.assertRaises(ValueError):
+                    broken()
+                self.assertEqual(ran, [])
+                needs(imports=("json",))(lambda: ran.append(1))()
+                self.assertEqual(ran, [1])
+
+
 class CheckTests(unittest.TestCase):
+    @needs(files=(HCN_R, HCN_P, CALC_DIR / "validate_saddle.py"))
     def test_judge_on_emt(self):
         from ase.calculators.emt import EMT
 
@@ -102,6 +204,20 @@ class CheckTests(unittest.TestCase):
 
 
 class CampaignTests(unittest.TestCase):
+    def setUp(self):
+        defaults = {"H2H_PYTHON": sys.executable, "H2H_LIBPATH": "/src/libs"}
+        self._saved_env = {key: os.environ.get(key) for key in defaults}
+        for key, value in defaults.items():
+            if not os.environ.get(key):
+                os.environ[key] = value
+
+    def tearDown(self):
+        for key, value in self._saved_env.items():
+            if value is None:
+                os.environ.pop(key, None)
+            else:
+                os.environ[key] = value
+
     def test_done_and_one_and_main(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -328,6 +444,35 @@ class SummarizeTests(unittest.TestCase):
 
 
 class GpridgeTests(unittest.TestCase):
+    def setUp(self):
+        self.addCleanup(os.chdir, os.getcwd())
+
+    def test_dimer_params_read_the_repo_toml(self):
+        import tomllib
+
+        seen = []
+        message = mock.Mock()
+        message.write.side_effect = lambda handle: handle.write(b"params")
+
+        def populate(parameters, schema):
+            seen.append(parameters)
+            return message
+
+        modules = {
+            "capnp": mock.Mock(),
+            "prepare_petmad_assets": mock.Mock(populate_message_from_toml=populate),
+        }
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.object(sys, "path", list(sys.path)), \
+                mock.patch.dict(sys.modules, modules):
+            params = run_gpridge.write_dimer_params(Path(tmp) / "params.bin", 30.0)
+            self.assertEqual(params.read_bytes(), b"params")
+        source = HERE.parents[1] / "umaRuns/params/paper_c555918f7.toml"
+        expected = tomllib.loads(source.read_text())
+        expected["cellDimensions"] = [30.0, 0.0, 0.0, 0.0, 30.0, 0.0, 0.0, 0.0, 30.0]
+        expected["problem"]["finalConvergenceForce"] = 0.0514221
+        self.assertEqual(seen, [expected])
+
     def test_parsers_and_commands(self):
         os.environ.setdefault("GPR_ENV_TYPES", "/tmp/h2h-types")
         Path("/tmp/h2h-types").mkdir(exist_ok=True)
@@ -368,6 +513,21 @@ class GpridgeTests(unittest.TestCase):
         with mock.patch.dict(os.environ, {"GPR_ENV_TYPES": str(types)}):
             typed = run_gpridge.band_command(args, hcn_case())
         self.assertIn("--gp-environment-types", typed)
+        params = args.work / "params.bin"
+        dimer_cmd = run_gpridge.dimer_command(args, hcn_case(), args.work / "obs", params)
+        self.assertIn("--oracle-stencil", dimer_cmd)
+
+    @needs(
+        files=(
+            HCN_R,
+            GPRIDGE_SRC / "scripts" / "prepare_petmad_assets.py",
+            GPRIDGE_SRC / "schema" / "gprd_params.capnp",
+        ),
+        env=("H2H_LIBPATH",),
+        modules=("capnp",),
+    )
+    def test_reactant_cell_and_dimer_params(self):
+        args = argparse_ns()
         cell = run_gpridge.reactant_cell(HCN_R, 25.0)
         self.assertEqual(cell, 25.0)
         positive = args.work / "cell.con"
@@ -375,14 +535,11 @@ class GpridgeTests(unittest.TestCase):
         self.assertEqual(run_gpridge.reactant_cell(positive, 25.0), 30.0)
         params = run_gpridge.write_dimer_params(args.work / "params.bin", 30.0)
         self.assertTrue(params.is_file() and params.stat().st_size > 0)
-        dimer_cmd = run_gpridge.dimer_command(args, hcn_case(), args.work / "obs", params)
-        self.assertIn("--oracle-stencil", dimer_cmd)
         run_gpridge.prepare_process()
 
-    def test_launch_and_main(self):
+    def test_launch_and_band_readers(self):
         with tempfile.TemporaryDirectory() as tmp:
             work = Path(tmp)
-            args = argparse_ns(work)
             proc = mock.Mock()
             proc.pid = 4321
             proc.communicate.return_value = ("Oracle calls (to convergence): 4\n", None)
@@ -490,6 +647,29 @@ class GpridgeTests(unittest.TestCase):
                 _, output, code = run_gpridge.launch(["echo"], work)
             self.assertEqual(code, 124)
 
+            self._check_band_readers(work)
+
+    @needs(imports=("readcon",))
+    def test_climbing_positions_refuses_an_empty_band(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            blank = Path(tmp) / "blank.con"
+            blank.write_text("")
+            self.assertRaises(RuntimeError, run_gpridge.climbing_positions, blank, None)
+
+    @needs(
+        files=(
+            HCN_R,
+            HCN_P,
+            HCN_S,
+            GPRIDGE_SRC / "scripts" / "prepare_petmad_assets.py",
+            GPRIDGE_SRC / "schema" / "gprd_params.capnp",
+        ),
+        env=("H2H_LIBPATH",),
+        modules=("capnp",),
+    )
+    def test_main(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
             self._run_main(work, "baker", include_connectivity=True)
             self._run_main(work, "birkholz", include_connectivity=False)
             self._run_main(work, "baker", fail="calls")
@@ -506,24 +686,37 @@ class GpridgeTests(unittest.TestCase):
                 if saved is not None:
                     os.environ["LD_LIBRARY_PATH"] = saved
 
-    def test_cut_dimer_total_is_a_failed_dimer(self):
+    def test_cut_dimer_output(self):
         cut = run_gpridge._CUT_TIMEOUT_MARK
-        torn = "oracle_calls=5\noracle_calls=99\n" + cut
-        self.assertEqual(run_gpridge.dimer_progress(torn), 5)
+        self.assertEqual(run_gpridge.dimer_progress(TORN_DIMER), 5)
         self.assertIsNone(run_gpridge.dimer_progress("oracle_calls=99\n" + cut))
         self.assertEqual(
             run_gpridge.dimer_progress("Final convergence obtained (12 image evaluations)\n"),
             12,
         )
-        closed = (
-            "Outer relaxation iteration: 2 (oracle_calls=5) pt_obj=0.1\n"
+        self.assertIsNone(run_gpridge.parse_stage(CLOSED_DIMER)["calls"])
+        self.assertIsNone(run_gpridge.final_midpoint(
             "Final midpoint coordinates (3 atoms):\n"
-            "0.1 0.2 0.3\n0.4 0.5 0.6\n0.7 0.8 0.9\n"
+            "0.1 0.2 0.3\n"
+            "mpirun: Forwarding signal 15 to job\n"
+        ))
+        closed_then_noisy_open = (
+            "Final midpoint coordinates (1 atoms):\n"
+            "0.1 0.2 0.3\n"
             "End of final midpoint coordinates\n"
-            "Oracle calls (dimer total): 12\n"
-            + cut
+            "Final midpoint coordinates (1 atoms):\n"
+            "mpirun: Forwarding signal 15 to job\n"
         )
-        self.assertIsNone(run_gpridge.parse_stage(closed)["calls"])
+        self.assertEqual(run_gpridge.final_midpoint(closed_then_noisy_open).shape, (1, 3))
+        crashed, code = crashed_dimer()
+        self.assertEqual(code, -11)
+        self.assertIn("Oracle calls (dimer total): 12", crashed)
+        self.assertIsNone(run_gpridge.parse_stage(crashed)["calls"])
+        self.assertEqual(run_gpridge.dimer_progress(crashed), 5)
+
+    @needs(files=(HCN_R, HCN_P, HCN_S), env=("H2H_LIBPATH",))
+    def test_cut_dimer_total_is_a_failed_dimer(self):
+        cut = run_gpridge._CUT_TIMEOUT_MARK
         bare = "Oracle calls (dimer total): 12\n" + cut
         finished_zero = "\n".join([
             "Oracle calls (dimer total): 0",
@@ -616,7 +809,7 @@ class GpridgeTests(unittest.TestCase):
                     code = run_gpridge.main()
                 return code, calls["judge"], json.loads(out.read_text())
 
-        code, judged, record = run(closed)
+        code, judged, record = run(CLOSED_DIMER)
         self.assertEqual(code, 1)
         self.assertEqual(judged, 0)
         self.assertFalse(record["converged"])
@@ -634,7 +827,7 @@ class GpridgeTests(unittest.TestCase):
         self.assertEqual(record["force_calls"], 4)
         self.assertNotIn("lower bound", record["error"])
 
-        code, judged, record = run(torn)
+        code, judged, record = run(TORN_DIMER)
         self.assertEqual(code, 1)
         self.assertEqual(judged, 0)
         self.assertEqual(record["refinement_calls"], 5)
@@ -688,36 +881,7 @@ class GpridgeTests(unittest.TestCase):
         self.assertIn("final midpoint", record["error"])
         self.assertIsNone(record["saddle_energy"])
 
-        self.assertIsNone(run_gpridge.final_midpoint(
-            "Final midpoint coordinates (3 atoms):\n"
-            "0.1 0.2 0.3\n"
-            "mpirun: Forwarding signal 15 to job\n"
-        ))
-        closed_then_noisy_open = (
-            "Final midpoint coordinates (1 atoms):\n"
-            "0.1 0.2 0.3\n"
-            "End of final midpoint coordinates\n"
-            "Final midpoint coordinates (1 atoms):\n"
-            "mpirun: Forwarding signal 15 to job\n"
-        )
-        self.assertEqual(run_gpridge.final_midpoint(closed_then_noisy_open).shape, (1, 3))
-
-        with tempfile.TemporaryDirectory() as tmp:
-            proc = mock.Mock()
-            proc.pid = 4321
-            proc.communicate.return_value = (
-                "Outer relaxation iteration: 2 (oracle_calls=5) pt_obj=0.1\n"
-                "Oracle calls (dimer total): 12",
-                None,
-            )
-            proc.returncode = -11
-            with mock.patch.object(run_gpridge.subprocess, "Popen", return_value=proc):
-                _, crashed, code = run_gpridge.launch(["echo"], Path(tmp))
-            self.assertEqual(code, -11)
-            self.assertIn("Oracle calls (dimer total): 12", crashed)
-            self.assertIsNone(run_gpridge.parse_stage(crashed)["calls"])
-            self.assertEqual(run_gpridge.dimer_progress(crashed), 5)
-
+        crashed, _ = crashed_dimer()
         code, judged, record = run(crashed)
         self.assertEqual(code, 1)
         self.assertEqual(judged, 0)
@@ -819,17 +983,20 @@ class GpridgeTests(unittest.TestCase):
         self.assertTrue(out.is_file())
 
     def _write_band(self, folder):
+        self._check_band_readers(folder)
+        HCN_R.read_text()
+        (folder / "band.con").write_text(HCN_R.read_text())
+        found = run_gpridge.climbing_positions(folder / "band.con", 0)
+        self.assertEqual(found.shape[1], 3)
+
+    def _check_band_readers(self, folder):
         import h5py
         positions = [np.zeros((3, 3)), np.ones((3, 3)), np.full((3, 3), 2.0)]
         with h5py.File(folder / "band.h5", "w") as handle:
             for index, block in enumerate(positions):
                 handle.create_dataset(f"/converged/{index}/positions", data=block)
-        HCN_R.read_text()
-        (folder / "band.con").write_text(HCN_R.read_text())
         tangent = run_gpridge.band_tangent(folder / "band.h5", 1)
         self.assertEqual(tangent.shape, (3, 3))
-        found = run_gpridge.climbing_positions(folder / "band.con", 0)
-        self.assertEqual(found.shape[1], 3)
         self.assertRaises(RuntimeError, run_gpridge.band_tangent, folder / "band.h5", 0)
         empty = folder / "empty.h5"
         with h5py.File(empty, "w") as handle:
@@ -837,23 +1004,30 @@ class GpridgeTests(unittest.TestCase):
             handle.create_dataset("/converged/1/positions", data=np.zeros((3, 3)))
             handle.create_dataset("/converged/2/positions", data=np.zeros((3, 3)))
         self.assertRaises(RuntimeError, run_gpridge.band_tangent, empty, 1)
-        blank = folder / "blank.con"
-        blank.write_text("")
-        self.assertRaises(RuntimeError, run_gpridge.climbing_positions, blank, None)
 
 
 class RunOneTests(unittest.TestCase):
-    def test_helpers_and_main_paths(self):
+    def setUp(self):
+        self.addCleanup(os.chdir, os.getcwd())
+
+    def test_helpers(self):
         value = run_one.plain({"a": np.int64(2), "b": [np.float64(1.5)]})
         self.assertEqual(value["a"], 2)
         self.assertIsInstance(value["b"][0], float)
+        a = np.eye(3)
+        b = np.array([[0.0, 1.0, 0.0], [1.0, 0.0, 0.0], [0.0, 0.0, -1.0]])
+        self.assertGreater(run_one.kabsch_rmsd(a, b), 0.0)
+
+    @needs(
+        files=(HCN_R, HCN_P),
+        modules=("pyGSM", "mlfsm", "geometric"),
+        imports=DRIVER_IMPORTS,
+    )
+    def test_main_paths(self):
         code, version = run_one.code_version("mlfsm")
         self.assertEqual(code, "mlfsm")
         code, version = run_one.code_version("pygsm-de")
         self.assertEqual(code, "pyGSM")
-        a = np.eye(3)
-        b = np.array([[0.0, 1.0, 0.0], [1.0, 0.0, 0.0], [0.0, 0.0, -1.0]])
-        self.assertGreater(run_one.kabsch_rmsd(a, b), 0.0)
         case = hcn_case()
         reactant = run_one.prepare(run_one.read_con(str(HCN_R)), case)
         from ase.calculators.emt import EMT
@@ -1049,6 +1223,7 @@ class RunOneTests(unittest.TestCase):
         self.assertEqual(details["interpolation"], "lst")
         self.assertEqual(len(saddle), 3)
 
+    @needs(files=(HCN_R, HCN_P), modules=("pyGSM",), imports=PYGSM_IMPORTS)
     def test_pygsm_string_without_a_saddle_node(self):
         os.chdir(HERE)
         from ase.calculators.emt import EMT
@@ -1113,6 +1288,32 @@ class RunOneTests(unittest.TestCase):
                         self.assertIn("TS node", str(exc))
             finally:
                 os.chdir(HERE)
+
+
+TORN_DIMER = "oracle_calls=5\noracle_calls=99\n" + run_gpridge._CUT_TIMEOUT_MARK
+CLOSED_DIMER = (
+    "Outer relaxation iteration: 2 (oracle_calls=5) pt_obj=0.1\n"
+    "Final midpoint coordinates (3 atoms):\n"
+    "0.1 0.2 0.3\n0.4 0.5 0.6\n0.7 0.8 0.9\n"
+    "End of final midpoint coordinates\n"
+    "Oracle calls (dimer total): 12\n"
+    + run_gpridge._CUT_TIMEOUT_MARK
+)
+
+
+def crashed_dimer():
+    with tempfile.TemporaryDirectory() as tmp:
+        proc = mock.Mock()
+        proc.pid = 4321
+        proc.communicate.return_value = (
+            "Outer relaxation iteration: 2 (oracle_calls=5) pt_obj=0.1\n"
+            "Oracle calls (dimer total): 12",
+            None,
+        )
+        proc.returncode = -11
+        with mock.patch.object(run_gpridge.subprocess, "Popen", return_value=proc):
+            _, crashed, code = run_gpridge.launch(["echo"], Path(tmp))
+    return crashed, code
 
 
 def argparse_ns(work=None):
