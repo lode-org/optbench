@@ -1,5 +1,64 @@
 # Changelog
 
+## [0.2.0](https://github.com/lode-org/optbench/tree/v0.2.0) - 2026-12-29
+
+### Molecular searches and archives
+
+- Run the Baker-Chan and Birkholz-Schlegel reactions with GPRidge, CatLearn,
+  OPTIM, eOn, Sella, ASE dimer, pysisyphus and geomeTRIC. The same command
+  launches the string panel, recorded bands, Hermes 500, Transition1x and
+  individual intrinsic reaction coordinate branches. Use the cell timeout as
+  the budget. Refine a reference saddle with the rgsaddle rational function step.
+- Add the 500-molecule saddle set, both reaction suites, LJ55 and the Cambridge
+  Morse clusters to the board. The rows in `oracle/published.jsonl` cite the
+  source studies and keep their units, caps and finished-start means. Leave
+  that mean empty for a row with no successes. Count the two singlet Sella
+  starts above 0.01 eV/Angstrom as failures even where the source marks success.
+- Count a repeated cluster seed with the same cost once. Separate both ASE
+  basin-hopping revisions on LJ55 and the GMIN rows for M55 and M80 at rho 6.
+  Keep the archived host values for the five anneal tables. Fetch endpoint
+  archives from HaoZeke/optbench-results and preserve local copies.
+- Cite the ASE BFGS and L-BFGS reruns with `maxstep` 0.1 and the eOn L-BFGS
+  result with memory 100 for LJ38. The default P-RFO row on the platinum
+  island completed 49 of 49 starts with a PAR-2 mean of 60.79591837.
+
+### Scores and settings
+
+- Rank tuned runs with their tuning label. Respect exclusions for a named
+  potential or an explicit reason, and retain the opt-out on untuned files.
+  Restore the ASE, Sella and vc-SQNM settings and map retired classes to
+  their recorded templates. Include the rgsaddle L-BFGS band tracks with
+  memory 100. Record the uniform springs, linear path and Lanczos refinement
+  for OCI-NEB.
+- Identify curves by tuning, build and differing settings. Use the run or
+  series number to separate remaining ties. Combine tuned asv builds of a
+  version only when the settings and every start agree. This combines 32
+  pairs for rgmin 0.4.1 at `maxstep` 0.2. Keep campaign files separate.
+- Score pysisyphus dimers at the center. Report calls spent on rejected
+  starts. Count missing costs in `n_unscored`, omit those starts from scored
+  costs and leave unknown totals absent. Charge twice the cap for a failure
+  with a recorded cost.
+
+### Replays and checks
+
+- Record the build revision, NumPy version and every checked input hash,
+  including the type map when the model uses atomic numbers alone. Read
+  dimer settings at the campaign root. Accept relative roots, preserve
+  `PYTHONPATH` and load SciPy before setting the OpenBLAS thread count.
+  Baker's traced calculator runs without a parameter file.
+- Keep the source, tracer and forces for both downhill branches. Place the
+  minimum with `apply_constraint=False`. Resolve the recorded GPU command
+  from its case record and input files before using the directory name.
+  A replay follows linked stages and files into its own working directory
+  and preserves the originals, including moved cells, nested links and
+  paths through a parent or a similarly named sibling.
+- Reuse the same seeded bootstrap draws for medians and quartiles. Build
+  the board once per check and report a missing asv commit as an error.
+  Keep site figures stable across renders. Check the recorded engine for
+  host names and run the string driver and write-once tests on a clean tree.
+- Retry interrupted eOn downloads with curl versions before 7.71 and check
+  every file against the manifest before installing it.
+
 ## [0.1.0](https://github.com/lode-org/optbench/tree/v0.1.0) - 2026-12-23
 
 The first numbered version. It joins `main` and `develop`, which had grown
