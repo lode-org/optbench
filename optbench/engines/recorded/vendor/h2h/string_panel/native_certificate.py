@@ -263,6 +263,9 @@ def trace_branch(surface, saddle, masses, mode, library, *, direction=0,
                 "dx": config.dx, "force_tol": config.force_tol}
     calls = 0
     callback_errors = []
+    # A GS2 corrector can visit trial points after the one it accepts.
+    # Keep one step of answers keyed by the measured coordinate bits.
+    measured = {}
 
     def evaluate(position):
         nonlocal calls
@@ -271,6 +274,7 @@ def trace_branch(surface, saddle, masses, mode, library, *, direction=0,
         gradient = np.asarray(gradient, dtype=float).reshape(-1)
         if gradient.size != x.size or not np.isfinite(energy) or not np.isfinite(gradient).all():
             raise ValueError("non-finite or malformed true-surface result")
+        measured[position.tobytes()] = (calls, float(energy), gradient.copy())
         return float(energy), gradient
 
     def callback(_user, request_pointer):
@@ -310,6 +314,12 @@ def trace_branch(surface, saddle, masses, mode, library, *, direction=0,
             if (not np.isfinite(position).all() or not np.isfinite([energy, force, arc]).all()
                     or force < 0 or arc < 0):
                 raise ValueError("invalid IRC positions, energy, force or arc")
+            key = position.tobytes()
+            row = measured.get(key)
+            if row is None or row[1].hex() != float(energy).hex():
+                raise ValueError("IRC sample has no matching surface measurement")
+            measured.clear()
+            measured[key] = row
             path.append({"step": len(path) + 1, "positions_A": position.reshape(-1, 3).tolist(),
                          "energy_eV": energy, "max_force_eV_per_A": force,
                          "arc_sqrt_amu_A": arc, "native_status": int(report.status),
@@ -339,7 +349,10 @@ def trace_branch(surface, saddle, masses, mode, library, *, direction=0,
                 or (len(path) != max_steps and path[-1]["native_status"] != 1)):
             raise RuntimeError("incomplete rgsaddle IRC trace")
         last = path[-1]
+        (ordinal, _, gradient), = measured.values()
         return {"irc_config": controls, "positions_A": last["positions_A"],
+                "terminal_oracle_call": ordinal,
+                "forces_eV_per_A": (-gradient).reshape(-1, 3).tolist(),
                 "energy_eV": last["energy_eV"], "max_force_eV_per_A": last["max_force_eV_per_A"],
                 "native_converged": last["native_status"] == 1,
                 "outer_steps": len(path), "oracle_calls": calls, "path": path}
