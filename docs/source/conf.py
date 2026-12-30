@@ -18,8 +18,8 @@ html_title = "OptBench"
 # cog_out(cog, 'version = "{version}"')
 # cog_out(cog, 'release = "{version}"')
 # ]]]
-version = "0.2.1"
-release = "0.2.1"
+version = "0.2.2"
+release = "0.2.2"
 # [[[end]]]
 
 extensions = ["sphinx_sitemap", "optbench_seo"]
