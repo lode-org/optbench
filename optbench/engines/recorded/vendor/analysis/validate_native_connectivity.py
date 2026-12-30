@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Certify both true-surface IRC branches of a retained native saddle.
 
-Each branch goes through optbench run. The driver calls rgsaddle_irc_step.
+OptBench starts one driver per branch. Each driver calls rgsaddle_irc_trace.
 """
 from __future__ import annotations
 
