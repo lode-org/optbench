@@ -186,7 +186,7 @@ def launch_origin(measured, positions, masses, library, dx, saved, remeasure):
     origin = positions + shift
     key = saddle_force_key(saved)
     evidence = {
-        "method": "bounded_vibrational_newton",
+        "method": "radius_limited_vibrational_newton",
         "input_positions_A": positions.tolist(), "positions_A": origin.tolist(),
         "shift_A": shift.tolist(), "masses_amu": masses.tolist(),
         "force_key": key, "forces_eV_per_A": measured.forces.tolist(),
