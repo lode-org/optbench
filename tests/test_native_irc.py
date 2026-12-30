@@ -33,9 +33,67 @@ def test_the_template_states_the_branch_protocol():
     driver = ROOT / "optbench/engines/recorded/vendor/analysis/run_native_irc.py"
     text = driver.read_text(encoding="utf-8")
     assert "trace_branch" in text
-    assert "rgsaddle_irc_step" in text
+    import ast
+    tracer = driver.parents[1] / "h2h/string_panel/native_certificate.py"
+    tree = ast.parse(tracer.read_text(encoding="utf-8"))
+    function = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "trace_branch")
+    calls = [node.func.attr for node in ast.walk(function)
+             if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)]
+    assert calls.count("rgsaddle_irc_trace") == 1
     assert '"oracle_calls"' in text
     assert '"max_force_eV_per_A"' in text
+
+
+def test_trace_keeps_the_accepted_measurement_when_the_final_trial_is_rejected(monkeypatch):
+    import ctypes as ct
+    import importlib.util
+
+    import numpy as np
+    import pytest
+
+    path = ROOT / "optbench/engines/recorded/vendor/h2h/string_panel/native_certificate.py"
+    spec = importlib.util.spec_from_file_location("recorded_certificate", path)
+    certificate = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(certificate)
+    version = certificate.Version(2, 85)
+    points = np.array([[1.0, 0., 0., 2.0, 0., 0.], [2.0, 0., 0., 3.0, 0., 0.]])
+    extra = 0.0
+
+    class Walker:
+        @staticmethod
+        def rgsaddle_irc_create(*args):
+            return 1
+
+        @staticmethod
+        def rgsaddle_irc_free(session):
+            assert session == 1
+
+        @staticmethod
+        def rgsaddle_irc_trace(session, surface, user, steps, visit, observer):
+            energies = np.empty(2)
+            gradients = np.empty_like(points)
+            pointer = ct.POINTER(ct.c_double)
+            request = certificate.SurfaceRequest(
+                version, 0, 2, 2, *(a.ctypes.data_as(pointer) for a in (points, energies, gradients)))
+            assert surface(user, ct.byref(request)) == 0
+            report = certificate.Report(version=version, status=1, evaluations=2, max_force=2.)
+            return visit(observer, 2, points[0].ctypes.data_as(pointer), energies[0] + extra, ct.byref(report))
+
+    monkeypatch.setattr(certificate, "_library", lambda _: (Walker(), 2, 85))
+
+    def trace():
+        return certificate.trace_branch(
+            lambda x: (0.5 * float(np.sum(x * x)), x),
+            np.zeros((2, 3)), np.ones(2), np.ones(6), Path("librgsaddle.so"))
+
+    branch = trace()
+    assert branch["terminal_oracle_call"] == 1
+    assert branch["oracle_calls"] == 2
+    assert branch["energy_eV"] == 2.5
+    assert np.array(branch["forces_eV_per_A"]).tobytes() == (-points[0]).tobytes()
+    extra = 1.
+    with pytest.raises(RuntimeError, match="no matching surface measurement"):
+        trace()
 
 
 def test_a_branch_states_its_calls_and_its_force(tmp_path: Path, monkeypatch):

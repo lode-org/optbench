@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run one intrinsic reaction coordinate branch of a retained saddle.
 
-OptBench starts this driver. The branch calls rgsaddle_irc_step through
+OptBench starts this driver. The branch calls rgsaddle_irc_trace through
 trace_branch. A request with surface uma uses the case potential. A request
 with surface well uses the analytic double well and names that surface.
 """
@@ -59,7 +59,7 @@ def open_surface(request):
 
 
 def run_branch(request, direction, dx, force_tolerance, max_steps):
-    """One branch. The library session and rgsaddle_irc_step stay inside it."""
+    """One branch. The native session visits each accepted step."""
     named = request.get("source_root")
     if named:
         # The tracer reads baker_irc_rg from the source this request names.

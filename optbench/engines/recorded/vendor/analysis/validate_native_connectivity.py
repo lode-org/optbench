@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Certify both true-surface IRC branches of a retained native saddle.
 
-Each branch goes through optbench run. The driver calls rgsaddle_irc_step.
+OptBench starts one driver per branch. Each driver calls rgsaddle_irc_trace.
 """
 from __future__ import annotations
 
@@ -56,7 +56,7 @@ from native_acceptance import native_connectivity_accepted as connectivity_accep
 def launch_irc(panel, reaction, request, output):
     """Send one branch through optbench run.
 
-    The driver OptBench starts is what calls rgsaddle_irc_step.
+    The OptBench driver visits each point through rgsaddle_irc_trace.
     """
     named = os.environ.get("GPR_REPRO_ROOT", "")
     root = Path(named).resolve() if named else REPRO
@@ -91,6 +91,34 @@ def launch_irc(panel, reaction, request, output):
     return json.loads(output.read_text(encoding="utf-8"))
 
 
+def terminal_values(branch, count):
+    """Return one measured geometry, its energy and its forces in atom order."""
+    positions = np.asarray(branch["positions_A"], dtype=float)
+    forces = np.asarray(branch["forces_eV_per_A"], dtype=float)
+    energy = float(branch["energy_eV"])
+    if (positions.shape != (count, 3) or forces.shape != positions.shape
+            or not np.isfinite(positions).all() or not np.isfinite(energy)
+            or not np.isfinite(forces).all()):
+        raise ValueError("the branch minimum has no usable geometry, energy or forces")
+    return positions, energy, forces
+
+
+def terminal_observation(core, branch, count):
+    """Use the final surface answer only at the last accepted point of this branch."""
+    xyz, energy, forces = terminal_values(branch, count)
+    last = branch["path"][-1]
+    ordinal = branch["terminal_oracle_call"]
+    if (type(ordinal) is not int or not 0 < ordinal <= last["oracle_calls"]
+            or energy.hex() != float(last["energy_eV"]).hex()
+            or xyz.tobytes() != np.asarray(last["positions_A"], dtype=float).tobytes()):
+        raise ValueError("wrong terminal IRC measurement")
+    row = core.Observation()
+    row.R = xyz.reshape(1, -1)
+    row.E = np.array([[energy]])
+    row.G = -forces.reshape(1, -1)
+    return row
+
+
 def reuse_measured_endpoint(calculator, atoms, branch):
     """The branch already evaluated this minimum. Do not evaluate it again.
 
@@ -98,13 +126,8 @@ def reuse_measured_endpoint(calculator, atoms, branch):
     geometry. The certificate reads the energy and the forces first. Those
     two reads used to be one new call per branch.
     """
-    forces = np.asarray(branch["forces_eV_per_A"], dtype=float)
-    energy = float(branch["energy_eV"])
-    if (forces.shape != (len(atoms), 3) or not np.isfinite(energy)
-            or not np.isfinite(forces).all()):
-        raise ValueError("the branch minimum has no usable energy or forces")
-    positions = np.asarray(branch["positions_A"], dtype=float).reshape(len(atoms), 3)
-    if not np.array_equal(atoms.positions, positions):
+    positions, energy, forces = terminal_values(branch, len(atoms))
+    if atoms.positions.tobytes() != positions.tobytes():
         atoms.set_positions(positions, apply_constraint=False)
     calculator.results = {"energy": energy, "forces": np.array(forces, copy=True)}
     calculator.atoms = atoms.copy()
@@ -247,7 +270,8 @@ def run_connectivity(cell, data, build, output, *, dx=0.1, max_steps=500):
     atoms = read(saddle_path)
     if has_frozen_atoms(atoms):
         raise ValueError("this molecular IRC certificate requires all atoms free")
-    report = {"schema_version": 5, "endpoint_method": "shared_cartesian_recheck",
+    report = {"schema_version": 6, "endpoint_method": "shared_cartesian_recheck",
+              "terminal_measurement": "accepted_surface_row",
               "status": "running", "passed": False,
               "case": spec, "source_result": str(cell / "result.json"),
               "source_result_sha256": digest(cell / "result.json"),
@@ -372,8 +396,8 @@ def run_connectivity(cell, data, build, output, *, dx=0.1, max_steps=500):
         comparison = _core.assess_traced_irc(
             gradient_at, atoms.numbers.tolist(), atoms.get_masses(), saddle,
             reactant.positions, product.positions,
-            np.asarray(branches["forward"]["positions_A"]),
-            np.asarray(branches["reverse"]["positions_A"]),
+            terminal_observation(_core, branches["forward"], len(atoms)),
+            terminal_observation(_core, branches["reverse"], len(atoms)),
             force_tolerance, report["hessian_displacement_A"], check_minimum=check_minimum,
         )
         extra = sum(branch["validation_oracle_calls"] for branch in branches.values())

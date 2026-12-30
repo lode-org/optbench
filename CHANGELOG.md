@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.2.1](https://github.com/lode-org/optbench/tree/v0.2.1) - 2026-12-30
+
+### Intrinsic reaction coordinates
+
+- The recorded IRC driver keeps the energy and forces at the accepted end of each branch,
+  even when the last trial was rejected.
+  GPRidge can use that row to start endpoint relaxation.
+  Both branch counts include all calls to the potential.
+
 ## [0.2.0](https://github.com/lode-org/optbench/tree/v0.2.0) - 2026-12-29
 
 ### Molecular searches and archives
