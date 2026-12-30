@@ -2,6 +2,7 @@
 import os
 import json
 import platform
+import re
 from pathlib import Path
 import sys
 import tempfile
@@ -116,7 +117,11 @@ def native_command(args, command):
         # whole panel, including the Python validation processes.
         placement = ["--exact", "--mem=0"] if isolated else ["--overlap"]
         if isolated and hasattr(args, "index") and program in ("gprn", "gprd"):
-            placement.append(f"--job-name={program}-{args.index}")
+            # sacct rounds to whole seconds. Repeats can share both clocks.
+            board = Path(getattr(args, "output", "")).name
+            repeat = re.search(r"-r[1-9][0-9]*$", board)
+            suffix = repeat.group() if repeat else ""
+            placement.append(f"--job-name={program}-{args.index}{suffix}")
         return ["srun", "--mpi=pmix", *placement, *layout,
                 "--ntasks=" + str(ranks),
                 "--cpus-per-task=" + str(threads),
