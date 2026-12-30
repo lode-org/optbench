@@ -1,1 +1,0 @@
-The recorded IRC driver keeps the energy and forces at the accepted end of each branch, even when the last trial was rejected. GPRidge can use that row to start endpoint relaxation. Both branch counts include all calls to the potential.
