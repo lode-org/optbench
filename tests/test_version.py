@@ -118,6 +118,46 @@ def test_generated_files_match_the_handwritten_version():
     assert statistics["provenance"]["code_version"] == canonical
 
 
+# These fixtures name a recorded engine release independently of OptBench.
+RGSADDLE_TAG = "v0.2.2"
+RGSADDLE_COMMIT = "2db34b42e6e029ebcf5b9868b94fcdf969103c9f"
+
+
+def _engine_lines(relative: str, text: str) -> set[int]:
+    pin = RGSADDLE_TAG.removeprefix("v")
+    field = f'"code_version": "{pin}",'
+    fixtures = {
+        "tests/test_board.py": [field, f'item["code_version"] = "{pin}"'],
+        "tests/test_rgsaddle.py": [f'assert loaded["code_version"] == "{pin}"', field, field],
+        "tests/test_rgsaddle_minmode.py": [f'assert template["code_version"] == "{pin}"'],
+    }
+    path = Path(relative)
+    if path.parent == Path("templates/rgsaddle") and path.suffix == ".toml":
+        template = tomllib.loads(text)
+        if template.get("commit") != RGSADDLE_COMMIT:
+            return set()
+        assert template["code"] == "rgsaddle" and template["code_version"] == pin
+        expected = [f'code_version = "{pin}"']
+    elif relative in fixtures:
+        expected = fixtures[relative]
+    else:
+        return set()
+    hits = {i: line.strip() for i, line in enumerate(text.splitlines(), 1) if line.strip() in expected}
+    assert sorted(hits.values()) == sorted(expected), relative
+    return set(hits)
+
+
+def test_engine_version_does_not_exempt_other_fields_in_the_same_file():
+    relative = "templates/rgsaddle/sidpp-ci-neb-lbfgs.toml"
+    text = (ROOT / relative).read_text(encoding="utf-8")
+    version = RGSADDLE_TAG.removeprefix("v")
+    text += f'\noptbench_version = "{version}"\n'
+    engine = _engine_lines(relative, text)
+    hits = [line for number, line in enumerate(text.splitlines(), 1)
+            if number not in engine and any(quote in line for quote in _quoted(version))]
+    assert hits == [f'optbench_version = "{version}"']
+
+
 def test_the_version_literal_is_only_in_allowed_copies():
     canonical = project_version(ROOT)
     quotes = _quoted(canonical)
@@ -125,6 +165,7 @@ def test_the_version_literal_is_only_in_allowed_copies():
     offenders = []
     pyproject_hits = []
     lock_hits = []
+    engine_templates = 0
     for path in ROOT.rglob("*"):
         if not path.is_file():
             continue
@@ -136,10 +177,13 @@ def test_the_version_literal_is_only_in_allowed_copies():
         except UnicodeError:
             continue
         output_lines = _cog_output_lines(text) if relative in allowed_generated else set()
+        engine_lines = _engine_lines(relative, text)
+        if relative.startswith("templates/"):
+            engine_templates += len(engine_lines)
         for number, line in enumerate(text.splitlines(), start=1):
             if not any(quote in line for quote in quotes):
                 continue
-            if relative in allowed_generated and number in output_lines:
+            if number in output_lines or number in engine_lines:
                 continue
             if relative == "pyproject.toml":
                 pyproject_hits.append((number, line.strip()))
@@ -148,6 +192,7 @@ def test_the_version_literal_is_only_in_allowed_copies():
                 lock_hits.append((number, line.strip()))
                 continue
             offenders.append(f"{relative}:{number}:{line.strip()}")
+    assert engine_templates == 33
     assert offenders == []
     assert [line for _number, line in pyproject_hits] == [f'version = "{canonical}"']
     assert [line for _number, line in lock_hits] == [f'version = "{canonical}"']

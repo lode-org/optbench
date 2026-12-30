@@ -186,7 +186,7 @@ def launch_origin(measured, positions, masses, library, dx, saved, remeasure):
     origin = positions + shift
     key = saddle_force_key(saved)
     evidence = {
-        "method": "bounded_vibrational_newton",
+        "method": "radius_limited_vibrational_newton",
         "input_positions_A": positions.tolist(), "positions_A": origin.tolist(),
         "shift_A": shift.tolist(), "masses_amu": masses.tolist(),
         "force_key": key, "forces_eV_per_A": measured.forces.tolist(),
@@ -238,6 +238,16 @@ def check_endpoint(branch, label, position, columns, output, calculator, remeasu
     return bool(endpoint["n_imaginary"] == 0 and endpoint["n_unresolved_vibrational_modes"] == 0)
 
 
+def uma_files(data, build, spec):
+    """Resolve the same measured potential for a descent and its independent replay."""
+    model = data / spec["model"]
+    if digest(model) != spec["sha256"]:
+        raise ValueError("connectivity potential differs from the search potential")
+    engine = build / "subprojects/rgpot/CppCore/rgpot/UmaPot/libuma_engine.so"
+    schema = SOURCE / "subprojects/rgpot/CppCore/rgpot/rpc/Potentials.capnp"
+    return model, engine, schema
+
+
 def run_connectivity(cell, data, build, output, *, dx=0.1, max_steps=500):
     from ase.io import read
     from gpridge import _core
@@ -260,12 +270,8 @@ def run_connectivity(cell, data, build, output, *, dx=0.1, max_steps=500):
         path = Path(spec["endpoints"]) / name
         if digest(data / path) != spec["input_sha256"][str(path)]:
             raise ValueError(f"connectivity endpoint differs from the search input: {name}")
-    model = data / spec["model"]
-    if digest(model) != spec["sha256"]:
-        raise ValueError("connectivity potential differs from the search potential")
-    engine = build / "subprojects/rgpot/CppCore/rgpot/UmaPot/libuma_engine.so"
+    model, engine, schema = uma_files(data, build, spec)
     library = build / "lib/librgsaddle.so"
-    schema = SOURCE / "subprojects/rgpot/CppCore/rgpot/rpc/Potentials.capnp"
     saddle_path = cell / "saddle/pos.con"
     atoms = read(saddle_path)
     if has_frozen_atoms(atoms):
