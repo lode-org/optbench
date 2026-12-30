@@ -48,6 +48,8 @@ is =inputs/sha256/86bf774955b906c486d37282c48e42628e8fe4af3579222f6e07fcf5913157
 The stored results are in the Hugging Face dataset
 [[https://huggingface.co/datasets/HaoZeke/optbench-results][HaoZeke/optbench-results]].
 =uv run optbench results fetch= restores them under =results/=.
+If the server limits requests, the downloader waits for the stated reset time.
+Running the command again checks the files already on disk and fetches only missing ones.
 Compare =force_calls= with =results/campaign/eon-client-lbfgs-m20.dat=.
 A directory passed as =--geometries= checks the client. It is not the
 published mean.

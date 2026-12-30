@@ -7,6 +7,11 @@
 - The recorded IRC driver and the independent endpoint check resolve the same model,
   engine and schema. Both reject a model whose digest differs from the search input.
 
+### Results
+
+- `optbench results fetch` waits for the reset time on a rate limit.
+  It checks each file against the pinned revision before keeping it.
+
 ## [0.2.1](https://github.com/lode-org/optbench/tree/v0.2.1) - 2026-12-30
 
 ### Intrinsic reaction coordinates

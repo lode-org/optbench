@@ -12,6 +12,7 @@ import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 STORE = Path("results") / "store.toml"
@@ -88,21 +89,48 @@ def _not_commit(revision: str) -> bool:
     return len(revision) != 40 or any(character not in "0123456789abcdef" for character in revision)
 
 
+def _retry_delay(error: urllib.error.HTTPError, backoff: float) -> float:
+    """Respect the server's wait time without shortening the local backoff."""
+    headers = error.headers
+    if not headers:
+        return backoff
+    retry = headers.get("Retry-After", "").strip()
+    if retry.isascii() and retry.isdecimal():
+        return max(backoff, float(retry))
+    if retry:
+        try:
+            when = parsedate_to_datetime(retry)
+            if when.tzinfo is not None:
+                return max(backoff, when.timestamp() - time.time())
+        except (ValueError, OverflowError, OSError):
+            pass
+    if error.code == 429:
+        # A Hub resolver reports seconds to the end of the current window.
+        for field in headers.get("RateLimit", "").split(";"):
+            key, _, value = field.strip().partition("=")
+            if key == "t" and value.isascii() and value.isdecimal():
+                return max(backoff, float(value) + 1.0)
+    return backoff
+
+
 def _open(opener: urllib.request.OpenerDirector, url: str, label: str):
     request = urllib.request.Request(url, headers={"User-Agent": _USER_AGENT})
     delay = 1.0
     for attempt in range(_ATTEMPTS):
+        wait = delay
         try:
             return opener.open(request, timeout=120)
         except FetchError:
             raise
         except urllib.error.HTTPError as exc:
-            if exc.code not in {429, 500, 502, 503, 504} or attempt == _ATTEMPTS - 1:
-                raise FetchError(f"{label} failed with HTTP {exc.code}") from exc
+            with exc:
+                if exc.code not in {429, 500, 502, 503, 504} or attempt == _ATTEMPTS - 1:
+                    raise FetchError(f"{label} failed with HTTP {exc.code}") from exc
+                wait = _retry_delay(exc, delay)
         except _TRANSIENT as exc:
             if attempt == _ATTEMPTS - 1:
                 raise FetchError(f"{label} failed: {getattr(exc, 'reason', exc)}") from exc
-        time.sleep(delay)
+        time.sleep(wait)
         delay *= 2
     raise FetchError(f"{label} failed")
 
