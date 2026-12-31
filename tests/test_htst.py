@@ -2,12 +2,17 @@
 
 import gzip
 import math
+import sys
 from pathlib import Path
+from types import ModuleType
 
 import pytest
 
 np = pytest.importorskip("numpy")
 
+from optbench import htst_eon, potentials
+from optbench.campaign import geometry_archive
+from optbench.con_reader import read_geometry
 from optbench.dat import parse, parse_lenient
 from optbench.htst import (
     HTST_CURVATURE_TO_FREQUENCY,
@@ -23,7 +28,8 @@ from optbench.htst import (
     reduce_tables,
     spec_from_problem,
 )
-from optbench.potentials import eam_al, named_potential
+from optbench.pes import morse_pt
+from optbench.potentials import eam_al
 from optbench.problems import load_problem
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -238,20 +244,71 @@ def _fcc():
     return coords, np.array([20.0, 20.0, 20.0])
 
 
+def test_al_problem_names_eam_al():
+    problem = load_problem(ROOT / "problems" / "hTST" / "Al.toml")
+    assert problem["potential"]["evaluator"] == "eam_al"
+
+
 def test_eam_al_matches_the_fcc_reference():
+    pytest.importorskip("rgpot")
     coords, box = _fcc()
     energy, gradient = eam_al(coords, box)
     forces = -gradient.reshape(-1, 3)
     assert energy == pytest.approx(FCC_ENERGY, abs=1e-4)
     assert np.max(np.linalg.norm(forces, axis=1)) == pytest.approx(FCC_MAX_FORCE, abs=1e-3)
+    flat_energy, flat_gradient = eam_al(coords.reshape(-1), box)
+    assert type(flat_energy) is float
+    assert flat_energy == energy
+    assert flat_gradient.shape == (12,)
+    assert np.array_equal(flat_gradient, gradient)
+
+
+def test_eam_al_matches_the_2014_reactant_energy():
+    """The archived start is the relaxed reactant of the 2014 table."""
+    pytest.importorskip("rgpot")
     problem = load_problem(ROOT / "problems" / "hTST" / "Al.toml")
-    assert problem["potential"]["evaluator"] == "eam_al"
-    same_energy, same_gradient = named_potential("eam_al")(coords, box)
-    assert same_energy == energy
-    assert same_gradient == pytest.approx(gradient)
+    start = read_geometry(geometry_archive(ROOT, problem).read_text(encoding="utf-8"))
+    process = parse_processtable(_gz("al-eon-dimer-cg-processtable.gz"))[0]
+    energy, gradient = eam_al(start.positions, start.cell)
+    assert energy == pytest.approx(process.saddle_energy - process.barrier_raw, abs=2e-5)
+    free = gradient.reshape(-1, 3)[~start.fixed]
+    assert np.max(np.linalg.norm(free, axis=1)) < problem["convergence"]["force_norm"]
+
+
+def test_client_kernel_wraps_atoms_and_ignores_the_client_numbers():
+    pytest.importorskip("rgpot")
+    coords, box = _fcc()
+    energy, gradient = eam_al(coords, box)
+    moved = coords - 9.0
+    moved[0] += box
+    same_energy, forces = htst_eon._eam_kernel(tuple(moved.reshape(-1)), [1] * 4, np.diag(box).reshape(-1))
+    assert same_energy == pytest.approx(energy, abs=1e-9)
+    assert forces == pytest.approx(-gradient, abs=1e-9)
+
+
+@pytest.mark.parametrize(
+    ("module", "message"),
+    [(None, "uv sync --group eam"), (ModuleType("rgpot"), "has no EAMAlPot")],
+)
+def test_harness_run_without_the_kernel_keeps_the_work_directory(monkeypatch, tmp_path, module, message):
+    monkeypatch.setitem(sys.modules, "rgpot", module)
+    potentials.eam_al_kernel.cache_clear()
+    kept = tmp_path / "work" / "states"
+    kept.mkdir(parents=True)
+    with pytest.raises(ImportError, match=message):
+        htst_eon.run_htst(
+            ROOT,
+            "eon-svn-r2549/htst-al-dimer",
+            tmp_path / "eonclient",
+            tmp_path / "benchmark.dat",
+            tmp_path / "work",
+            1,
+        )
+    assert kept.is_dir()
 
 
 def test_eam_al_gradient_matches_finite_differences():
+    pytest.importorskip("rgpot")
     rng = np.random.default_rng(2)
     pos = np.array([[0.0, 0.0, 0.0], [2.6, 0.1, -0.2], [1.2, 2.4, 0.3]])
     pos += rng.normal(scale=0.02, size=pos.shape)
@@ -275,6 +332,7 @@ def test_eam_al_gradient_matches_finite_differences():
 
 
 def test_eam_al_drops_pairs_past_the_truncation_radius():
+    pytest.importorskip("rgpot")
     box = np.array([30.0, 30.0, 30.0])
     far = np.array([[0.0, 0.0, 0.0], [8.0, 0.0, 0.0]])
     energy, gradient = eam_al(far, box)
@@ -286,11 +344,9 @@ def test_pt_problem_names_morse_pt():
     problem = load_problem(ROOT / "problems" / "hTST" / "Pt.toml")
     assert problem["potential"]["evaluator"] == "morse_pt"
     assert problem["potential"]["cutoff"] == 9.5
-    potential = named_potential("morse_pt")
-    assert potential.__name__ == "morse_pt"
     box = np.array([30.0, 30.0, 30.0])
-    inside, _gradient = potential(np.array([[0.0, 0.0, 0.0], [8.0, 0.0, 0.0]]), box)
-    outside, gradient = potential(np.array([[0.0, 0.0, 0.0], [10.0, 0.0, 0.0]]), box)
+    inside, _gradient = morse_pt(np.array([[0.0, 0.0, 0.0], [8.0, 0.0, 0.0]]), box)
+    outside, gradient = morse_pt(np.array([[0.0, 0.0, 0.0], [10.0, 0.0, 0.0]]), box)
     assert inside != 0.0
     assert outside == pytest.approx(0.0, abs=1e-12)
     assert np.linalg.norm(gradient) == pytest.approx(0.0, abs=1e-12)

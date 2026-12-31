@@ -1485,6 +1485,9 @@ dev = [
     { name = "h5py" },
     { name = "pytest" },
 ]
+eam = [
+    { name = "rgpot", marker = "platform_machine == 'arm64' and sys_platform == 'darwin' or (platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux'" },
+]
 gpridge = [
     { name = "ase" },
     { name = "h5py" },
@@ -1521,6 +1524,7 @@ dev = [
     { name = "h5py", specifier = ">=3.12" },
     { name = "pytest", specifier = ">=8.3" },
 ]
+eam = [{ name = "rgpot", marker = "platform_machine == 'arm64' and sys_platform == 'darwin' or (platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux'", specifier = "==4.1.0" }]
 gpridge = [
     { name = "ase", specifier = "==3.29.0" },
     { name = "h5py", specifier = ">=3.12" },
@@ -2218,6 +2222,27 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/41/af/0848fa60612b9070f3efb0a29f4ba7b0dfbbbe963fa074f3970f88e6e0e6/readcon-0.28.0-cp315-cp315t-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:8041922ce5c8e83111e543233779e86dd6485a84697e9ecd9fd81dca00eaafae", size = 2855525, upload-time = "2026-12-30T06:05:32.029Z" },
     { url = "https://files.pythonhosted.org/packages/bc/c9/9ad98b855f5ff8f432ad4c3e260fe22ed735a35bb2ae6d6e85bee34934e7/readcon-0.28.0-pp311-pypy311_pp73-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:2cd28743c586e375469ddc2d6c82772ec1e32fcf45d85b97df8fcfa8ef6e2bd3", size = 2787793, upload-time = "2026-12-30T06:05:33.67Z" },
     { url = "https://files.pythonhosted.org/packages/cf/f5/64a869009bd08370bd919521947b31ee19930af0aed71be5ba7134b8ba44/readcon-0.28.0-pp311-pypy311_pp73-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:50a5deaeec91b976247fd3460d971b25083e0336fcee785ff3614dbf84d0bbf5", size = 2893086, upload-time = "2026-12-30T06:05:35.264Z" },
+]
+
+[[package]]
+name = "rgpot"
+version = "4.1.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/d9/51/6194ec612a9d45212f773428d00c9020bf8eb4c03b86126b37597e3da172/rgpot-4.1.0.tar.gz", hash = "sha256:50c109dca7957013a69b7d4c503ffd11f456240b83fa59b28e50e20a88c87b91", size = 44382368, upload-time = "2026-12-30T04:28:21.389Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/d7/82/ff00ca8895683ccf39042f02ca104c8e8fab82bec27a7949a326ea366310/rgpot-4.1.0-cp311-cp311-macosx_15_0_arm64.whl", hash = "sha256:a3363617d8a83b3e7dac856865187818cd58ad62d080231d18c8c85eb9ea297a", size = 12787596, upload-time = "2026-12-30T04:28:13.27Z" },
+    { url = "https://files.pythonhosted.org/packages/79/7f/5e6706c08711b6737437dfb119bf3c3df1c6570eb6219f217fc44c7f3a0b/rgpot-4.1.0-cp311-cp311-manylinux_2_28_aarch64.whl", hash = "sha256:265e87e95d000f8c3fcb9f48b88ea6aca3573ab34fcb7fc3f85518f399269e63", size = 15922658, upload-time = "2026-12-30T01:24:16.33Z" },
+    { url = "https://files.pythonhosted.org/packages/f0/39/6d75b6a0083e38297e8b9e838dd6ae10d28f6fcb72e0e89837cb970d28b8/rgpot-4.1.0-cp311-cp311-manylinux_2_28_x86_64.whl", hash = "sha256:bd8b17a205ca870e67d6d5b67aee6036513bbe33ffb38ae1b40dbdad9e559073", size = 24798060, upload-time = "2026-12-30T01:24:18.797Z" },
+    { url = "https://files.pythonhosted.org/packages/34/35/596000cce6932067e74089854e6315076ada3990d6347936679b14c764a9/rgpot-4.1.0-cp312-abi3-macosx_15_0_arm64.whl", hash = "sha256:406c37c6a1265fbcfb79a951a145238bf3d9b3276d214dff6791471bf856d1cd", size = 12781016, upload-time = "2026-12-30T04:28:15.514Z" },
+    { url = "https://files.pythonhosted.org/packages/8e/dd/a671d3c1ff0eab644fbaaf136339e7c0b451495f944f9874a4d3058f1f3f/rgpot-4.1.0-cp312-abi3-manylinux_2_28_aarch64.whl", hash = "sha256:8e973058524a4307773addf801edbc7510987e9df379e44f7d3223fbde767aa1", size = 15918585, upload-time = "2026-12-30T01:24:21.582Z" },
+    { url = "https://files.pythonhosted.org/packages/68/4f/ffec3007ffb08a332ad82ea5f742fec0fce3ad52e1dd0b8a37125d10dfcb/rgpot-4.1.0-cp312-abi3-manylinux_2_28_x86_64.whl", hash = "sha256:408d4a06d87a0ee293bf4f9f42480bc6c661c20ea8d73d29fd9834388e553027", size = 24795154, upload-time = "2026-12-30T01:24:24.321Z" },
+    { url = "https://files.pythonhosted.org/packages/7b/81/e2c7ead14c4d550c9a46361dc899bd132b219922e8df9fe5d13ff0f8a535/rgpot-4.1.0-cp314-cp314t-macosx_15_0_arm64.whl", hash = "sha256:f2e2bae5e3c1a6f7534d92999bb997e8e908de6e699759d21edd4ed2c15fae38", size = 12802232, upload-time = "2026-12-30T04:28:17.88Z" },
+    { url = "https://files.pythonhosted.org/packages/fe/37/f8731e7f35ceceead513ea4afb68e61702f8b74f17391207b14b253dcb67/rgpot-4.1.0-cp314-cp314t-manylinux_2_28_aarch64.whl", hash = "sha256:32dc622c169abf8967ae86d3bf4279e9b53d11fde154e200939778636f67c6c8", size = 15917745, upload-time = "2026-12-30T01:24:27.151Z" },
+    { url = "https://files.pythonhosted.org/packages/7b/41/83baae4395844e331bac1b2910cc78e6b908fca59396a608cec63a4590dd/rgpot-4.1.0-cp314-cp314t-manylinux_2_28_x86_64.whl", hash = "sha256:dd55ad9b1b311d3e4338f9eb24f9d5fe32254bd11a1ad7c8ddd9dbb4021005a8", size = 24790331, upload-time = "2026-12-30T01:24:29.915Z" },
 ]
 
 [[package]]

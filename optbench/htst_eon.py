@@ -34,7 +34,7 @@ from .htst import (
     search_evaluations,
     spec_from_problem,
 )
-from .potentials import eam_al
+from .potentials import eam_al, eam_al_kernel
 from .potserver import PotServer
 
 
@@ -279,6 +279,9 @@ def run_htst(
     seed = int(((template.get("ini") or {}).get("Main") or {}).get("random_seed", 1))
     passes_limit = int(max_passes if max_passes is not None else template.get("pass_limit", 4000))
     count_keys = "HarnessCounter" if harness else "evaluations"
+    if harness:
+        # The client's site-packages go first on sys.path below and may hold another rgpot.
+        eam_al_kernel()
     if work.exists() and not resume:
         shutil.rmtree(work)
     work.mkdir(parents=True, exist_ok=True)

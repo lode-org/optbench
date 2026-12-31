@@ -34,6 +34,10 @@ campaign = [
     "optking",
 ]
 store = ["huggingface-hub==2.8.0"]
+# Platforms with rgpot wheels, from glibc 2.28 and macOS 15 on.
+eam = [
+    "rgpot==4.1.0; (sys_platform == 'linux' and (platform_machine == 'x86_64' or platform_machine == 'aarch64')) or (sys_platform == 'darwin' and platform_machine == 'arm64')",
+]
 
 [build-system]
 requires = ["hatchling"]
@@ -62,6 +66,8 @@ addopts = "-q"
 
 [tool.uv]
 required-version = "==0.13.9"
+# Without a matching wheel, refuse instead of building rgpot from source.
+no-build-package = ["rgpot"]
 
 [tool.uv.sources]
 optking = { git = "https://github.com/psi-rking/optking.git", rev = "767e2c0c13ff2b851ac82101ccd5aab9a558a4f1" }

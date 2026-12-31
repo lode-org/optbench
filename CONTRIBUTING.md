@@ -22,7 +22,7 @@ The stored campaign and asv measurements are in the Hugging Face dataset
 
 ```bash
 uv run optbench results fetch
-uv run pytest
+uv run --group eam pytest
 uv run optbench check
 uv run cog --check --diff docs/source/conf.py optbench/__init__.py pixi.toml
 ```
