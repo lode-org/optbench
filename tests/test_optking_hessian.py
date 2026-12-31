@@ -15,8 +15,11 @@ def test_parse_con_keeps_the_frozen_flag():
     text = "\n".join(
         [
             "label",
+            "",
             "10.0 11.0 12.0",
             "90.0 90.0 90.0",
+            "",
+            "",
             "1",
             "2",
             "1.0",

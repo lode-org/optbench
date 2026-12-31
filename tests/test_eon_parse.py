@@ -1,3 +1,4 @@
+from optbench.con_reader import read_geometry
 from optbench.eon_parse import abs_overlap, first_success, flat_floats, saddle_progress, xyz_to_con
 
 
@@ -6,10 +7,10 @@ def test_xyz_to_con_centers_a_free_cluster():
     con = xyz_to_con(text)
     assert "\n2\n" in con
     assert con.strip().endswith("1")
-    lines = [line for line in con.splitlines() if line.strip()[:1].isdigit() or line.startswith("  ")]
-    coords = [line for line in con.splitlines() if "  0     " in line]
-    assert len(coords) == 2
-    xs = [float(line.split()[0]) for line in coords]
+    geometry = read_geometry(con)
+    assert not geometry.fixed.any()
+    xs = geometry.positions[:, 0]
+    assert len(xs) == 2
     assert abs((xs[0] + xs[1]) / 2 - 50) < 1e-6
 
 

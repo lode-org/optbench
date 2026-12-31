@@ -8,11 +8,12 @@ the catalogue divided by the time those events would cover.
 
 from __future__ import annotations
 
-import json
 import math
 from collections.abc import Mapping, Sequence
 
 import numpy as np
+
+from .con_reader import read_geometry
 
 # Published molecular dynamics branching ratios at 250 K.
 # website/branchingratios.tmpl, MD_standard row, 15000 samples.
@@ -209,61 +210,14 @@ def distribution(weights: Sequence[float]) -> dict[int, float]:
     return {index: float(weight) for index, weight in enumerate(weights)}
 
 
-def con_spec_version(text: str) -> int:
-    """Spec version from a JSON metadata line, or 1 when that line is absent."""
-    for line in text.splitlines():
-        if "con_spec_version" not in line:
-            continue
-        try:
-            payload = json.loads(line)
-            return int(payload["con_spec_version"])
-        except (json.JSONDecodeError, KeyError, TypeError, ValueError):
-            return 1
-    return 1
-
-
-def _fixed_flag(flag: int, spec: int) -> bool:
-    """True when the atom is not free on every axis.
-
-    Legacy files use 0 for free and 1 for fixed. Spec 2 and later store
-    a three-bit mask of fixed axes, so 0 is free and 7 is fixed in x, y,
-    and z. eOn writes that mask on the product geometries.
-    """
-    if spec < 2:
-        if flag not in (0, 1):
-            raise ValueError(f"con flag must be 0 or 1, found {flag}")
-        return flag == 1
-    if flag < 0 or flag > 7:
-        raise ValueError(f"con flag must be a 3-bit mask, found {flag}")
-    return flag != 0
-
-
 def parse_con(text: str) -> tuple[np.ndarray, np.ndarray]:
-    """Coordinates and a fixed mask from a ``.con`` file."""
-    spec = con_spec_version(text)
-    rows: list[tuple[int, float, float, float, bool]] = []
-    for line in text.splitlines():
-        parts = line.split()
-        if len(parts) < 5:
-            continue
-        try:
-            x = float(parts[0])
-            y = float(parts[1])
-            z = float(parts[2])
-            flag = int(parts[3])
-            atom_id = int(parts[4])
-        except ValueError:
-            continue
-        rows.append((atom_id, x, y, z, _fixed_flag(flag, spec)))
-    if not rows:
-        raise ValueError("con file has no atoms")
-    rows.sort()
-    ids = [row[0] for row in rows]
-    if ids != list(range(len(ids))):
-        raise ValueError("con atom ids are not a dense range from 0")
-    points = np.array([[row[1], row[2], row[3]] for row in rows], dtype=float)
-    mask = np.array([row[4] for row in rows], dtype=bool)
-    return points, mask
+    """Coordinates and a fixed mask from a ``.con`` file, in atom id order.
+
+    An atom held on any axis is fixed. eOn writes 7 on the product
+    geometries for an atom held in x, y, and z.
+    """
+    geometry = read_geometry(text, order="id", skewed="keep")
+    return geometry.positions, geometry.fixed
 
 
 def mobile_indices(fixed: np.ndarray) -> np.ndarray:

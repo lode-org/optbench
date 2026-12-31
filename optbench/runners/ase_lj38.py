@@ -21,7 +21,7 @@ MAX_CALLS = 10000
 CONTRIBUTOR = "Rohit Goswami"
 
 
-def read_con(text: str) -> np.ndarray:
+def read_xyz(text: str) -> np.ndarray:
     lines = [line for line in text.splitlines() if line.strip()]
     count = int(lines[0].split()[0])
     coords = []
@@ -61,7 +61,7 @@ def run(root: Path) -> dict[str, str]:
             if not raw.lstrip()[:2].isdigit() and not raw.startswith("38"):
                 continue
             try:
-                positions = read_con(raw)
+                positions = read_xyz(raw)
             except (ValueError, IndexError):
                 continue
             if len(positions) != 38:

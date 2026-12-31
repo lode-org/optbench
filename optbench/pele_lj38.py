@@ -5,6 +5,7 @@
 #     "cyclopts>=3.24",
 #     "numpy",
 #     "pele>=0.1.2",
+#     "readcon>=0.28.0",
 # ]
 # ///
 """pele L-BFGS on the Lennard-Jones 38 starts.
@@ -27,6 +28,7 @@ from pele.potentials import LJ
 
 # The script's own environment does not install this repository.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from optbench.con_reader import read_geometry
 from optbench.counter import PeleCounter
 
 FORCE = 0.01
@@ -43,18 +45,7 @@ VARIANTS = (
 
 
 def read_con(text: str) -> np.ndarray:
-    lines = text.splitlines()
-    start = next(i for i, line in enumerate(lines) if line.startswith("Coordinates of Component")) + 1
-    xyz = []
-    for line in lines[start:]:
-        parts = line.split()
-        if len(parts) < 3:
-            break
-        try:
-            xyz.append([float(parts[0]), float(parts[1]), float(parts[2])])
-        except ValueError:
-            break
-    return np.asarray(xyz, dtype=float).ravel()
+    return read_geometry(text, skewed="keep").positions.ravel()
 
 
 def _stop(energy, gradient, tol, coords) -> bool:

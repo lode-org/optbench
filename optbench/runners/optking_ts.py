@@ -29,6 +29,7 @@ os.environ["OPENBLAS_NUM_THREADS"] = "1"
 os.environ["MKL_NUM_THREADS"] = "1"
 os.environ["NUMEXPR_NUM_THREADS"] = "1"
 
+from optbench.con_reader import read_geometry
 from optbench.counter import ForceCallCap, HarnessCounter
 from optbench.failures import classify_failure
 from optbench.score import score_v2, summarize_capped
@@ -58,54 +59,13 @@ def parse_con(text: str) -> dict:
     Column four of a coordinate row is the frozen flag. ``1`` is frozen.
     ``read_con`` refuses those rows, and the Pt island uses them.
     """
-    lines = text.splitlines()
-    box = None
-    for index, line in enumerate(lines[:-1]):
-        parts = line.split()
-        if len(parts) != 3:
-            continue
-        try:
-            lengths = [float(part) for part in parts]
-            angles = [float(part) for part in lines[index + 1].split()]
-        except ValueError:
-            continue
-        if len(angles) == 3:
-            box = lengths
-            break
-    if box is None:
-        raise ValueError("con file has no box")
-    start = next(index for index, line in enumerate(lines) if line.startswith("Coordinates of Component"))
-    symbol = "X"
-    for line in reversed(lines[:start]):
-        token = line.strip()
-        if token.isalpha():
-            symbol = token
-            break
-    positions: list[list[float]] = []
-    fixed: list[bool] = []
-    for line in lines[start + 1 :]:
-        parts = line.split()
-        if len(parts) < 3:
-            if positions:
-                break
-            continue
-        try:
-            xyz = [float(parts[0]), float(parts[1]), float(parts[2])]
-        except ValueError:
-            if positions:
-                break
-            continue
-        flag = 0
-        if len(parts) >= 4:
-            try:
-                flag = int(float(parts[3]))
-            except ValueError:
-                flag = 0
-        positions.append(xyz)
-        fixed.append(flag != 0)
-    if not positions:
-        raise ValueError("con file has no coordinates")
-    return {"positions": positions, "fixed": fixed, "symbol": symbol, "box": box}
+    geometry = read_geometry(text, skewed="keep")
+    return {
+        "positions": geometry.positions.tolist(),
+        "fixed": geometry.fixed.tolist(),
+        "symbol": geometry.symbols[0],
+        "box": geometry.cell.tolist(),
+    }
 
 
 def counted_call(counter: HarnessCounter, evaluate, coords):

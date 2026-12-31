@@ -103,13 +103,19 @@ one seed. Without =--reaction= and =--seed= it runs the whole panel:
 uv venv --python 3.12 "$WORKDIR/molecular"
 . "$WORKDIR/molecular/bin/activate"
 uv pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
-uv pip install -r environments/molecular-requirements.txt -e .
+echo readcon | uv pip install --excludes - \
+  -r environments/molecular-requirements.txt -e .
 export OPTBENCH_UMA_DIR=/path/to/data/uma
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 python -m optbench run double-ended-saddle-search/baker-chan \
   sella/molecular-sella-baker-chan \
   --reaction 01_hcn --seed 1 --output benchmark.dat
 #+end_src
+
+Both =readcon-chemfiles= and =readcon= install the =readcon= module.
+The =--excludes= option leaves plain =readcon= out and keeps the pin.
+OptBench runs with that pin, although =uv pip check= misses =readcon=.
+An environment that already has both needs =uv venv --clear= first.
 
 =OPTBENCH_UMA_DIR= holds =baker24_fr/01_hcn.pt2= and the other packages.
 The native codes need their binaries as well:

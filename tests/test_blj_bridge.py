@@ -14,6 +14,8 @@ from pathlib import Path
 
 import pytest
 
+from optbench.con_reader import read_geometry
+
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = ROOT / "cells" / "eon" / "lj100-binary-basinhopping" / "sources"
 _Z = {"H": 1, "C": 6}
@@ -30,31 +32,10 @@ def _geometry_zero() -> tuple[list[float], list[tuple[int, float, float, float]]
     assert len(matches) == 1
     with tarfile.open(matches[0]) as bundle:
         text = bundle.extractfile("lj100-binary-con/0.con").read().decode()
-    lines = [line.strip() for line in text.splitlines()]
-    box = None
-    for line in lines:
-        parts = line.split()
-        if len(parts) != 3:
-            continue
-        try:
-            box = [float(part) for part in parts]
-        except ValueError:
-            continue
-        break
+    geometry = read_geometry(text)
+    box = geometry.cell.tolist()
     assert box == [100.0, 100.0, 100.0]
-    atoms: list[tuple[int, float, float, float]] = []
-    index = 0
-    while index < len(lines):
-        if not lines[index].startswith("Coordinates of Component"):
-            index += 1
-            continue
-        symbol = lines[index - 1]
-        atomic_number = _Z[symbol]
-        index += 1
-        while index < len(lines) and lines[index] and lines[index] not in _Z:
-            parts = lines[index].split()
-            atoms.append((atomic_number, float(parts[0]), float(parts[1]), float(parts[2])))
-            index += 1
+    atoms = [(_Z[symbol], *row) for symbol, row in zip(geometry.symbols, geometry.positions.tolist())]
     assert len(atoms) == 100
     assert sum(atom[0] == 1 for atom in atoms) == 66
     assert sum(atom[0] == 6 for atom in atoms) == 34

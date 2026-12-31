@@ -2,6 +2,8 @@
 
 import math
 import tarfile
+from itertools import groupby
+from operator import itemgetter
 from pathlib import Path
 
 import pytest
@@ -15,6 +17,7 @@ from optbench.ccd import (
     lennard_jones_minimum,
     tip4p_minimum,
 )
+from optbench.con_reader import read_geometry
 from optbench.globalopt import energy_tolerance, force_cap, judge_globalopt, reference_energy
 from optbench.potentials import binary_lennard_jones, lennard_jones
 from optbench.problems import load_all
@@ -363,22 +366,9 @@ def test_problem_files_use_the_fetched_cambridge_energies():
 
 
 def _con_components(text: str) -> list[tuple[str, list[tuple[float, float, float]]]]:
-    lines = text.splitlines()
-    components: list[tuple[str, list[tuple[float, float, float]]]] = []
-    index = 0
-    while index < len(lines):
-        if lines[index].startswith("Coordinates of Component"):
-            symbol = lines[index - 1].strip()
-            index += 1
-            rows: list[tuple[float, float, float]] = []
-            while index < len(lines) and lines[index][:1].isspace():
-                parts = lines[index].split()
-                rows.append((float(parts[0]), float(parts[1]), float(parts[2])))
-                index += 1
-            components.append((symbol, rows))
-            continue
-        index += 1
-    return components
+    geometry = read_geometry(text)
+    rows = zip(geometry.symbols, map(tuple, geometry.positions.tolist()))
+    return [(symbol, [row for _symbol, row in group]) for symbol, group in groupby(rows, key=itemgetter(0))]
 
 
 def test_lj100_binary_starts_have_42_sigma_1_and_58_sigma_1_3_atoms():

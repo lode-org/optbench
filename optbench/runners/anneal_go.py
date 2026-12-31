@@ -44,6 +44,7 @@ from urllib.parse import unquote, urlparse
 
 import numpy as np
 
+from optbench.con_reader import read_geometry
 from optbench.counter import CountedPotential
 from optbench.globalopt import energy_tolerance, force_cap, judge_globalopt, reference_energy
 from optbench.potentials import binary_lennard_jones, lennard_jones
@@ -240,36 +241,8 @@ def _extract(archive: Path, dest: Path) -> None:
 
 def _read_binary_con(text: str) -> tuple[np.ndarray, list[str]]:
     """Positions and species symbols from a two-component eOn ``.con`` file."""
-    lines = text.splitlines()
-    positions: list[list[float]] = []
-    symbols: list[str] = []
-    index = 0
-    while index < len(lines):
-        if not lines[index].startswith("Coordinates of Component"):
-            index += 1
-            continue
-        symbol_at = index - 1
-        while symbol_at >= 0 and not lines[symbol_at].strip():
-            symbol_at -= 1
-        if symbol_at < 0:
-            raise ValueError("con component has no species symbol")
-        symbol = lines[symbol_at].strip()
-        index += 1
-        count = 0
-        while index < len(lines):
-            parts = lines[index].split()
-            if len(parts) < 3:
-                break
-            try:
-                positions.append([float(parts[0]), float(parts[1]), float(parts[2])])
-            except ValueError:
-                break
-            count += 1
-            index += 1
-        symbols.extend([symbol] * count)
-    if not positions:
-        raise ValueError("con file has no coordinates")
-    return np.asarray(positions, dtype=np.float64), symbols
+    geometry = read_geometry(text, skewed="keep")
+    return geometry.positions, geometry.symbols
 
 
 def _species_arrays(problem: dict, symbols: list[str]) -> tuple[list[int], list[float]]:

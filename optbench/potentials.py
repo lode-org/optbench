@@ -23,6 +23,8 @@ from collections.abc import Sequence
 
 import numpy as np
 
+from .con_reader import read_geometry
+
 LJ_EPSILON = 1.0
 LJ_SIGMA = 1.0
 LJ_CUTOFF = 40.0
@@ -339,34 +341,5 @@ def named_potential(name: str):
 
 def read_con(text: str) -> tuple[np.ndarray, np.ndarray]:
     """Return positions (n, 3) and orthorhombic box lengths from an eOn ``.con``."""
-    lines = text.splitlines()
-    box = None
-    for i, line in enumerate(lines[:-1]):
-        parts = line.split()
-        if len(parts) != 3:
-            continue
-        try:
-            lengths = [float(part) for part in parts]
-            angles = [float(part) for part in lines[i + 1].split()]
-        except ValueError:
-            continue
-        if len(angles) == 3 and all(abs(angle - 90.0) < 1e-4 for angle in angles):
-            box = np.asarray(lengths, dtype=np.float64)
-            break
-    if box is None:
-        raise ValueError("con file has no orthorhombic box")
-    start = next(i for i, line in enumerate(lines) if line.startswith("Coordinates of Component"))
-    rows = []
-    for line in lines[start + 1 :]:
-        parts = line.split()
-        if len(parts) < 3:
-            break
-        try:
-            rows.append([float(parts[0]), float(parts[1]), float(parts[2])])
-        except ValueError:
-            break
-        if len(parts) >= 4 and parts[3] != "0":
-            raise ValueError("frozen atoms are not a minimization coordinate in this runner")
-    if not rows:
-        raise ValueError("con file has no coordinates")
-    return np.asarray(rows, dtype=np.float64), box
+    geometry = read_geometry(text, fixed="refuse", skewed="refuse", angle_tolerance=1e-4)
+    return geometry.positions, geometry.cell

@@ -81,21 +81,10 @@ def _lj_cluster_python(
 
 
 def read_component_coordinates(text: str) -> list[float]:
-    """Flatten ``x y z`` rows after ``Coordinates of Component``."""
-    lines = text.splitlines()
-    start = next(index for index, line in enumerate(lines) if line.startswith("Coordinates of Component"))
-    coords: list[float] = []
-    for line in lines[start + 1 :]:
-        parts = line.split()
-        if len(parts) < 3:
-            break
-        try:
-            coords.extend((float(parts[0]), float(parts[1]), float(parts[2])))
-        except ValueError:
-            break
-    if not coords:
-        raise ValueError("con file has no coordinates")
-    return coords
+    """Flatten the ``x y z`` rows of an eOn ``.con`` file."""
+    from .con_reader import read_geometry
+
+    return read_geometry(text, skewed="keep").positions.ravel().tolist()
 
 
 def lj_cluster(
