@@ -514,6 +514,8 @@ def _replace_coords(text: str, positions: np.ndarray) -> str:
     header = next(i for i, line in enumerate(lines) if line.strip().lower().startswith("coordinate"))
     for row, point in enumerate(positions):
         old = lines[header + 1 + row].split()
+        if len(old) < 3:
+            raise ValueError(f"the first component ends before atom {row + 1}")
         tail = " ".join(old[3:]) if len(old) > 3 else "0"
         lines[header + 1 + row] = f"  {point[0]:.8f}   {point[1]:.8f}   {point[2]:.8f}  {tail}"
     return "\n".join(lines) + "\n"

@@ -301,18 +301,9 @@ def _hessian_index(point: list[float], force_stop: float) -> int:
 
 
 def _read_con(path: Path) -> list[float]:
-    from optbench.eon_jobs import _coords
     from optbench.lj import read_component_coordinates
 
-    text = path.read_text(encoding="utf-8", errors="replace")
-    try:
-        return read_component_coordinates(text)
-    except (StopIteration, ValueError):
-        rows = _coords(text)
-        flat: list[float] = []
-        for x, y, z in rows:
-            flat.extend((x, y, z))
-        return flat
+    return read_component_coordinates(path.read_text(encoding="utf-8", errors="replace"))
 
 
 def _run_lowest(template: dict, seed: int, start: str, work: Path, server, wrapper: Path, cap: int) -> dict:

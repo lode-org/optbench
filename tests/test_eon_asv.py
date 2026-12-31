@@ -31,6 +31,7 @@ from benchmarks.bench_eon_develop import (
     morse_cluster,
     selected,
 )
+from optbench.con_reader import read_geometry
 from optbench.eon_jobs import _stored
 from optbench.asv_tracks import TrackedSearch as _TrackedSearch
 from optbench.counter import HarnessCounter
@@ -210,18 +211,11 @@ def test_pt_island_reactant_is_a_morse_minimum():
     )
     with tarfile.open(archive) as packed:
         text = packed.extractfile("pt-island-con/reactant.con").read().decode()
-    lines = [line for line in text.splitlines() if line.strip()]
-    lengths = [float(part) for part in lines[2].split()]
+    geometry = read_geometry(text)
+    lengths = geometry.cell.tolist()
     box = [lengths[0], 0.0, 0.0, 0.0, lengths[1], 0.0, 0.0, 0.0, lengths[2]]
-    start = next(i for i, line in enumerate(lines) if line.lower().startswith("coordinates"))
-    positions: list[float] = []
-    free: list[bool] = []
-    for line in lines[start + 1 :]:
-        parts = line.split()
-        if len(parts) < 5:
-            break
-        positions.extend(float(part) for part in parts[:3])
-        free.append(int(float(parts[3])) == 0)
+    positions = geometry.positions.ravel().tolist()
+    free = (~geometry.fixed).tolist()
     _energy, forces = morse_cluster(positions, box=box)
     _bare, bare = morse_cluster(positions)
 

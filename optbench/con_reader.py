@@ -27,6 +27,18 @@ def _choose(name: str, value: str, allowed: tuple[str, ...]) -> None:
         raise ValueError(f"{name} must be one of {', '.join(allowed)}, found {value!r}")
 
 
+def _full_label(text: str) -> str:
+    """Complete a bare ``Coordinates`` on line 11, the first label of a file.
+
+    Archived Pt island files leave out the words "of Component 1" there.
+    """
+    lines = text.split("\n", 11)
+    if len(lines) < 12 or lines[10] not in ("Coordinates", "Coordinates\r"):
+        return text
+    lines[10] = lines[10].replace("Coordinates", "Coordinates of Component 1")
+    return "\n".join(lines)
+
+
 def _box(
     lengths: np.ndarray,
     angles: np.ndarray,
@@ -59,7 +71,8 @@ def read_geometry(
     ``skewed`` covers a cell with an angle ``angle_tolerance`` or more
     from 90 degrees: refuse it, return zero lengths, or keep the lengths.
     ``empty="none"`` returns no cell when a length is not positive.
-    Text that is not a ``.con`` frame raises ``ValueError``.
+    A bare ``Coordinates`` as the first label is read as component 1.
+    Text that is not a ``.con`` frame, or has no atoms, raises ``ValueError``.
     """
     # Processes that import a potential and read no geometry may lack readcon.
     import readcon
@@ -68,9 +81,9 @@ def read_geometry(
     _choose("fixed", fixed, ("mark", "refuse"))
     _choose("skewed", skewed, ("refuse", "zero", "keep"))
     _choose("empty", empty, ("keep", "none"))
-    frames = readcon.read_con_string(text)
-    if len(frames) == 0:
-        raise ValueError("con file has no frame")
+    frames = readcon.read_con_string(_full_label(text))
+    if len(frames) == 0 or len(frames[0].symbols) == 0:
+        raise ValueError("con file has no atoms")
     frame = frames[0]
     held = np.any(frame.fixed_mask_array() != 0, axis=1)
     if fixed == "refuse" and held.any():

@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from optbench.con_reader import read_geometry
+from optbench.con_reader import _full_label, read_geometry
 
 
 def _con(cell="10 11 12", angles="90 90 90"):
@@ -59,6 +59,38 @@ def test_arrays_are_independent_and_errors_are_value_errors():
     assert second.positions[0, 0] == 0.0
     assert second.fixed[0]
     assert first.positions.dtype == np.float64
-    for text in ("", "not a geometry\n", _con().replace("1 2 3 0 0\n", "")):
+    no_atoms = "\n\n1 1 1\n90 90 90\n\n\n0\n\n\n"
+    for text in ("", "not a geometry\n", no_atoms, _con().replace("1 2 3 0 0\n", "")):
         with pytest.raises(ValueError):
             read_geometry(text)
+
+
+@pytest.mark.parametrize("end", ["\n", "\r\n"])
+def test_bare_first_label_is_read(end):
+    full = _con().replace("\n", end)
+    bare = full.replace("Coordinates of Component 1", "Coordinates")
+    assert bare != full
+    expected, geometry = read_geometry(full), read_geometry(bare)
+    assert geometry.positions.tobytes() == expected.positions.tobytes()
+    assert geometry.fixed.tolist() == expected.fixed.tolist()
+    assert geometry.symbols == expected.symbols
+
+
+def test_the_word_elsewhere_is_left_alone():
+    # The header is free text, so readcon must see it as written.
+    assert _full_label(_con().replace("label", "Coordinates")) == _con().replace("label", "Coordinates")
+    for old, new in [
+        ("Coordinates of Component 2", "Coordinates"),
+        ("Coordinates of Component 1", "Coordinates of 1"),
+        ("H\nCoordinates of Component 1", "Coordinates\nH"),
+    ]:
+        with pytest.raises(ValueError):
+            read_geometry(_con().replace(old, new))
+
+
+def test_a_midpoint_is_not_written_over_a_second_component():
+    from optbench.eon_harness import _replace_coords
+
+    assert _replace_coords(_con(), np.ones((1, 3))).splitlines()[11].split() == ["1.00000000"] * 3 + ["1", "1"]
+    with pytest.raises(ValueError, match="atom 2"):
+        _replace_coords(_con(), np.ones((2, 3)))

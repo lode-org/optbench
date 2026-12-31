@@ -558,28 +558,13 @@ def _tar_atom_counts(path: Path) -> set[int]:
 
 
 def _con_atom_count(text: str) -> int | None:
-    """Sum the type counts in the header block above the coordinate table.
+    """Atoms in the first frame, or ``None`` when the text is not a ``.con`` frame."""
+    from .con_reader import read_geometry
 
-    The type line states how many integers on the next line are types.
-    A second number is another type only when that line says so.
-    """
-    lines = text.splitlines()
-    if len(lines) < 9:
-        return None
     try:
-        n_types = int(lines[6].split()[0])
-        stated = [int(value) for value in lines[7].split()]
-    except (ValueError, IndexError):
+        return len(read_geometry(text, skewed="keep").positions)
+    except ValueError:
         return None
-    if n_types < 1 or len(stated) < n_types:
-        return None
-    total = sum(stated[:n_types])
-    if total < 1:
-        return None
-    for line in lines[9:]:
-        if line.strip().lower().startswith("coordinate"):
-            return total
-    return None
 
 
 def _xyz_atom_count(text: str) -> int | None:

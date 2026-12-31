@@ -16,6 +16,8 @@ from pathlib import Path
 
 import numpy as np
 
+from .con_reader import read_geometry
+
 MORSE_D = 0.7102
 MORSE_ALPHA = 1.6047
 MORSE_R0 = 2.897
@@ -218,47 +220,11 @@ def interpolate_free(
 def read_con(text: str) -> tuple[np.ndarray, np.ndarray, np.ndarray | None]:
     """eOn ``.con`` frame: positions, free mask, orthorhombic box lengths.
 
-    The layout is the one ``aselite.read_con`` uses. A non-zero fourth
-    field freezes that atom. Angles other than 90 degrees are refused
-    because the campaign cell is orthorhombic.
+    A non-zero fourth field freezes that atom. Angles other than 90
+    degrees are refused because the campaign cell is orthorhombic.
     """
-    lines = text.splitlines()
-    if len(lines) < 12:
-        raise ValueError("con file is too short")
-    lengths = np.array([float(value) for value in lines[2].split()], dtype=np.float64)
-    angles = np.array([float(value) for value in lines[3].split()], dtype=np.float64)
-    if lengths.shape != (3,) or angles.shape != (3,):
-        raise ValueError("con box is not three lengths and three angles")
-    if np.any(np.abs(angles - 90.0) > 1e-6):
-        raise ValueError("con cell is not orthorhombic")
-    n_types = int(lines[6].split()[0])
-    counts = [int(value) for value in lines[7].split()]
-    if len(counts) < n_types:
-        raise ValueError("con type counts do not match the type line")
-    counts = counts[:n_types]
-    cursor = 9
-    positions = []
-    free = []
-    for type_index, count in enumerate(counts):
-        if cursor >= len(lines):
-            raise ValueError("con file ended before a species name")
-        cursor += 2
-        for _ in range(count):
-            if cursor >= len(lines):
-                raise ValueError("con file ended inside coordinates")
-            parts = lines[cursor].split()
-            if len(parts) < 4:
-                raise ValueError(f"con coordinate {cursor + 1} has no fixed flag")
-            positions.append([float(parts[0]), float(parts[1]), float(parts[2])])
-            free.append(parts[3] == "0")
-            cursor += 1
-        if type_index + 1 < n_types:
-            continue
-    coords = np.asarray(positions, dtype=np.float64)
-    if coords.shape[0] != sum(counts):
-        raise ValueError("con atom count does not match the header")
-    box = lengths if np.all(lengths > 0.0) else None
-    return coords, np.asarray(free, dtype=bool), box
+    geometry = read_geometry(text, empty="none")
+    return geometry.positions, ~geometry.fixed, geometry.cell
 
 
 def read_xyz(text: str) -> np.ndarray:

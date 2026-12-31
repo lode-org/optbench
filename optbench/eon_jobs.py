@@ -29,6 +29,7 @@ from .campaign import (
     load_template,
     write_starts,
 )
+from .con_reader import read_geometry
 
 
 def report_summary(rows: list[dict], cap: int, images: int = 1) -> dict:
@@ -195,23 +196,7 @@ def _extract(archive: Path, dest: Path) -> Path:
 
 
 def _coords(text: str) -> list[tuple[float, float, float]]:
-    lines = text.splitlines()
-    start = next(i for i, line in enumerate(lines) if line.strip().lower().startswith("coordinates"))
-    points: list[tuple[float, float, float]] = []
-    for line in lines[start + 1 :]:
-        parts = line.split()
-        if len(parts) < 3:
-            if points:
-                break
-            continue
-        try:
-            points.append((float(parts[0]), float(parts[1]), float(parts[2])))
-        except ValueError:
-            if points:
-                break
-    if not points:
-        raise ValueError("no coordinates")
-    return points
+    return [tuple(row) for row in read_geometry(text, skewed="keep").positions.tolist()]
 
 
 def _fmt_mode(rows: list[tuple[float, float, float]]) -> str:

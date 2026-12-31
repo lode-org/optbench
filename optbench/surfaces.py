@@ -17,6 +17,8 @@ from pathlib import Path
 
 import numpy as np
 
+from .con_reader import read_geometry
+
 Array = np.ndarray
 
 
@@ -24,39 +26,10 @@ def read_con(text: str) -> tuple[Array, Array, Array]:
     """Return positions ``(N, 3)``, a fixed mask, and the orthorhombic cell.
 
     The fixed mask is true where the eOn flag is non-zero. The cell is
-    the box lengths on the line above the angle line.
+    the box lengths, or zeros when an angle is not 90 degrees.
     """
-    lines = text.splitlines()
-    header = next(i for i, line in enumerate(lines) if line.strip().lower().startswith("coordinate"))
-    count = int(float(lines[header - 3].split()[0]))
-    positions = np.empty((count, 3), dtype=np.float64)
-    fixed = np.zeros(count, dtype=bool)
-    for row, line in enumerate(lines[header + 1 : header + 1 + count]):
-        parts = line.split()
-        positions[row] = [float(parts[0]), float(parts[1]), float(parts[2])]
-        if len(parts) > 3:
-            fixed[row] = float(parts[3]) != 0.0
-    cell = np.zeros(3, dtype=np.float64)
-    for index in range(header):
-        parts = lines[index].split()
-        if len(parts) < 3:
-            continue
-        try:
-            lengths = [float(parts[0]), float(parts[1]), float(parts[2])]
-        except ValueError:
-            continue
-        nxt = lines[index + 1].split() if index + 1 < len(lines) else []
-        if len(nxt) >= 3:
-            try:
-                angles = [float(nxt[0]), float(nxt[1]), float(nxt[2])]
-            except ValueError:
-                continue
-            if all(abs(angle - 90.0) < 1e-6 for angle in angles):
-                cell = np.asarray(lengths, dtype=np.float64)
-                break
-    if len(positions) != count:
-        raise ValueError(f"expected {count} coordinates")
-    return positions, fixed, cell
+    geometry = read_geometry(text, skewed="zero")
+    return geometry.positions, geometry.fixed, geometry.cell
 
 
 def read_mode(text: str) -> Array:

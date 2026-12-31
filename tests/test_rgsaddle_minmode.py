@@ -178,6 +178,7 @@ def test_read_con_marks_fixed_atoms_and_the_box():
     text = "\n".join(
         [
             "0",
+            "",
             "19.2 19.0 30.0",
             "90 90 90",
             "0 0",

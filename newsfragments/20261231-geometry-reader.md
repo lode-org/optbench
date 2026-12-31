@@ -1,7 +1,10 @@
 # One reader for eOn geometry files
 
-Six OptBench readers of eOn geometry files now use the readcon package.
+Ten OptBench readers of eOn geometry files now use the readcon package.
 Installing OptBench adds readcon 0.28.0 or newer.
-Positions, fixed atoms and cell lengths stay as they were.
+Benchmark inputs keep their positions, fixed atoms and cell lengths.
+Archived files that label their rows "Coordinates" still load.
+A file with more than one component now gives all of its atoms.
+A damaged file now raises an error where some readers returned numbers.
 The molecular install in the run guide leaves plain readcon out.
 Its pinned readcon-chemfiles provides the same module.
