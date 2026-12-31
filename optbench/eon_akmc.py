@@ -21,6 +21,8 @@ from pathlib import Path
 from .campaign import format_ini, geometry_archive, load_template, write_starts
 from .eon_parse import saddle_progress
 
+added_client_paths: set[str] = set()
+
 
 def _mean(values: list[float]) -> float:
     return sum(values) / len(values)
@@ -99,6 +101,7 @@ def prepare_client_env(client: Path) -> None:
     for entry in reversed(entries):
         if entry not in sys.path:
             sys.path.insert(0, entry)
+            added_client_paths.add(entry)
     os.environ["PATH"] = str(client.resolve().parent) + os.pathsep + os.environ.get("PATH", "")
     os.environ["LD_LIBRARY_PATH"] = str(lib) + os.pathsep + os.environ.get("LD_LIBRARY_PATH", "")
     pythonpath = os.pathsep.join(entries)

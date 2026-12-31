@@ -17,12 +17,13 @@ import os
 import shutil
 import sys
 import time
+from importlib.machinery import PathFinder
 from pathlib import Path
 
 import numpy as np
 
 from .campaign import format_ini, geometry_archive, load_template, resolve_problem, write_starts
-from .eon_akmc import prepare_client_env
+from .eon_akmc import added_client_paths, prepare_client_env
 from .eon_harness import bridge_binary
 from .htst import (
     HtstReduction,
@@ -53,12 +54,38 @@ def _prepare_client(client: Path) -> None:
     for entry in reversed(extra):
         if entry not in sys.path:
             sys.path.insert(0, entry)
+            added_client_paths.add(entry)
     if extra:
         previous = os.environ.get("PYTHONPATH")
         pythonpath = os.pathsep.join(extra)
         os.environ["PYTHONPATH"] = pythonpath if not previous else pythonpath + os.pathsep + previous
         lib_path = os.pathsep.join(str(path) for path in [lib, *multiarch] if Path(path).is_dir())
         os.environ["LD_LIBRARY_PATH"] = lib_path + os.pathsep + os.environ.get("LD_LIBRARY_PATH", "")
+
+
+def _load_environment_kernel() -> None:
+    """Load rgpot with every path that client setup added left off ``sys.path``.
+
+    An rgpot already loaded from such a path raises ImportError, also when the
+    kernel is cached. The environment may be the client's own prefix, so the
+    copy that the remaining paths find is accepted.
+    """
+    saved = list(sys.path)
+    sys.path[:] = [entry for entry in saved if entry not in added_client_paths]
+    try:
+        loaded = getattr(sys.modules.get("rgpot"), "__file__", None)
+        if loaded is not None:
+            origin = Path(loaded).resolve()
+            found = getattr(PathFinder.find_spec("rgpot"), "origin", None)
+            own = found is not None and Path(found).resolve() == origin
+            if not own and any(origin.is_relative_to(Path(entry).resolve()) for entry in added_client_paths):
+                raise ImportError(
+                    f"rgpot is already loaded from an eOn install ({loaded}). "
+                    "Start the counted run in a new process."
+                )
+        eam_al_kernel()
+    finally:
+        sys.path[:] = saved
 
 
 def _eam_kernel(positions, atomic_numbers=None, box=None):
@@ -280,8 +307,7 @@ def run_htst(
     passes_limit = int(max_passes if max_passes is not None else template.get("pass_limit", 4000))
     count_keys = "HarnessCounter" if harness else "evaluations"
     if harness:
-        # The client's site-packages go first on sys.path below and may hold another rgpot.
-        eam_al_kernel()
+        _load_environment_kernel()
     if work.exists() and not resume:
         shutil.rmtree(work)
     work.mkdir(parents=True, exist_ok=True)

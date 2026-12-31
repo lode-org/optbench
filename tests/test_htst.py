@@ -2,6 +2,7 @@
 
 import gzip
 import math
+import os
 import sys
 from pathlib import Path
 from types import ModuleType
@@ -305,6 +306,57 @@ def test_harness_run_without_the_kernel_keeps_the_work_directory(monkeypatch, tm
             1,
         )
     assert kept.is_dir()
+
+
+@pytest.fixture
+def after_uncounted_run(monkeypatch, tmp_path):
+    """Arguments of run_htst after a ``harness=False`` run on a client with its own rgpot."""
+    environment = tmp_path / "environment"
+    site = tmp_path / "client" / "lib" / "python3.12" / "site-packages"
+    for folder, name in ((environment, "environment"), (site, "client")):
+        folder.mkdir(parents=True)
+        (folder / "rgpot.py").write_text(f"def EAMAlPot():\n    return {name!r}\n", encoding="utf-8")
+    for key in ("PATH", "PYTHONPATH", "LD_LIBRARY_PATH"):
+        monkeypatch.setenv(key, os.environ.get(key, ""))
+    monkeypatch.setattr(sys, "path", [str(environment), *sys.path])
+    monkeypatch.setitem(sys.modules, "eon", None)
+    monkeypatch.setitem(sys.modules, "rgpot", None)
+    del sys.modules["rgpot"]
+    potentials.eam_al_kernel.cache_clear()
+    args = (ROOT, "eon-svn-r2549/htst-al-dimer", tmp_path / "client" / "bin" / "eonclient")
+    args += (tmp_path / "benchmark.dat", tmp_path / "work", 1)
+    with pytest.raises(ImportError, match="eon"):
+        htst_eon.run_htst(*args, harness=False)
+    assert "rgpot" not in sys.modules
+    assert str(site.resolve()) in sys.path
+    yield args
+    potentials.eam_al_kernel.cache_clear()
+
+
+def test_counted_run_ignores_an_earlier_clients_rgpot(after_uncounted_run, monkeypatch):
+    class Started(Exception):
+        pass
+
+    def start(_kernel):
+        raise Started
+
+    monkeypatch.setattr(htst_eon, "PotServer", start)
+    prepared = list(sys.path)
+    with pytest.raises(Started):
+        htst_eon.run_htst(*after_uncounted_run)
+    assert potentials.eam_al_kernel() == "environment"
+    assert sys.path == prepared
+
+
+def test_counted_run_refuses_an_rgpot_loaded_from_the_client(after_uncounted_run):
+    assert potentials.eam_al_kernel() == "client"
+    kept = after_uncounted_run[4] / "states"
+    kept.mkdir()
+    prepared = list(sys.path)
+    with pytest.raises(ImportError, match="loaded from an eOn install"):
+        htst_eon.run_htst(*after_uncounted_run)
+    assert kept.is_dir()
+    assert sys.path == prepared
 
 
 def test_eam_al_gradient_matches_finite_differences():
