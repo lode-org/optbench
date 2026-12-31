@@ -1,0 +1,31 @@
+# OptBench
+
+> Public benchmark suite and leaderboard for atomic-scale geometry optimization, saddle search, nudged elastic band, and global optimization.
+
+OptBench replays and extends the 2014 Chill et al. benchmark suite (J. Chem. Theory Comput. 2014, 10, 5476-5482, doi:10.1021/ct5008718) with fixed potentials, stopping criteria, and JSON-schema result contracts.
+
+## Site sections
+
+- [Home](https://lode-org.github.io/optbench/): Benchmark suites overview and leaderboard entry point.
+- [Tutorial](https://lode-org.github.io/optbench/tutorial.html): Run two ASE optimizers on 100 Lennard-Jones 38 starts without a compiled client.
+- [Board](https://lode-org.github.io/optbench/board.html): Ranked campaign and asv comparison tables across codes and methods.
+- [Methodology](https://lode-org.github.io/optbench/methodology.html): Ranking rules, force-call totals, and stopping criteria.
+- [Codes](https://lode-org.github.io/optbench/codes.html): Pinned engine registry and version provenance.
+
+## Problem suites
+
+- [Minimization](https://lode-org.github.io/optbench/generated/suites/minimization.html)
+- [Saddle search](https://lode-org.github.io/optbench/generated/suites/saddle-search.html)
+- [Double-ended saddle search](https://lode-org.github.io/optbench/generated/suites/double-ended-saddle-search.html)
+- [Global optimization](https://lode-org.github.io/optbench/generated/suites/globalopt.html)
+- [Lowest eigenvector](https://lode-org.github.io/optbench/generated/suites/lowest-eigenvector.html)
+- [Transition state optimization](https://lode-org.github.io/optbench/generated/suites/tsopt.html)
+- [Machine learning optimization](https://lode-org.github.io/optbench/generated/suites/mlopt.html)
+- [Nudged elastic band](https://lode-org.github.io/optbench/generated/suites/neb.html)
+- [Harmonic transition state theory](https://lode-org.github.io/optbench/generated/suites/hTST.html)
+- [Accelerated molecular dynamics](https://lode-org.github.io/optbench/generated/suites/accelerated-md.html)
+
+## Source and archive
+
+- Repository: https://github.com/lode-org/optbench
+- Result archive: https://huggingface.co/datasets/HaoZeke/optbench-results
