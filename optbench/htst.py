@@ -14,10 +14,6 @@ on the process and is not substituted into the rate sum.
 The means are arithmetic. Jobs are written with truncation toward zero.
 Barrier force calls use ``%.3e``. Rate force calls use ``% .3e``. Window
 counts are ``barrier_windows`` and ``rate_windows``.
-
-``harmonic_prefactor`` is the eOn ``RATE_HTST`` product. Eigenvalues are
-those of the mass-weighted Hessian. A minimum with a negative mode, or
-a saddle without exactly one negative mode, returns -1.
 """
 
 from __future__ import annotations
@@ -31,8 +27,6 @@ import numpy as np
 HTST_KB = 8.6173324e-5
 HTST_PREFACTOR = 1.2e12
 HTST_RATE_ACCURACY = 0.999
-# eOn curvature-to-frequency factor, seconds. ``1 / 10.18e-15`` is about 9.823e13 Hz.
-HTST_CURVATURE_TO_FREQUENCY = 10.18e-15
 
 
 @dataclass(frozen=True)
@@ -426,29 +420,3 @@ def barrier_start_records(
             }
         )
     return rows
-
-
-def harmonic_prefactor(minimum: Sequence[float], saddle: Sequence[float]) -> float:
-    """Reactant-to-saddle hTST prefactor from Hessian eigenvalues.
-
-    The product is every minimum eigenvalue divided by each positive
-    saddle eigenvalue. Zero modes stay in the product. A negative
-    minimum eigenvalue, or a saddle that does not have exactly one
-    negative eigenvalue, returns -1. Unequal lengths return -1.
-    """
-    minimum_values = np.asarray(minimum, dtype=np.float64).reshape(-1)
-    saddle_values = np.asarray(saddle, dtype=np.float64).reshape(-1)
-    if minimum_values.shape != saddle_values.shape:
-        return -1.0
-    if np.any(minimum_values < 0.0):
-        return -1.0
-    if int(np.sum(saddle_values < 0.0)) != 1:
-        return -1.0
-    product = 1.0
-    for minimum_value, saddle_value in zip(minimum_values, saddle_values):
-        product *= float(minimum_value)
-        if saddle_value > 0.0:
-            product /= float(saddle_value)
-    if product < 0.0:
-        return -1.0
-    return float(math.sqrt(product) / (2.0 * math.pi * HTST_CURVATURE_TO_FREQUENCY))

@@ -1,7 +1,6 @@
 """The hTST reducer against the archived 2014 tables, and the eam_al kernel."""
 
 import gzip
-import math
 import os
 import sys
 from pathlib import Path
@@ -16,13 +15,11 @@ from optbench.campaign import geometry_archive
 from optbench.con_reader import read_geometry
 from optbench.dat import parse, parse_lenient
 from optbench.htst import (
-    HTST_CURVATURE_TO_FREQUENCY,
     Process,
     Search,
     format_barrier_force_calls,
     format_jobs,
     format_rate_force_calls,
-    harmonic_prefactor,
     metric_lines,
     parse_processtable,
     reduce_htst,
@@ -221,16 +218,6 @@ def test_a_search_prefactor_changes_the_rate_window():
     ]
     assert reduce_htst(processes, plain, narrow).rate_jobs == [3]
     assert reduce_htst(processes, with_prefactor, narrow).rate_jobs == [1]
-
-
-def test_harmonic_prefactor_matches_the_eon_product():
-    value = harmonic_prefactor([4.0, 9.0], [-1.0, 4.0])
-    expected = 3.0 / (2.0 * math.pi * HTST_CURVATURE_TO_FREQUENCY)
-    assert value == pytest.approx(expected)
-    assert harmonic_prefactor([-0.1, 1.0], [-1.0, 1.0]) == -1.0
-    assert harmonic_prefactor([1.0, 1.0], [1.0, 1.0]) == -1.0
-    assert harmonic_prefactor([1.0, 1.0], [-1.0, -0.2]) == -1.0
-    assert harmonic_prefactor([1.0], [-1.0, 1.0]) == -1.0
 
 
 def _fcc():
