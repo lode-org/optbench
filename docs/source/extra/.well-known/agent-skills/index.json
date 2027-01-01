@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "optbench-docs",
+      "type": "skill-md",
+      "description": "Look up OptBench geometry optimization, saddle search, global optimization, PAR-2 methodology, and benchmark board documentation.",
+      "url": "https://lode-org.github.io/optbench/.well-known/agent-skills/optbench-docs/SKILL.md",
+      "digest": "sha256:ecc25ae6af6cb27e53facc85f64d945052d70a56409c117621672c054e541341"
+    }
+  ]
+}
