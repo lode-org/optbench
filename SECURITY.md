@@ -1,4 +1,4 @@
-# Security Policy
+# Security policy
 
 ## Supported versions
 
@@ -8,21 +8,21 @@ already lists as fixed.
 
 ## Reporting a vulnerability
 
-Please do not open a public GitHub issue for a vulnerability that is not fixed.
+Keep unpatched vulnerabilities off the public GitHub issue tracker.
 Write to the maintainer, Rohit Goswami, at `rgoswami@ieee.org` and include:
 
 - the affected tag or commit;
 - the steps that show the problem, or a minimal example;
 - the effect you observed and, if you have one, a proposed fix.
 
-A report is answered within two working days and gets a first assessment within
+The maintainer answers each vulnerability report within two working days and gives a first assessment within
 five working days.
 
 ## Scope
 
-In scope are problem, template, result and archive files that make the
-`optbench` command run a program they do not name, or write to a path outside
-the run directory and the output the caller named. The scripts below `codes/`
+In scope are problem, template, result, and archive files that cause the
+`optbench` command to run an unlisted program or write outside
+the run directory and the caller's chosen output path. The scripts below `codes/`
 that download and build other programs are in scope too, and so is a script on
 the public site.
 

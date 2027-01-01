@@ -1,23 +1,21 @@
 # Method families
 
-A ranked row is one code, one version, and one stock method or preset.
+A ranked row keys on one code, one version, and one stock method or preset; we report each distinct combination separately.
 The version is the recorded version string.
 A develop pin keeps the short commit in that string, so the label is
 `eOn (develop 500350d9) · Lanczos improved`.
 A release is `TSASE (1.0) · CI-NEB`.
-When two ranked rows of one problem share a label and a tuning word, the
-label names the library build or the differing setting.
+If two rows share a label and tuning word, the label appends the library build or differing setting.
 A label that is still shared names the asv run.
 When that run is also shared, the rows take a series number.
-Two methods of one code are two rows.
-Two versions of one method are two rows.
-An archived score uses the same key and sits in the same tables.
+Method families separate two methods of one code or two versions of one
+method into distinct rows, using the same key for archived scores.
 
 The third key is the method when the row names one, and the preset when
 the row names a preset. A `method` value that is a parameter record is
-not that key. The algorithm name is used instead. TSASE records `CI-NEB` and `NEB` as two methods.
+not that key. The algorithm name is used instead. Transition State Atomic Simulation Environment (TSASE) records `CI-NEB` and `NEB` as two methods.
 A preset-keyed code uses the same rule: anneal 0.11.1 would rank
-`communicating` and `recommended` separately, and GMIN would rank `bh`
+`communicating` and `recommended` separately, and Global Minima (GMIN) would rank `bh`
 and `bhpt` separately, when a row records those tokens. This tree's GMIN
 archive rows are split by the algorithm string they do record
 (basin-hopping, linear temperature basin-paving, and the symmetrisation
@@ -25,17 +23,17 @@ variants). Those strings are the method key.
 
 ## Families
 
-The family comes from the method string. The problem suite is only the
-fallback when the string does not name a family.
+The family comes from the method string. The problem suite acts as the
+fallback whenever the string omits a family.
 
 | Id | Title | What sorts here |
 | --- | --- | --- |
-| `band` | Band / NEB | NEB, CI-NEB, energy-weighted CI-NEB, doubly nudged CI-NEB, OCI-NEB, IDPP and S-IDPP CI-NEB |
+| `band` | Band / Nudged Elastic Band (NEB) | NEB, CI-NEB, energy-weighted CI-NEB, doubly nudged CI-NEB, OCI-NEB, Image-Dependent Pair Potential (IDPP) and S-IDPP CI-NEB |
 | `min-mode` | Minimum mode | dimer, Lanczos, Lanczos improved, rotation-skip dimer, lowest-eigenvector searches |
 | `single-ended` | Single-ended saddle | P-RFO, RS-I-RFO, Sella saddle search, pARTn, SoftSaddle |
-| `connect` | Connect / double-ended | DNEB followed by hybrid eigenvector-following, and other connect drivers that are not themselves a band |
-| `global` | Basin hopping / global | basin-hopping, basin-paving, minima hopping, AIRSS |
-| `minimize` | Minimizers | L-BFGS, FIRE, CG, steepest descent, Newton, dogleg, and the other local minimizers |
+| `connect` | Connect / double-ended | Doubly Nudged Elastic Band (DNEB) followed by hybrid eigenvector-following, and other non-band connect drivers |
+| `global` | Basin hopping / global | basin-hopping, basin-paving, minima hopping, Ab Initio Random Structure Searching (AIRSS) |
+| `minimize` | Minimizers | L-BFGS, Fast Inertial Relaxation Engine (FIRE), CG, steepest descent, Newton, dogleg, and the other local minimizers |
 
 Sella used as a minimizer stays in `minimize`. A band that climbs an
 image stays in `band`, including doubly nudged CI-NEB and OCI-NEB.
@@ -43,9 +41,9 @@ Dimer and Lanczos stay in `min-mode` when they are started from a pair.
 
 ## LJ38 two-step eOn rows
 
-eOn develop `500350d9` has eight stock methods on `lj38_2ts_separation`:
+We group the eight stock eOn develop `500350d9` rows on `lj38_2ts_separation` by family below:
 
-| Method | Family | Template |
+| Algorithm | Family | Template |
 | --- | --- | --- |
 | Lanczos improved | Minimum mode | `eon-client/de-2ts-500350d9-lanczos-improved` |
 | Lanczos | Minimum mode | `eon-client/de-2ts-500350d9-lanczos` |
@@ -56,8 +54,7 @@ eOn develop `500350d9` has eight stock methods on `lj38_2ts_separation`:
 | doubly nudged CI-NEB | Band / NEB | `eon-client/de-2ts-500350d9-ci-swdneb` |
 | OCI-NEB | Band / NEB | `eon/develop-500350d9-de-2ts-oci` |
 
-`CI-NEB lj/cut` is the unshifted cutoff-40 kernel. `CI-NEB ljcluster` is
-the shifted cutoff-15 kernel. They are different methods.
+We report `CI-NEB lj/cut` (unshifted cutoff 40) and `CI-NEB ljcluster` (shifted cutoff 15) as separate methods.
 
 ## Hessian columns
 

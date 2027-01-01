@@ -9,7 +9,7 @@ set those problems in J. Chem. Theory Comput. 2014, 10, 5476-5482
 A run in that archive counts as finished when it stops under 10000
 force calls.
 
-Each problem below leads with its lowest-cost row.
+For those archive problems, each entry below leads with its lowest-cost row.
 The full tables, including archived rows, are on the problem page.
 
 #+INCLUDE: "../include/collection.org"

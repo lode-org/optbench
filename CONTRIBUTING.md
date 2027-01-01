@@ -27,7 +27,7 @@ uv run optbench check
 uv run cog --check --diff docs/source/conf.py optbench/__init__.py pixi.toml
 ```
 
-`optbench check` scans the docs, the site text, and the board files.
+From the same clone, the check command scans the docs, the site text, and the board files.
 The scan rejects words that the site leaves unused.
 `pyproject.toml` records the version.
 Refresh the generated copies after a version change.
@@ -44,15 +44,14 @@ pixi run -e docs html
 pixi run -e docs sitesize
 ```
 
-The board plots workflow in `.github/workflows/board-plots.yml` draws the PNG and WebP thumbnails and uploads them as `board-plots`.
+The board plots workflow in `.github/workflows/board-plots.yml` draws the Portable Network Graphics (PNG) and WebP thumbnails and uploads them as `board-plots`.
 It runs on a pull request and on a push to `main` or `develop`.
 
 ```bash
 uv run optbench board render
 ```
 
-The pages build publishes those thumbnails with the site.
-They are not files in git.
+The pages build publishes those thumbnails with the site rather than tracking them in git.
 The published paths are under `_static/board/` on <https://lode-org.github.io/optbench/>.
 
 ## Docs
@@ -85,15 +84,15 @@ A release has a version number and a signed tag `vX.Y.Z` on `main`.
 
 A new score comes from one `benchmark.dat`.
 Produce that file with `uv run optbench run`, the problem id, and the template id, on every start in the problem.
-The problem file owns the stop and the geometries.
-The template owns only the client.
+The problem file defines the stop and the geometries.
+The template sets only the client.
 Read `docs/asv.md` for the steps another code uses to add an asv track.
 
 ## Contributing with kitline
 
 A kit is an mbox of the commits plus a bundle of those same commits.
 
-Stamp the message file, then commit the text the stamp prints.
+Run `kitline stamp` on the message file, then commit the output it prints.
 
 ```bash
 kitline stamp -F msg > stamped
@@ -111,9 +110,9 @@ kitline track
 ```
 
 `kitline triage . --trunk main --out plan.org` writes `plan.org` from the checkout.
-DROP is already upstream.
-STACKS groups the heads that remain.
-ORDER lists a parent before its child.
+`DROP` is already upstream.
+`STACKS` groups the heads that remain.
+`ORDER` lists a parent before its child.
 `kitline track` prints the `Kitline-Change` id on `HEAD`.
 A revision argument names the commit to read.
 

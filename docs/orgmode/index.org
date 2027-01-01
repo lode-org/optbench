@@ -10,9 +10,7 @@ The tutorial page scores two optimizers on 100 starts from a fresh clone.
 The stored campaign files and asv results live in the Hugging Face dataset
 [[https://huggingface.co/datasets/HaoZeke/optbench-results][HaoZeke/optbench-results]].
 =uv run optbench results fetch= restores the revision pinned in
-=results/store.toml=.
-
-When an archived entry counts its failed runs, each counts as twice the cap, and the row ranks on that PAR-2.
+=results/store.toml=. We find that the board reports each archived entry's failed runs at twice the cap and ranks the row on that PAR-2.
 
 #+begin_export rst
 .. toctree::
@@ -89,7 +87,7 @@ Later suites stay outside that request.
 Surnames, the journal abbreviation, the year, the volume, and the pages in the entry match the synopsis.
 Given names, the article title, and the issue number sit outside the synopsis.
 The entry records those extra fields without a publisher check.
-The entry does not set a license key.
+The entry leaves the license key unset.
 The Massachusetts Institute of Technology (MIT) License already lives in [[https://github.com/lode-org/optbench/blob/main/LICENSE][LICENSE]].
 A score taken from the board also names its code, its version, and its template id.
 

@@ -1,10 +1,10 @@
-#+TITLE: Tutorial: score two optimizers
+#+TITLE: Score two optimizers
 #+OPTIONS: toc:nil num:nil author:nil
 
 This tutorial runs two optimizers from the Atomic Simulation Environment (ASE) on the first 100 starts of the 38-atom Lennard-Jones cluster problem (LJ38).
 It scores both runs the way the board does and draws the figures on this page from those runs.
 You need git, uv, and Python 3.11 or newer.
-No compiled client is involved, because ASE and the force-call counter both run inside Python.
+No compiled client is involved; ASE and the force-call counter both run inside Python.
 On an eight-core Linux machine each run took under 30 seconds with four workers.
 
 The two optimizers are limited-memory Broyden-Fletcher-Goldfarb-Shanno (L-BFGS) and the fast inertial relaxation engine (FIRE).
@@ -27,11 +27,11 @@ uv run optbench results fetch
 
 The geometries are already in the clone under =inputs/=.
 The first =uv run= installs the Python packages.
-=uv run optbench results fetch= restores the stored results.
+=uv run optbench results fetch= restores the stored results and yields the reference tables locally.
 
 * Read the problem and the template
 
-The problem file owns the start set, the stop, and the cap.
+The problem file defines the start set, the stop, and the cap.
 These lines are from =problems/minimization/lj38.toml=:
 
 #+begin_src toml
@@ -49,7 +49,7 @@ Each start may spend at most 10000 force calls.
 This tutorial keeps that cap.
 
 Within those force calls, a template sets the optimizer and its parameters.
-=templates/ase/lj38-lbfgs-default.toml= is ASE 3.29.0 L-BFGS with =maxstep= 0.1, and its =note= says why that is not the constructor value.
+=templates/ase/lj38-lbfgs-default.toml= uses ASE 3.29.0 L-BFGS with =maxstep= 0.1, and its =note= explains why it overrides the constructor default.
 =templates/ase/lj38-fire-default.toml= is FIRE at the constructor defaults.
 
 * Run both templates
@@ -63,7 +63,7 @@ uv run --group campaign optbench run minimization/lj38 ase/lj38-fire-default \
 
 =--group campaign= installs ASE.
 =--limit 100= takes the first 100 starts in name order, =cluster_0000.con= to =cluster_0099.con=.
-A rerun gives the same counts, because neither optimizer draws random numbers.
+A rerun gives the same counts, since neither optimizer draws random numbers.
 Every per-start record carries seed 0.
 The last line of each run is:
 
@@ -92,7 +92,7 @@ It is the mean over the finished starts, rounded half to even, and it leaves fai
 =par2_mean= is the number the board ranks.
 The penalised average runtime with factor 2 (PAR-2) charges each failed start twice the cap, 20000 calls, and averages over every start.
 One failure in 100 starts moves the L-BFGS mean from 261 to 458.1.
-=counter harness= means the harness counted the calls at the potential, not ASE.
+=counter harness= means the benchmark runner counted the calls at the potential, not ASE.
 The file also flags a run on fewer than the problem's 1000 starts, and such a run never enters the ranked table.
 
 | Field             | L-BFGS |    FIRE |
@@ -177,12 +177,11 @@ FIRE spends 576 of its 726 calls at force norms between 0.1 and 10.
 
 * Compare with the board
 
-The ranked rows on the minimization page use all 1000 starts, so a 100-start run is not a published score.
-The stored campaign files come from the Hugging Face dataset
+The ranked rows on the minimization page use all 1000 starts, so a 100-start run stays local rather than entering the published table.
+Fetching the stored campaign files from the Hugging Face dataset
 [[https://huggingface.co/datasets/HaoZeke/optbench-results][HaoZeke/optbench-results]]
-through =uv run optbench results fetch=.
-The ranked FIRE row is =results/campaign/ase-3.29.0-lj38-fire-default.dat=.
-Its per-start file has the same force calls as this run on all 100 starts.
+through =uv run optbench results fetch= shows how these local results compare with the full runs.
+We find that the ranked FIRE row in =results/campaign/ase-3.29.0-lj38-fire-default.dat= matches these force calls on all 100 starts.
 Its records carry no Hessian index, so it counts =cluster_0025.con= and =cluster_0057.con= as finished.
 The stored L-BFGS campaign file used =maxstep= 0.2, so its counts are a different run.
 
@@ -190,4 +189,4 @@ The stored L-BFGS campaign file used =maxstep= 0.2, so its counts are a differen
 
 - @@rst::doc:`Run a score <run>`@@ has the commands for eOn, pele, and Sella.
 - [[https://github.com/lode-org/optbench/blob/main/docs/v2.md][docs/v2.md]] defines the counter and the PAR-2 score.
-- [[https://github.com/lode-org/optbench/blob/main/docs/harness.md][docs/harness.md]] defines one start and its success test.
+- [[https://github.com/lode-org/optbench/blob/main/docs/harness.md][The per-start runner specification]] defines one start and its success test.

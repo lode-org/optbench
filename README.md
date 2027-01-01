@@ -4,14 +4,14 @@
 
 OptBench compares geometry optimizers, saddle searches, and global optimization on a fixed set of problems. Chill, Stevenson, Ruehle, Shang, Xiao, Farrell, Wales, and Henkelman set the suite out in J. Chem. Theory Comput. 2014, 10, 5476-5482 (doi:10.1021/ct5008718). The 2014 tables are at <https://theory.cm.utexas.edu/benchmarks/>. This repository is a replay of that suite. The public board is <https://lode-org.github.io/optbench/>.
 
-A problem file under `problems/` is TOML. It states the potential, the stopping rule, and the keys a result must carry. The JSON schemas are under `contract/`, and `contract/README.md` lists them. A result is one `benchmark.dat`: the first whitespace on a line splits the key from the value. The geometries are already in this clone, under `inputs/`. A campaign reads them from `inputs/manifest.jsonl`.
+A problem file under `problems/` is Tom's Obvious Minimal Language (TOML). It states the potential, the stopping rule, and the keys a result must carry. The JSON schemas are under `contract/`, and `contract/README.md` lists them. A result is one `benchmark.dat`: the first whitespace on a line splits the key from the value. The geometries are already in this clone, under `inputs/`. A campaign reads them from `inputs/manifest.jsonl`.
 The stored campaign and asv results live in the Hugging Face dataset [HaoZeke/optbench-results](https://huggingface.co/datasets/HaoZeke/optbench-results).
 `uv run optbench results fetch` downloads the revision pinned in `results/store.toml` into `results/`.
 The rendered board under `results/board` stays in this repository.
 
-## Install the harness
+## Install the benchmark runner
 
-The harness needs [uv](https://docs.astral.sh/uv/) and Python 3.11 or newer. From a clone:
+The runner needs [uv](https://docs.astral.sh/uv/) and Python 3.11 or newer. From a clone:
 
 ```bash
 git clone https://github.com/lode-org/optbench
@@ -32,16 +32,15 @@ A stored campaign or asv row keeps the label it was recorded with, so `oracle/pi
 For a first command, `docs/orgmode/tutorial.org` runs without a compiled client: two Atomic Simulation Environment (ASE) optimizers on 100 Lennard-Jones 38 starts, scored and plotted.
 It is the Tutorial page on the site.
 
-`uv run optbench board` reads the fetched `results/campaign` and `results/asv` and writes `results/board` plus the v2 table on the Board page. It does not start a search. A band method is ranked on the harness force-call total across every image, and the per-image mean is a second column from that same total. A ranked row is one code, one version, and one method. Adjusted settings rank, and the tuning column shows which settings the row used. Older full versions stay in the same tables. A run that is both a campaign file and an asv track is one row, with the source kept as a column. A row that used fewer starts than the problem's full set stays off the ranked table. An asv result that covers one start stays out of the ranked mean.
+`uv run optbench board` reads the fetched `results/campaign` and `results/asv` and writes `results/board` plus the v2 table on the Board page without starting a search. A band method is ranked on the runner force-call total across every image, and the per-image mean is a second column from that same total. A ranked row is one code, one version, and one method. Adjusted settings rank, and the tuning column shows which settings the row used. Older full versions stay in the same tables. A run that is both a campaign file and an asv track is one row, with the source kept as a column. A row that used fewer starts than the problem's full set stays off the ranked table. An asv result that covers one start stays out of the ranked mean.
 
 `uv run optbench board --output DIR` writes the JSON, the SVG plots, and the Board page include `v2-board.org` under `DIR`.
 It leaves `docs/` as it was.
 Only the default output, `results/board`, also copies the plots to `docs/source/_static/board`.
 That run also writes `docs/include/v2-board.org`.
-PNG and WebP thumbnails are written next to those SVG files. They are not stored in git.
+Portable Network Graphics (PNG) and WebP thumbnails are written next to those SVG files and stay untracked in git.
 
-`uv run optbench board render` reads the saved rows in `results/board/index.json` and writes those thumbnails.
-It does not score the campaigns again.
+`uv run optbench board render` reads the saved rows in `results/board/index.json` and writes those thumbnails without rescoring the campaigns.
 The default write is `results/board/plots`, and the same run writes the pages copies under `docs/source/_static/board`.
 `uv run optbench board render --output DIR` writes only under `DIR`.
 `pixi run board-render` is the same command.
@@ -50,11 +49,11 @@ The pages workflow builds the site with `pixi run -e docs html`.
 That build draws the same thumbnails into `docs/build` and publishes them with the site.
 The public copies are at <https://lode-org.github.io/optbench/_static/board/>.
 
-The harness does not contain eOn, pele, or Sella. Those are installed separately, and the commands below say which release produced the files in `results/campaign/`.
+Those published board copies read campaign files from external codes: the runner leaves eOn, pele, and Sella out of the package. Those codes are installed separately, and the commands below say which release produced the files in `results/campaign/`.
 
-The Pt-island saddle catalog script is `results/campaign/rgsaddle_develop_catalog.py`. The develop run is pinned to `aa6dd9371d6a63103010a6829cb62c74a39c7ff1`. `csv` rebuilds `results/campaign/rgsaddle-develop-aa6dd937-pt-island.csv` from the stored search ledgers, `results/campaign/rgsaddle-develop-aa6dd937-pt-island-timing.json`, and `results/campaign/rgsaddle-develop-aa6dd937-pt-island-hardware.json`. Method rows put the force-call budget in `budget` and the cap failure count in `cap_failures`. Each method command sets `MKL_NUM_THREADS`, `NUMEXPR_NUM_THREADS`, `OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS`, and `RAYON_NUM_THREADS` to 1.
+Among those campaign files, the Pt-island saddle catalog script is `results/campaign/rgsaddle_develop_catalog.py`. The develop run is pinned to `aa6dd9371d6a63103010a6829cb62c74a39c7ff1`. `csv` rebuilds `results/campaign/rgsaddle-develop-aa6dd937-pt-island.csv` from the stored search ledgers, `results/campaign/rgsaddle-develop-aa6dd937-pt-island-timing.json`, and `results/campaign/rgsaddle-develop-aa6dd937-pt-island-hardware.json`. Method rows put the force-call budget in `budget` and the cap failure count in `cap_failures`. Each method command sets `MKL_NUM_THREADS`, `NUMEXPR_NUM_THREADS`, `OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS`, and `RAYON_NUM_THREADS` to 1.
 
-The earlier develop pin `179e90f29a3b2cbd4ea5804a5c4c132ab19acba4` remains in `results/campaign/rgsaddle-develop-179e90f2-pt-island.csv`, `results/campaign/rgsaddle-develop-179e90f2-pt-island-timing.json`, and `results/campaign/rgsaddle-develop-179e90f2-pt-island-hardware.json`. The eOn argv path for that arm is a local prefix of conda-forge package `eon` 3.5.0 build `np2py312h3e7f63d_0`. `eonclient --version` prints `3.5.0 (7ec1840)`, and that `7ec1840` is the conda-forge feedstock commit, not an eOn source commit. The source is the public release tarball of tag `v3.5.0` (`d9cc6c5bee432d625eb6c56d7ea74b723a37ee3b`). The package url, tarball sha256, and feedstock sha are in `results/campaign/rgsaddle-develop-179e90f2-eon-provenance.json`.
+The earlier develop pin `179e90f29a3b2cbd4ea5804a5c4c132ab19acba4` for that same Pt-island catalog remains in `results/campaign/rgsaddle-develop-179e90f2-pt-island.csv`, `results/campaign/rgsaddle-develop-179e90f2-pt-island-timing.json`, and `results/campaign/rgsaddle-develop-179e90f2-pt-island-hardware.json`. The eOn argv path for that arm is a local prefix of conda-forge package `eon` 3.5.0 build `np2py312h3e7f63d_0`. `eonclient --version` prints `3.5.0 (7ec1840)`, where `7ec1840` identifies the conda-forge feedstock commit rather than an eOn source commit. The source is the public release tarball of tag `v3.5.0` (`d9cc6c5bee432d625eb6c56d7ea74b723a37ee3b`). The package url, tarball sha256, and feedstock sha are in `results/campaign/rgsaddle-develop-179e90f2-eon-provenance.json`.
 
 The rgmin and rgsaddle codes are built from source at the commits in `codes/registry.toml`.
 Both `Cargo.toml` files set `edition = "2024"` and `rust-version = "1.88"`, so the build needs Rust 1.88 or newer.
@@ -63,7 +62,7 @@ The Python packages of both are nanobind extensions built by `scikit-build-core`
 That build also needs the Python development headers, `Python.h`, from `python3.12-dev` on Ubuntu for Python 3.12.
 Without them CMake stops with `Could NOT find Python (missing: Development.Module Development.SABIModule)`.
 It needs a C++17 compiler and CMake 3.15 or newer as well.
-The harness imports `rgmin` as that Python package.
+The runner imports `rgmin` as that Python package.
 It loads rgsaddle as `librgsaddle.so` from `cargo build --release`, which needs only Rust.
 The band runs read the library path from `RGSADDLE_LIBRARY`, and the minimum-mode runs read it from `RGSADDLE_LIB`.
 
@@ -82,7 +81,7 @@ algorithm LBFGS
 template eon-client/lbfgs-m20
 ```
 
-That file is eOn 3.5.0, commit `4d8b34baf1ba8d2d980df29838bac1f969d1662c`, on all 1000 starts in `problems/minimization/lj38.toml`. The stop is the Euclidean norm of the force at 0.01, or 10000 force calls. L-BFGS memory is 20, which is the value the client ships (`lbfgs_t::memory` in `ParametersOptions.h`).
+That file is eOn 3.5.0, commit `4d8b34baf1ba8d2d980df29838bac1f969d1662c`, on all 1000 starts in `problems/minimization/lj38.toml`. The stop is the Euclidean norm of the force at 0.01, or 10000 force calls. Limited-memory Broyden-Fletcher-Goldfarb-Shanno (L-BFGS) memory is 20, the client's stock default (`lbfgs_t::memory` in `ParametersOptions.h`).
 
 Build `eonclient` from that commit of <https://github.com/TheochemUI/eon>. In an activated environment from that tree:
 
@@ -92,7 +91,7 @@ meson install -C builddir
 command -v eonclient
 ```
 
-A run prints `Eon version 3.5.0`. `pip install pyeonclient` is a different interface. It does not set L-BFGS memory, and the campaign does not call it.
+A run prints `Eon version 3.5.0`. `pip install pyeonclient` is a different interface that leaves L-BFGS memory unset, and the campaign skips it.
 
 From this repository, with `eonclient` on `PATH`:
 
@@ -113,13 +112,13 @@ pixi exec --spec eon --spec uv -- uv run optbench run \
 
 The recorded 201 is commit `4d8b34baf`. Read the version line the client prints before treating another build as that score.
 
-`templates/eon/` is main, commit `1d71c944501832bfafb955ffe13b9aae50c8efd4`, the merge of pull request 776. The version string is 3.6.0. `eon/lj38-lbfgs` is L-BFGS at the struct defaults, including memory 20 and `lbfgs_accept = energy`. `eon/lj38-lbfgs-m100` changes only the memory to 100. Both set the problem stop. The same pair for Morse bulk is `eon/morse-lbfgs` and `eon/morse-lbfgs-m100`. L-BFGS keys sit in `[LBFGS]`. A run writes `benchmark.dat` and `benchmark.starts`, one JSON object per geometry, failures included. The same commit has a default and a memory-100 template for the Pt-heptamer NEB, the LJ38 and Pt-island double-ended bands, and the LJ38 and Pt-island dimer saddle searches. `uv run optbench eon-job neb-pt-lbfgs` runs one of those. The NEB and saddle means follow the archived report: a counter under the cap stays in the mean, and `nfailed` counts a termination reason other than 0. The heptamer mean divides `force_calls_neb` by 8. The 3.5.0 and SVN templates are unchanged. `--workers` is the number of client processes. The default is 1. The problem file names `website/minimization/lj38/lj38-clusters.tgz`, and the manifest stores that archive at `inputs/sha256/86bf774955b906c486d37282c48e42628e8fe4af3579222f6e07fcf5913157b1/lj38-clusters.tgz`. The command unpacks it. `--work` chooses the scratch directory. The default is next to `--output`.
+`templates/eon/` is main, commit `1d71c944501832bfafb955ffe13b9aae50c8efd4`, the merge of pull request 776. The version string is 3.6.0. `eon/lj38-lbfgs` is L-BFGS at the struct defaults, including memory 20 and `lbfgs_accept = energy`. `eon/lj38-lbfgs-m100` changes only the memory to 100. Both set the problem stop. The same pair for Morse bulk is `eon/morse-lbfgs` and `eon/morse-lbfgs-m100`. L-BFGS keys sit in `[LBFGS]`. A run writes `benchmark.dat` and `benchmark.starts`, one JSON object per geometry, failures included. The same commit has a default and a memory-100 template for the Pt-heptamer Nudged Elastic Band (NEB), the LJ38 and Pt-island double-ended bands, and the LJ38 and Pt-island dimer saddle searches. `uv run optbench eon-job neb-pt-lbfgs` runs one of those. The NEB and saddle means follow the archived report: a counter under the cap stays in the mean, and `nfailed` counts a termination reason other than 0. The heptamer mean divides `force_calls_neb` by 8. The 3.5.0 and Subversion (SVN) templates are unchanged. `--workers` is the number of client processes. The default is 1. The problem file names `website/minimization/lj38/lj38-clusters.tgz`, and the manifest stores that archive at `inputs/sha256/86bf774955b906c486d37282c48e42628e8fe4af3579222f6e07fcf5913157b1/lj38-clusters.tgz`. The command unpacks it. `--work` chooses the scratch directory. The default is next to `--output`.
 
 `benchmark.dat` is the result. `force_calls` is the mean over starts that finished under the cap. Compare it to the file quoted above.
 
-A directory passed as `--geometries` runs only the `.con` files in that directory. That checks the client. It is not the published mean, because the published mean uses all 1000 starts.
+A directory passed as `--geometries` runs only the `.con` files in that directory to check the client locally, while the published mean uses all 1000 starts.
 
-## Other scores you can rerun
+## Rerunning additional scores
 
 Each command writes one `benchmark.dat`. The published copy is under `results/campaign/` in the Hugging Face dataset.
 
@@ -133,7 +132,7 @@ uv run optbench run minimization/morse-bulk eon-client/morse-lbfgs \
 
 The Morse geometries are `inputs/sha256/db1ed9c0a17de8c1cf7dbf55f8b1d2baed263ad8686adacf5e892758d3497d8b/morse-bulk.tgz`. The other Morse templates are `eon-client/morse-cg`, `eon-client/morse-fire`, and `eon-client/morse-sd`.
 
-pele 0.1.2 is <https://github.com/pele-python/pele>. The driver imports `pele.optimize._lbfgs_py.LBFGS` and `pele.potentials.LJ`. Install that release, unpack the same Lennard-Jones archive, and run every archived memory and step cap:
+pele 0.1.2 is <https://github.com/pele-python/pele>. The driver imports `pele.optimize._lbfgs_py.LBFGS` and `pele.potentials.LJ`. Install that release, extract the same Lennard-Jones archive, and run every archived memory and step cap:
 
 The script declares its own dependencies. `uv run` installs them for that file:
 
@@ -147,7 +146,7 @@ uv run optbench/pele_lj38.py \
 
 Memory 100 at step 0.2 averages 178 calls. The 2014 file is 179. The other six files are `results/campaign/pele-0.1.2-lbfgs-*.dat`. Those files counted `result.nfev` on pele's Lennard-Jones potential.
 
-`templates/pele/` is pele 0.1.2 at commit `b7081b932a060be11342fbe8287ac35da8ada879`, built from source. LBFGS, MYLBFGS, FIRE, and steepest descent call the harness potential. The stop is the Euclidean norm from the problem file. One row is:
+`templates/pele/` is pele 0.1.2 at commit `b7081b932a060be11342fbe8287ac35da8ada879`, built from source. Limited-memory Broyden-Fletcher-Goldfarb-Shanno (LBFGS), MYLBFGS, Fast Inertial Relaxation Engine (FIRE), and steepest descent call the runner potential. The stop is the Euclidean norm from the problem file. One row is:
 
 ```bash
 uv run optbench run minimization/lj38 pele/lj38-lbfgs \
@@ -165,7 +164,7 @@ uv run --group campaign optbench run tsopt/LJ38 sella/lj38-ts-default \
 
 The recorded file is `results/campaign/sella-2.6.0-lj38-ts-default.dat`: mean 69, with no failed start. Sella 0.1.1 was mean 69.55 with none failed. Those 0.1.1 rows stay in the same tables as the later rows.
 
-ASE 3.29.0 and Sella 2.6.0 templates live under `templates/ase/` and `templates/sella/`. A default row is the library constructor. An adjusted row is the archived script when one exists, and it stays on the ranked table. The tuning column shows the settings. Force calls are calculator evaluations counted by the harness, for both codes. The ranked set is:
+ASE 3.29.0 and Sella 2.6.0 templates live under `templates/ase/` and `templates/sella/`. A default row is the library constructor. An adjusted row is the archived script when one exists, and it stays on the ranked table. The tuning column shows the settings. Force calls are calculator evaluations counted by the runner, for both codes. The ranked set is:
 
 ```bash
 uv run --group campaign optbench campaign-ase --workers 4 --output-dir results/campaign
@@ -179,7 +178,7 @@ uv run --group campaign optbench run minimization/lj38 ase/lj38-lbfgs-default \
   --output results/campaign/ase-3.29.0-lj38-lbfgs-default.dat
 ```
 
-The per-start file is the `.starts.jsonl` next to that `benchmark.dat`. A count at the cap, an exception, or a final force above the problem stop is a failure and is kept in that file. The dimer templates are not in `campaign-ase`. They are single-ended searches, not the Pt-island saddle catalog.
+The per-start file is the `.starts.jsonl` next to that `benchmark.dat`. Any run that hits the cap, raises an exception, or finishes with a force above the problem stop counts as a failure and stays in that file. The dimer templates are excluded from `campaign-ase`, since they are single-ended searches rather than the Pt-island saddle catalog.
 
 Pt-heptamer NEB is 13 bands, Morse, eight images. The band method has to be the one named in the template. `eon-lbfgs` averages 40:
 
@@ -195,7 +194,7 @@ uv run optbench neb \
 
 The same command with `eon-cg`, `eon-fire`, or `eon-qm` is the other three rows. CG is 142, FIRE is 85, QuickMin is 165.
 
-The LJ38 climbing-image band is 50 reactant-product pairs and `potential = lammps` with `in.lammps` cutoff 40. eOn 3.5.0 loads `liblammps.so` at run time. Put a LAMMPS build on `LD_LIBRARY_PATH` before this command. Without that library the client cannot start these entries. The Morse heptamer runs do not need it.
+The LJ38 climbing-image band is 50 reactant-product pairs and `potential = lammps` with `in.lammps` cutoff 40. eOn 3.5.0 loads `liblammps.so` at run time, so put a LAMMPS build on `LD_LIBRARY_PATH` before running these entries. The Morse heptamer runs use the built-in Morse potential instead.
 
 ```bash
 uv run optbench pairs \
@@ -210,7 +209,7 @@ uv run optbench pairs \
 
 `eon-ci-swdneb` is the doubly nudged row. A start at or above 2500 force calls is left out of the mean. The climbing-image mean is 809 with 2 failures. The doubly nudged mean is 708 with 5 failures.
 
-The Henkelman client is revision 2549 of <https://theory.cm.utexas.edu/svn/eon>.
+Those archived climbing-image means come from the Henkelman client at revision 2549 of <https://theory.cm.utexas.edu/svn/eon>.
 A checkout of older revisions fails where historical paths are gone.
 A whole-tree `svn export` of revision 2549 stops on E175013 (HTTP 403) at a different file on each try, and it leaves incomplete `svn-XXXXXX` files in the tree.
 Single-file requests at the revision succeed.
@@ -220,8 +219,8 @@ A file that already matches is kept, so a second run resumes.
 The manifest lists all 1037 files of the revision.
 It was built from `svn list -R -r 2549` and one request per file, and every size and the server's own sha1 and md5 for each file agree.
 No file sets svn:keywords or svn:eol-style, so those are the bytes an export writes.
-The manifest's seven `POTCAR` files are VASP pseudopotentials under the VASP license.
-They are inputs of the VASP examples and of the `client/tests/vasp` test, not of the build.
+The manifest's seven `POTCAR` files are Vienna Ab initio Simulation Package (VASP) pseudopotentials under the VASP license.
+They are inputs of the VASP examples and of the `client/tests/vasp` test, outside the client build.
 `fetch.sh` leaves them out unless it is given `--with-potcar`, and the check below skips them too.
 The fetched tree has no `.svn` metadata.
 `client/version.sh` takes the version from `svnversion`, so there it writes `Unversioned directory`, or `unknown` without svn.
@@ -236,25 +235,25 @@ make -o version.h
 ./eonclient -v
 ```
 
-That tree still names a quantum Sutton-Chen (QSC) potential whose sources are not in the revision, so the QSC references have to come out of the build or the link fails.
+That tree still names a quantum Sutton-Chen (QSC) potential whose sources are absent from the revision, so the QSC references have to come out of the build or the link fails.
 The `svn:externals` entry on `client/potentials` points QSC at <https://theory.cm.utexas.edu/svn/qsc/c> with no revision, and the manifest leaves it out.
 The binary should report `r2549`.
 Minimization templates under `templates/eon-svn/` use `lj_cluster`.
-The harness rows for the other problems name `ljcluster`, `lj_cut`, `lammps`, or `morse_pt` and run through `ext_pot`.
+The runner rows for the other problems name `ljcluster`, `lj_cut`, `lammps`, or `morse_pt` and run through `ext_pot`.
 The 3.5.0 templates use `ljcluster`.
 
-A problem has one potential. Rows on another potential stay off the ranked table. `problems/tsopt/LJ38.toml` lines 8–13 and `problems/lowest-eigenvector/lj38.toml` lines 8–13 are Lennard-Jones, epsilon 1, sigma 1, cutoff 40, with periodic boundaries off. `problems/double-ended-saddle-search/lj38.toml` line 20 and `problems/double-ended-saddle-search/lj38_2ts_separation.toml` line 18 set `potential = "lj"`, which is that same unshifted cutoff. The lane rows on those problems use that kernel and stay ranked. The published `ljcluster` rows (shifted, cutoff 15) on `tsopt/LJ38`, `lowest-eigenvector/lj38`, and `lj38_2ts_separation` are unranked. The published `de-lj38` rows use the archived `lj/cut` cutoff 40 and stay ranked; their max iteration count is 8000, and the lane climbing-image rows use 1000. `problems/tsopt/pt-island.toml` lines 8–15 and `problems/saddle-search/pt-island.toml` lines 8–15 are `morse/smooth/linear`, cutoff 9.5, periodic in x and y. The lane rows match that and stay ranked. The published Pt tsopt rows use r2549 `Morse::force` and are unranked. `problems/double-ended-saddle-search/pt-island.toml` line 17 and `problems/neb/Pt-heptamer.toml` line 17 set `potential = "morse_pt"`. That name is the shifted Morse in `optbench/pes.py` lines 3–6 and 45–67: cutoff 9.5, pair energy zero at the cutoff. The lane double-ended and NEB templates were rerun on r2549 `Morse::force` with the Fortran binary. Against the smooth-linear starts, 35, 43, 48, 49, and 52 of the 59 Pt double-ended starts changed for climbing-image NEB, doubly nudged climbing image, dimer, Lanczos, and improved Lanczos. One, one, three, and one of the 13 NEB pairs changed for CG, FIRE, L-BFGS, and QuickMin. Both hTST Pt passes changed. They were not pooled with the published ids. The published climbing-image rows set spring 5 and `climbing_image_converged_only`, and the lane rows do not, so the starts are different methods. The 3.5.0 rows that still use `morse/smooth/linear` on those two problems are unranked variants. `hTST/Pt` has no potential block; the archive ini sets `morse_pt`, and those lane rows were rerun on `Morse::force`. They stay off the ranked table because success is one qualifying saddle. `eon-client/htst-pt-dimer-lbfgs` and `eon-client/htst-pt-lanczos-lbfgs` are 13 shifted-Morse barrier windows on eOn develop 4c1b814f. The harness counter and the problem cap of 20000000 apply. Every window succeeded. Dimer median 586508, PAR-2 671526.4615384615. Lanczos median 580349, PAR-2 607392.5384615385. `tsase/htst-pt-quench-stock` is one confirmation under that cap. The PotServer total is 1712105. It is under 20000000, so PAR-2 is 1712105. The confirmation is not the 13 barrier-window sample. `hTST/Al` and the accelerated-md rows use the r2549 Aluminum EAM and stay off the ranked table. `globalopt/lj38.toml` has no potential block. The 2014 `in.lammps` is `lj/cut/opt` cutoff 40, which is the lane kernel. Basin hopping, seed 314159, has all 100 starts. The per-start wall budget is 21600 s. The force-call cap is still 2000000. Ninety-eight r2549 starts reached -173.928427. Starts 69 and 72 stopped at that cap. The success-only mean is 529113 and the PAR-2 mean is 598530. The 3.5.0 basin-hopping row has 100 starts, all below the stop. Its success-only mean and PAR-2 mean are 503146. This r2549 binary links libgfortran and the Fortran potentials, including Aluminum, Lenosky, SW, and EDIP. It is not a NO_FORTRAN build. LAMMPS is not linked. The 3.5.0 lane rows use commit 4d8b34baf1ba8d2d980df29838bac1f969d1662c. The conda binary that prints 3.5.0 (7ec1840) was not used. Hyperdynamics bond boost uses bb_dvmax 0. The bounded AKMC rows stop after 4 passes and do not reach 27 good saddles, so the PAR-2 of that incomplete catalogue is the cap penalty and the harness calls stay in the start file. The minimization rows stay as recorded. mlopt is neural-network training and was left out. tip4p has no harness kernel. lj100-binary has no binary-LJ kernel. lj75, lj98, and lj150 have no stated minimum or force-call success rule. standard_aladatom has no geometry, cap, or success rule beyond rate metrics. Minima hopping start 0 used 2000000 harness calls in 3600 s and did not reach -173.927427. The lowest monitoring energy was -173.25238. That run is not scored.
+A problem has one potential. Rows on another potential stay off the ranked table. `problems/tsopt/LJ38.toml` lines 8-13 and `problems/lowest-eigenvector/lj38.toml` lines 8-13 are Lennard-Jones, epsilon 1, sigma 1, cutoff 40, with periodic boundaries off. `problems/double-ended-saddle-search/lj38.toml` line 20 and `problems/double-ended-saddle-search/lj38_2ts_separation.toml` line 18 set `potential = "lj"`, which is that same unshifted cutoff. The lane rows on those problems use that kernel and stay ranked. The published `ljcluster` rows (shifted, cutoff 15) on `tsopt/LJ38`, `lowest-eigenvector/lj38`, and `lj38_2ts_separation` are unranked. The published `de-lj38` rows use the archived `lj/cut` cutoff 40 and stay ranked; their max iteration count is 8000, and the lane climbing-image rows use 1000. `problems/tsopt/pt-island.toml` lines 8-15 and `problems/saddle-search/pt-island.toml` lines 8-15 are `morse/smooth/linear`, cutoff 9.5, periodic in x and y. The lane rows match that and stay ranked. The published Pt tsopt rows use r2549 `Morse::force` and are unranked. `problems/double-ended-saddle-search/pt-island.toml` line 17 and `problems/neb/Pt-heptamer.toml` line 17 set `potential = "morse_pt"`. That name is the shifted Morse in `optbench/pes.py` lines 3-6 and 45-67: cutoff 9.5, pair energy zero at the cutoff. The lane double-ended and NEB templates were rerun on r2549 `Morse::force` with the Fortran binary. Against the smooth-linear starts, counts changed on 35, 43, 48, 49, and 52 of the 59 Pt double-ended starts for climbing-image NEB, doubly nudged climbing image, dimer, Lanczos, and improved Lanczos. Among the 13 NEB pairs, changes occurred on 1, 1, 3, and 1 pairs for CG, FIRE, L-BFGS, and QuickMin. Both hTST Pt passes changed and remained separate from the published ids. The published climbing-image rows set spring 5 and `climbing_image_converged_only`, whereas the lane rows leave those unset, so the starts represent different methods. On those two problems, 3.5.0 rows using `morse/smooth/linear` stay unranked. `hTST/Pt` has no potential block; the archive ini sets `morse_pt`, and those lane rows were rerun on `Morse::force`. They stay off the ranked table because success is one qualifying saddle. `eon-client/htst-pt-dimer-lbfgs` and `eon-client/htst-pt-lanczos-lbfgs` are 13 shifted-Morse barrier windows on eOn develop 4c1b814f. The runner counter and the problem cap of 20000000 apply. Every window succeeded. Dimer median 586508, PAR-2 671526.4615384615. Lanczos median 580349, PAR-2 607392.5384615385. `tsase/htst-pt-quench-stock` is one confirmation under that cap. The PotServer total is 1712105, below 20000000, so PAR-2 is 1712105; this single confirmation stays separate from the 13 barrier-window sample. `hTST/Al` and the accelerated-md rows use the r2549 Embedded Atom Method (EAM) aluminum potential and stay off the ranked table. `globalopt/lj38.toml` has no potential block. The 2014 `in.lammps` is `lj/cut/opt` cutoff 40, which is the lane kernel. Basin hopping, seed 314159, has all 100 starts. The per-start wall budget is 21600 s. The force-call cap is still 2000000. Ninety-eight r2549 starts reached -173.928427. Starts 69 and 72 stopped at that cap. The success-only mean is 529113 and the PAR-2 mean is 598530. The 3.5.0 basin-hopping row has 100 starts, all below the stop. Its success-only mean and PAR-2 mean are 503146. This r2549 binary links libgfortran and the Fortran potentials, including Aluminum, Lenosky, SW, and Environment-Dependent Interatomic Potential (EDIP), built with Fortran enabled and LAMMPS unlinked. The 3.5.0 lane rows use commit 4d8b34baf1ba8d2d980df29838bac1f969d1662c rather than the conda binary that prints 3.5.0 (7ec1840). Hyperdynamics bond boost uses bb_dvmax 0. The runner caps Adaptive Kinetic Monte Carlo (AKMC) rows at 4 passes, short of 27 good saddles, so the PAR-2 of that incomplete catalogue is the cap penalty and the runner calls stay in the start file. The minimization rows stay as recorded. mlopt is neural-network training and was left out. tip4p has no runner kernel. lj100-binary has no binary-LJ kernel. lj75, lj98, and lj150 have no stated minimum or force-call success rule. standard_aladatom has no geometry, cap, or success rule beyond rate metrics. Minima hopping start 0 used 2000000 runner calls in 3600 s and stopped at lowest monitoring energy -173.25238, above the -173.927427 target, leaving that run unscored.
 
 ## What a template may set
 
-The problem file owns the stop and the geometries. The template owns only the client. eOn 3.5.0 and SVN r2549 do not read the same keys. A key in the wrong section is ignored, not applied.
+The problem file defines the stop and the geometries. The template configures only the client. eOn 3.5.0 and SVN r2549 read different keys. A key in the wrong section is ignored, not applied.
 
 eOn 3.5.0, `templates/eon-client/`:
 
 - QuickMin reads `time_step` from `[QuickMin]`. FIRE reads `time_step` and `time_step_max` from `[FIRE]`. The same keys under `[Optimizer]` do nothing.
 - Steepest descent reads `sd_alpha` and `sd_twopoint` from `[SD]`.
 - L-BFGS reads `lbfgs_memory` from `[LBFGS]`, or from `[Optimizer]` when `[LBFGS]` is absent.
-- A nudged elastic band reads `opt_method` from `[Nudged Elastic Band]`. With that key absent the band is L-BFGS, including when `[Optimizer]` names CG, FIRE, or QuickMin. `converged_force` on `[Optimizer]` is the band tolerance when the band section does not set one.
+- A nudged elastic band reads `opt_method` from `[Nudged Elastic Band]`. With that key absent the band is L-BFGS, including when `[Optimizer]` names CG, FIRE, or QuickMin. `converged_force` on `[Optimizer]` supplies the band tolerance whenever the band section omits one.
 
 SVN r2549, `templates/eon-svn/`:
 
@@ -262,11 +261,11 @@ SVN r2549, `templates/eon-svn/`:
 
 `uv run optbench neb` and `uv run optbench pairs` copy an archived `[Optimizer]` timestep into `[QuickMin]` or `[FIRE]`, and copy `opt_method` into `[Nudged Elastic Band]`, then run that entry's `report.sh`. The values stay the archived values.
 
-The LJ38 minimization templates name `ljcluster` or `lj_cluster`. They do not pass the problem cutoff of 40. Every pair in that cluster is inside the cutoff, and the all-pairs potential matches the archived means. A geometry whose pairs reach the cutoff has to use `lammps` and the archived `in.lammps`, as the climbing-image command does.
+The LJ38 minimization templates name `ljcluster` or `lj_cluster` and omit the problem cutoff of 40. Every pair in that cluster is inside the cutoff, and the all-pairs potential matches the archived means. A geometry whose pairs reach the cutoff has to use `lammps` and the archived `in.lammps`, as the climbing-image command does.
 
 ## The two boards
 
-`oracle/published.jsonl` holds the published molecular rows.
+`oracle/published.jsonl` stores the published molecular rows.
 Those rows cover the small-molecule saddles.
 They also cover the Baker-Chan and Birkholz-Schlegel reactions.
 They also cover LJ55 and the Cambridge Morse clusters.
@@ -274,7 +273,7 @@ They also cover LJ55 and the Cambridge Morse clusters.
 The rank averages every start.
 An unfinished start counts as twice the cap.
 
-`oracle/entries.jsonl` holds every `benchmark.dat` from branch `main` of <https://gitlab.com/optbench/optbench> at commit `0f26b796`. The archived LJ38 minimization mean counts every run under 10000 force calls as a success. A new run is a success only when the force norm is at or below the problem value and the call count is under the cap. Both rules are in `problems/minimization/lj38.toml`. The reference entry is `archive/entries/minimization/lj38/eon-cg`.
+`oracle/entries.jsonl` stores every `benchmark.dat` from branch `main` of <https://gitlab.com/optbench/optbench> at commit `0f26b796`. The archived LJ38 minimization mean counts every run under 10000 force calls as a success. A new run is a success only when the force norm is at or below the problem value and the call count is under the cap. Both rules are in `problems/minimization/lj38.toml`. The reference entry is `archive/entries/minimization/lj38/eon-cg`.
 
 An archive row's run count is the entry's own.
 An hTST `benchmark.dat` gives it on the `average over N` line after the ranked mean.
@@ -288,31 +287,31 @@ The archived file stays as it is, and `check` fails when the archive no longer h
 It gives the archived and printed values, the note the board prints beside the row, and the evidence for that note.
 The row still ranks on its archived values, and `check` fails when the archive no longer has them or when they match the printed values.
 
-The front page is a result whose status is `sota` and whose commit is the present source in `codes/registry.toml`. The archive page is the 2014 scores plus later passes that do not meet that rule. A local `benchmark.dat` is a score whether or not it has been added to the front page. Adding it there means a `results/*.json` record with `optbench.result/v1`, the problem geometries, and the pinned commit.
+The front page shows each result whose status is `sota` and whose commit is the present source in `codes/registry.toml`. The archive page keeps the 2014 scores plus later passes outside that rule. A local `benchmark.dat` is a score whether or not it has been added to the front page. Adding it there means a `results/*.json` record with `optbench.result/v1`, the problem geometries, and the pinned commit.
 
-`uv run optbench import-archive ARCHIVE` rebuilds the oracle and the geometry store from a bare clone of the public GitLab project. It does not replace a problem file that already exists.
+To populate that archive, `uv run optbench import-archive ARCHIVE` rebuilds the oracle and the geometry store from a bare clone of the public GitLab project while leaving existing problem files untouched.
 
-## v2 score
+## Version 2 score
 
-The 2014 mean leaves out failures. The harness score keeps them, at twice the cap. It is specified in `docs/design/decision.md` and `docs/v2.md`, and the in-process wrapper is `docs/harness.md`.
+The 2014 mean leaves out failures. The runner score keeps them, at twice the cap. It is specified in `docs/design/decision.md` and `docs/v2.md`, and the in-process wrapper is `docs/harness.md`.
 
-A force call is one entry to `HarnessCounter`. ASE, pele, and Sella are charged through that counter. A compiled client reaches the same counter: eonclient through the `ext_pot` bridge in `optbench.extpot`, and an rgpot client through `RgpotCounter.calculate`. `uv run optbench run` still writes `benchmark.dat` from the client's own counter, and the per-start file next to it is marked `counter` `client`. That file is not a v2 score. `uv run optbench validate-counter` is the subset check that the server count matches eonclient. A subset is not a published mean.
+In that runner wrapper, a force call is one entry to `HarnessCounter`. ASE, pele, and Sella are charged through that counter. A compiled client reaches the same counter: eonclient through the `ext_pot` bridge in `optbench.extpot`, and an rgpot client through `RgpotCounter.calculate`. `uv run optbench run` still writes `benchmark.dat` from the client's own counter, and the per-start file next to it is marked `counter` `client`, outside v2 scoring. `uv run optbench validate-counter` runs a subset check confirming that the server count matches eonclient, separate from a published mean.
 
-A v2 success is under the cap, at the force stop, and, when a reference is supplied, at Hessian index 0 for a minimum or index 1 for a saddle, with the energy and Kabsch RMSD inside the tolerances. A failure costs `2` times the cap. The table shows that PAR-2 mean, and the median and interquartile range with a bootstrap of 2000 resamples seeded by `20261015`. The success-rate interval is computed and is not a column.
+Under that v2 scoring counter, a success stays under the cap, meets the force stop, and, when a reference is supplied, has Hessian index 0 for a minimum or index 1 for a saddle, with the energy and Kabsch root-mean-square deviation (RMSD) inside the tolerances. A failure costs `2` times the cap. The table shows that PAR-2 mean, and the median and interquartile range with a bootstrap of 2000 resamples seeded by `20261015`. The success-rate interval is computed alongside those numbers and omitted from the table columns.
 
-Pt-island cost is force calls in a repetition divided by the searches in
+In that same table, Pt-island cost is force calls in a repetition divided by the searches in
 that repetition.
 `eon-client/lbfgs-m20` is `tuning` `default`.
 `eon-client/lbfgs-m100` is `tuning` `tuned`.
 A tuned row ranks on the board and keeps the stored word `tuned`.
 
-`uv run optbench quadratic` writes `results/quadratic/quadratic.json`. That file is a quadratic check of the counter and the score. It is not a Lennard-Jones campaign. Those campaigns stay on `workstation-a` and run with `BENCH_HOST_LABEL=workstation-a`, the label a new result records as its machine. Without it the label is `unspecified`. `docs/harness.md` lists where the label is written.
+Aside from any tuned board row, `optbench quadratic` writes `results/quadratic/quadratic.json` to check the counter and score on a quadratic bowl rather than a Lennard-Jones campaign. Campaigns on Lennard-Jones run on `workstation-a` with `BENCH_HOST_LABEL=workstation-a`. A new result records that label as its machine, defaulting to `unspecified` when unset. `docs/harness.md` lists where the label is written.
 
 ## Statistics
 
-`benchmark.dat` keeps the rounded mean, because that is the 2014 record. A v2 measurement is an asv track. Force calls, the success bit, and the four failure classes are `track_*` values. Wall time is `time_*`. The parameters are the seed and the start. `results/asv` is asv's result tree, one directory per machine label with `machine.json` in it, and one file per commit and environment in that directory. `uv.lock` pins `asv==0.6.6` and `asv-runner==0.3.1`. `environments/eon-3.5.0.yml` pins the conda-forge eOn binary. `docs/asv.md` is how another unit adds a code. `docs/asv-gaps.md` is the upstream list.
+`benchmark.dat` keeps the rounded mean as the 2014 record. A v2 measurement is an asv track. Force calls, the success bit, and the four failure classes are `track_*` values. Wall time is `time_*`. The parameters are the seed and the start. `results/asv` is asv's result tree, one directory per machine label with `machine.json` in it, and one file per commit and environment in that directory. `uv.lock` pins `asv==0.6.6` and `asv-runner==0.3.1`. `environments/eon-3.5.0.yml` pins the conda-forge eOn binary. `docs/asv.md` is how another unit adds a code. `docs/asv-gaps.md` is the upstream list.
 
-The environment type is `uv-pip`, from `optbench.asv_uv`. It creates the environment with `uv venv` and installs with `uv pip`. The stored quadratic sample is that environment. eonclient is not part of it. The six Lennard-Jones 38 classes in `benchmarks/bench_lj38.py` skip unless `OPTBENCH_ASV_EON=1`, and the default grid is one start unless `OPTBENCH_ASV_FULL=1`.
+The environment type is `uv-pip`, from `optbench.asv_uv`. It creates the environment with `uv venv` and installs with `uv pip`. The stored quadratic sample is that environment. eonclient is outside that environment. The six Lennard-Jones 38 classes in `benchmarks/bench_lj38.py` skip unless `OPTBENCH_ASV_EON=1`, and the default grid is one start unless `OPTBENCH_ASV_FULL=1`.
 
 ```bash
 export BENCH_HOST_LABEL=workstation-a
@@ -323,16 +322,16 @@ uv run optbench statistics --output results/validation/statistics.json
 uv run asv publish
 ```
 
-`xeon-8c` is the machine of the stored results under `results/asv/xeon-8c`. Without `--machine`, `asv run` writes a new folder named after the host. Step 7 of `docs/asv.md` uses the launcher, which writes every field of that archive machine. Upstream `asv machine --yes --machine NAME` stores only the name.
+In that environment, `xeon-8c` is the machine of the stored results under `results/asv/xeon-8c`. Without `--machine`, `asv run` writes a new folder named after the host. Step 7 of `docs/asv.md` uses the launcher, which writes every field of that archive machine. Upstream `asv machine --yes --machine NAME` stores only the name.
 
-`optbench asv-machine` stores `BENCH_HOST_LABEL` for a new result and sets every other machine field to `unspecified`. Campaign runs set `BENCH_HOST_LABEL=workstation-a`. With `--machine`, asv uses that label instead of the host name, and the new files go under `results/asv/<label>/`. They do not replace the `xeon-8c` archive. `optbench statistics` reads the saved tracks. When more than one machine directory has quadratic tracks, `--machine` picks one. The saved file comes from `asv run` without `--quick`.
+`optbench asv-machine` stores `BENCH_HOST_LABEL` for a new result and sets every other machine field to `unspecified`. Campaign runs set `BENCH_HOST_LABEL=workstation-a`. With `--machine`, asv uses that label instead of the host name, and the new files go under `results/asv/<label>/`, keeping the `xeon-8c` archive intact. `optbench statistics` reads the saved tracks. When more than one machine directory has quadratic tracks, `--machine` picks one. The saved file comes from `asv run` without `--quick`.
 `optbench.asv_launch` records the BLAS pools that the asv server starts with (`docs/asv.md`, Launcher).
 It also pins BLAS to one thread before asv loads NumPy (`docs/asv.md`, Threads).
 CI runs `uv run optbench asv-machine` and `asv run --machine unspecified` on one runner. The quadratic comparison is written under `results/asv-ci`, not into `results/asv`. The comment is posted from `.github/workflows/asv-comment.yml`.
 
 ## Build the site
 
-Org-mode under `docs/orgmode` is the prose. `uv run python -m optbench.site` writes the rank tables. Emacs exports the org to reStructuredText, and Sphinx builds the HTML. Emacs is not a Python package, so the site build stays on pixi:
+Org-mode under `docs/orgmode` is the prose. `uv run python -m optbench.site` writes the rank tables. Emacs exports the org to reStructuredText, and Sphinx builds the HTML. Since Emacs sits outside Python packaging, the site build stays on pixi:
 
 ```bash
 uv run optbench results fetch
@@ -344,9 +343,9 @@ Open `docs/build/index.html`.
 The PNG and WebP thumbnails under `docs/source/_static/board` are drawn during this build.
 They are the files the published pages serve from `_static/board/`.
 Run `uv run optbench board render` to draw them in a checkout.
-The SVG files stay in git. The thumbnails do not.
+The SVG files stay in git, while the thumbnails stay untracked.
 
-The hosted test run is `uv run pytest` and `uv run optbench check`. A published score uses every start in the problem. SoftSaddle is a MATLAB batch in `.github/workflows/softsaddle-check.yml`: it builds `libmorse`, `libdavidson`, and `liblanczos`, then runs two searches with a 600 second cap. That batch leaves the April 2019 score of 423491.1 force calls in `softsaddle/entry.toml` as the archived number.
+The hosted test run is `uv run pytest` and `uv run optbench check`. A published score uses every start in the problem. SoftSaddle is a MATLAB batch in `.github/workflows/softsaddle-check.yml`: the workflow compiles `libmorse`, `libdavidson`, and `liblanczos`, then runs two searches with a 600 second cap. That batch leaves the April 2019 score of 423491.1 force calls in `softsaddle/entry.toml` as the archived number.
 
 ## License
 
@@ -375,7 +374,7 @@ Later suites in this repository stay outside that request.
 Surnames, the journal abbreviation, the year, the volume, and the pages in `CITATION.cff` match the synopsis.
 Given names, the article title, and the issue number sit outside the synopsis.
 The file records those extra fields without a publisher check.
-`CITATION.cff` does not set a license key.
+`CITATION.cff` leaves the license key unset.
 The Massachusetts Institute of Technology (MIT) License already lives in [LICENSE](LICENSE).
 A score taken from the board also names its code, its version, and its template id.
 
@@ -388,7 +387,7 @@ A score taken from the board also names its code, its version, and its template 
 
 A kit is an mbox of the commits plus a bundle of those same commits.
 
-Stamp the message file, then commit the text the stamp prints.
+Run `kitline stamp` on the message file, then commit the output it prints.
 
 ```bash
 kitline stamp -F msg > stamped
@@ -406,9 +405,9 @@ kitline track
 ```
 
 `kitline triage . --trunk main --out plan.org` writes `plan.org` from the checkout.
-DROP is already upstream.
-STACKS groups the heads that remain.
-ORDER lists a parent before its child.
+`DROP` is already upstream.
+`STACKS` groups the heads that remain.
+`ORDER` lists a parent before its child.
 `kitline track` prints the `Kitline-Change` id on `HEAD`.
 A revision argument names the commit to read.
 

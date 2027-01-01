@@ -1,8 +1,8 @@
 #+TITLE: Methodology
 #+OPTIONS: toc:nil num:nil author:nil
 
-PAR-2, the success rate, and archived scores are defined here.
-The other pages link to this one.
+We report PAR-2, the success rate, and archived scores using the definitions below.
+The other pages link here for the formulas we compute.
 
 * PAR-2
 
@@ -19,7 +19,7 @@ A dash means the row did not record a success rate.
 
 tuning names the settings a row used.
 
-default means every optimizer parameter is the value the code ships.
+default means every optimizer parameter matches the code's stock value.
 
 adjusted means a parameter was changed, including a change that copies the 2014 archive.
 Adjusted settings stay on the ranked table.
@@ -41,11 +41,8 @@ An archived row is ranked by the PAR-2 when its entry records a failure count th
 
 The ranking cost is the PAR-2 when present, and otherwise the published value.
 Best is the fewest calls in the problem's unit on the row with the lowest ranking cost.
-When no minimum is stored and the unit is force calls, Best keeps the ranking cost.
-When no minimum is stored and the unit is a non-call unit, such as an escape rate, Best is blank.
-Median is the median count of calls in the problem's unit on that row.
-Median is blank when the row stored no call median.
-Median is blank when the row records failures and stores no penalised median.
+Without a stored minimum, Best falls back to the ranking cost for force-call units and stays blank for non-call units such as escape rates.
+Median gives the middle call count in the problem's unit on that row, remaining blank whenever a row lacks a stored call median or records failures without a penalised median.
 The rank and the bar follow the ranking cost.
 Each problem has one log scale, shared by every code on that problem.
 The scale is labeled "cost (force calls, log scale)".

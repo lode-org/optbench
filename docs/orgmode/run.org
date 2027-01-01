@@ -1,7 +1,7 @@
 #+TITLE: Run a score
 #+OPTIONS: toc:nil num:nil author:nil
 
-The harness is this repository. It needs uv and Python 3.11 or newer.
+The benchmark runner lives in this repository. It needs uv and Python 3.11 or newer.
 =uv run= installs the command-line library from =pyproject.toml= and
 runs the command. The geometries are already in the clone.
 
@@ -21,11 +21,10 @@ template is the client. =--workers= is the number of client processes.
 The recorded client tally for this command is 201. It is eOn 3.5.0, commit
 =4d8b34baf1ba8d2d980df29838bac1f969d1662c=, template
 =eon-client/lbfgs-m20=, all 1000 starts, force norm 0.01.
-L-BFGS memory is 20, the value the client ships.
-The ranked harness table is on the minimization page.
+L-BFGS memory is 20, the client's stock default.
+The ranked table is on the minimization page.
 Build =eonclient= from that commit of https://github.com/TheochemUI/eon.
-=pip install pyeonclient= does not set L-BFGS memory, and this command
-does not call it.
+=pip install pyeonclient= leaves L-BFGS memory unset, and this command skips it.
 
 #+begin_src sh
 uv run optbench run minimization/lj38 eon-client/lbfgs-m20 \
@@ -45,19 +44,19 @@ pixi exec --spec eon --spec uv -- uv run optbench run \
 
 The geometries come from =inputs/manifest.jsonl=. For this problem that
 is =inputs/sha256/86bf774955b906c486d37282c48e42628e8fe4af3579222f6e07fcf5913157b1/lj38-clusters.tgz=.
-The stored results are in the Hugging Face dataset
-[[https://huggingface.co/datasets/HaoZeke/optbench-results][HaoZeke/optbench-results]].
-=uv run optbench results fetch= restores them under =results/=.
+The stored results in the Hugging Face dataset
+[[https://huggingface.co/datasets/HaoZeke/optbench-results][HaoZeke/optbench-results]]
+provide the reference rows for comparison.
+We find that =uv run optbench results fetch= restores them under =results/=.
 If the server limits requests, the downloader waits for the stated reset time.
 Running the command again checks the files already on disk and fetches only missing ones.
 Compare =force_calls= with =results/campaign/eon-client-lbfgs-m20.dat=.
-A directory passed as =--geometries= checks the client. It is not the
-published mean.
+A directory passed as =--geometries= checks the client locally rather than producing a published mean.
 
 Morse bulk, same client, template =eon-client/morse-lbfgs=, records 52
 force calls on 100 starts at force norm 0.001 eV/Ang.
 That tally is the client count for this command.
-The ranked harness table is on the minimization page.
+The ranked table is on the minimization page.
 
 #+begin_src sh
 uv run optbench run minimization/morse-bulk eon-client/morse-lbfgs \
@@ -81,7 +80,7 @@ uv run optbench/pele_lj38.py \
 
 Memory 100 at step 0.2 records 178 force calls. The 2014 file records 179.
 Both numbers are that client run and that archive row.
-The ranked harness table is on the minimization page.
+The ranked table is on the minimization page.
 
 Sella 2.6.0 needs =sella==2.6.0= and ASE. Two hundred geometries, force
 norm 0.001, cutoff 40:
@@ -112,12 +111,12 @@ python -m optbench run double-ended-saddle-search/baker-chan \
   --reaction 01_hcn --seed 1 --output benchmark.dat
 #+end_src
 
-Both =readcon-chemfiles= and =readcon= install the =readcon= module.
+In that molecular environment, both =readcon-chemfiles= and =readcon= install the =readcon= module.
 The =--excludes= option leaves plain =readcon= out and keeps the pin.
 OptBench runs with that pin, although =uv pip check= misses =readcon=.
 An environment that already has both needs =uv venv --clear= first.
 
-=OPTBENCH_UMA_DIR= holds =baker24_fr/01_hcn.pt2= and the other packages.
+=OPTBENCH_UMA_DIR= stores =baker24_fr/01_hcn.pt2= and the other packages.
 The native codes need their binaries as well:
 
 | Code | Recipe | Variables |
@@ -131,10 +130,9 @@ toolchain, Eigen 3 and Cap'n Proto 1.4.0. It finds the last with
 =pkg-config=, and =capnp= must be on the =PATH=. The OPTIM recipe needs CMake
 and gfortran.
 
-=force_calls= is the mean over the accepted starts. =force_calls_spent= is the
-sum over all starts, so the calls of a rejected start stay visible.
+For every client built from those recipes, =force_calls= is the mean over accepted starts, and =force_calls_spent= is the sum over all starts so rejected calls stay visible.
 A run that states no count leaves =force_calls_spent= out of =benchmark.dat=.
-=benchmark.v2.json= names the NumPy release, because it can change a count.
+=benchmark.v2.json= records the NumPy release, since that version can change a call count.
 The eOn band of =01_hcn= takes 1152 calls with NumPy 2.2.6, the pinned release,
 and 1440 with NumPy 2.5.4.
 
@@ -164,9 +162,9 @@ uv run optbench pairs \
   --version 3.5.0
 #+end_src
 
-eOn 3.5.0 reads a QuickMin step from =[QuickMin]=, a FIRE step from
+eOn 3.5.0 reads a QuickMin step from =[QuickMin]=, a Fast Inertial Relaxation Engine (FIRE) step from
 =[FIRE]=, a steepest-descent step from =[SD]=, and a band method from
-=[Nudged Elastic Band]=. A missing band method runs L-BFGS. SVN r2549
+=[Nudged Elastic Band]=. A missing band method runs L-BFGS. Subversion (SVN) r2549
 reads the steepest-descent step from =[Optimizer]= and calls the
 Lennard-Jones potential =lj_cluster=. The 3.5.0 name is =ljcluster=.
 The repository README is the longer form of these rules.
