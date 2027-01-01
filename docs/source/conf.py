@@ -23,7 +23,7 @@ release = "0.2.2"
 # [[[end]]]
 
 extensions = ["sphinx_sitemap", "optbench_seo"]
-exclude_patterns = ["_build"]
+exclude_patterns = ["_build", "extra"]
 
 html_theme = "shibuya"
 templates_path = ["_templates"]

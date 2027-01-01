@@ -38,9 +38,10 @@ jobs:
       - name: Page weight
         run: pixi run -e docs sitesize
 
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: docs/build
+          include-hidden-files: true
 
   deploy:
     needs: build
